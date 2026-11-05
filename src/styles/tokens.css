@@ -1,0 +1,13 @@
+:root {
+  --bg: #FAFAF8;            /* page background */
+  --surface: #FFFFFF;       /* cards */
+  --text: #111111;          /* main text on light */
+  --text-muted: #6B6B66;    /* secondary text on light */
+  --border: #E5E4DF;        /* thin dividers */
+  --accent: #2F45FF;        /* blue: small links and dots only */
+  --code-bg: #0E0F12;       /* dark code card */
+  --code-text: #E6E6E3;
+  --on-hero: #FFFFFF;       /* hero headline */
+  --on-hero-muted: rgba(255,255,255,0.88); /* hero subtext, stat labels */
+}
+

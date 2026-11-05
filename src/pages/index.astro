@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import Hero from '../components/Hero.astro';
+---
+
+<Layout>
+  <!-- Navbar React island loaded immediately for interactive header states -->
+  <Navbar client:load />
+
+  <main id="main-content">
+    <!-- Hero section with embedded Stats strip -->
+    <Hero />
+  </main>
+</Layout>
+

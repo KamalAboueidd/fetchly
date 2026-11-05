@@ -1,0 +1,26 @@
+---
+import HeroBackground from './HeroBackground.astro';
+import HeroEntrance from './HeroEntrance';
+---
+
+<div
+  id="hero-wrapper"
+  class="relative w-full min-h-[100dvh]"
+>
+  <section
+    id="hero"
+    aria-label="Hero"
+    class="relative isolate min-h-[calc(100dvh-16px)] sm:min-h-[calc(100vh-32px)] w-full flex flex-col justify-between items-center overflow-hidden pt-20 sm:pt-28 pb-4 sm:pb-14 px-3 sm:px-6 lg:px-8 bg-[#100c1c]"
+  >
+    <!-- Background image, overlay, and grain -->
+    <HeroBackground />
+
+    <!-- Top spacer for vertical balance -->
+    <div class="hidden sm:block"></div>
+
+    <!-- Animated Hero Content: Centered vertically in mobile and desktop -->
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto my-auto py-2 sm:py-0">
+      <HeroEntrance client:load />
+    </div>
+  </section>
+</div>

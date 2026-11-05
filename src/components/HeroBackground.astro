@@ -1,0 +1,46 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import desktopHero from '../assets/hero-bg.webp';
+import mobileHero from '../assets/hero-bg-mobile.webp';
+
+// Generate mobile image URL via getImage() for art-direction under 768px
+const mobileImage = await getImage({
+  src: mobileHero,
+  format: 'webp',
+  width: 768,
+});
+---
+
+<div class="absolute inset-0 h-full w-full overflow-hidden z-0 pointer-events-none select-none">
+  <!-- Desktop: Astro's <Picture /> with AVIF and WebP formats -->
+  <div class="hidden md:block absolute inset-0 h-full w-full">
+    <Picture
+      src={desktopHero}
+      alt=""
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+      pictureAttributes={{ class: 'absolute inset-0 h-full w-full' }}
+    />
+  </div>
+
+  <!-- Mobile art direction: <picture> with media="(max-width: 767px)" -->
+  <picture class="block md:hidden absolute inset-0 h-full w-full">
+    <source media="(max-width: 767px)" srcset={mobileImage.src} type="image/webp" />
+    <img
+      src={mobileImage.src}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+  </picture>
+
+  <!-- Deep, moody contrast overlay matching the Omni reference image -->
+  <div class="absolute inset-0 bg-black/35 z-[1]" aria-hidden="true"></div>
+
+  <!-- Subtle film-grain SVG noise overlay -->
+  <div class="absolute inset-0 grain-overlay z-[2] pointer-events-none" aria-hidden="true"></div>
+</div>
