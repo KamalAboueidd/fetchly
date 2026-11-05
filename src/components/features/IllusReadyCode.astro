@@ -1,0 +1,121 @@
+---
+// 2) READY CODE
+// API rect x20 y88 w64 h44 rx8 stroke var(--accent), text "API" x52 y114.
+// 4 target rects x200 w60 h36 rx8 at y=14, 62, 110, 158; labels JS, React, Dart, cURL centered at x230, y = rect y + 22.
+// 4 curves (ids c1..c4): M84 110 C142 110 142 cy 200 cy with cy = 32, 80, 128, 176.
+// One dot per curve, dur 2.6s, staggered begin 0s/0.4s/0.8s/1.2s.
+---
+
+<svg
+  viewBox="0 0 280 220"
+  class="illus w-full max-w-[280px] h-auto block mx-auto select-none"
+  aria-hidden="true"
+>
+  <defs>
+    <path id="rc-c1" d="M84 110 C142 110 142 32 200 32" />
+    <path id="rc-c2" d="M84 110 C142 110 142 80 200 80" />
+    <path id="rc-c3" d="M84 110 C142 110 142 128 200 128" />
+    <path id="rc-c4" d="M84 110 C142 110 142 176 200 176" />
+  </defs>
+
+  <!-- Left: API rect (stroke var(--accent)) -->
+  <rect
+    x="20"
+    y="88"
+    width="64"
+    height="44"
+    rx="8"
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <text
+    x="52"
+    y="114"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="11"
+    font-weight="500"
+    fill="var(--illus-stroke)"
+  >
+    API
+  </text>
+
+  <!-- 4 curves drawn via <use> -->
+  <use
+    href="#rc-c1"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+  <use
+    href="#rc-c2"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+  <use
+    href="#rc-c3"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+  <use
+    href="#rc-c4"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+
+  <!-- 4 target rects -->
+  <!-- Target 1: JS (y=14) -->
+  <rect x="200" y="14" width="60" height="36" rx="8" fill="none" stroke="var(--illus-stroke)" stroke-width="1.5" />
+  <text x="230" y="36" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="var(--illus-stroke)">JS</text>
+
+  <!-- Target 2: React (y=62) -->
+  <rect x="200" y="62" width="60" height="36" rx="8" fill="none" stroke="var(--illus-stroke)" stroke-width="1.5" />
+  <text x="230" y="84" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="var(--illus-stroke)">React</text>
+
+  <!-- Target 3: Dart (y=110) -->
+  <rect x="200" y="110" width="60" height="36" rx="8" fill="none" stroke="var(--illus-stroke)" stroke-width="1.5" />
+  <text x="230" y="132" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="var(--illus-stroke)">Dart</text>
+
+  <!-- Target 4: cURL (y=158) -->
+  <rect x="200" y="158" width="60" height="36" rx="8" fill="none" stroke="var(--illus-stroke)" stroke-width="1.5" />
+  <text x="230" y="180" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="var(--illus-stroke)">cURL</text>
+
+  <!-- Traveling dots with mpath -->
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+      <mpath href="#rc-c1" />
+    </animateMotion>
+  </circle>
+
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.4s">
+      <mpath href="#rc-c2" />
+    </animateMotion>
+  </circle>
+
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.8s">
+      <mpath href="#rc-c3" />
+    </animateMotion>
+  </circle>
+
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.2s">
+      <mpath href="#rc-c4" />
+    </animateMotion>
+  </circle>
+</svg>

@@ -1,0 +1,106 @@
+---
+// 3) LIVE STATUS (stopwatch ring, replaces the half gauge)
+// Outer circle cx140 cy110 r70 solid. Inner circle r56 dashed.
+// Tick at 12 o'clock: M140 30V40. Hub circle r4 at 140,110 (no fill).
+// Ring path id="ring": M140 54A56 56 0 1 1 140 166A56 56 0 1 1 140 54Z (clockwise).
+// Blue dot rides "ring", dur 4s, repeatCount indefinite.
+// Needle: line from 140,110 to 140,54, stroke var(--accent), with animateTransform attributeName="transform" type="rotate" values="0 140 110;360 140 110" dur="4s" repeatCount="indefinite".
+// Center text (mono 12px) at 140,150: real response time in ms or "—" if missing.
+
+interface Props {
+  responseTimeMs?: number | null;
+}
+
+const { responseTimeMs = null } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 280 220"
+  class="illus w-full max-w-[280px] h-auto block mx-auto select-none"
+  aria-hidden="true"
+>
+  <defs>
+    <!-- Clockwise full 360 circle path starting from 12 o'clock (140, 54) -->
+    <path id="ls-ring" d="M140 54A56 56 0 1 1 140 166A56 56 0 1 1 140 54Z" />
+  </defs>
+
+  <!-- Outer circle cx140 cy110 r70 solid -->
+  <circle
+    cx="140"
+    cy="110"
+    r="70"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+  />
+
+  <!-- Inner circle r56 dashed -->
+  <circle
+    cx="140"
+    cy="110"
+    r="56"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+
+  <!-- Tick at 12 o'clock: M140 30V40 -->
+  <path
+    d="M140 30V40"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Hub circle r4 at 140,110 (no fill) -->
+  <circle
+    cx="140"
+    cy="110"
+    r="4"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+  />
+
+  <!-- Needle line in var(--accent) rotating around (140, 110) -->
+  <line
+    x1="140"
+    y1="110"
+    x2="140"
+    y2="54"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  >
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="0 140 110;360 140 110"
+      dur="4s"
+      repeatCount="indefinite"
+    />
+  </line>
+
+  <!-- Blue dot riding the ring path, perfectly synchronized with needle tip at 4s -->
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="4s" repeatCount="indefinite">
+      <mpath href="#ls-ring" />
+    </animateMotion>
+  </circle>
+
+  <!-- Center text (mono 12px) at 140,150: real response time or "—" -->
+  <text
+    x="140"
+    y="150"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="12"
+    font-weight="500"
+    fill="var(--illus-stroke)"
+  >
+    {responseTimeMs !== null ? `${responseTimeMs}ms` : '—'}
+  </text>
+</svg>

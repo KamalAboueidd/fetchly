@@ -1,0 +1,116 @@
+---
+// 4) HONEST DATA
+// Baseline: M40 190H240. 4 bars, width 32, rx6, x=52, 98, 144, 190, bottom at y=190.
+// Heights = scaled real counts of the top 4 categories from fetchly-apis.json (max height 130), last bar stroke var(--accent).
+// Trend path (id="trend"): polyline through TOP-CENTER of each bar: M(x+16) (190-h) L ... for the 4 bars.
+// Blue 1.5px, small arrowhead at end. One dot rides "trend", dur 3s.
+// Visually hidden text lists category names and counts for screen readers.
+
+import type { CategoryStat } from '../../lib/features-data';
+
+interface Props {
+  categoryStats: CategoryStat[];
+}
+
+const { categoryStats } = Astro.props;
+
+const barWidth = 32;
+const xCoords = [52, 98, 144, 190];
+const baseY = 190;
+const maxHeight = 130;
+
+// Ensure we have 4 items (fallback to sensible scaled proportions if few categories)
+const defaultPercentages = [30, 55, 75, 100];
+const bars = xCoords.map((x, idx) => {
+  const stat = categoryStats[idx];
+  const pct = stat ? stat.heightPercentage : defaultPercentages[idx];
+  const height = Math.max(25, Math.round((pct / 100) * maxHeight));
+  const y = baseY - height;
+  const isLast = idx === 3;
+  return {
+    x,
+    y,
+    height,
+    isLast,
+    centerX: x + 16,
+    centerY: y,
+    category: stat?.category ?? `Category ${idx + 1}`,
+    count: stat?.count ?? 0,
+  };
+});
+
+// Polyline trend path passing through top-center of each bar
+const trendPath = `M${bars[0].centerX} ${bars[0].centerY} L${bars[1].centerX} ${bars[1].centerY} L${bars[2].centerX} ${bars[2].centerY} L${bars[3].centerX} ${bars[3].centerY}`;
+
+// Arrowhead tangent at end (points towards right-up)
+const lastBar = bars[3];
+const prevBar = bars[2];
+const angleRad = Math.atan2(lastBar.centerY - prevBar.centerY, lastBar.centerX - prevBar.centerX);
+const arrowLen = 8;
+const ax1 = lastBar.centerX - arrowLen * Math.cos(angleRad - Math.PI / 6);
+const ay1 = lastBar.centerY - arrowLen * Math.sin(angleRad - Math.PI / 6);
+const ax2 = lastBar.centerX - arrowLen * Math.cos(angleRad + Math.PI / 6);
+const ay2 = lastBar.centerY - arrowLen * Math.sin(angleRad + Math.PI / 6);
+---
+
+<svg
+  viewBox="0 0 280 220"
+  class="illus w-full max-w-[280px] h-auto block mx-auto select-none"
+  aria-hidden="true"
+>
+  <defs>
+    <path id="hd-trend" d={trendPath} />
+  </defs>
+
+  <!-- Baseline: M40 190H240 -->
+  <path
+    d="M40 190H240"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <!-- 4 vertical bars -->
+  {bars.map((bar) => (
+    <rect
+      x={bar.x}
+      y={bar.y}
+      width={barWidth}
+      height={bar.height}
+      rx="6"
+      fill="none"
+      stroke={bar.isLast ? 'var(--accent)' : 'var(--illus-stroke)'}
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  ))}
+
+  <!-- Trend line in var(--accent) -->
+  <path
+    d={trendPath}
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Arrowhead at the end point of trend line -->
+  <polyline
+    points={`${ax1},${ay1} ${lastBar.centerX},${lastBar.centerY} ${ax2},${ay2}`}
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- One blue dot riding the exact trend path -->
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="3s" repeatCount="indefinite">
+      <mpath href="#hd-trend" />
+    </animateMotion>
+  </circle>
+</svg>

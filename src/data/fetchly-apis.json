@@ -1,0 +1,102 @@
+[
+  {
+    "id": "open-meteo",
+    "name": "Open-Meteo",
+    "category": "Weather",
+    "description": "Free weather forecast API for non-commercial use with no API key required.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true",
+    "auth": "None",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": ["booking", "weather", "flutter-starters"]
+  },
+  {
+    "id": "github-rest",
+    "name": "GitHub REST",
+    "category": "Development",
+    "description": "Public developer REST API for GitHub repositories and users.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/zen",
+    "auth": "None",
+    "cors": true,
+    "headers": {
+      "User-Agent": "Fetchly"
+    },
+    "collections": ["dev-tools", "flutter-starters"]
+  },
+  {
+    "id": "nasa-apod",
+    "name": "NASA APOD",
+    "category": "Science",
+    "description": "Astronomy Picture of the Day public API.",
+    "host": "api.nasa.gov",
+    "test_url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
+    "auth": "DEMO_KEY",
+    "cors": true,
+    "headers": {},
+    "collections": ["science", "media-apps"]
+  },
+  {
+    "id": "wikipedia-rest",
+    "name": "Wikipedia REST",
+    "category": "Reference",
+    "description": "Structured Wikimedia content, article summaries and search.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
+    "auth": "None",
+    "cors": true,
+    "headers": {},
+    "collections": ["booking", "reference", "knowledge"]
+  },
+  {
+    "id": "stripe-test",
+    "name": "Stripe Test",
+    "category": "Finance",
+    "description": "Developer sandbox API for checkout sessions and payments simulation.",
+    "host": "api.stripe.com",
+    "test_url": "https://api.stripe.com/v1/charges",
+    "auth": "TestKey",
+    "cors": false,
+    "headers": {},
+    "collections": ["booking", "ecommerce", "payments"]
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "category": "Database",
+    "description": "Open source Firebase alternative with auto-generated RESTful APIs.",
+    "host": "supabase.com",
+    "test_url": "https://supabase.com",
+    "auth": "AnonKey",
+    "cors": true,
+    "headers": {},
+    "collections": ["booking", "fullstack", "flutter-starters"]
+  },
+  {
+    "id": "rest-countries",
+    "name": "REST Countries",
+    "category": "Reference",
+    "description": "Get information about countries via a RESTful API.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/name/egypt",
+    "auth": "None",
+    "cors": true,
+    "headers": {},
+    "collections": ["booking", "reference"]
+  },
+  {
+    "id": "frankfurter",
+    "name": "Frankfurter",
+    "category": "Finance",
+    "description": "Open-source currency exchange rate API with historical data.",
+    "host": "api.frankfurter.app",
+    "test_url": "https://api.frankfurter.app/latest",
+    "auth": "None",
+    "cors": true,
+    "headers": {},
+    "collections": ["booking", "finance"]
+  }
+]

@@ -118,14 +118,14 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Solid background state when mega menu is open, scrolled past hero, or mobile menu is open
-  const isSolid = isMegaOpen || snap.isScrolled || snap.isMobileMenuOpen;
-  const isFramed = !isHeroExpanded && !snap.isScrolled && !isMegaOpen;
+  // Solid background state ONLY when mega menu is open or mobile menu is open (never on scroll)
+  const isSolid = isMegaOpen || snap.isMobileMenuOpen;
+  const isFramed = !isHeroExpanded && !isMegaOpen;
 
   return (
     <header
       ref={navRef}
-      className={`fixed z-50 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`absolute z-50 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isFramed
           ? 'top-2 sm:top-4 left-2 sm:left-4 right-2 sm:right-4 max-w-[calc(100%-16px)] sm:max-w-[calc(100%-32px)] mx-auto rounded-t-[20px] sm:rounded-t-[28px]'
           : 'top-0 left-0 right-0 w-full rounded-none'
@@ -135,9 +135,9 @@ export const Navbar: React.FC = () => {
           : 'bg-transparent text-[var(--on-hero)] border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
+      <div className={clsx('max-w-[1200px]', 'mx-auto', 'px-4', 'sm:px-6', 'lg:px-8', 'h-14', 'sm:h-16', 'flex', 'items-center', 'justify-between')}>
         {/* Left: Brand Logo + Wordmark (just icon + "Fetchly") */}
-        <div className="flex items-center gap-7 sm:gap-9">
+        <div className={clsx('flex', 'items-center', 'gap-7', 'sm:gap-9')}>
           <a
             href="/"
             aria-label="Fetchly Home"
@@ -145,14 +145,14 @@ export const Navbar: React.FC = () => {
               setIsMegaOpen(false);
               uiActions.closeAll();
             }}
-            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded"
+            className={clsx('flex', 'items-center', 'gap-2.5', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]', 'focus-visible:ring-offset-2', 'rounded')}
           >
             <img
               src={logoSrc}
               width={26}
               height={26}
               alt=""
-              className="w-6 h-6 sm:w-7 sm:h-7 flex-shrink-0"
+              className={clsx('w-6', 'h-6', 'sm:w-7', 'sm:h-7', 'flex-shrink-0')}
             />
             <span
               className={`text-[17px] sm:text-[19px] font-bold tracking-tight leading-none transition-colors duration-150 ${
@@ -166,14 +166,14 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-7"
+            className={clsx('hidden', 'md:flex', 'items-center', 'gap-7')}
           >
             {navLinks.map((link) => {
               if (link.hasMegaMenu) {
                 return (
                   <div
                     key={link.label}
-                    className="relative h-16 flex items-center"
+                    className={clsx('relative', 'h-16', 'flex', 'items-center')}
                     onMouseEnter={openMega}
                     onMouseLeave={closeMega}
                   >
@@ -193,13 +193,13 @@ export const Navbar: React.FC = () => {
                       <span>{link.label}</span>
                       {isMegaOpen ? (
                         <ChevronUp
-                          className="w-3.5 h-3.5"
+                          className={clsx('w-3.5', 'h-3.5')}
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />
                       ) : (
                         <ChevronDown
-                          className="w-3.5 h-3.5"
+                          className={clsx('w-3.5', 'h-3.5')}
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />
@@ -233,7 +233,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Right Actions: Desktop (Sign in removed, shared Button 36px) */}
-        <div className="hidden md:flex items-center">
+        <div className={clsx('hidden', 'md:flex', 'items-center')}>
           <Button
             href="/explorer"
             size="sm"
@@ -244,7 +244,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Right Actions: Mobile (Shared Button 36px + menu trigger) */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className={clsx('flex', 'md:hidden', 'items-center', 'gap-2')}>
           <Button
             href="/explorer"
             size="sm"
@@ -265,9 +265,9 @@ export const Navbar: React.FC = () => {
             }`}
           >
             {snap.isMobileMenuOpen ? (
-              <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              <X className={clsx('w-4', 'h-4')} strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <Menu className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              <Menu className={clsx('w-4', 'h-4')} strokeWidth={1.75} aria-hidden="true" />
             )}
           </button>
         </div>

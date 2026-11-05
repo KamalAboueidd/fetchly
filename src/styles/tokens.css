@@ -1,12 +1,28 @@
 :root {
   --bg: #FAFAF8;            /* page background */
   --surface: #FFFFFF;       /* cards */
+  --surface-2: #EFEEEA;     /* gray "Best for" box background */
   --text: #111111;          /* main text on light */
   --text-muted: #6B6B66;    /* secondary text on light */
+  --text-muted-strong: #8F8E89; /* two-tone heading secondary text */
   --border: #E5E4DF;        /* thin dividers */
   --accent: #2F45FF;        /* blue: small links and dots only */
-  --code-bg: #0E0F12;       /* dark code card */
-  --code-text: #E6E6E3;
+  --illus-stroke: #1E2028;  /* line illustration main stroke */
+  
+  /* Layout tokens */
+  --card-overlap: clamp(72px, 8vw, 112px);
+
+  /* Code Card tokens - matching exact Omni darkness */
+  --code-bg: #0C0D10;       /* deep dark obsidian */
+  --code-surface: #101216;   /* slightly elevated code surface */
+  --code-text: #E8E6E0;     /* warm crisp code text */
+  --code-muted: #6B6D76;    /* line numbers & muted tokens */
+  --code-border: #1E2028;   /* subtle card border & dividers */
+  --syn-key: #82AAFF;       /* syntax keys */
+  --syn-string: #C3E88D;    /* syntax strings */
+  --syn-number: #F78C6C;    /* syntax numbers / booleans */
+  --ok: #27C93F;            /* clean terminal green */
+
   --on-hero: #FFFFFF;       /* hero headline */
   --on-hero-muted: rgba(255,255,255,0.88); /* hero subtext, stat labels */
 }

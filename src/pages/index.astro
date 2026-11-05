@@ -2,6 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
 import Hero from '../components/Hero.astro';
+import CodeSection from '../components/code-card/CodeSection.astro';
+import FeaturesSection from '../components/features/FeaturesSection.astro';
+import ApiLogosStrip from '../components/logos/ApiLogosStrip.astro';
+import ProductCards from '../components/cards/ProductCards.astro';
+import { SHOW_PRODUCT_CARDS } from '../config';
 ---
 
 <Layout>
@@ -11,6 +16,18 @@ import Hero from '../components/Hero.astro';
   <main id="main-content">
     <!-- Hero section with embedded Stats strip -->
     <Hero />
+
+    <!-- Code Card Section overlapping bottom of Hero by 112px -->
+    <CodeSection />
+
+    <!-- "Why Fetchly" 4-cell features section -->
+    <FeaturesSection />
+
+    <!-- Part A: "Includes free APIs from" strip (always rendered) -->
+    <ApiLogosStrip />
+
+    <!-- Part B: Two big product cards (rendered only if SHOW_PRODUCT_CARDS is true) -->
+    {SHOW_PRODUCT_CARDS && <ProductCards />}
   </main>
 </Layout>
 

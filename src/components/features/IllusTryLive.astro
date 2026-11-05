@@ -1,0 +1,112 @@
+---
+// 1) TRY IT LIVE
+// Request rect x20 y80 w70 h60 rx8, text "GET" at x55 y114 anchor middle.
+// Response rect x190 y80 w70 h60 rx8 stroke var(--accent); 3 short lines inside: M205 100H245  M205 112H235  M205 124H240.
+// 3 dashed lines (paths with ids l1,l2,l3): M90 95H190, M90 110H190, M90 125H190.
+// One dot per line, dur 2.4s, begin 0s / 0.8s / 1.6s.
+---
+
+<svg
+  viewBox="0 0 280 220"
+  class="illus w-full max-w-[280px] h-auto block mx-auto select-none"
+  aria-hidden="true"
+>
+  <defs>
+    <path id="til-l1" d="M90 95H190" />
+    <path id="til-l2" d="M90 110H190" />
+    <path id="til-l3" d="M90 125H190" />
+  </defs>
+
+  <!-- Request rect -->
+  <rect
+    x="20"
+    y="80"
+    width="70"
+    height="60"
+    rx="8"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <text
+    x="55"
+    y="114"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="11"
+    font-weight="500"
+    fill="var(--illus-stroke)"
+  >
+    GET
+  </text>
+
+  <!-- 3 dashed lines drawn via <use> -->
+  <use
+    href="#til-l1"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+  <use
+    href="#til-l2"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+  <use
+    href="#til-l3"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-dasharray="3 5"
+    opacity="0.45"
+  />
+
+  <!-- Response rect (the ONE blue-highlighted element) -->
+  <rect
+    x="190"
+    y="80"
+    width="70"
+    height="60"
+    rx="8"
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- 3 short lines inside -->
+  <path
+    d="M205 100H245 M205 112H235 M205 124H240"
+    fill="none"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    opacity="0.6"
+  />
+
+  <!-- Traveling dots using mpath referencing the exact lines -->
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s">
+      <mpath href="#til-l1" />
+    </animateMotion>
+  </circle>
+
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s">
+      <mpath href="#til-l2" />
+    </animateMotion>
+  </circle>
+
+  <circle r="3" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s">
+      <mpath href="#til-l3" />
+    </animateMotion>
+  </circle>
+</svg>

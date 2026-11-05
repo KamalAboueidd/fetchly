@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+---
+
+<Layout title="Collections — Fetchly" noindex={true}>
+  <Navbar client:load />
+
+  <main class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-28 pb-16">
+    <div class="max-w-[600px] mx-auto flex flex-col items-center">
+      <h1 class="text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)]">
+        Collections
+      </h1>
+      <p class="mt-4 text-[18px] text-[var(--text-muted)] leading-relaxed">
+        This page is coming soon.
+      </p>
+      <div class="mt-8">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center h-[48px] px-6 rounded-[14px] bg-[#111111] text-white text-[16px] font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+        >
+          Back to home
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
