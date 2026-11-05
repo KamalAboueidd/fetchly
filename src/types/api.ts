@@ -11,6 +11,9 @@ export const ApiEntrySchema = z.object({
   cors: z.boolean(),
   headers: z.record(z.string(), z.string()).default({}),
   collections: z.array(z.string()).default([]),
+  cors_expected: z.boolean().optional(),
+  free_limit: z.string().optional(),
+  note: z.string().optional(),
 });
 
 export const ApisListSchema = z.array(ApiEntrySchema);

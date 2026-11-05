@@ -6,6 +6,7 @@ import CodeSection from '../components/code-card/CodeSection.astro';
 import FeaturesSection from '../components/features/FeaturesSection.astro';
 import ApiLogosStrip from '../components/logos/ApiLogosStrip.astro';
 import ProductCards from '../components/cards/ProductCards.astro';
+import StepperSection from '../components/stepper/StepperSection.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
 ---
 
@@ -28,6 +29,9 @@ import { SHOW_PRODUCT_CARDS } from '../config';
 
     <!-- Part B: Two big product cards (rendered only if SHOW_PRODUCT_CARDS is true) -->
     {SHOW_PRODUCT_CARDS && <ProductCards />}
+
+    <!-- "How it works" 5-step interactive stepper section -->
+    <StepperSection />
   </main>
 </Layout>
 

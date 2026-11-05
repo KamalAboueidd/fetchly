@@ -8,10 +8,20 @@
     "test_url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true",
     "auth": "None",
     "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only",
     "headers": {
       "Accept": "application/json"
     },
-    "collections": ["booking", "weather", "flutter-starters"]
+    "collections": [
+      "booking",
+      "weather",
+      "flutter-starters"
+    ],
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only"
   },
   {
     "id": "github-rest",
@@ -22,10 +32,16 @@
     "test_url": "https://api.github.com/zen",
     "auth": "None",
     "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only",
     "headers": {
       "User-Agent": "Fetchly"
     },
-    "collections": ["dev-tools", "flutter-starters"]
+    "collections": [
+      "dev-tools",
+      "flutter-starters"
+    ]
   },
   {
     "id": "nasa-apod",
@@ -37,7 +53,10 @@
     "auth": "DEMO_KEY",
     "cors": true,
     "headers": {},
-    "collections": ["science", "media-apps"]
+    "collections": [
+      "science",
+      "media-apps"
+    ]
   },
   {
     "id": "wikipedia-rest",
@@ -48,8 +67,15 @@
     "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
     "auth": "None",
     "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only",
     "headers": {},
-    "collections": ["booking", "reference", "knowledge"]
+    "collections": [
+      "booking",
+      "reference",
+      "knowledge"
+    ]
   },
   {
     "id": "stripe-test",
@@ -61,7 +87,11 @@
     "auth": "TestKey",
     "cors": false,
     "headers": {},
-    "collections": ["booking", "ecommerce", "payments"]
+    "collections": [
+      "booking",
+      "ecommerce",
+      "payments"
+    ]
   },
   {
     "id": "supabase",
@@ -73,7 +103,11 @@
     "auth": "AnonKey",
     "cors": true,
     "headers": {},
-    "collections": ["booking", "fullstack", "flutter-starters"]
+    "collections": [
+      "booking",
+      "fullstack",
+      "flutter-starters"
+    ]
   },
   {
     "id": "rest-countries",
@@ -84,8 +118,14 @@
     "test_url": "https://restcountries.com/v3.1/name/egypt",
     "auth": "None",
     "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only",
     "headers": {},
-    "collections": ["booking", "reference"]
+    "collections": [
+      "booking",
+      "reference"
+    ]
   },
   {
     "id": "frankfurter",
@@ -96,7 +136,13 @@
     "test_url": "https://api.frankfurter.app/latest",
     "auth": "None",
     "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 calls/day",
+    "note": "Non-commercial use only",
     "headers": {},
-    "collections": ["booking", "finance"]
+    "collections": [
+      "booking",
+      "finance"
+    ]
   }
 ]

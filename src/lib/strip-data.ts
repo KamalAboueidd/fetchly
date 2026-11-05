@@ -71,7 +71,8 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
 
   const N = collectionsSet.size;
   const F = flutterCount;
-  console.log(`[build] Collections metrics from fetchly-apis.json: N = ${N}, F = ${F}`);
+  console.log(`collections N=${N} F=${F}`);
+  console.log('distinct collection names:', Array.from(collectionsSet));
 
   // Pre-highlight 3-line JavaScript fetch snippet for Open-Meteo overlay card
   const { createHighlighter } = await import('shiki');
@@ -85,7 +86,7 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
     throw new Error('Build failed: open-meteo API entry missing in fetchly-apis.json');
   }
 
-  const snippetJs = `const res = await fetch("https://api.open-meteo.com/v1/forecast");\nconst data = await res.json();\nconsole.log(data);`;
+  const snippetJs = `const res = await fetch("${featuredApi.test_url}");\nconst data = await res.json();\nconsole.log(data);`;
 
   const openMeteoSnippetHtml = highlighter.codeToHtml(snippetJs, {
     lang: 'javascript',

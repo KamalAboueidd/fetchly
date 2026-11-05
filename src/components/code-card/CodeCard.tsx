@@ -38,14 +38,11 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
   };
 
   return (
-    <div
-      id="code-card-root"
-      className="relative w-full max-w-none lg:max-w-[600px] min-h-[500px] sm:min-h-[560px] rounded-none sm:rounded-[24px] bg-[var(--code-bg)] border-0 lg:border lg:border-[var(--code-border)] shadow-none lg:shadow-[0_40px_80px_rgba(0,0,0,0.18)] overflow-hidden text-left"
-    >
+    <div className="relative w-full max-w-none lg:max-w-[600px] text-left">
       {/* Central Connector Node on Left Edge (where both input curves meet) */}
       <span
         id="code-anchor-left"
-        className="hidden lg:flex items-center justify-center absolute -left-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-20"
+        className="hidden lg:flex items-center justify-center absolute -left-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-30"
         aria-hidden="true"
       >
         <span className="w-3.5 h-3.5 rounded-full bg-[var(--accent)]" />
@@ -55,12 +52,17 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
       {/* Central Connector Node on Right Edge (where both output curves leave) */}
       <span
         id="code-anchor-right"
-        className="hidden lg:flex items-center justify-center absolute -right-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-20"
+        className="hidden lg:flex items-center justify-center absolute -right-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-30"
         aria-hidden="true"
       >
         <span className="w-3.5 h-3.5 rounded-full bg-[var(--accent)]" />
         <span className="absolute -inset-1 rounded-full bg-[var(--accent)] opacity-20 pointer-events-none" />
       </span>
+
+      <div
+        id="code-card-root"
+        className="relative w-full min-h-[500px] sm:min-h-[560px] rounded-none sm:rounded-[24px] bg-[var(--code-bg)] border-0 lg:border lg:border-[var(--code-border)] shadow-none lg:shadow-[0_40px_80px_rgba(0,0,0,0.18)] overflow-hidden text-left"
+      >
 
       {/* 1. Header: Tab list */}
       <div className="flex items-center px-4 sm:px-5 py-3 border-b border-[var(--code-border)]">
@@ -164,6 +166,7 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
         </div>
       </div>
     </div>
+  </div>
   );
 };
 

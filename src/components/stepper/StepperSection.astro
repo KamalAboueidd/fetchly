@@ -1,0 +1,224 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { Picture } from 'astro:assets';
+import { getStepperData } from '../../lib/stepper-data';
+import StepperIsland from './StepperIsland';
+
+import step1Img from '../../assets/step1.webp';
+import step2Img from '../../assets/step2.webp';
+import step3Img from '../../assets/step3.webp';
+import step4Img from '../../assets/step4.webp';
+import step5Img from '../../assets/step5.webp';
+
+const isProd = import.meta.env.PROD;
+
+// Validate all 5 images exist per spec
+const requiredFiles = [
+  'src/assets/step1.webp',
+  'src/assets/step2.webp',
+  'src/assets/step3.webp',
+  'src/assets/step4.webp',
+  'src/assets/step5.webp',
+];
+
+const missingFiles: string[] = [];
+for (const relPath of requiredFiles) {
+  const fullPath = path.resolve(process.cwd(), relPath);
+  if (!fs.existsSync(fullPath)) {
+    missingFiles.push(relPath);
+  }
+}
+
+if (missingFiles.length > 0) {
+  if (isProd) {
+    throw new Error(`Build failed: Missing step image file(s): ${missingFiles.join(', ')}`);
+  } else {
+    console.warn(`[astro dev warning] Missing step image file(s): ${missingFiles.join(', ')}`);
+  }
+}
+
+const stepperData = await getStepperData();
+---
+
+<section
+  id="how-it-works"
+  aria-labelledby="how-it-works-title"
+  class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-[120px] mb-20 [content-visibility:auto] [contain-intrinsic-size:1px_700px]"
+>
+  <!-- HEADING (static) -->
+  <div class="mb-[72px]">
+    <h2
+      id="how-it-works-title"
+      class="text-[clamp(40px,5.6vw,80px)] font-normal tracking-[-0.01em] leading-[1.08] max-w-[14ch] text-[var(--text)] m-0"
+    >
+      From search to working code.
+    </h2>
+    <p class="text-[20px] font-normal leading-[1.5] text-[var(--text-muted)] mt-[24px] max-w-[48ch] tracking-normal">
+      One reference covers it, from finding an API to knowing it still works.
+    </p>
+  </div>
+
+  <!-- Interactive Stepper Island (client:visible) -->
+  <StepperIsland client:visible cards={stepperData.cards}>
+    <!-- Step 1 Image (eager loading) -->
+    <div slot="image0" class="w-full h-full">
+      {
+        fs.existsSync(path.resolve(process.cwd(), 'src/assets/step1.webp')) ? (
+          <Picture
+            src={step1Img}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            width={1200}
+            height={1145}
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+            alt=""
+          />
+        ) : (
+          <div class="w-full h-full bg-[var(--surface-2)]" />
+        )
+      }
+    </div>
+
+    <!-- Step 2 Image (lazy loading) -->
+    <div slot="image1" class="w-full h-full">
+      {
+        fs.existsSync(path.resolve(process.cwd(), 'src/assets/step2.webp')) ? (
+          <Picture
+            src={step2Img}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            width={1056}
+            height={1008}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+            alt=""
+          />
+        ) : (
+          <div class="w-full h-full bg-[var(--surface-2)]" />
+        )
+      }
+    </div>
+
+    <!-- Step 3 Image (lazy loading) -->
+    <div slot="image2" class="w-full h-full">
+      {
+        fs.existsSync(path.resolve(process.cwd(), 'src/assets/step3.webp')) ? (
+          <Picture
+            src={step3Img}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            width={1056}
+            height={1008}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+            alt=""
+          />
+        ) : (
+          <div class="w-full h-full bg-[var(--surface-2)]" />
+        )
+      }
+    </div>
+
+    <!-- Step 4 Image (lazy loading) -->
+    <div slot="image3" class="w-full h-full">
+      {
+        fs.existsSync(path.resolve(process.cwd(), 'src/assets/step4.webp')) ? (
+          <Picture
+            src={step4Img}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            width={1056}
+            height={1008}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+            alt=""
+          />
+        ) : (
+          <div class="w-full h-full bg-[var(--surface-2)]" />
+        )
+      }
+    </div>
+
+    <!-- Step 5 Image (lazy loading) -->
+    <div slot="image4" class="w-full h-full">
+      {
+        fs.existsSync(path.resolve(process.cwd(), 'src/assets/step5.webp')) ? (
+          <Picture
+            src={step5Img}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            width={1056}
+            height={1008}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+            alt=""
+          />
+        ) : (
+          <div class="w-full h-full bg-[var(--surface-2)]" />
+        )
+      }
+    </div>
+  </StepperIsland>
+</section>
+
+<style is:global>
+  @keyframes stepProgressBar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .animate-step-progress {
+    animation: stepProgressBar 7s linear forwards;
+  }
+
+  .stepper-code-block pre {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+  }
+
+  .stepper-code-block code {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    counter-reset: stepper-code-line;
+  }
+
+  .stepper-code-block .line {
+    counter-increment: stepper-code-line;
+    display: flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: pre !important;
+    overflow: hidden !important;
+    line-height: 1.7 !important;
+  }
+
+  .stepper-code-block .line::before {
+    content: counter(stepper-code-line);
+    font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    color: var(--code-muted) !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    margin-right: 14px !important;
+    text-align: right;
+    flex-shrink: 0;
+    user-select: none;
+  }
+</style>
+

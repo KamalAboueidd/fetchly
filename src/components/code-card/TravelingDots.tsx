@@ -123,7 +123,7 @@ export const TravelingDots: React.FC = () => {
         {isVisible && (
           <>
             {/* Input 1 Particle - moving into code card */}
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="0s">
                 <mpath href="#path-in-1" />
               </animateMotion>
@@ -131,7 +131,7 @@ export const TravelingDots: React.FC = () => {
               <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s">
                 <mpath href="#path-in-1" />
               </animateMotion>
@@ -141,7 +141,7 @@ export const TravelingDots: React.FC = () => {
             </g>
 
             {/* Input 2 Particle - moving into code card */}
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.7s">
                 <mpath href="#path-in-2" />
               </animateMotion>
@@ -149,7 +149,7 @@ export const TravelingDots: React.FC = () => {
               <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.1s">
                 <mpath href="#path-in-2" />
               </animateMotion>
@@ -159,7 +159,7 @@ export const TravelingDots: React.FC = () => {
             </g>
 
             {/* Output 1 Particle - moving out from code card */}
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.35s">
                 <mpath href="#path-out-1" />
               </animateMotion>
@@ -167,7 +167,7 @@ export const TravelingDots: React.FC = () => {
               <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.75s">
                 <mpath href="#path-out-1" />
               </animateMotion>
@@ -177,7 +177,7 @@ export const TravelingDots: React.FC = () => {
             </g>
 
             {/* Output 2 Particle - moving out from code card */}
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.05s">
                 <mpath href="#path-out-2" />
               </animateMotion>
@@ -185,7 +185,7 @@ export const TravelingDots: React.FC = () => {
               <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
-            <g>
+            <g opacity="0">
               <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.45s">
                 <mpath href="#path-out-2" />
               </animateMotion>
