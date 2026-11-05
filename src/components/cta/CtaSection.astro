@@ -1,0 +1,72 @@
+---
+import { SITE, EXPLORER_PAGE } from '../../config';
+import Button from '../ui/Button';
+
+const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
+const suggestUrl = hasGithub ? `${SITE.githubUrl.replace(/\/+$/, '')}/issues/new/choose` : '';
+---
+
+<section
+  id="cta-section"
+  aria-labelledby="cta-heading"
+  class="w-full bg-[var(--bg)] py-[96px] md:py-[160px] [content-visibility:auto] [contain-intrinsic-size:1px_480px]"
+>
+  <div class="w-full max-w-[780px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+    <!-- Heading (h2, centered, two lines) -->
+    <h2
+      id="cta-heading"
+      class="text-[clamp(40px,6vw,80px)] font-normal tracking-[-0.005em] leading-[1.08] text-[var(--text)] m-0"
+    >
+      <span class="block">Your project.</span>
+      <span class="block">Working APIs.</span>
+    </h2>
+
+    <!-- Subtext -->
+    <p class="mt-[24px] text-[18px] leading-[1.55] text-[var(--text-muted)] max-w-[46ch] font-normal tracking-normal m-0">
+      Browse the reference and see each API's key, CORS and free-limit notes before you build.
+    </p>
+
+    <!-- Buttons row -->
+    <div class="mt-[36px] flex flex-wrap items-center justify-center gap-[12px] w-full sm:w-auto">
+      <!-- Black Button "Explore APIs" -->
+      <Button
+        href={EXPLORER_PAGE}
+        variant="black"
+        className="w-full sm:w-auto h-[48px] px-7 text-[16px] font-semibold"
+      >
+        Explore APIs
+      </Button>
+
+      {/* Outline dark Button "View on GitHub" - rendered only if githubUrl is set */}
+      {
+        hasGithub && (
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-full sm:w-auto h-[48px] px-7 rounded-[10px] border border-[var(--text)] bg-transparent text-[var(--text)] font-sans font-semibold text-[16px] tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 select-none"
+          >
+            View on GitHub
+          </a>
+        )
+      }
+    </div>
+
+    {/* Underlined link below: rendered only if githubUrl is set */}
+    {
+      hasGithub && (
+        <div class="mt-[28px]">
+          <a
+            href={suggestUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[15px] font-normal text-[var(--text-muted)] hover:text-[var(--text)] underline underline-offset-4 decoration-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded-sm"
+          >
+            Know an API that's missing? Suggest it on GitHub
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>
+

@@ -1,0 +1,185 @@
+---
+const columns = [
+  {
+    title: 'Developers',
+    description: 'Every API lists its key, CORS and free-limit notes, so you know before you build.',
+    // ShieldCheck icon
+    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-icon-svg" aria-hidden="true" focusable="false"><path pathLength="1" style="--i: 0;" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path pathLength="1" style="--i: 1;" d="m9 12 2 2 4-4"></path></svg>`,
+  },
+  {
+    title: 'Collections',
+    description: 'Bundles of APIs by project type, from booking apps to Flutter starters.',
+    // Layers icon
+    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-icon-svg" aria-hidden="true" focusable="false"><path pathLength="1" style="--i: 0;" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path pathLength="1" style="--i: 1;" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path pathLength="1" style="--i: 2;" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>`,
+  },
+  {
+    title: 'Contribute',
+    description: 'Suggest an API, report a dead one, or fix an entry on GitHub.',
+    // GitPullRequest icon
+    iconSvg: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-icon-svg" aria-hidden="true" focusable="false"><circle pathLength="1" style="--i: 0;" cx="18" cy="18" r="3"></circle><circle pathLength="1" style="--i: 1;" cx="6" cy="6" r="3"></circle><path pathLength="1" style="--i: 2;" d="M13 6h3a2 2 0 0 1 2 2v7"></path><line pathLength="1" style="--i: 3;" x1="6" x2="6" y1="9" y2="21"></line></svg>`,
+  },
+];
+---
+
+<section
+  aria-label="Summary"
+  class="w-full mt-[40px] md:mt-[56px] mb-16 md:mb-20 [content-visibility:auto] [contain-intrinsic-size:1px_195px]"
+>
+  <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="summary-grid w-full border-t border-b border-[var(--border)]">
+      {
+        columns.map((col, index) => (
+          <div class={`summary-col summary-col-${index + 1}`}>
+            {/* Header: Icon + Title in same flex row */}
+            <div class="flex items-center gap-[12px]">
+              <span
+                class="row-icon w-[24px] h-[24px] flex items-center justify-center text-[var(--text-muted)] flex-shrink-0"
+                set:html={col.iconSvg}
+              />
+              <h3 class="summary-title text-[var(--text)] m-0 font-normal">
+                {col.title}
+              </h3>
+            </div>
+            {/* Paragraph */}
+            <p class="summary-desc text-[var(--text-muted)] m-0 font-normal">
+              {col.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-anim');
+    const icons = document.querySelectorAll('.row-icon');
+    if (!icons.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            icons.forEach((ic, idx) => {
+              setTimeout(() => ic.classList.add('in'), idx * 150);
+            });
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(icons[0].closest('.summary-grid') || icons[0]);
+  })();
+</script>
+
+<style>
+  .summary-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .summary-col {
+    padding: 32px 0;
+  }
+
+  .summary-col:not(:first-child) {
+    border-top: 1px solid var(--border);
+  }
+
+  .summary-title {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+
+  .summary-desc {
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0;
+    max-width: 34ch;
+  }
+
+  /* Icon reservation & styles */
+  .row-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+  }
+
+  /* Icon draw-in stroke-dashoffset animation */
+  :global(.js-anim) .row-icon * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global(.js-anim) .row-icon.in * {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 800ms ease-out;
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  /* 600px to 899px: 2 columns, column 3 wraps */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-col {
+      padding: 40px 32px 40px 0;
+      border-top: none;
+    }
+
+    .summary-col-2 {
+      padding: 40px 0 40px 32px;
+      border-left: 1px solid var(--border);
+      border-top: none !important;
+    }
+
+    .summary-col-3 {
+      grid-column: span 2;
+      border-top: 1px solid var(--border) !important;
+      border-left: none !important;
+      padding: 40px 0;
+    }
+
+    .summary-title {
+      font-size: 33px;
+    }
+  }
+
+  /* >= 900px: 3 equal columns */
+  @media (min-width: 900px) {
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .summary-col {
+      border-top: none !important;
+    }
+
+    .summary-col-1 {
+      padding: 48px 40px 48px 0;
+      border-left: none;
+    }
+
+    .summary-col-2,
+    .summary-col-3 {
+      padding: 48px 40px 48px 40px;
+      border-left: 1px solid var(--border);
+    }
+
+    .summary-title {
+      font-size: 33px;
+    }
+  }
+</style>

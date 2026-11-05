@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/logo.webp';
+import { SITE, EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
+import Button from '../ui/Button';
+
+const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
+const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : '';
+const suggestUrl = hasGithub ? `${cleanGithub}/issues/new/choose` : '';
+const deadReportUrl = hasGithub ? `${cleanGithub}/issues/new/choose` : '';
+const licenseUrl = hasGithub ? `${cleanGithub}/blob/main/LICENSE` : '';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  id="site-footer"
+  aria-label="Site Footer"
+  class="relative w-full bg-[var(--footer-bg)] text-[var(--footer-text)] pt-[96px] pb-[40px] overflow-hidden [content-visibility:auto] [contain-intrinsic-size:1px_640px]"
+>
+  <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
+    {/* Main Grid: 1.6fr 1fr 1fr 1fr on >=1024px, 2 cols on tablet, 1 col on mobile */}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-[40px] sm:gap-[48px]">
+      {/* Column 1: Brand (spans 2 columns on tablet) */}
+      <div class="sm:col-span-2 lg:col-span-1 flex flex-col items-start">
+        {/* Logo (28x28) + Brand Name (22px, weight 500) */}
+        <div class="flex items-center gap-[10px]">
+          <Image
+            src={logoImg}
+            width={28}
+            height={28}
+            class="w-[28px] h-[28px] object-contain flex-shrink-0"
+            alt=""
+          />
+          <span class="text-[22px] font-medium tracking-tight text-[var(--footer-text)]">
+            Fetchly
+          </span>
+        </div>
+
+        {/* Tagline */}
+        <p class="mt-[20px] text-[16px] leading-[1.5] text-[var(--footer-muted)] max-w-[28ch] font-normal tracking-normal m-0">
+          Free APIs for frontend and mobile developers.
+        </p>
+
+        {/* Button "Open Explorer" */}
+        <div class="mt-[28px]">
+          <Button
+            href={EXPLORER_PAGE}
+            variant="white"
+            className="h-[40px] px-5 text-[15px] font-medium"
+          >
+            Open Explorer
+          </Button>
+        </div>
+      </div>
+
+      {/* Column 2: Explore */}
+      <div>
+        <nav aria-label="Explore" class="flex flex-col">
+          <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
+            Explore
+          </h2>
+          <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
+            <li>
+              <a
+                href={EXPLORER_PAGE}
+                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+              >
+                Explorer
+              </a>
+            </li>
+            <li>
+              <a
+                href={COLLECTIONS_PAGE}
+                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+              >
+                Collections
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      {/* Column 3: Project (rendered only if githubUrl is set) */}
+      {
+        hasGithub && (
+          <div>
+            <nav aria-label="Project" class="flex flex-col">
+              <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
+                Project
+              </h2>
+              <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
+                <li>
+                  <a
+                    href={cleanGithub}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={suggestUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                  >
+                    Suggest an API
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={deadReportUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                  >
+                    Report a dead API
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                  >
+                    License MIT
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        )
+      }
+
+      {/* Column 4: About */}
+      <div>
+        <nav aria-label="About" class="flex flex-col">
+          <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
+            About
+          </h2>
+          <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
+            <li>
+              <a
+                href={SITE.authorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+              >
+                Built by {SITE.authorName}
+              </a>
+            </li>
+            <li class="text-[15px] font-normal text-[var(--footer-muted)] tracking-normal">
+              Not affiliated with the listed APIs.
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    {/* Optional Logo Watermark silhouette behind links if enabled and logo has transparent alpha */}
+    {
+      SITE.showLogoWatermark && (
+        <div
+          class="absolute right-0 top-[80px] w-[220px] h-[220px] pointer-events-none opacity-40 select-none hidden lg:block"
+          style={`background-color: var(--footer-wordmark); mask-image: url(${logoImg.src}); -webkit-mask-image: url(${logoImg.src}); mask-size: contain; -webkit-mask-size: contain; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-position: right center; -webkit-mask-position: right center;`}
+          aria-hidden="true"
+        />
+      )
+    }
+
+    {/* Bottom Bar: margin-top 72px, border-top 1px var(--footer-border), padding-top 24px */}
+    <div class="mt-[72px] border-t border-[var(--footer-border)] pt-[24px] flex flex-wrap items-center justify-between gap-4 text-[14px] font-normal text-[var(--footer-muted)]">
+      <div>
+        &copy; {currentYear} Fetchly &middot; Powered by{' '}
+        <a
+          href={SITE.authorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--footer-text)] transition-colors duration-150 underline-offset-2 hover:underline"
+        >
+          kamalaboueidd.site
+        </a>
+      </div>
+      {SITE.showLocation && <div>Made in Alexandria, Egypt</div>}
+    </div>
+
+    {/* Giant decorative wordmark "Fetchly": full display without clipping, aria-hidden, pointer-events-none */}
+    <div
+      class="w-full mt-[48px] flex items-center justify-center select-none pointer-events-none [font-size:clamp(80px,18vw,260px)]"
+      aria-hidden="true"
+    >
+      <span class="font-medium tracking-[-0.02em] leading-none text-[var(--footer-wordmark)] whitespace-nowrap block text-center">
+        Fetchly
+      </span>
+    </div>
+  </div>
+</footer>
+

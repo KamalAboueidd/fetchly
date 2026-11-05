@@ -8,7 +8,7 @@ const OpenMeteoEntrySchema = z.object({
   id: z.literal('open-meteo'),
   category: z.string().min(1, 'Missing category'),
   auth: z.string().min(1, 'Missing auth'),
-  cors_expected: z.boolean({ required_error: 'Missing cors_expected' }),
+  cors_expected: z.boolean(),
   free_limit: z.string().min(1, 'Missing free_limit'),
   note: z.string().min(1, 'Missing note'),
   test_url: z.string().url('Missing test_url'),

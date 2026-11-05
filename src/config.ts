@@ -12,3 +12,14 @@ export const COMPARE_ROWS_READY = {
 };
 
 export const COMPARE_STICKY_LABEL = false;
+
+export const SITE = {
+  githubUrl: "", // Filled when repo URL is provided, e.g. https://github.com/<user>/fetchly
+  authorName: "Kamal Abou Eid",
+  authorUrl: "https://kamalaboueidd.site",
+  showLogoWatermark: false,
+  showLocation: false,
+};
+
+export const EXPLORER_PAGE = "/explorer";
+export const COLLECTIONS_PAGE = "/collections";
