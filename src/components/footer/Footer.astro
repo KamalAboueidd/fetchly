@@ -19,10 +19,10 @@ const currentYear = new Date().getFullYear();
   class="relative w-full bg-[var(--footer-bg)] text-[var(--footer-text)] pt-[96px] pb-[40px] overflow-hidden [content-visibility:auto] [contain-intrinsic-size:1px_640px]"
 >
   <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
-    {/* Main Grid: 1.6fr 1fr 1fr 1fr on >=1024px, 2 cols on tablet, 1 col on mobile */}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-[40px] sm:gap-[48px]">
-      {/* Column 1: Brand (spans 2 columns on tablet) */}
-      <div class="sm:col-span-2 lg:col-span-1 flex flex-col items-start">
+    {/* Main Grid: 2 columns on mobile (Explore & About side-by-side), 1.6fr 1fr 1fr 1fr on desktop */}
+    <div class="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-x-6 gap-y-10 sm:gap-[48px]">
+      {/* Column 1: Brand (spans full width on mobile & tablet, 1 column on desktop) */}
+      <div class="col-span-2 lg:col-span-1 flex flex-col items-start">
         {/* Logo (28x28) + Brand Name (22px, weight 500) */}
         <div class="flex items-center gap-[10px]">
           <Image
@@ -172,8 +172,8 @@ const currentYear = new Date().getFullYear();
       )
     }
 
-    {/* Bottom Bar: margin-top 72px, border-top 1px var(--footer-border), padding-top 24px */}
-    <div class="mt-[72px] border-t border-[var(--footer-border)] pt-[24px] flex flex-wrap items-center justify-between gap-4 text-[14px] font-normal text-[var(--footer-muted)]">
+    {/* Bottom Bar: margin-top 72px, border-top 1px var(--footer-border), padding-top 24px, centered */}
+    <div class="mt-[72px] border-t border-[var(--footer-border)] pt-[24px] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-[14px] font-normal text-[var(--footer-muted)]">
       <div>
         &copy; {currentYear} Fetchly &middot; Powered by{' '}
         <a
@@ -185,6 +185,7 @@ const currentYear = new Date().getFullYear();
           kamalaboueidd.site
         </a>
       </div>
+      {SITE.showLocation && <div class="hidden sm:block">&middot;</div>}
       {SITE.showLocation && <div>Made in Alexandria, Egypt</div>}
     </div>
 
