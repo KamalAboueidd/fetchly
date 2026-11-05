@@ -85,7 +85,7 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
     throw new Error('Build failed: open-meteo API entry missing in fetchly-apis.json');
   }
 
-  const snippetJs = `const res = await fetch("${featuredApi.test_url}");\nconst data = await res.json();\nconsole.log(data);`;
+  const snippetJs = `const res = await fetch("https://api.open-meteo.com/v1/forecast");\nconst data = await res.json();\nconsole.log(data);`;
 
   const openMeteoSnippetHtml = highlighter.codeToHtml(snippetJs, {
     lang: 'javascript',

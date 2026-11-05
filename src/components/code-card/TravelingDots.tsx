@@ -27,46 +27,40 @@ export const TravelingDots: React.FC = () => {
 
       const dotIn1 = document.getElementById('dot-input-1');
       const dotIn2 = document.getElementById('dot-input-2');
-      const anchorLeft1 = document.getElementById('code-anchor-left-1');
-      const anchorLeft2 = document.getElementById('code-anchor-left-2');
-      const anchorRight1 = document.getElementById('code-anchor-right-1');
-      const anchorRight2 = document.getElementById('code-anchor-right-2');
+      const anchorLeft = document.getElementById('code-anchor-left');
+      const anchorRight = document.getElementById('code-anchor-right');
       const dotOut1 = document.getElementById('dot-output-1');
       const dotOut2 = document.getElementById('dot-output-2');
 
-      if (!dotIn1 || !dotIn2 || !anchorLeft1 || !anchorLeft2 || !anchorRight1 || !anchorRight2 || !dotOut1 || !dotOut2) return;
+      if (!dotIn1 || !dotIn2 || !anchorLeft || !anchorRight || !dotOut1 || !dotOut2) return;
 
       const rIn1 = dotIn1.getBoundingClientRect();
       const rIn2 = dotIn2.getBoundingClientRect();
-      const rAL1 = anchorLeft1.getBoundingClientRect();
-      const rAL2 = anchorLeft2.getBoundingClientRect();
-      const rAR1 = anchorRight1.getBoundingClientRect();
-      const rAR2 = anchorRight2.getBoundingClientRect();
+      const rAL = anchorLeft.getBoundingClientRect();
+      const rAR = anchorRight.getBoundingClientRect();
       const rOut1 = dotOut1.getBoundingClientRect();
       const rOut2 = dotOut2.getBoundingClientRect();
 
-      // Relative coordinates
+      // Relative coordinates centered on each connector circle
       const pIn1 = { x: rIn1.left + rIn1.width / 2 - cRect.left, y: rIn1.top + rIn1.height / 2 - cRect.top };
       const pIn2 = { x: rIn2.left + rIn2.width / 2 - cRect.left, y: rIn2.top + rIn2.height / 2 - cRect.top };
-      const pAL1 = { x: rAL1.left - cRect.left, y: rAL1.top - cRect.top };
-      const pAL2 = { x: rAL2.left - cRect.left, y: rAL2.top - cRect.top };
-      const pAR1 = { x: rAR1.left - cRect.left, y: rAR1.top - cRect.top };
-      const pAR2 = { x: rAR2.left - cRect.left, y: rAR2.top - cRect.top };
+      const pAL = { x: rAL.left + rAL.width / 2 - cRect.left, y: rAL.top + rAL.height / 2 - cRect.top };
+      const pAR = { x: rAR.left + rAR.width / 2 - cRect.left, y: rAR.top + rAR.height / 2 - cRect.top };
       const pOut1 = { x: rOut1.left + rOut1.width / 2 - cRect.left, y: rOut1.top + rOut1.height / 2 - cRect.top };
       const pOut2 = { x: rOut2.left + rOut2.width / 2 - cRect.left, y: rOut2.top + rOut2.height / 2 - cRect.top };
 
-      // Generate clean horizontal S-curves that never loop or touch card corners
-      const dx1 = (pAL1.x - pIn1.x) * 0.55;
-      const pathIn1 = `M ${pIn1.x} ${pIn1.y} C ${pIn1.x + dx1} ${pIn1.y}, ${pAL1.x - dx1} ${pAL1.y}, ${pAL1.x} ${pAL1.y}`;
+      // Elegant converging S-curves that match the reference site exactly
+      const dxIn1 = (pAL.x - pIn1.x) * 0.55;
+      const pathIn1 = `M ${pIn1.x} ${pIn1.y} C ${pIn1.x + dxIn1} ${pIn1.y}, ${pAL.x - dxIn1} ${pAL.y}, ${pAL.x} ${pAL.y}`;
 
-      const dx2 = (pAL2.x - pIn2.x) * 0.55;
-      const pathIn2 = `M ${pIn2.x} ${pIn2.y} C ${pIn2.x + dx2} ${pIn2.y}, ${pAL2.x - dx2} ${pAL2.y}, ${pAL2.x} ${pAL2.y}`;
+      const dxIn2 = (pAL.x - pIn2.x) * 0.55;
+      const pathIn2 = `M ${pIn2.x} ${pIn2.y} C ${pIn2.x + dxIn2} ${pIn2.y}, ${pAL.x - dxIn2} ${pAL.y}, ${pAL.x} ${pAL.y}`;
 
-      const dx3 = (pOut1.x - pAR1.x) * 0.55;
-      const pathOut1 = `M ${pAR1.x} ${pAR1.y} C ${pAR1.x + dx3} ${pAR1.y}, ${pOut1.x - dx3} ${pOut1.y}, ${pOut1.x} ${pOut1.y}`;
+      const dxOut1 = (pOut1.x - pAR.x) * 0.55;
+      const pathOut1 = `M ${pAR.x} ${pAR.y} C ${pAR.x + dxOut1} ${pAR.y}, ${pOut1.x - dxOut1} ${pOut1.y}, ${pOut1.x} ${pOut1.y}`;
 
-      const dx4 = (pOut2.x - pAR2.x) * 0.55;
-      const pathOut2 = `M ${pAR2.x} ${pAR2.y} C ${pAR2.x + dx4} ${pAR2.y}, ${pOut2.x - dx4} ${pOut2.y}, ${pOut2.x} ${pOut2.y}`;
+      const dxOut2 = (pOut2.x - pAR.x) * 0.55;
+      const pathOut2 = `M ${pAR.x} ${pAR.y} C ${pAR.x + dxOut2} ${pAR.y}, ${pOut2.x - dxOut2} ${pOut2.y}, ${pOut2.x} ${pOut2.y}`;
 
       setPaths({ in1: pathIn1, in2: pathIn2, out1: pathOut1, out2: pathOut2 });
     };
@@ -112,85 +106,96 @@ export const TravelingDots: React.FC = () => {
       aria-hidden="true"
     >
       <svg className="w-full h-full overflow-visible">
-        {/* Smooth continuous curved connector lines matching Omni */}
-        <path d={paths.in1} fill="none" stroke="rgba(0, 0, 0, 0.12)" strokeWidth="1.2" />
-        <path d={paths.in2} fill="none" stroke="rgba(0, 0, 0, 0.12)" strokeWidth="1.2" />
-        <path d={paths.out1} fill="none" stroke="rgba(0, 0, 0, 0.12)" strokeWidth="1.2" />
-        <path d={paths.out2} fill="none" stroke="rgba(0, 0, 0, 0.12)" strokeWidth="1.2" />
+        <defs>
+          <path id="path-in-1" d={paths.in1} />
+          <path id="path-in-2" d={paths.in2} />
+          <path id="path-out-1" d={paths.out1} />
+          <path id="path-out-2" d={paths.out2} />
+        </defs>
+
+        {/* Visible, warm light gray curved connector wires matching Omni reference */}
+        <use href="#path-in-1" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
+        <use href="#path-in-2" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
+        <use href="#path-out-1" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
+        <use href="#path-out-2" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
+
+        {/* Glowing traveling dots with soft blue halo, smoothly riding along mpath */}
+        {isVisible && (
+          <>
+            {/* Input 1 Particle - moving into code card */}
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="0s">
+                <mpath href="#path-in-1" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s">
+                <mpath href="#path-in-1" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.4s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+
+            {/* Input 2 Particle - moving into code card */}
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.7s">
+                <mpath href="#path-in-2" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0.7s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.1s">
+                <mpath href="#path-in-2" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="2.1s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+
+            {/* Output 1 Particle - moving out from code card */}
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="0.35s">
+                <mpath href="#path-out-1" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0.35s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.75s">
+                <mpath href="#path-out-1" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.75s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+
+            {/* Output 2 Particle - moving out from code card */}
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.05s">
+                <mpath href="#path-out-2" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.05s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+            <g>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.45s">
+                <mpath href="#path-out-2" />
+              </animateMotion>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="2.45s" />
+              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
+              <circle r="3.5" fill="var(--accent)" />
+            </g>
+          </>
+        )}
       </svg>
-
-      {/* Traveling small dots (4px, var(--accent)), CSS offset-path animated */}
-      {isVisible && (
-        <>
-          <div
-            className="travel-dot travel-dot-in1"
-            style={{ offsetPath: `path("${paths.in1}")` }}
-          />
-          <div
-            className="travel-dot travel-dot-in2"
-            style={{ offsetPath: `path("${paths.in2}")` }}
-          />
-          <div
-            className="travel-dot travel-dot-out1"
-            style={{ offsetPath: `path("${paths.out1}")` }}
-          />
-          <div
-            className="travel-dot travel-dot-out2"
-            style={{ offsetPath: `path("${paths.out2}")` }}
-          />
-        </>
-      )}
-
-      <style>{`
-        .travel-dot {
-          position: absolute;
-          width: 6px;
-          height: 6px;
-          border-radius: 9999px;
-          background-color: var(--accent);
-          box-shadow: 0 0 8px rgba(47, 69, 255, 0.4);
-          pointer-events: none;
-          top: -3px;
-          left: -3px;
-        }
-
-        .travel-dot-in1 {
-          animation: travelAlong 3.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-        }
-        .travel-dot-in2 {
-          animation: travelAlong 3.6s cubic-bezier(0.45, 0, 0.2, 1) 0.8s infinite;
-        }
-        .travel-dot-out1 {
-          animation: travelAlong 3.6s cubic-bezier(0.45, 0, 0.2, 1) 1.8s infinite;
-        }
-        .travel-dot-out2 {
-          animation: travelAlong 3.6s cubic-bezier(0.45, 0, 0.2, 1) 2.6s infinite;
-        }
-
-        @keyframes travelAlong {
-          0% {
-            offset-distance: 0%;
-            opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          85% {
-            opacity: 1;
-          }
-          100% {
-            offset-distance: 100%;
-            opacity: 0;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .travel-dot {
-            animation: none !important;
-            display: none !important;
-          }
-        }
-      `}</style>
     </div>
   );
 };
