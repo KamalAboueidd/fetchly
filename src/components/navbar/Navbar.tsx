@@ -9,6 +9,8 @@ import { MobileMenu } from './MobileMenu';
 import { Button } from '../ui/Button';
 import logo from '../../assets/logo.webp';
 
+const clsx = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
+
 export const Navbar: React.FC = () => {
   const snap = useSnapshot(uiState);
   const navRef = useRef<HTMLElement>(null);
