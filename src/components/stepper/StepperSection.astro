@@ -46,15 +46,15 @@ const stepperData = await getStepperData();
   aria-labelledby="how-it-works-title"
   class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-[120px] mb-20 [content-visibility:auto] [contain-intrinsic-size:1px_700px]"
 >
-  <!-- HEADING (static) -->
-  <div class="mb-[72px]">
+  <!-- HEADING (static): clamp(36px, 4.5vw, 56px), line-height 1.08, letter-spacing -0.01em, max-width 16ch -->
+  <div class="mb-[64px]">
     <h2
       id="how-it-works-title"
-      class="text-[clamp(40px,5.6vw,80px)] font-normal tracking-[-0.01em] leading-[1.08] max-w-[14ch] text-[var(--text)] m-0"
+      class="text-[clamp(36px,4.5vw,56px)] font-normal tracking-[-0.01em] leading-[1.08] max-w-[16ch] text-[var(--text)] m-0"
     >
       From search to working code.
     </h2>
-    <p class="text-[20px] font-normal leading-[1.5] text-[var(--text-muted)] mt-[24px] max-w-[48ch] tracking-normal">
+    <p class="text-[18px] font-normal leading-[1.5] text-[var(--text-muted)] mt-[20px] max-w-[50ch] tracking-normal">
       One reference covers it, from finding an API to knowing it still works.
     </p>
   </div>
@@ -182,6 +182,7 @@ const stepperData = await getStepperData();
     animation: stepProgressBar 7s linear forwards;
   }
 
+  /* Shiki styling & clean single line-height */
   .stepper-code-block pre {
     margin: 0 !important;
     padding: 0 !important;
@@ -189,8 +190,8 @@ const stepperData = await getStepperData();
     overflow: hidden !important;
   }
 
-  .stepper-code-block code {
-    display: block !important;
+  .stepper-code-block pre code {
+    display: grid !important;
     margin: 0 !important;
     padding: 0 !important;
     background: transparent !important;
@@ -199,26 +200,26 @@ const stepperData = await getStepperData();
 
   .stepper-code-block .line {
     counter-increment: stepper-code-line;
-    display: flex !important;
+    display: block !important;
+    min-height: 1.55em !important;
     margin: 0 !important;
     padding: 0 !important;
     white-space: pre !important;
     overflow: hidden !important;
-    line-height: 1.7 !important;
+    line-height: 1.55 !important;
   }
 
   .stepper-code-block .line::before {
     content: counter(stepper-code-line);
     font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
-    font-size: 13px !important;
-    line-height: 1.7 !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
     color: var(--code-muted) !important;
-    width: 18px !important;
-    min-width: 18px !important;
+    display: inline-block !important;
+    width: 14px !important;
+    min-width: 14px !important;
     margin-right: 14px !important;
     text-align: right;
-    flex-shrink: 0;
     user-select: none;
   }
 </style>
-

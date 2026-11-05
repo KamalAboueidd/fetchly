@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { createHighlighter } from 'shiki';
 import apisRaw from '../data/fetchly-apis.json';
+import { highlightCodeSafe } from './highlighter';
 
 const OpenMeteoEntrySchema = z.object({
   id: z.literal('open-meteo'),
@@ -56,50 +56,25 @@ export async function getStepperData(): Promise<StepperData> {
     }
   }
 
-  const highlighter = await createHighlighter({
-    themes: ['vitesse-dark'],
-    langs: ['yaml', 'bash', 'javascript'],
-  });
-
-  // Card 1: id, category, auth
-  const code1 = `id: "${api.id}"\ncategory: "${api.category}"\nauth: "${api.auth}"`;
-  const codeHtml1 = highlighter.codeToHtml(code1, {
-    lang: 'yaml',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  // Card 1: id, category, auth (max 6 lines total)
+  const code1 = `# 1. Search\nid: "${api.id}"\ncategory: "${api.category}"\nauth: "${api.auth}"`;
+  const codeHtml1 = await highlightCodeSafe(code1, 'yaml');
 
   // Card 2: cors_expected, free_limit, note
-  const code2 = `cors_expected: ${api.cors_expected}\nfree_limit: "${api.free_limit}"\nnote: "${api.note}"`;
-  const codeHtml2 = highlighter.codeToHtml(code2, {
-    lang: 'yaml',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const code2 = `# 2. Read the notes\ncors_expected: ${api.cors_expected}\nfree_limit: "${api.free_limit}"\nnote: "${api.note}"`;
+  const codeHtml2 = await highlightCodeSafe(code2, 'yaml');
 
   // Card 3: cURL request from test_url
-  const code3 = `curl -X GET "${api.test_url}" \\\n  -H "Accept: application/json"`;
-  const codeHtml3 = highlighter.codeToHtml(code3, {
-    lang: 'bash',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const code3 = `# 3. Try it\ncurl -X GET "${api.test_url}" \\\n  -H "Accept: application/json"`;
+  const codeHtml3 = await highlightCodeSafe(code3, 'bash');
 
   // Card 4: JavaScript fetch snippet
-  const code4 = `const res = await fetch("${api.test_url}");\nconst data = await res.json();\nconsole.log(data);`;
-  const codeHtml4 = highlighter.codeToHtml(code4, {
-    lang: 'javascript',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const code4 = `// # 4. Copy code\nconst res = await fetch("${api.test_url}");\nconst data = await res.json();\nconsole.log(data);`;
+  const codeHtml4 = await highlightCodeSafe(code4, 'javascript');
 
   // Card 5: status and last_checked
-  const code5 = `status: "${verifyStatus}"\nlast_checked: ${verifyLastChecked ? `"${verifyLastChecked}"` : 'null'}`;
-  const codeHtml5 = highlighter.codeToHtml(code5, {
-    lang: 'yaml',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const code5 = `# 5. Stay current\nstatus: "${verifyStatus}"\nlast_checked: ${verifyLastChecked ? `"${verifyLastChecked}"` : 'null'}`;
+  const codeHtml5 = await highlightCodeSafe(code5, 'yaml');
 
   return {
     cards: [
@@ -111,4 +86,3 @@ export async function getStepperData(): Promise<StepperData> {
     ],
   };
 }
-

@@ -75,11 +75,7 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
   console.log('distinct collection names:', Array.from(collectionsSet));
 
   // Pre-highlight 3-line JavaScript fetch snippet for Open-Meteo overlay card
-  const { createHighlighter } = await import('shiki');
-  const highlighter = await createHighlighter({
-    themes: ['vitesse-dark'],
-    langs: ['javascript'],
-  });
+  const { highlightCodeSafe } = await import('./highlighter');
 
   const featuredApi = apis.find((a) => a.id === 'open-meteo');
   if (!featuredApi) {
@@ -87,12 +83,7 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
   }
 
   const snippetJs = `const res = await fetch("${featuredApi.test_url}");\nconst data = await res.json();\nconsole.log(data);`;
-
-  const openMeteoSnippetHtml = highlighter.codeToHtml(snippetJs, {
-    lang: 'javascript',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const openMeteoSnippetHtml = await highlightCodeSafe(snippetJs, 'javascript');
 
   if (!openMeteoSnippetHtml || !openMeteoSnippetHtml.includes('fetch')) {
     throw new Error('Build failed: failed to generate code snippet for Explorer card');

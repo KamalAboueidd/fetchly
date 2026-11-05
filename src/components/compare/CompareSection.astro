@@ -1,0 +1,147 @@
+---
+import { getCompareRowsData } from '../../lib/compare-data';
+import { COMPARE_STICKY_LABEL } from '../../config';
+
+const rows = getCompareRowsData();
+---
+
+<section
+  id="how-fetchly-compares"
+  aria-labelledby="compare-heading"
+  style="--surface-2: #F3F1EE;"
+  class="w-full bg-[#F3F1EE] py-[80px] md:py-[120px] [content-visibility:auto] [contain-intrinsic-size:1px_850px]"
+>
+  <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Heading (h2, left) -->
+    <!-- Mobile: clamp(28px, 8vw, 36px), line-height 1.1, weight 400, letter-spacing -0.005em, max-width 24ch, gap 40px -->
+    <!-- Desktop (>=768px): clamp(36px, 4.6vw, 64px), gap 64px -->
+    <div class="mb-[40px] md:mb-[64px]">
+      <h2
+        id="compare-heading"
+        class="text-[clamp(28px,8vw,36px)] md:text-[clamp(36px,4.6vw,64px)] font-normal tracking-[-0.005em] leading-[1.1] max-w-[24ch] text-[var(--text)] m-0"
+      >
+        How Fetchly compares to typical API lists.
+      </h2>
+    </div>
+
+    <!-- Scrollable container for Mobile (<768px), standard block for Desktop (>=768px) -->
+    <!-- On mobile: bleeds right (-mr-4 pr-4), overflow-x: auto, hides scrollbar, focusable with ring -->
+    <div
+      class="compare-scroll -mr-4 pr-4 md:mr-0 md:pr-0 overflow-x-auto md:overflow-x-visible overflow-y-hidden [overscroll-behavior-x:contain] [-webkit-overflow-scrolling:touch] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+      role="region"
+      aria-labelledby="compare-heading"
+      tabindex="0"
+    >
+      <table class="w-[760px] min-w-[760px] md:w-full md:min-w-0 [table-layout:fixed] border-collapse text-left">
+        <caption class="sr-only">
+          Comparison between Fetchly features and typical public GitHub API lists
+        </caption>
+        <colgroup>
+          <!-- Mobile: label 200px, Fetchly 280px, Typical 280px -->
+          <!-- Desktop: 34%, 31%, 35% -->
+          <col class="w-[200px] md:w-[34%]" />
+          <col class="w-[280px] md:w-[31%]" />
+          <col class="w-[280px] md:w-[35%]" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              class={`pb-[16px] md:pb-[18px] ${
+                COMPARE_STICKY_LABEL ? 'md:static sticky left-0 bg-[#F3F1EE] z-[1] border-r border-[var(--border)]' : ''
+              }`}
+            >
+              <span class="sr-only">Feature</span>
+            </th>
+            <th
+              scope="col"
+              class="pb-[16px] md:pb-[18px] text-[17px] font-normal text-[var(--text-muted)] tracking-normal"
+            >
+              Fetchly
+            </th>
+            <th
+              scope="col"
+              class="pb-[16px] md:pb-[18px] text-[17px] font-normal text-[var(--text-muted)] tracking-normal"
+            >
+              Typical GitHub API lists
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row, index) => (
+              <tr
+                class={`border-t border-[var(--border)] ${
+                  index === rows.length - 1 ? 'border-b border-[var(--border)]' : ''
+                } md:h-[60px]`}
+              >
+                <!-- Row label -->
+                <th
+                  scope="row"
+                  class={`align-top md:align-middle py-[18px] pr-4 text-[16px] md:text-[17px] leading-[1.4] md:leading-normal font-medium text-[var(--text)] tracking-normal [white-space:normal] ${
+                    COMPARE_STICKY_LABEL
+                      ? 'md:static sticky left-0 bg-[#F3F1EE] z-[1] border-r border-[var(--border)]'
+                      : ''
+                  }`}
+                >
+                  {row.label}
+                </th>
+
+                <!-- Fetchly column -->
+                <td class="align-top md:align-middle py-[18px] pr-4 text-[16px] md:text-[17px] leading-[1.4] md:leading-normal font-normal text-[var(--text)] tracking-normal [white-space:normal]">
+                  <div class="inline-flex items-start md:items-center gap-[12px]">
+                    {row.isReady ? (
+                      <span
+                        class="w-[8px] h-[8px] rounded-full bg-[var(--accent)] flex-shrink-0 mt-[6px] md:mt-0"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <>
+                        <span
+                          class="w-[8px] h-[8px] rounded-full border-[1.5px] border-[var(--accent)] bg-transparent flex-shrink-0 mt-[6px] md:mt-0"
+                          aria-hidden="true"
+                        />
+                        <span class="sr-only">Coming soon: </span>
+                      </>
+                    )}
+                    <span>
+                      {row.fetchly}
+                      {!row.isReady && (
+                        <span class="inline-block text-[13px] font-normal text-[var(--text-muted)] tracking-normal ml-1">
+                          Soon
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- Typical lists column -->
+                <td class="align-top md:align-middle py-[18px] text-[16px] md:text-[17px] leading-[1.4] md:leading-normal font-normal text-[var(--text-muted)] tracking-normal [white-space:normal]">
+                  {row.typical}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footnote below table: stays OUTSIDE scroll container -->
+    <p class="mt-[24px] md:mt-[28px] text-[14px] leading-[1.5] text-[var(--text-muted)] max-w-[60ch] tracking-normal m-0">
+      Lists vary. This compares Fetchly with common public API lists in general, and Fetchly is not affiliated with any of them.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Hide scrollbar on mobile while preserving keyboard and touch scrolling */
+  @media (max-width: 767px) {
+    .compare-scroll {
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+    .compare-scroll::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+  }
+</style>

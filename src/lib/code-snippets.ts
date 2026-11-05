@@ -1,4 +1,4 @@
-import { createHighlighter } from 'shiki';
+import { highlightCodeSafe } from './highlighter';
 import apisRaw from '../data/fetchly-apis.json';
 import { ApisListSchema, type ApiEntry } from '../types/api';
 
@@ -80,11 +80,6 @@ const responseSampleRaw = JSON.stringify(
 );
 
 export async function getFeaturedCodeData(): Promise<FeaturedCodeData> {
-  const highlighter = await createHighlighter({
-    themes: ['vitesse-dark'],
-    langs: ['bash', 'javascript', 'tsx', 'dart', 'json'],
-  });
-
   const rawSnippets: { id: CodeSnippet['id']; label: string; lang: string; code: string }[] = [
     { id: 'curl', label: 'cURL', lang: 'bash', code: generateCurl(featuredApi) },
     { id: 'javascript', label: 'JavaScript', lang: 'javascript', code: generateJavaScript(featuredApi) },
@@ -92,20 +87,14 @@ export async function getFeaturedCodeData(): Promise<FeaturedCodeData> {
     { id: 'flutter', label: 'Flutter', lang: 'dart', code: generateFlutter(featuredApi) },
   ];
 
-  const snippets: CodeSnippet[] = rawSnippets.map((s) => ({
-    ...s,
-    highlightedHtml: highlighter.codeToHtml(s.code, {
-      lang: s.lang,
-      theme: 'vitesse-dark',
-      structure: 'classic',
-    }),
-  }));
+  const snippets: CodeSnippet[] = await Promise.all(
+    rawSnippets.map(async (s) => ({
+      ...s,
+      highlightedHtml: await highlightCodeSafe(s.code, s.lang),
+    }))
+  );
 
-  const responseHighlightedHtml = highlighter.codeToHtml(responseSampleRaw, {
-    lang: 'json',
-    theme: 'vitesse-dark',
-    structure: 'classic',
-  });
+  const responseHighlightedHtml = await highlightCodeSafe(responseSampleRaw, 'json');
 
   return {
     api: featuredApi,

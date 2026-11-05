@@ -1,0 +1,27 @@
+[
+  {
+    "id": "darksky",
+    "name": "Dark Sky API",
+    "category": "Weather",
+    "deprecated_date": "2023-03-31",
+    "status": "dead",
+    "reason": "Acquired by Apple and shut down.",
+    "replacement": {
+      "id": "open-meteo",
+      "name": "Open-Meteo"
+    }
+  },
+  {
+    "id": "twitter-free-v1",
+    "name": "Twitter API v1.1",
+    "category": "Social",
+    "deprecated_date": "2023-04-20",
+    "status": "dead",
+    "reason": "Deprecated free tier endpoints; migrated to paid tiers.",
+    "replacement": {
+      "id": "github-rest",
+      "name": "GitHub REST"
+    }
+  }
+]
+
