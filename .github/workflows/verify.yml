@@ -1,0 +1,65 @@
+name: Verify APIs
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run verification
+        run: node src/data/verify.mjs
+
+      - name: Write summary report
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            if (!fs.existsSync("verify-report.json")) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Verification Report\n\nNo verify-report.json found.\n");
+              process.exit(0);
+            }
+            const data = JSON.parse(fs.readFileSync("verify-report.json", "utf8"));
+            const s = data.summary;
+            let md = "### API Verification Summary\n\n";
+            md += "| Total | Tested | Skipped | OK (HTTP) | Pass | Failed |\n";
+            md += "| :---: | :---: | :---: | :---: | :---: | :---: |\n";
+            md += `| ${s.total} | ${s.tested} | ${s.skipped} | ${s.ok} | ${s.pass ?? "-"} | ${s.failed} |\n\n`;
+
+            const nonPassing = (data.results || []).filter(r => !r.skipped && !r.pass);
+            if (nonPassing.length > 0) {
+              md += "### Non-Passing Tested APIs\n\n";
+              md += "| ID | HTTP Status / Error |\n";
+              md += "| :--- | :--- |\n";
+              nonPassing.forEach(r => {
+                const statusOrErr = r.http_status != null ? r.http_status : (r.error || "error");
+                md += `| \`${r.id}\` | ${statusOrErr} |\n`;
+              });
+            } else {
+              md += "All tested APIs passed verification.\n";
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          '
+
+      - name: Upload verification report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-report
+          path: verify-report.json
+          retention-days: 30
+
