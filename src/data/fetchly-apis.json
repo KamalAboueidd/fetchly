@@ -23,7 +23,7 @@
   {
     "id": "github-rest",
     "name": "GitHub REST",
-    "category": "Development",
+    "category": "Dev Tools",
     "description": "Public developer REST API for GitHub repositories and users.",
     "host": "api.github.com",
     "test_url": "https://api.github.com/users/octocat",
