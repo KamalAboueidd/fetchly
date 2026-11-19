@@ -1,9 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ExplorerApp from '../components/explorer/ExplorerApp';
-import apisRaw from '../data/fetchly-apis.json';
-import { COLLECTIONS } from '../data/collections';
-import { EXPLORER_TRY_IT_READY } from '../config';
+import Layout from '../../layouts/Layout.astro';
+import ExplorerApp from '../../components/explorer/ExplorerApp';
+import apisRaw from '../../data/fetchly-apis.json';
+import { COLLECTIONS } from '../../data/collections';
+import { EXPLORER_TRY_IT_READY } from '../../config';
+
+export async function getStaticPaths() {
+  return [
+    { params: { id: undefined }, props: { initialApiId: null } },
+    ...(apisRaw as any[]).map((a) => ({
+      params: { id: a.id },
+      props: { initialApiId: a.id },
+    })),
+  ];
+}
+
+const { initialApiId } = Astro.props;
 
 // (a) The 5 collections, each with its API count and pre-computed apiIds
 const collections = COLLECTIONS.map((col) => {
@@ -64,9 +76,13 @@ for (const a of apisRaw as any[]) {
 const totalApis = apisRaw.length;
 const totalCollections = collections.length;
 const totalCategories = categories.length;
+
+const pageTitle = initialApiId && apis[initialApiId]
+  ? `${apis[initialApiId].name} — API Explorer — Fetchly`
+  : 'API Explorer — Fetchly';
 ---
 
-<Layout title="Explorer — Fetchly">
+<Layout title={pageTitle}>
   <div class="h-screen w-screen flex flex-col overflow-hidden bg-black">
     <main class="flex-1 min-h-0 w-full h-full">
       <ExplorerApp
@@ -78,6 +94,7 @@ const totalCategories = categories.length;
         totalCollections={totalCollections}
         totalCategories={totalCategories}
         explorerTryItReady={EXPLORER_TRY_IT_READY}
+        initialApiId={initialApiId}
       />
     </main>
   </div>

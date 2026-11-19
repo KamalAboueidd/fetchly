@@ -33,4 +33,5 @@ export interface ExplorerProps {
   totalCollections: number;
   totalCategories: number;
   explorerTryItReady?: boolean;
+  initialApiId?: string | null;
 }

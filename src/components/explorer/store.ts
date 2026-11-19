@@ -19,13 +19,24 @@ export const explorerStore = proxy<ExplorerStore>({
   theme: 'dark',
 });
 
+function syncUrlToActiveApi(apiId: string | null) {
+  if (typeof window === 'undefined') return;
+  const targetPath = apiId ? `/explorer/${apiId}` : '/explorer';
+  if (window.location.pathname !== targetPath) {
+    window.history.pushState(null, '', targetPath);
+  }
+}
+
 export const explorerActions = {
-  openApi(id: string) {
+  openApi(id: string, syncUrl = true) {
     if (!explorerStore.openTabs.includes(id)) {
       explorerStore.openTabs.push(id);
     }
     explorerStore.activeTab = id;
     explorerStore.isMobileSidebarOpen = false;
+    if (syncUrl) {
+      syncUrlToActiveApi(id);
+    }
   },
   closeTab(id: string) {
     const index = explorerStore.openTabs.indexOf(id);
@@ -36,14 +47,20 @@ export const explorerActions = {
     if (explorerStore.activeTab === id) {
       if (explorerStore.openTabs.length > 0) {
         const nextIndex = Math.min(index, explorerStore.openTabs.length - 1);
-        explorerStore.activeTab = explorerStore.openTabs[nextIndex];
+        const nextApi = explorerStore.openTabs[nextIndex];
+        explorerStore.activeTab = nextApi;
+        syncUrlToActiveApi(nextApi);
       } else {
         explorerStore.activeTab = null;
+        syncUrlToActiveApi(null);
       }
     }
   },
-  setActiveTab(id: string) {
+  setActiveTab(id: string, syncUrl = true) {
     explorerStore.activeTab = id;
+    if (syncUrl) {
+      syncUrlToActiveApi(id);
+    }
   },
   toggleGroup(groupId: string) {
     explorerStore.expandedGroups[groupId] = !explorerStore.expandedGroups[groupId];

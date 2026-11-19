@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSnapshot } from 'valtio';
 import { X } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
@@ -17,8 +17,33 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   totalCollections,
   totalCategories,
   explorerTryItReady = false,
+  initialApiId = null,
 }) => {
   const snap = useSnapshot(explorerStore);
+
+  useEffect(() => {
+    let targetId = initialApiId;
+    if (!targetId && typeof window !== 'undefined') {
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (pathParts[0] === 'explorer' && pathParts[1] && apis[pathParts[1]]) {
+        targetId = pathParts[1];
+      }
+    }
+    if (targetId && apis[targetId]) {
+      explorerActions.openApi(targetId, false);
+    }
+
+    const handlePopState = () => {
+      if (typeof window === 'undefined') return;
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (pathParts[0] === 'explorer' && pathParts[1] && apis[pathParts[1]]) {
+        explorerActions.openApi(pathParts[1], false);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [initialApiId, apis]);
 
   return (
     <div

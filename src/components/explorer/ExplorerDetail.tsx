@@ -9,7 +9,6 @@ import {
   FileText,
   Play,
   RotateCw,
-  Sparkles,
   Layers,
   RotateCcw,
   Globe,
@@ -18,7 +17,6 @@ import {
   Trash2,
   ChevronDown,
   ChevronUp,
-  Table,
 } from 'lucide-react';
 import { explorerStore } from './store';
 import type { ExplorerApiItem } from './types';
@@ -580,19 +578,16 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
           onClear={() => setLiveResponse(null)}
         />
 
-        {/* Section 2: Deep Reference & Practical Value */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Sparkles size={14} className="text-[var(--exp-accent)]" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
-              Developer Insights & Documentation
-            </span>
-          </div>
+        {/* Section 2: Deep Reference & Documentation */}
+        <div className="space-y-4">
+          <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+            Developer Insights & Documentation
+          </span>
 
-          <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] p-4 sm:p-5 space-y-5 text-sm font-sans">
+          <div className="space-y-6 text-sm font-sans">
             {/* What this API delivers */}
-            <div>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] mb-1">
+            <div className="space-y-1">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                 What this API delivers
               </span>
               <p className="text-[var(--exp-text)] leading-relaxed text-sm">
@@ -601,57 +596,96 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
             </div>
 
             {/* Response structure */}
-            <div>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] mb-1">
+            <div className="space-y-1">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                 Response Payload Format
               </span>
-              <p className="font-mono text-xs text-[var(--exp-accent)] bg-[var(--exp-bg)] px-2.5 py-1.5 rounded border border-[var(--exp-border)]">
+              <p className="font-mono text-xs text-[var(--exp-accent)] py-0.5">
                 {insights.responseFormat}
               </p>
             </div>
 
+            {/* How to query & use this endpoint */}
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                How to query & use this endpoint
+              </span>
+              <div className="space-y-2 text-xs text-[var(--exp-text)]">
+                {insights.howToUse.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 py-0.5">
+                    <span className="font-mono text-[var(--exp-accent)] font-semibold select-none flex-shrink-0">
+                      {idx + 1}.
+                    </span>
+                    <p className="leading-relaxed">{step}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Ready-to-run example queries */}
+            {insights.exampleQueries && insights.exampleQueries.length > 0 && (
+              <div className="space-y-2">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                  Ready-to-run example queries
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {insights.exampleQueries.map((ex, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleUrlInputChange(ex.query)}
+                      className="px-2.5 py-1 text-xs font-mono rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                      title={ex.description}
+                    >
+                      {ex.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* What you can build with it */}
-            <div>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] mb-2">
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                 What you can build with it
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
                 {insights.appIdeas.map((idea, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 p-2.5 rounded bg-[var(--exp-surface-elevated)] border border-[var(--exp-border)] text-[var(--exp-text)]"
+                    className="flex items-start gap-2 py-1 text-[var(--exp-text)]"
                   >
-                    <Layers size={14} className="text-[var(--exp-accent)] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{idea}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--exp-accent)] mt-1.5 flex-shrink-0" />
+                    <span className="leading-relaxed">{idea}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Primary data attributes */}
-            <div>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] mb-2">
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                 Primary data attributes & fields
               </span>
-              <div className="rounded border border-[var(--exp-border)] overflow-hidden">
+              <div className="overflow-x-auto dark-scroll">
                 <table className="w-full text-left text-xs font-sans">
-                  <thead className="bg-[var(--exp-surface-elevated)] text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
+                  <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
                     <tr>
-                      <th className="px-3 py-2 font-medium">Field</th>
-                      <th className="px-3 py-2 font-medium">Type</th>
-                      <th className="px-3 py-2 font-medium">Description</th>
+                      <th className="py-2 pr-4 font-medium">Field</th>
+                      <th className="py-2 pr-4 font-medium">Type</th>
+                      <th className="py-2 font-medium">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--exp-border)] bg-[var(--exp-bg)]">
+                  <tbody className="divide-y divide-[var(--exp-border)]">
                     {insights.keyFields.map((field) => (
-                      <tr key={field.name} className="hover:bg-[var(--exp-surface)] transition-colors">
-                        <td className="px-3 py-2 font-mono text-[var(--exp-accent)] font-medium">
+                      <tr key={field.name} className="hover:text-[var(--exp-accent)] transition-colors">
+                        <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-medium">
                           {field.name}
                         </td>
-                        <td className="px-3 py-2 font-mono text-[var(--exp-muted)] text-[11px]">
+                        <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-[11px]">
                           {field.type}
                         </td>
-                        <td className="px-3 py-2 text-[var(--exp-text)]">
+                        <td className="py-2.5 text-[var(--exp-text)]">
                           {field.description}
                         </td>
                       </tr>
@@ -660,86 +694,57 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
                 </table>
               </div>
             </div>
-
-            {/* Suggested query parameter tips */}
-            {insights.queryTips && insights.queryTips.length > 0 && (
-              <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] mb-1.5">
-                  Playground Query Tips
-                </span>
-                <ul className="list-disc list-inside space-y-1 text-xs text-[var(--exp-text)]">
-                  {insights.queryTips.map((tip, idx) => (
-                    <li key={idx} className="leading-relaxed">
-                      {tip}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
 
         {/* Section 3: Authentication Guide (Displayed when API requires key or service) */}
         {!isNoKey && (
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Key size={14} className="text-[var(--exp-accent)]" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
-                Authentication Guide
-              </span>
-            </div>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              Authentication Guide
+            </span>
 
-            <div className="p-4 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] space-y-3 text-sm font-sans">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {api.key_in && (
-                  <div>
-                    <span className="block text-xs text-[var(--exp-muted)] uppercase tracking-wider mb-1">
-                      Key Placement
-                    </span>
-                    <span className="font-mono text-xs text-[var(--exp-text)]">
-                      {api.key_in === 'header' ? 'HTTP Header' : 'Query Parameter (?key=...)'}
-                    </span>
-                  </div>
-                )}
-
-                {api.key_name && (
-                  <div>
-                    <span className="block text-xs text-[var(--exp-muted)] uppercase tracking-wider mb-1">
-                      Parameter Name
-                    </span>
-                    <span className="font-mono text-xs text-[var(--exp-text)]">
-                      {api.key_name}
-                    </span>
-                  </div>
-                )}
-
-                <div>
-                  <span className="block text-xs text-[var(--exp-muted)] uppercase tracking-wider mb-1">
-                    Credit Card Required
-                  </span>
-                  <span className="font-mono text-xs text-[var(--exp-text)]">
-                    {api.key_card_required === true
-                      ? 'Yes'
-                      : api.key_card_required === false
-                      ? 'No (100% Free tier)'
-                      : 'Not specified'}
+            <div className="font-sans text-xs divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
+              {api.key_in && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
+                  <span className="text-[var(--exp-muted)] uppercase tracking-wider">Key Placement</span>
+                  <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                    {api.key_in === 'header' ? 'HTTP Header' : 'Query Parameter (?key=...)'}
                   </span>
                 </div>
+              )}
 
-                {api.free_limit && (
-                  <div>
-                    <span className="block text-xs text-[var(--exp-muted)] uppercase tracking-wider mb-1">
-                      Free Tier Quota
-                    </span>
-                    <span className="font-mono text-xs text-[var(--exp-text)]">
-                      {api.free_limit}
-                    </span>
-                  </div>
-                )}
+              {api.key_name && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
+                  <span className="text-[var(--exp-muted)] uppercase tracking-wider">Parameter Name</span>
+                  <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                    {api.key_name}
+                  </span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
+                <span className="text-[var(--exp-muted)] uppercase tracking-wider">Credit Card Required</span>
+                <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                  {api.key_card_required === true
+                    ? 'Yes'
+                    : api.key_card_required === false
+                    ? 'No (100% Free tier)'
+                    : 'Not specified'}
+                </span>
               </div>
 
+              {api.free_limit && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
+                  <span className="text-[var(--exp-muted)] uppercase tracking-wider">Free Tier Quota</span>
+                  <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                    {api.free_limit}
+                  </span>
+                </div>
+              )}
+
               {api.key_signup_url && (
-                <div className="pt-2 border-t border-[var(--exp-border)]">
+                <div className="py-2.5">
                   <a
                     href={api.key_signup_url}
                     target="_blank"
@@ -761,8 +766,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
             API Specifications & Policy
           </span>
 
-          <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden font-sans text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-3 border-b border-[var(--exp-border)]">
+          <div className="font-sans text-xs divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
               <span className="text-[var(--exp-muted)] uppercase tracking-wider">CORS Support</span>
               <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
                 {api.cors_expected === 'yes'
@@ -773,7 +778,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-3 border-b border-[var(--exp-border)]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
               <span className="text-[var(--exp-muted)] uppercase tracking-wider">Audit Status</span>
               <span className="sm:col-span-2 font-mono uppercase text-[var(--exp-text)]">
                 {api.status || 'unverified'}
@@ -781,7 +786,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
             </div>
 
             {api.note && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 p-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
                 <span className="text-[var(--exp-muted)] uppercase tracking-wider">Developer Note</span>
                 <span className="sm:col-span-2 text-[var(--exp-text)] leading-relaxed">
                   {api.note}
