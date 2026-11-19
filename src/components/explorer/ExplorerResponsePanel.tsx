@@ -76,29 +76,28 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   const isTimeout = response?.errorType === 'timeout';
 
   return (
-    <div className="rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden space-y-0 transition-all duration-150">
+    <div className="rounded-lg border border-[var(--exp-border)] bg-[var(--exp-bg)] overflow-hidden space-y-0 transition-all duration-150">
       {/* Panel Top Status Bar */}
-      <div className="h-11 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+      <div className="h-11 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-transparent select-none">
         <div className="flex items-center gap-2 sm:gap-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
             Response
           </span>
 
           {isLoading ? (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-mono rounded text-[var(--exp-accent)] animate-pulse">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] animate-pulse">
               <span className="w-2 h-2 rounded-full bg-[var(--exp-accent)] animate-ping" />
               <span>Sending request...</span>
             </span>
           ) : response ? (
-            <div className="flex items-center gap-2">
-              {/* HTTP Status Badge */}
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/* HTTP Status Badge - borderless & backgroundless */}
               <span
-                className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono font-semibold rounded border ${
-                  isSuccess
-                    ? 'border-[#27C93F]/40 text-[#27C93F] bg-[#27C93F]/10'
-                    : 'border-[#F78C6C]/40 text-[#F78C6C] bg-[#F78C6C]/10'
+                className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold ${
+                  isSuccess ? 'text-[#27C93F]' : 'text-[#F78C6C]'
                 }`}
               >
+                <span className={`w-1.5 h-1.5 rounded-full ${isSuccess ? 'bg-[#27C93F]' : 'bg-[#F78C6C]'}`} />
                 <span>{response.status ? `${response.status} ${response.statusText}` : response.statusText}</span>
               </span>
 
@@ -125,38 +124,39 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
 
         {/* Right Controls: Tabs + Copy + Clear */}
         {response && !isLoading && (
-          <div className="flex items-center gap-2">
-            {/* View Switcher: Body / Headers */}
-            <div className="flex items-center rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] p-0.5 text-xs">
+          <div className="flex items-center gap-3">
+            {/* View Switcher: Body / Headers (borderless, no boxed background) */}
+            <div className="flex items-center gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('body')}
-                className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors duration-150 ${
+                className={`text-[11px] font-mono transition-colors duration-150 ${
                   activeTab === 'body'
-                    ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] font-semibold'
-                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)]'
+                    ? 'text-[var(--exp-accent)] font-semibold'
+                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
                 }`}
               >
                 Body
               </button>
+              <span className="text-[var(--exp-muted)] opacity-40">/</span>
               <button
                 type="button"
                 onClick={() => setActiveTab('headers')}
-                className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors duration-150 ${
+                className={`text-[11px] font-mono transition-colors duration-150 ${
                   activeTab === 'headers'
-                    ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] font-semibold'
-                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)]'
+                    ? 'text-[var(--exp-accent)] font-semibold'
+                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
                 }`}
               >
                 Headers
               </button>
             </div>
 
-            {/* Copy Button */}
+            {/* Copy Button (borderless & backgroundless) */}
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded border border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-[var(--exp-surface)] transition-colors duration-150"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent transition-colors duration-150"
               title="Copy response content"
             >
               {copied ? (
@@ -176,7 +176,7 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
             <button
               type="button"
               onClick={onClear}
-              className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded"
+              className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent transition-colors duration-150"
               title="Clear response"
             >
               <RotateCcw size={13} aria-hidden="true" />
