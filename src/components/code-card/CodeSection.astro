@@ -2,8 +2,10 @@
 import { getFeaturedCodeData } from '../../lib/code-snippets';
 import CodeCard from './CodeCard';
 import TravelingDots from './TravelingDots';
+import apisRaw from '../../data/fetchly-apis.json';
 
 const codeData = await getFeaturedCodeData();
+const totalApis = apisRaw.length;
 ---
 
 <section
@@ -50,7 +52,7 @@ const codeData = await getFeaturedCodeData();
           </h3>
         </div>
         <p class="text-[14px] lg:text-[13px] text-[var(--text-muted)] leading-[1.5] lg:leading-[1.45] pl-3.5 lg:pl-0">
-          160+ free APIs, checked and organized by category.
+          {totalApis} free APIs, checked and organized by category.
         </p>
       </div>
 
