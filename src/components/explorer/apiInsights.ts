@@ -12,9 +12,20 @@ export interface ExampleQuery {
   description: string;
 }
 
+export interface ApiParameter {
+  name: string;
+  in: 'query' | 'path';
+  type: string;
+  required: boolean;
+  defaultValue?: string;
+  description: string;
+  allowedValues?: string[];
+}
+
 export interface ApiInsight {
   whatItDoes: string;
   responseFormat: string;
+  parameters: ApiParameter[];
   howToUse: string[];
   appIdeas: string[];
   keyFields: FieldDoc[];
@@ -23,10 +34,92 @@ export interface ApiInsight {
 
 // Standalone specific deep overrides for high-profile APIs
 const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
+  dictionaryapi: {
+    whatItDoes:
+      'Free Dictionary API returns comprehensive grammatical definitions, phonetic pronunciations (IPA), audio MP3 recordings, parts of speech (noun, verb, adjective), example sentences, synonyms, and antonyms for any word.',
+    responseFormat: 'Array<WordEntry> with phonetic, phonetics array, and meanings array with definitions and examples',
+    parameters: [
+      {
+        name: 'language_code',
+        in: 'path',
+        type: 'string',
+        required: true,
+        defaultValue: 'en',
+        description: 'Two-letter ISO language code for dictionary lookup (e.g. "en" for English).',
+        allowedValues: ['en', 'es', 'fr', 'de', 'it', 'ru', 'ar'],
+      },
+      {
+        name: 'word',
+        in: 'path',
+        type: 'string',
+        required: true,
+        defaultValue: 'hello',
+        description: 'The target vocabulary word to look up in the lexicon (e.g. "developer", "science", "code").',
+      },
+    ],
+    howToUse: [
+      'Lookup a word: In the URL playground above, replace "hello" at the end of the path with any word, e.g. /entries/en/developer.',
+      'Change language: Change "en" to another supported language code like "es" (Spanish) or "fr" (French).',
+      'Parse audio pronunciation: From the response JSON, look under phonetics[0].audio for direct HTTPS MP3 link to play native pronunciation.',
+      'Extract synonyms: Read meanings[0].definitions[0].synonyms to build a thesaurus feature.',
+    ],
+    appIdeas: [
+      'Vocabulary learning & flashcard app with audio pronunciation in Flutter',
+      'Browser extension: Double-click any word on a webpage to pop up its definition',
+      'Word puzzle / Scrabble dictionary validator with part-of-speech tags',
+    ],
+    keyFields: [
+      { name: 'word', type: 'string', description: 'The queried word' },
+      { name: 'phonetic', type: 'string', description: 'Standard IPA phonetic pronunciation text (e.g. /həˈloʊ/)' },
+      { name: 'phonetics.audio', type: 'string (URL)', description: 'Direct MP3 audio stream of native speaker pronunciation' },
+      { name: 'meanings.partOfSpeech', type: 'string', description: 'Grammatical category: noun, verb, adjective, etc.' },
+      { name: 'meanings.definitions', type: 'array', description: 'List of definitions with contextual usage examples' },
+    ],
+    exampleQueries: [
+      { label: 'Define "developer"', query: 'https://api.dictionaryapi.dev/api/v2/entries/en/developer', description: 'Lookup developer in English' },
+      { label: 'Define "science"', query: 'https://api.dictionaryapi.dev/api/v2/entries/en/science', description: 'Lookup science in English' },
+      { label: 'Define "code"', query: 'https://api.dictionaryapi.dev/api/v2/entries/en/code', description: 'Lookup code in English' },
+    ],
+  },
   fakestoreapi: {
     whatItDoes:
       'Provides a realistic mock e-commerce database with 20 rich product records. Each product contains a product title, pricing, full markdown description, category tag, high-resolution product image URL hosted on a CDN, and customer review star ratings.',
     responseFormat: 'Array<Product> (20 items) or single Product object with nested rating { rate, count }',
+    parameters: [
+      {
+        name: 'limit',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '20',
+        description: 'Maximum number of product items to return. Great for pagination or homepage carousels.',
+        allowedValues: ['5', '10', '20'],
+      },
+      {
+        name: 'sort',
+        in: 'query',
+        type: 'string',
+        required: false,
+        defaultValue: 'asc',
+        description: 'Sort ordering by product ID. Use "desc" for reverse order.',
+        allowedValues: ['asc', 'desc'],
+      },
+      {
+        name: 'id',
+        in: 'path',
+        type: 'number',
+        required: false,
+        description: 'Single product ID (e.g. /products/1) for product detail pages.',
+      },
+      {
+        name: 'category',
+        in: 'path',
+        type: 'string',
+        required: false,
+        description: 'Filter products by category path (e.g. /products/category/electronics).',
+        allowedValues: ["electronics", "jewelery", "men's clothing", "women's clothing"],
+      },
+    ],
     howToUse: [
       'Fetch all products: Keep the default URL https://fakestoreapi.com/products to receive all 20 products.',
       'Filter by category: First query https://fakestoreapi.com/products/categories to see available categories ("electronics", "jewelery", "men\'s clothing", "women\'s clothing"), then query /products/category/electronics.',
@@ -51,7 +144,7 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
       { name: 'rating.count', type: 'number', description: 'Total review count from customers' },
     ],
     exampleQueries: [
-      { label: 'All Products (Limited to 5)', query: 'https://fakestoreapi.com/products?limit=5', description: 'Fetch 5 items for pagination' },
+      { label: 'All Products (Limit 5)', query: 'https://fakestoreapi.com/products?limit=5', description: 'Fetch 5 items for pagination' },
       { label: 'Category: Electronics', query: 'https://fakestoreapi.com/products/category/electronics', description: 'Filter only electronics products' },
       { label: 'Single Product (ID: 1)', query: 'https://fakestoreapi.com/products/1', description: 'Single product details view' },
     ],
@@ -60,6 +153,38 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
     whatItDoes:
       'Comprehensive mock backend providing multiple full-featured datasets: 100+ products with multiple image galleries, user profiles with avatars, authentication JWT tokens, blog posts, comments, recipes, and to-do lists.',
     responseFormat: 'Object containing { products: Array<Product>, total: number, skip: number, limit: number }',
+    parameters: [
+      {
+        name: 'q',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Full-text search keyword across titles and descriptions (e.g. /products/search?q=phone).',
+      },
+      {
+        name: 'limit',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '30',
+        description: 'Number of items returned per page for pagination.',
+      },
+      {
+        name: 'skip',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '0',
+        description: 'Number of items to skip (offset) for pagination.',
+      },
+      {
+        name: 'select',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Comma-separated fields to return to reduce payload size (e.g. select=title,price).',
+      },
+    ],
     howToUse: [
       'Search products: Use /products/search?q=phone in the playground to perform instant full-text search across titles and descriptions.',
       'Server-side pagination: Use limit=10&skip=20 to fetch page 3 of results. The total field informs you how many pages exist.',
@@ -88,6 +213,54 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
     whatItDoes:
       'High-resolution global numerical weather prediction API. Returns current atmospheric conditions, 7-day hourly temperature forecasts, wind speed, relative humidity, precipitation probability, and WMO weather condition codes without any API key requirement.',
     responseFormat: 'Object with elevation, utc_offset_seconds, current_weather object, and hourly time-series arrays',
+    parameters: [
+      {
+        name: 'latitude',
+        in: 'query',
+        type: 'number',
+        required: true,
+        defaultValue: '30.04',
+        description: 'Geographical WGS84 latitude coordinate in decimal degrees (-90 to 90).',
+      },
+      {
+        name: 'longitude',
+        in: 'query',
+        type: 'number',
+        required: true,
+        defaultValue: '31.23',
+        description: 'Geographical WGS84 longitude coordinate in decimal degrees (-180 to 180).',
+      },
+      {
+        name: 'current_weather',
+        in: 'query',
+        type: 'boolean',
+        required: false,
+        defaultValue: 'true',
+        description: 'Whether to include current real-time weather observations (temperature, windspeed, weathercode).',
+      },
+      {
+        name: 'hourly',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Comma-separated hourly variables: temperature_2m, relativehumidity_2m, windspeed_10m, precipitation_probability.',
+      },
+      {
+        name: 'daily',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Comma-separated daily variables: weathercode, temperature_2m_max, temperature_2m_min, sunrise, sunset.',
+      },
+      {
+        name: 'timezone',
+        in: 'query',
+        type: 'string',
+        required: false,
+        defaultValue: 'auto',
+        description: 'Timezone for timestamps alignment. Use "auto" to automatically resolve target location timezone.',
+      },
+    ],
     howToUse: [
       'Set coordinates: In the Query Parameters table above, edit latitude=30.04 and longitude=31.23 to any target location (Cairo: 30.04, 31.23 | Alexandria: 31.20, 29.91).',
       'Current weather only: Keep current_weather=true to receive immediate real-time temperature, windspeed, and weathercode.',
@@ -118,6 +291,33 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
     whatItDoes:
       'Search engine for geographical locations worldwide. Resolves city and place names to geographic coordinates (latitude and longitude), administrative country/state info, population, and elevation.',
     responseFormat: 'Object containing { results: Array<LocationRecord> }',
+    parameters: [
+      {
+        name: 'name',
+        in: 'query',
+        type: 'string',
+        required: true,
+        defaultValue: 'Cairo',
+        description: 'City or place name to search worldwide (e.g. "Cairo", "Alexandria", "London").',
+      },
+      {
+        name: 'count',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '10',
+        description: 'Maximum number of location matches to return (1 to 100).',
+      },
+      {
+        name: 'language',
+        in: 'query',
+        type: 'string',
+        required: false,
+        defaultValue: 'en',
+        description: 'Language code for localized city and country names (e.g. "ar" for Arabic, "en" for English).',
+        allowedValues: ['en', 'ar', 'de', 'fr', 'es'],
+      },
+    ],
     howToUse: [
       'Search by city name: In the Query Parameters table above, edit name=Cairo to any city worldwide (e.g. name=Alexandria, name=London, name=Tokyo) and click "Try It".',
       'Parse coordinates: From the results array, extract results[0].latitude and results[0].longitude.',
@@ -143,57 +343,44 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
       { label: 'Search "Alexandria" in Arabic', query: 'https://geocoding-api.open-meteo.com/v1/search?name=Alexandria&language=ar&count=3', description: 'Arabic localized result' },
     ],
   },
-  'open-meteo-elevation': {
-    whatItDoes:
-      'Provides high-precision digital elevation model (DEM) terrain data for any coordinates on Earth using 90m Copernicus and SRTM satellite radar topographical surveys.',
-    responseFormat: 'Object containing elevation array matching input coordinates',
-    howToUse: [
-      'Single coordinate: Pass latitude=30.04&longitude=31.23 to get the elevation above sea level in meters for that point.',
-      'Route profile: Comma-separate coordinates (latitude=30.04,30.05,30.06&longitude=31.23,31.24,31.25) to receive an elevation curve along an entire hiking or driving route.',
-    ],
-    appIdeas: [
-      'Hiking and cycling route elevation profile generator',
-      'Topographic map overlays with Leaflet / Mapbox',
-      'Flight simulation terrain altitude verification tool',
-    ],
-    keyFields: [
-      { name: 'elevation', type: 'number[]', description: 'Elevation in meters above sea level for requested coordinates' },
-    ],
-    exampleQueries: [
-      { label: 'Cairo Elevation', query: 'https://api.open-meteo.com/v1/elevation?latitude=30.04&longitude=31.23', description: 'Meters above sea level' },
-    ],
-  },
-  'nasa-apod': {
-    whatItDoes:
-      "NASA's Astronomy Picture of the Day. Delivers daily curated cosmic photography or space mission videos accompanied by expert astrophysics commentary authored by NASA astronomers.",
-    responseFormat: 'Single Object containing date, title, explanation, HD image URL, copyright, and media_type',
-    howToUse: [
-      'Today\'s picture: Send request to the default URL with api_key=DEMO_KEY.',
-      'Historical cosmic photo: Add parameter date=2024-07-20 in the Query Parameters table to view NASA\'s photo on that exact day (archive spans from 1995 to today).',
-      'Random gallery: Remove date and add count=5 to receive 5 random space photographs from NASA\'s archive.',
-    ],
-    appIdeas: [
-      'Daily astronomy wallpaper changer app (Electron / Desktop / Mobile)',
-      'Cosmic exploration photo gallery with zoom and full-screen preview',
-      'Daily space trivia widget for developer dashboards',
-    ],
-    keyFields: [
-      { name: 'title', type: 'string', description: 'Title of cosmic photograph or observation' },
-      { name: 'url', type: 'string (URL)', description: 'Web-optimized image or YouTube video embed URL' },
-      { name: 'hdurl', type: 'string (URL)', description: 'Full uncompressed ultra-high resolution photograph URL' },
-      { name: 'explanation', type: 'string', description: 'Detailed scientific explanation written by NASA staff' },
-      { name: 'date', type: 'string', description: 'Publication date in YYYY-MM-DD format' },
-      { name: 'media_type', type: 'string', description: '"image" or "video"' },
-    ],
-    exampleQueries: [
-      { label: 'Today Space Photo', query: 'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', description: 'Today NASA APOD' },
-      { label: 'Moon Landing Day', query: 'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&date=2019-07-20', description: 'Apollo 11 50th anniversary APOD' },
-    ],
-  },
   frankfurter: {
     whatItDoes:
       'Tracks foreign exchange benchmark rates published by the European Central Bank (ECB). Provides daily real-time spot rates, historical currency data, and conversion calculations across 30+ major fiat currencies.',
     responseFormat: 'Object with amount, base currency, date, and rates key-value dictionary',
+    parameters: [
+      {
+        name: 'amount',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '1',
+        description: 'Amount of base currency to convert into target currencies.',
+      },
+      {
+        name: 'from',
+        in: 'query',
+        type: 'string',
+        required: false,
+        defaultValue: 'EUR',
+        description: 'Base ISO 4217 currency code (e.g. "USD", "EUR", "GBP").',
+        allowedValues: ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'CHF', 'AUD'],
+      },
+      {
+        name: 'to',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Comma-separated target currency codes to restrict response size (e.g. "USD,GBP,JPY").',
+      },
+      {
+        name: 'date',
+        in: 'path',
+        type: 'string',
+        required: false,
+        defaultValue: 'latest',
+        description: 'Benchmark date in YYYY-MM-DD format (replace /latest with e.g. /2024-01-15 for historical rates).',
+      },
+    ],
     howToUse: [
       'Default latest rates: Base currency defaults to EUR. Querying /latest returns conversion rates for USD, GBP, JPY, etc.',
       'Change base currency: Add from=USD in the Query Parameters table to calculate all exchange rates relative to USD.',
@@ -216,35 +403,46 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
       { label: 'All Rates Base EUR', query: 'https://api.frankfurter.app/latest', description: 'Full ECB daily benchmark' },
     ],
   },
-  'github-rest': {
-    whatItDoes:
-      'GitHub official REST API endpoint for public repositories, users, release tags, commit histories, and open issues. Test endpoint queries GitHub octocat user profile and repository metadata.',
-    responseFormat: 'Object with user profile metadata, public repo count, follower counts, and avatar URL',
-    howToUse: [
-      'Query any developer: Change /users/octocat in the URL to /users/YOUR_GITHUB_USERNAME to test your own profile stats!',
-      'Query a repository: Change path to /repos/owner/repo-name (e.g. /repos/facebook/react) to fetch stars, forks, and open issues.',
-      'Query repo releases: Query /repos/owner/repo/releases to inspect latest release notes and download tags.',
-    ],
-    appIdeas: [
-      'Developer portfolio GitHub activity widget with live repo stats',
-      'Open source release update notifier',
-      'Repository star count tracker badge',
-    ],
-    keyFields: [
-      { name: 'login', type: 'string', description: 'GitHub username handle' },
-      { name: 'avatar_url', type: 'string (URL)', description: 'Direct image link to user profile avatar' },
-      { name: 'public_repos', type: 'number', description: 'Total public repository count' },
-      { name: 'followers', type: 'number', description: 'Follower count' },
-      { name: 'html_url', type: 'string (URL)', description: 'Web profile URL on github.com' },
-    ],
-    exampleQueries: [
-      { label: 'GitHub Octocat Profile', query: 'https://api.github.com/users/octocat', description: 'Official octocat public stats' },
-    ],
-  },
   aladhan: {
     whatItDoes:
       'Accurate astronomical Islamic prayer times calculated for any city or geographic coordinates. Returns Fajr, Sunrise, Dhuhr, Asr, Sunset, Maghrib, Isha, Imsak, and Midnight times with Hijri and Gregorian calendar metadata.',
     responseFormat: 'Object { code: 200, status: "OK", data: { timings: {...}, date: {...}, meta: {...} } }',
+    parameters: [
+      {
+        name: 'city',
+        in: 'query',
+        type: 'string',
+        required: true,
+        defaultValue: 'Cairo',
+        description: 'City name for calculation (e.g. "Cairo", "Alexandria", "Dubai").',
+      },
+      {
+        name: 'country',
+        in: 'query',
+        type: 'string',
+        required: true,
+        defaultValue: 'Egypt',
+        description: 'Country name or 2-letter country code (e.g. "Egypt" or "EG").',
+      },
+      {
+        name: 'method',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '5',
+        description: 'Calculation authority standard (5 = Egyptian General Authority of Survey, 4 = Umm Al-Qura, 3 = Muslim World League, 2 = ISNA).',
+        allowedValues: ['5 (Egypt)', '4 (Makkah)', '3 (MWL)', '2 (ISNA)'],
+      },
+      {
+        name: 'school',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '0',
+        description: 'Juridical method for Asr prayer: 0 for Shafi / Hanbali / Maliki, 1 for Hanafi.',
+        allowedValues: ['0 (Standard)', '1 (Hanafi)'],
+      },
+    ],
     howToUse: [
       'Query by city: In the Query Parameters table, edit city=Cairo and country=Egypt to your local municipality.',
       'Calculation method: Add parameter method=5 to apply the Egyptian General Authority of Survey standard (or method=4 for Umm Al-Qura, Makkah).',
@@ -269,10 +467,233 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
       { label: 'Alexandria Prayer Times', query: 'https://api.aladhan.com/v1/timingsByCity?city=Alexandria&country=Egypt&method=5', description: 'Alexandria prayer schedule' },
     ],
   },
+  'nasa-apod': {
+    whatItDoes:
+      "NASA's Astronomy Picture of the Day. Delivers daily curated cosmic photography or space mission videos accompanied by expert astrophysics commentary authored by NASA astronomers.",
+    responseFormat: 'Single Object containing date, title, explanation, HD image URL, copyright, and media_type',
+    parameters: [
+      {
+        name: 'api_key',
+        in: 'query',
+        type: 'string',
+        required: true,
+        defaultValue: 'DEMO_KEY',
+        description: 'NASA API key. Defaults to "DEMO_KEY" (rate limit: 30 requests/hour).',
+      },
+      {
+        name: 'date',
+        in: 'query',
+        type: 'string',
+        required: false,
+        description: 'Date of the cosmic photo in YYYY-MM-DD format (available from 1995-06-16 to today).',
+      },
+      {
+        name: 'count',
+        in: 'query',
+        type: 'number',
+        required: false,
+        description: 'If specified, returns N randomly chosen cosmic images from the archive.',
+      },
+      {
+        name: 'thumbs',
+        in: 'query',
+        type: 'boolean',
+        required: false,
+        defaultValue: 'false',
+        description: 'Return URL of video thumbnail if APOD is a YouTube video.',
+      },
+    ],
+    howToUse: [
+      'Today\'s picture: Send request to the default URL with api_key=DEMO_KEY.',
+      'Historical cosmic photo: Add parameter date=2024-07-20 in the Query Parameters table to view NASA\'s photo on that exact day (archive spans from 1995 to today).',
+      'Random gallery: Remove date and add count=5 to receive 5 random space photographs from NASA\'s archive.',
+    ],
+    appIdeas: [
+      'Daily astronomy wallpaper changer app (Electron / Desktop / Mobile)',
+      'Cosmic exploration photo gallery with zoom and full-screen preview',
+      'Daily space trivia widget for developer dashboards',
+    ],
+    keyFields: [
+      { name: 'title', type: 'string', description: 'Title of cosmic photograph or observation' },
+      { name: 'url', type: 'string (URL)', description: 'Web-optimized image or YouTube video embed URL' },
+      { name: 'hdurl', type: 'string (URL)', description: 'Full uncompressed ultra-high resolution photograph URL' },
+      { name: 'explanation', type: 'string', description: 'Detailed scientific explanation written by NASA staff' },
+      { name: 'date', type: 'string', description: 'Publication date in YYYY-MM-DD format' },
+      { name: 'media_type', type: 'string', description: '"image" or "video"' },
+    ],
+    exampleQueries: [
+      { label: 'Today Space Photo', query: 'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', description: 'Today NASA APOD' },
+      { label: 'Apollo 11 50th Anniversary', query: 'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&date=2019-07-20', description: 'Apollo 11 anniversary APOD' },
+    ],
+  },
+  'github-rest': {
+    whatItDoes:
+      'GitHub official REST API endpoint for public repositories, users, release tags, commit histories, and open issues. Test endpoint queries GitHub octocat user profile and repository metadata.',
+    responseFormat: 'Object with user profile metadata, public repo count, follower counts, and avatar URL',
+    parameters: [
+      {
+        name: 'username',
+        in: 'path',
+        type: 'string',
+        required: true,
+        defaultValue: 'octocat',
+        description: 'Target GitHub username handle (e.g. /users/{username}).',
+      },
+      {
+        name: 'per_page',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '30',
+        description: 'Number of items per page for lists (max 100).',
+      },
+      {
+        name: 'page',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '1',
+        description: 'Page index for pagination.',
+      },
+    ],
+    howToUse: [
+      'Query any developer: Change /users/octocat in the URL to /users/YOUR_GITHUB_USERNAME to test your own profile stats!',
+      'Query a repository: Change path to /repos/owner/repo-name (e.g. /repos/facebook/react) to fetch stars, forks, and open issues.',
+      'Query repo releases: Query /repos/owner/repo/releases to inspect latest release notes and download tags.',
+    ],
+    appIdeas: [
+      'Developer portfolio GitHub activity widget with live repo stats',
+      'Open source release update notifier',
+      'Repository star count tracker badge',
+    ],
+    keyFields: [
+      { name: 'login', type: 'string', description: 'GitHub username handle' },
+      { name: 'avatar_url', type: 'string (URL)', description: 'Direct image link to user profile avatar' },
+      { name: 'public_repos', type: 'number', description: 'Total public repository count' },
+      { name: 'followers', type: 'number', description: 'Follower count' },
+      { name: 'html_url', type: 'string (URL)', description: 'Web profile URL on github.com' },
+    ],
+    exampleQueries: [
+      { label: 'GitHub Octocat Profile', query: 'https://api.github.com/users/octocat', description: 'Official octocat public stats' },
+    ],
+  },
+  'dog-ceo': {
+    whatItDoes:
+      'Curates over 20,000 high-resolution images of domestic dog breeds. Provides random breed photos, master breed lists, and sub-breed image galleries.',
+    responseFormat: 'Object { message: string | string[], status: "success" }',
+    parameters: [
+      {
+        name: 'breed',
+        in: 'path',
+        type: 'string',
+        required: false,
+        description: 'Breed name for specific breed queries (e.g. /breed/hound/images).',
+        allowedValues: ['hound', 'retriever', 'husky', 'pug', 'bulldog'],
+      },
+      {
+        name: 'count',
+        in: 'path',
+        type: 'number',
+        required: false,
+        defaultValue: '1',
+        description: 'Number of random photos to return (e.g. /breeds/image/random/3).',
+      },
+    ],
+    howToUse: [
+      'Random photo: Keep default /breeds/image/random to fetch one random dog picture.',
+      'Multiple photos: Change path to /breeds/image/random/3 to get 3 pictures at once.',
+      'Specific breed: Change path to /breed/hound/images to get photos of only hounds.',
+      'List all breeds: Change path to /breeds/list/all to get the master taxonomy index of all dog breeds.',
+    ],
+    appIdeas: [
+      'Breed identifier quiz app with photo guessing',
+      'Pet adoption mock UI with random dog gallery cards',
+      'Infinite scroll animal image showcase',
+    ],
+    keyFields: [
+      { name: 'message', type: 'string (URL)', description: 'Direct HTTPS link to dog photo image file' },
+      { name: 'status', type: 'string', description: 'Request status string ("success")' },
+    ],
+    exampleQueries: [
+      { label: 'Random Dog Image', query: 'https://dog.ceo/api/breeds/image/random', description: 'Single random dog photo' },
+      { label: '3 Random Photos', query: 'https://dog.ceo/api/breeds/image/random/3', description: 'Array of 3 dog photos' },
+    ],
+  },
+  pokeapi: {
+    whatItDoes:
+      'Comprehensive encyclopedia of Pokémon games: Pokémon monsters, abilities, types, sprite assets, battle stats, evolution chains, and move sets.',
+    responseFormat: 'Object with name, id, height, weight, types array, stats array, and sprites image dictionary',
+    parameters: [
+      {
+        name: 'name_or_id',
+        in: 'path',
+        type: 'string | number',
+        required: true,
+        defaultValue: 'ditto',
+        description: 'National Pokédex numerical ID (e.g. 25) or lowercase Pokémon species name (e.g. "pikachu", "charizard").',
+      },
+      {
+        name: 'limit',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '20',
+        description: 'Number of Pokémon to return when querying the master /pokemon list.',
+      },
+      {
+        name: 'offset',
+        in: 'query',
+        type: 'number',
+        required: false,
+        defaultValue: '0',
+        description: 'Offset index for list pagination.',
+      },
+    ],
+    howToUse: [
+      'Lookup monster: Change /pokemon/ditto in the URL to /pokemon/pikachu or /pokemon/charizard.',
+      'Lookup by ID: Query /pokemon/25 to get Pikachu by National Dex number.',
+      'Lookup types: Query /type/fire to get all fire-type monsters and damage relationships.',
+    ],
+    appIdeas: [
+      'Interactive Pokédex mobile app in Flutter with sprite animations',
+      'Turn-based Pokémon battle simulator in React',
+      'Type-effectiveness damage calculator tool',
+    ],
+    keyFields: [
+      { name: 'name', type: 'string', description: 'Pokémon species name' },
+      { name: 'id', type: 'number', description: 'National Pokédex numerical ID' },
+      { name: 'sprites.front_default', type: 'string (URL)', description: 'Front-facing pixel art sprite PNG URL' },
+      { name: 'types', type: 'array', description: 'Elemental types (Fire, Water, Grass, Electric, etc.)' },
+      { name: 'stats', type: 'array', description: 'Base battle stats: HP, Attack, Defense, Speed, etc.' },
+    ],
+    exampleQueries: [
+      { label: 'Pikachu (ID: 25)', query: 'https://pokeapi.co/api/v2/pokemon/pikachu', description: 'Pikachu sprites & stats' },
+      { label: 'Charizard (ID: 6)', query: 'https://pokeapi.co/api/v2/pokemon/charizard', description: 'Charizard sprites & stats' },
+    ],
+  },
   'alquran-cloud': {
     whatItDoes:
       'Complete Holy Quran digital text and multi-reciter audio repository. Returns Surahs, Ayahs, Arabic Uthmani calligraphy, English translations, and CDN audio recitation streaming links.',
     responseFormat: 'Object { code: 200, status: "OK", data: { ayahs: [...], englishName: string, ... } }',
+    parameters: [
+      {
+        name: 'surahNumber',
+        in: 'path',
+        type: 'number',
+        required: true,
+        defaultValue: '1',
+        description: 'Surah chapter number between 1 (Al-Fatihah) and 114 (An-Nas).',
+      },
+      {
+        name: 'edition',
+        in: 'path',
+        type: 'string',
+        required: false,
+        defaultValue: 'quran-uthmani',
+        description: 'Text or translation edition identifier (e.g. "en.asad" for English, "ar.alafasy" for audio).',
+        allowedValues: ['quran-uthmani', 'en.asad', 'en.pickthall', 'ar.alafasy'],
+      },
+    ],
     howToUse: [
       'Read Surah: Change /surah/1 in the URL to /surah/36 (Surah Ya-Sin) or any number 1-114 to fetch the complete chapter.',
       'Add English translation: Append /en.asad (e.g. /surah/1/en.asad) to receive Muhammad Asad English translation.',
@@ -299,6 +720,15 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
     whatItDoes:
       'Official Firebase REST API for Hacker News. Delivers real-time top stories, new submissions, Ask HN, Show HN, job listings, and nested comment trees.',
     responseFormat: 'Array of top story IDs: number[], or single item object with title, url, score, by, time',
+    parameters: [
+      {
+        name: 'id',
+        in: 'path',
+        type: 'number',
+        required: false,
+        description: 'Numerical ID of an item, story, or comment (e.g. /v0/item/{id}.json).',
+      },
+    ],
     howToUse: [
       'Get top stories: Default URL returns an array of up to 500 top story IDs ([3901234, 3901235, ...]).',
       'Get story details: Take the first ID and query https://hacker-news.firebaseio.com/v0/item/3901234.json to fetch title, author, upvote score, and link.',
@@ -325,6 +755,16 @@ const SPECIFIC_INSIGHTS: Record<string, ApiInsight> = {
     whatItDoes:
       'Direct metadata endpoint for JavaScript packages hosted on npm. Returns versions, dependencies, license, author info, repository URL, and readme content.',
     responseFormat: 'Object with package metadata, dist-tags, versions dictionary, and maintainers',
+    parameters: [
+      {
+        name: 'package_name',
+        in: 'path',
+        type: 'string',
+        required: true,
+        defaultValue: 'express',
+        description: 'npm package name to look up in the public npm registry (e.g. "react", "zod", "astro").',
+      },
+    ],
     howToUse: [
       'Query any npm package: Change the URL from /express to /react, /zod, /astro, or /tailwindcss to inspect package metadata.',
       'Check latest version: Read dist-tags.latest from the response JSON.',
@@ -364,6 +804,12 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Delivers real-time atmospheric measurements, hourly forecasts, ambient temperatures, and meteorological condition codes.',
       responseFormat: 'Object with current conditions and forecast time-series data',
+      parameters: [
+        { name: 'latitude', in: 'query', type: 'number', required: true, defaultValue: '30.04', description: 'Geographic latitude coordinate (-90 to 90).' },
+        { name: 'longitude', in: 'query', type: 'number', required: true, defaultValue: '31.23', description: 'Geographic longitude coordinate (-180 to 180).' },
+        { name: 'current_weather', in: 'query', type: 'boolean', required: false, defaultValue: 'true', description: 'Include real-time weather observations.' },
+        { name: 'units', in: 'query', type: 'string', required: false, defaultValue: 'metric', description: 'Measurement units (metric or imperial).' },
+      ],
       howToUse: [
         'Set location coordinates: Edit latitude and longitude in the Query Parameters table to target your city.',
         'Request weather metrics: Add hourly or daily parameters to receive temperature, humidity, or precipitation data.',
@@ -390,6 +836,10 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Real-time cryptocurrency ticker prices, 24h market trade volumes, order book snapshots, and currency exchange rates.',
       responseFormat: 'Object or Array of market quote records with 24-hour pricing stats',
+      parameters: [
+        { name: 'symbol', in: 'query', type: 'string', required: false, defaultValue: 'BTC', description: 'Ticker symbol (e.g. BTC, ETH, SOL).' },
+        { name: 'currency', in: 'query', type: 'string', required: false, defaultValue: 'USD', description: 'Target fiat currency quote.' },
+      ],
       howToUse: [
         'Filter trading pairs: Pass symbol (e.g. BTC, ETH, SOL) in the query parameters to inspect specific assets.',
         'Compare against fiat: Pass currency (e.g. USD, EUR) to calculate real-world exchange values.',
@@ -416,6 +866,11 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Official foreign exchange benchmark rates, currency conversion calculations, and historical currency benchmark data.',
       responseFormat: 'Object with base currency, date, and currency exchange rate dictionary',
+      parameters: [
+        { name: 'base', in: 'query', type: 'string', required: false, defaultValue: 'EUR', description: 'Base ISO currency code (e.g. USD, EUR).' },
+        { name: 'symbols', in: 'query', type: 'string', required: false, description: 'Comma-separated target currencies (e.g. USD,GBP,JPY).' },
+        { name: 'amount', in: 'query', type: 'number', required: false, defaultValue: '1', description: 'Amount to convert.' },
+      ],
       howToUse: [
         'Set base currency: Pass from or base parameter (e.g. USD, EUR, GBP) to set the conversion reference.',
         'Target currencies: Pass to or symbols parameter to filter only currencies needed for your checkout.',
@@ -441,6 +896,12 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Geocoding address lookups, reverse coordinates to city names, elevation profiles, postal codes, and geographic boundaries.',
       responseFormat: 'Object or Array of geographic records with coordinates and administrative hierarchy',
+      parameters: [
+        { name: 'q', in: 'query', type: 'string', required: false, defaultValue: 'Cairo', description: 'Free-form address or place name to search.' },
+        { name: 'latitude', in: 'query', type: 'number', required: false, defaultValue: '30.04', description: 'Latitude coordinate for reverse geocoding.' },
+        { name: 'longitude', in: 'query', type: 'number', required: false, defaultValue: '31.23', description: 'Longitude coordinate for reverse geocoding.' },
+        { name: 'format', in: 'query', type: 'string', required: false, defaultValue: 'json', description: 'Output format (json).' },
+      ],
       howToUse: [
         'Search city or address: Pass name or q parameter in the Query Parameters table and click "Try It".',
         'Extract coordinates: Capture latitude and longitude from the response for mapping or weather.',
@@ -467,6 +928,10 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Rich mock database providing realistic JSON payloads for frontend prototyping: products with images, user accounts, posts, and comments.',
       responseFormat: 'Array<Item> or paginated Object with items collection and total count',
+      parameters: [
+        { name: 'limit', in: 'query', type: 'number', required: false, defaultValue: '10', description: 'Number of items to return.' },
+        { name: 'skip', in: 'query', type: 'number', required: false, defaultValue: '0', description: 'Number of items to skip (offset).' },
+      ],
       howToUse: [
         'Fetch collection: Send GET request to receive array of mock items for catalog prototyping.',
         'Paginate: Pass limit and skip/offset query parameters to test pagination controls.',
@@ -491,6 +956,9 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
   return {
     whatItDoes: api.note || 'Delivers structured, clean REST data ready for frontend consumption.',
     responseFormat: 'Standard JSON Object or Array of records',
+    parameters: [
+      { name: 'format', in: 'query', type: 'string', required: false, defaultValue: 'json', description: 'Output response encoding format.' },
+    ],
     howToUse: [
       'Inspect endpoint URL: Review the URL structure in the playground input above.',
       'Customize parameters: Add or adjust query parameters in the table to test specific filters.',

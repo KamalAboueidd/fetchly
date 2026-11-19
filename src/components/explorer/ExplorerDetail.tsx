@@ -149,6 +149,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
     setIsParamsOpen(true);
   };
 
+  // Add or update query parameter from documented parameters reference
+  const handleAddOrUpdateParam = (key: string, value: string) => {
+    const existingIndex = paramsList.findIndex((p) => p.key === key);
+    let updated: QueryParam[];
+    if (existingIndex >= 0) {
+      updated = paramsList.map((p, idx) => (idx === existingIndex ? { ...p, value, enabled: true } : p));
+    } else {
+      updated = [...paramsList, { id: `param-${Date.now()}`, key, value, enabled: true }];
+    }
+    setParamsList(updated);
+    setIsParamsOpen(true);
+    const rebuilt = buildUrlFromParams(baseUrlState, updated);
+    setEditableUrl(rebuilt);
+  };
+
   // Remove a query parameter row
   const handleRemoveParam = (id: string) => {
     const updated = paramsList.filter((p) => p.id !== id);
@@ -484,16 +499,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
             {isParamsOpen && (
               <div className="p-2 sm:p-3 space-y-2">
                 {paramsList.length === 0 ? (
-                  <div className="py-2 text-center text-xs text-[var(--exp-muted)]">
-                    No query parameters. Click{' '}
+                  <div className="py-2.5 text-center text-xs text-[var(--exp-muted)]">
+                    No active query parameters.{' '}
+                    {insights.parameters && insights.parameters.some((p) => p.in === 'query') ? (
+                      <span>
+                        Click <strong>+ Test</strong> in the Documented Parameters table below to inject a query parameter, or{' '}
+                      </span>
+                    ) : null}
                     <button
                       type="button"
                       onClick={handleAddParam}
-                      className="text-[var(--exp-accent)] hover:underline"
+                      className="text-[var(--exp-accent)] hover:underline font-medium"
                     >
-                      Add Param
-                    </button>{' '}
-                    to customize the query.
+                      Add Custom Param
+                    </button>
                   </div>
                 ) : (
                   <div className="space-y-1.5">
@@ -621,6 +640,100 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis, explorerTryItReady
                 ))}
               </div>
             </div>
+
+            {/* Documented Parameters (From Official Docs) */}
+            {insights.parameters && insights.parameters.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                    Documented Parameters (Official Reference)
+                  </span>
+                  <span className="text-[11px] font-mono text-[var(--exp-muted)]">
+                    {insights.parameters.length} parameters documented
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto dark-scroll">
+                  <table className="w-full text-left text-xs font-sans">
+                    <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
+                      <tr>
+                        <th className="py-2 pr-4 font-medium">Parameter</th>
+                        <th className="py-2 pr-4 font-medium">Type</th>
+                        <th className="py-2 pr-4 font-medium">Placement</th>
+                        <th className="py-2 pr-4 font-medium">Required</th>
+                        <th className="py-2 pr-4 font-medium">Description</th>
+                        <th className="py-2 font-medium text-right">Playground</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--exp-border)]">
+                      {insights.parameters.map((param) => {
+                        const isQuery = param.in === 'query';
+                        return (
+                          <tr key={param.name} className="hover:text-[var(--exp-accent)] transition-colors">
+                            <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-semibold">
+                              {param.name}
+                            </td>
+                            <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-[11px]">
+                              {param.type}
+                            </td>
+                            <td className="py-2.5 pr-4 font-mono text-[11px]">
+                              <span
+                                className={`px-1.5 py-0.5 rounded uppercase font-semibold text-[10px] ${
+                                  isQuery
+                                    ? 'bg-[var(--exp-accent)]/15 text-[var(--exp-accent)] border border-[var(--exp-accent)]/30'
+                                    : 'bg-purple-500/15 text-purple-400 border border-purple-500/30'
+                                }`}
+                              >
+                                {param.in}
+                              </span>
+                            </td>
+                            <td className="py-2.5 pr-4 text-[11px] font-mono">
+                              {param.required ? (
+                                <span className="text-[#F78C6C] font-semibold">required</span>
+                              ) : (
+                                <span className="text-[var(--exp-muted)]">optional</span>
+                              )}
+                            </td>
+                            <td className="py-2.5 pr-4 text-[var(--exp-text)] max-w-sm">
+                              <p className="leading-relaxed">{param.description}</p>
+                              {param.allowedValues && param.allowedValues.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1 mt-1">
+                                  <span className="text-[10px] text-[var(--exp-muted)] select-none">Options:</span>
+                                  {param.allowedValues.map((val) => (
+                                    <code
+                                      key={val}
+                                      className="px-1.5 py-0.2 rounded bg-[var(--exp-surface)] text-[10px] text-[var(--exp-accent)] font-mono border border-[var(--exp-border)]"
+                                    >
+                                      {val}
+                                    </code>
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-2.5 text-right flex-shrink-0">
+                              {isQuery ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleAddOrUpdateParam(param.name, param.defaultValue || '')}
+                                  className="px-2.5 py-1 text-[11px] font-mono rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                                  title={`Inject ?${param.name}=${param.defaultValue || ''} into playground`}
+                                >
+                                  + Test
+                                </button>
+                              ) : (
+                                <span className="text-[10px] font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none">
+                                  in URL path
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
 
             {/* Ready-to-run example queries */}
             {insights.exampleQueries && insights.exampleQueries.length > 0 && (
