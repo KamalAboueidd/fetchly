@@ -16,9 +16,6 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
-  Code2,
-  Terminal,
-  Zap,
 } from 'lucide-react';
 import { explorerStore } from './store';
 import type { ExplorerApiItem } from './types';
@@ -422,7 +419,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               ) : (
                 <>
                   <Play size={12} fill="currentColor" aria-hidden="true" />
-                  <span>Try API ⚡</span>
+                  <span>Try API</span>
                 </>
               )}
             </button>
@@ -453,13 +450,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
-            <Terminal size={14} />
+            <Play size={12} fill="currentColor" />
             <span>Playground & Live Run</span>
-            {liveResponse && (
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${liveResponse.isError ? 'bg-[#F78C6C]' : 'bg-[#27C93F]'}`}
-              />
-            )}
           </button>
         </div>
 
@@ -823,7 +815,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 className="px-4 py-2 rounded text-xs font-semibold bg-[var(--exp-accent)] text-white hover:opacity-90 transition-opacity flex items-center gap-2 flex-shrink-0"
               >
                 <Play size={12} fill="currentColor" />
-                <span>Open Split Playground ➔</span>
+                <span>Open Split Playground</span>
               </button>
             </div>
           </div>
@@ -1086,8 +1078,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   </>
                 ) : (
                   <>
-                    <Zap size={13} fill="currentColor" aria-hidden="true" />
-                    <span>Send Live Request ⚡</span>
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                    <span>Send Live Request</span>
                   </>
                 )}
               </button>
@@ -1107,7 +1099,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   <Play size={32} className="text-[var(--exp-accent)] opacity-60 mb-3" />
                   <h4 className="text-sm font-semibold text-[var(--exp-text)]">Live Response Sandbox</h4>
                   <p className="text-xs text-[var(--exp-muted)] mt-1.5 max-w-sm leading-relaxed">
-                    Click <strong>Send Live Request ⚡</strong> on the left to fire a real HTTP request and inspect the live response body, HTTP status, and latency right here side-by-side.
+                    Click <strong>Send Live Request</strong> on the left to fire a real HTTP request and inspect the live response body, HTTP status, and latency right here side-by-side.
                   </p>
                   <button
                     type="button"
