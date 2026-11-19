@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Search, Menu } from 'lucide-react';
+import { X, Menu } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
@@ -133,10 +133,10 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         <button
           type="button"
           onClick={() => explorerActions.setMobileSidebarOpen(true)}
-          className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.7)] text-xs font-sans font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] transition-all duration-150 active:scale-95"
-          aria-label="Open APIs list and search"
+          className="flex items-center gap-3 px-4 py-2 rounded-full border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.7)] text-xs font-sans font-medium text-[var(--exp-text)] outline-none focus:outline-none focus-visible:outline-none focus:ring-0 active:outline-none focus:border-[var(--exp-border)] active:border-[var(--exp-border)] [-webkit-tap-highlight-color:transparent] transition-transform duration-150 active:scale-95 cursor-pointer"
+          aria-label="Open APIs list"
         >
-          {/* Left: Brand Icon + APIs label */}
+          {/* Left: Brand Icon + APIs label + Count */}
           <div className="flex items-center gap-1.5 text-[var(--exp-text)]">
             <img src={logoSrc} alt="" className="w-4 h-4 object-contain" />
             <span className="font-semibold tracking-tight">APIs</span>
@@ -147,17 +147,9 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
 
           <span className="text-[var(--exp-border)] select-none opacity-60" aria-hidden="true">|</span>
 
-          {/* Center: Find / Search */}
-          <div className="flex items-center gap-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors">
-            <Search size={13} aria-hidden="true" />
-            <span>Find</span>
-          </div>
-
-          <span className="text-[var(--exp-border)] select-none opacity-60" aria-hidden="true">|</span>
-
           {/* Right: Hamburger icon */}
           <div className="text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors">
-            <Menu size={14} aria-hidden="true" />
+            <Menu size={15} aria-hidden="true" />
           </div>
         </button>
       </div>
