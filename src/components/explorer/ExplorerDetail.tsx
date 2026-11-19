@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
 import {
   ExternalLink,
@@ -208,13 +208,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const isUrlModified = editableUrl !== (api.test_url || '');
   const method = api.method || 'GET';
 
-  const authBadgeLabel = useMemo(() => {
-    if (isNoKey) return 'No Auth Required';
-    if (api.key_type === 'user_key') return 'API Key Required';
-    if (api.key_type === 'oauth2') return 'OAuth 2.0';
-    if (api.key_type === 'service_account') return 'Service Account';
-    return 'Authenticated';
-  }, [api.key_type, isNoKey]);
+  const authBadgeLabel = isNoKey
+    ? 'No Auth Required'
+    : api.key_type === 'user_key'
+    ? 'API Key Required'
+    : api.key_type === 'oauth2'
+    ? 'OAuth 2.0'
+    : api.key_type === 'service_account'
+    ? 'Service Account'
+    : 'Authenticated';
 
   // Copy current URL
   const handleCopyUrl = async () => {
