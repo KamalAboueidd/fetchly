@@ -1,0 +1,240 @@
+import React from 'react';
+import { useSnapshot } from 'valtio';
+import { ChevronRight, ChevronDown, Folder, FolderOpen, Code } from 'lucide-react';
+import { explorerStore, explorerActions } from './store';
+import type { ExplorerGroupItem, ExplorerApiItem } from './types';
+
+interface SidebarProps {
+  collections: ExplorerGroupItem[];
+  categories: ExplorerGroupItem[];
+  apis: Record<string, ExplorerApiItem>;
+}
+
+export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categories, apis }) => {
+  const snap = useSnapshot(explorerStore);
+
+  const isCollectionsOpen = !!snap.expandedGroups['root:collections'];
+  const isCategoriesOpen = !!snap.expandedGroups['root:categories'];
+
+  return (
+    <div
+      role="tree"
+      aria-label="API Explorer Navigation"
+      className="w-[280px] h-full flex flex-col bg-[var(--footer-bg)] text-[var(--code-text)] select-none overflow-hidden"
+    >
+      {/* Sidebar Header */}
+      <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--footer-border)] flex-shrink-0">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)]">
+          Explorer
+        </span>
+      </div>
+
+      {/* Tree Content */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden py-2 text-sm font-sans dark-scroll">
+        {/* Group 1: Collections */}
+        <div>
+          <button
+            type="button"
+            role="treeitem"
+            aria-expanded={isCollectionsOpen}
+            onClick={() => explorerActions.toggleGroup('root:collections')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                explorerActions.toggleGroup('root:collections');
+              }
+            }}
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+          >
+            <div className="flex items-center gap-1.5">
+              {isCollectionsOpen ? (
+                <ChevronDown size={14} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={14} aria-hidden="true" />
+              )}
+              <span>Collections</span>
+            </div>
+            <span className="text-[11px] font-mono text-[var(--code-muted)]">
+              {collections.length}
+            </span>
+          </button>
+
+          {isCollectionsOpen && (
+            <div role="group" className="pl-2">
+              {collections.map((col) => {
+                const groupKey = `col:${col.id}`;
+                const isGroupExpanded = !!snap.expandedGroups[groupKey];
+
+                return (
+                  <div key={col.id} className="my-0.5">
+                    <button
+                      type="button"
+                      role="treeitem"
+                      aria-expanded={isGroupExpanded}
+                      onClick={() => explorerActions.toggleGroup(groupKey)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          explorerActions.toggleGroup(groupKey);
+                        }
+                      }}
+                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--code-text)] hover:bg-[var(--code-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                    >
+                      <div className="flex items-center gap-1.5 truncate">
+                        {isGroupExpanded ? (
+                          <FolderOpen size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Folder size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="truncate">{col.name}</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[var(--code-muted)] ml-2">
+                        {col.count}
+                      </span>
+                    </button>
+
+                    {isGroupExpanded && (
+                      <div role="group" className="pl-4 border-l border-[var(--footer-border)] ml-3 my-0.5 space-y-0.5">
+                        {col.apiIds.map((apiId) => {
+                          const api = apis[apiId];
+                          if (!api) return null;
+                          const isSelected = snap.activeTab === apiId;
+
+                          return (
+                            <button
+                              key={apiId}
+                              type="button"
+                              role="treeitem"
+                              aria-selected={isSelected}
+                              onClick={() => explorerActions.openApi(apiId)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  explorerActions.openApi(apiId);
+                                }
+                              }}
+                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+                                isSelected
+                                  ? 'bg-[var(--code-bg)] text-[var(--code-text)] border-l-2 border-[var(--accent)] pl-1.5'
+                                  : 'text-[var(--code-muted)] hover:text-[var(--code-text)] hover:bg-[var(--code-bg)]'
+                              }`}
+                            >
+                              <Code size={12} className="flex-shrink-0 text-[var(--code-muted)]" aria-hidden="true" />
+                              <span className="truncate">{api.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Group 2: Categories */}
+        <div className="mt-3">
+          <button
+            type="button"
+            role="treeitem"
+            aria-expanded={isCategoriesOpen}
+            onClick={() => explorerActions.toggleGroup('root:categories')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                explorerActions.toggleGroup('root:categories');
+              }
+            }}
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+          >
+            <div className="flex items-center gap-1.5">
+              {isCategoriesOpen ? (
+                <ChevronDown size={14} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={14} aria-hidden="true" />
+              )}
+              <span>Categories</span>
+            </div>
+            <span className="text-[11px] font-mono text-[var(--code-muted)]">
+              {categories.length}
+            </span>
+          </button>
+
+          {isCategoriesOpen && (
+            <div role="group" className="pl-2">
+              {categories.map((cat) => {
+                const groupKey = `cat:${cat.id}`;
+                const isGroupExpanded = !!snap.expandedGroups[groupKey];
+
+                return (
+                  <div key={cat.id} className="my-0.5">
+                    <button
+                      type="button"
+                      role="treeitem"
+                      aria-expanded={isGroupExpanded}
+                      onClick={() => explorerActions.toggleGroup(groupKey)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          explorerActions.toggleGroup(groupKey);
+                        }
+                      }}
+                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--code-text)] hover:bg-[var(--code-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                    >
+                      <div className="flex items-center gap-1.5 truncate">
+                        {isGroupExpanded ? (
+                          <FolderOpen size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Folder size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="truncate">{cat.name}</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[var(--code-muted)] ml-2">
+                        {cat.count}
+                      </span>
+                    </button>
+
+                    {isGroupExpanded && (
+                      <div role="group" className="pl-4 border-l border-[var(--footer-border)] ml-3 my-0.5 space-y-0.5">
+                        {cat.apiIds.map((apiId) => {
+                          const api = apis[apiId];
+                          if (!api) return null;
+                          const isSelected = snap.activeTab === apiId;
+
+                          return (
+                            <button
+                              key={apiId}
+                              type="button"
+                              role="treeitem"
+                              aria-selected={isSelected}
+                              onClick={() => explorerActions.openApi(apiId)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  explorerActions.openApi(apiId);
+                                }
+                              }}
+                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+                                isSelected
+                                  ? 'bg-[var(--code-bg)] text-[var(--code-text)] border-l-2 border-[var(--accent)] pl-1.5'
+                                  : 'text-[var(--code-muted)] hover:text-[var(--code-text)] hover:bg-[var(--code-bg)]'
+                              }`}
+                            >
+                              <Code size={12} className="flex-shrink-0 text-[var(--code-muted)]" aria-hidden="true" />
+                              <span className="truncate">{api.name}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

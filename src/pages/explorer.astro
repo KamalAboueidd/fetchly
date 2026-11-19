@@ -1,28 +1,88 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
+import ExplorerApp from '../components/explorer/ExplorerApp';
+import apisRaw from '../data/fetchly-apis.json';
+import { COLLECTIONS } from '../data/collections';
+import { EXPLORER_TRY_IT_READY } from '../config';
+
+// (a) The 5 collections, each with its API count and pre-computed apiIds
+const collections = COLLECTIONS.map((col) => {
+  const matching = (apisRaw as any[]).filter(
+    (a) => Array.isArray(a.collections) && a.collections.includes(col.id)
+  );
+  return {
+    id: col.id,
+    name: col.name,
+    count: matching.length,
+    apiIds: matching.map((a) => a.id),
+  };
+});
+
+// (b) All categories, each with its API count and pre-computed apiIds
+const catMap = new Map<string, string[]>();
+for (const a of apisRaw as any[]) {
+  const cat = a.category || 'Other';
+  if (!catMap.has(cat)) {
+    catMap.set(cat, []);
+  }
+  catMap.get(cat)!.push(a.id);
+}
+
+const categories = Array.from(catMap.entries())
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+  .map(([name, apiIds]) => ({
+    id: name,
+    name,
+    count: apiIds.length,
+    apiIds,
+  }));
+
+// (c) Per API: id, name, category, auth, method, cors_expected, free_limit, note, test_url, docs, collections, status, key details
+const apis: Record<string, any> = {};
+for (const a of apisRaw as any[]) {
+  apis[a.id] = {
+    id: a.id,
+    name: a.name,
+    category: a.category,
+    auth: a.auth,
+    method: a.method ?? 'GET',
+    cors_expected: a.cors_expected ?? null,
+    free_limit: a.free_limit ?? null,
+    note: a.note ?? null,
+    test_url: a.test_url ?? null,
+    docs: a.docs ?? null,
+    collections: a.collections ?? [],
+    status: a.status ?? 'unverified',
+    key_in: a.key_in ?? null,
+    key_name: a.key_name ?? null,
+    key_signup_url: a.key_signup_url ?? null,
+    key_card_required: a.key_card_required ?? null,
+    headers: a.headers ?? {},
+  };
+}
+
+const totalApis = apisRaw.length;
+const totalCollections = collections.length;
+const totalCategories = categories.length;
 ---
 
-<Layout title="Explorer — Fetchly" noindex={true}>
-  <Navbar client:load />
-
-  <main class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-28 pb-16">
-    <div class="max-w-[600px] mx-auto flex flex-col items-center">
-      <h1 class="text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)]">
-        Explorer
-      </h1>
-      <p class="mt-4 text-[18px] text-[var(--text-muted)] leading-relaxed">
-        This page is coming soon.
-      </p>
-      <div class="mt-8">
-        <a
-          href="/"
-          class="inline-flex items-center justify-center h-[48px] px-6 rounded-[14px] bg-[#111111] text-white text-[16px] font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
-        >
-          Back to home
-        </a>
-      </div>
+<Layout title="Explorer — Fetchly">
+  <div class="h-screen w-screen flex flex-col bg-[var(--code-bg)] text-[var(--code-text)] overflow-hidden">
+    <div class="relative z-40 flex-shrink-0">
+      <Navbar client:load />
     </div>
-  </main>
+    <main class="flex-1 min-h-0 pt-14 sm:pt-16">
+      <ExplorerApp
+        client:only="react"
+        collections={collections}
+        categories={categories}
+        apis={apis}
+        totalApis={totalApis}
+        totalCollections={totalCollections}
+        totalCategories={totalCategories}
+        explorerTryItReady={EXPLORER_TRY_IT_READY}
+      />
+    </main>
+  </div>
 </Layout>
-
