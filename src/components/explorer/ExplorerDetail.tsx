@@ -17,7 +17,7 @@ import {
   ChevronUp,
   BookOpen,
 } from 'lucide-react';
-import { explorerStore } from './store';
+import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
 import { getApiInsights } from './apiInsights';
@@ -87,6 +87,45 @@ function generateCodeSnippet(lang: 'js' | 'curl' | 'python' | 'dart', url: strin
   }
 }
 
+// Sleek Shimmer Detail Skeleton
+const DetailSkeleton: React.FC = () => (
+  <div className="max-w-4xl space-y-6 animate-pulse select-none font-mono">
+    {/* Header Skeleton */}
+    <div className="border-b border-[var(--exp-border)] pb-5 space-y-2.5">
+      <div className="flex items-center gap-2.5">
+        <div className="w-44 h-7 rounded bg-[var(--exp-border)]/80" />
+        <div className="w-12 h-5 rounded bg-[var(--exp-border)]/50" />
+        <div className="w-24 h-5 rounded bg-[var(--exp-border)]/50" />
+      </div>
+      <div className="w-32 h-3 rounded bg-[var(--exp-border)]/40" />
+    </div>
+
+    {/* Tab Bar Skeleton */}
+    <div className="flex items-center gap-4 sm:gap-6 border-b border-[var(--exp-border)] pb-2.5">
+      <div className="w-28 h-4 rounded bg-[var(--exp-border)]/70" />
+      <div className="w-24 h-4 rounded bg-[var(--exp-border)]/40" />
+    </div>
+
+    {/* Content Section Skeleton */}
+    <div className="space-y-4 pt-1">
+      <div className="space-y-1.5">
+        <div className="w-36 h-3 rounded bg-[var(--exp-border)]/60" />
+        <div className="w-full max-w-lg h-4 rounded bg-[var(--exp-border)]/40" />
+        <div className="w-full max-w-md h-4 rounded bg-[var(--exp-border)]/30" />
+      </div>
+
+      <div className="space-y-2 pt-2">
+        <div className="w-48 h-3 rounded bg-[var(--exp-border)]/60" />
+        <div className="space-y-2 rounded border border-[var(--exp-border)] p-3 bg-[var(--exp-surface)]/40">
+          <div className="w-full h-5 rounded bg-[var(--exp-border)]/50" />
+          <div className="w-full h-5 rounded bg-[var(--exp-border)]/40" />
+          <div className="w-full h-5 rounded bg-[var(--exp-border)]/40" />
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const snap = useSnapshot(explorerStore);
 
@@ -106,11 +145,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   // Live Try It State
   const [liveResponse, setLiveResponse] = useState<LiveResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [customKey, setCustomKey] = useState('');
   const [showKeyInput, setShowKeyInput] = useState(false);
 
   // Reset states whenever user selects a different tab/API
   useEffect(() => {
+    setIsDetailLoading(true);
+    const timer = setTimeout(() => setIsDetailLoading(false), 140);
+
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
       setEditableUrl(initialUrl);
@@ -128,6 +171,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     setIsLoading(false);
     setCustomKey('');
     setShowKeyInput(false);
+
+    return () => clearTimeout(timer);
   }, [snap.activeTab, apis]);
 
   if (!snap.activeTab || !apis[snap.activeTab]) {
@@ -250,6 +295,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
     setActiveView('try');
     setIsLoading(true);
+    explorerActions.setIsRunning(true);
     setLiveResponse(null);
     const startTime = performance.now();
 
@@ -272,7 +318,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     }
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 25000);
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     try {
       const res = await fetch(targetUrl, {
@@ -299,6 +345,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
         respHeaders[key] = val;
       });
 
+      // Skeleton in response for exactly 3 seconds as requested
+      const skeletonDuration = 3000;
+      const elapsed = performance.now() - startTime;
+      if (elapsed < skeletonDuration) {
+        await new Promise((resolve) => setTimeout(resolve, skeletonDuration - elapsed));
+      }
+
       setLiveResponse({
         status: res.status,
         statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
@@ -316,13 +369,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       const isTimeout = err?.name === 'AbortError';
       const isTypeError = err instanceof TypeError;
 
+      // Skeleton in response for exactly 3 seconds as requested
+      const skeletonDuration = 3000;
+      const elapsed = performance.now() - startTime;
+      if (elapsed < skeletonDuration) {
+        await new Promise((resolve) => setTimeout(resolve, skeletonDuration - elapsed));
+      }
+
       setLiveResponse({
         status: null,
-        statusText: isTimeout ? 'Timeout (25s)' : isTypeError ? 'CORS / Network Error' : 'Request Failed',
+        statusText: isTimeout ? 'Timeout (10s)' : isTypeError ? 'CORS / Network Error' : 'Request Failed',
         timeMs,
         sizeBytes: 0,
         body: isTimeout
-          ? 'Request timed out after 25 seconds.\n\nDiagnostic Causes:\n1. Local ISP/DNS latency or routing slowdown in Egypt.\n2. Provider endpoint is currently under high load or rate-limiting.\n3. Calling directly from browser web origin may require a server proxy.'
+          ? 'Request timed out after 10 seconds.\n\nDiagnostic Causes:\n1. Local ISP/DNS latency or routing slowdown in Egypt (e.g. typicode blocked by WE).\n2. Provider endpoint is currently under high load or rate-limiting.\n3. Calling directly from browser web origin may require a server proxy.'
           : `Network error: ${err?.message || 'Failed to fetch'}.\n\nNote: The provider server may not have returned CORS headers for direct browser calls.`,
         isError: true,
         errorType: isTimeout ? 'timeout' : isTypeError ? 'cors' : 'network',
@@ -330,6 +390,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       });
     } finally {
       setIsLoading(false);
+      explorerActions.setIsRunning(false);
     }
   };
 
@@ -342,120 +403,131 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       aria-labelledby={`tab-${api.id}`}
       className="flex-1 h-full overflow-y-auto bg-[var(--exp-bg)] text-[var(--exp-text)] p-4 sm:p-8 dark-scroll"
     >
-      <div className={`${activeView === 'try' ? 'max-w-6xl' : 'max-w-4xl'} space-y-6 transition-all duration-150`}>
-        {/* Top Header Row */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--exp-text)]">
-                {api.name}
-              </h1>
-              <span className="inline-flex items-center px-2 py-0.5 text-xs font-mono font-semibold border border-[var(--exp-border)] rounded text-[var(--exp-text)] bg-[var(--exp-surface)]">
-                {method}
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-mono rounded border border-[var(--exp-border)] text-[var(--exp-text)] bg-[var(--exp-surface)]">
-                {isNoKey ? <ShieldCheck size={12} aria-hidden="true" /> : <Key size={12} aria-hidden="true" />}
-                <span>{authBadgeLabel}</span>
-              </span>
+      {isDetailLoading ? (
+        <DetailSkeleton />
+      ) : (
+        <div className={`${activeView === 'try' ? 'max-w-6xl' : 'max-w-4xl'} space-y-6 transition-all duration-150`}>
+          {/* Top Header Row */}
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--exp-text)]">
+                  {api.name}
+                </h1>
+                <span className="font-mono text-xs font-semibold text-[var(--exp-accent)]">
+                  {method}
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--exp-muted)]">
+                  {isNoKey ? <ShieldCheck size={13} aria-hidden="true" /> : <Key size={13} aria-hidden="true" />}
+                  <span>{authBadgeLabel}</span>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--exp-muted)]">
+                <span className="text-[var(--exp-text)] font-medium">{api.category}</span>
+                {api.collections.length > 0 && (
+                  <>
+                    <span>·</span>
+                    <div className="flex items-center gap-2">
+                      {api.collections.map((col) => (
+                        <span
+                          key={col}
+                          className="text-[11px] font-mono text-[var(--exp-muted)]"
+                        >
+                          #{col}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--exp-muted)]">
-              <span className="text-[var(--exp-text)] font-medium">{api.category}</span>
-              {api.collections.length > 0 && (
-                <>
-                  <span>·</span>
-                  <div className="flex items-center gap-1.5">
-                    {api.collections.map((col) => (
-                      <span
-                        key={col}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-muted)]"
-                      >
-                        {col}
-                      </span>
-                    ))}
-                  </div>
-                </>
+            {/* Header Action Buttons */}
+            <div className="flex items-center gap-3 flex-shrink-0">
+              {api.docs && (
+                <a
+                  href={api.docs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                >
+                  <Globe size={13} aria-hidden="true" />
+                  <span>Official Docs</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
               )}
+
+              {/* Quick Switch to Playground / Try It */}
+              <button
+                type="button"
+                disabled={!hasTestUrl || isLoading}
+                onClick={() => {
+                  if (activeView !== 'try') {
+                    handleExecuteTryIt();
+                  } else {
+                    handleExecuteTryIt();
+                  }
+                }}
+                className={`inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded transition-colors duration-150 ${
+                  !hasTestUrl
+                    ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
+                    : isLoading
+                    ? 'bg-[var(--exp-accent)] text-white opacity-80 cursor-wait'
+                    : 'bg-[var(--exp-accent)] text-white hover:opacity-90 shadow-sm cursor-pointer'
+                }`}
+              >
+                {isLoading ? (
+                  <>
+                    <RotateCw size={13} className="animate-spin" aria-hidden="true" />
+                    <span>Running...</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                    <span>Try API</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Header Action Buttons */}
-          <div className="flex items-center gap-2.5 flex-shrink-0">
-            {api.docs && (
-              <a
-                href={api.docs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--exp-border)] text-[var(--exp-text)] bg-[var(--exp-surface)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150 rounded"
-              >
-                <Globe size={13} aria-hidden="true" />
-                <span>Official Docs</span>
-                <ExternalLink size={12} aria-hidden="true" />
-              </a>
-            )}
-
-            {/* Quick Switch to Playground / Try It */}
+          {/* View Switcher: Documentation vs Split Playground (Disabled during active run) */}
+          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-[11px] sm:text-xs font-mono">
             <button
               type="button"
-              disabled={!hasTestUrl || isLoading}
-              onClick={() => {
-                if (activeView !== 'try') {
-                  handleExecuteTryIt();
-                } else {
-                  handleExecuteTryIt();
-                }
-              }}
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded transition-colors duration-150 ${
-                !hasTestUrl
-                  ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
-                  : isLoading
-                  ? 'bg-[var(--exp-accent)] text-white opacity-80 cursor-wait'
-                  : 'bg-[var(--exp-accent)] text-white hover:opacity-90 shadow-sm cursor-pointer'
+              disabled={isLoading}
+              onClick={() => setActiveView('doc')}
+              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
+                isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
+              } ${
+                activeView === 'doc'
+                  ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
+                  : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
               }`}
             >
-              {isLoading ? (
-                <>
-                  <RotateCw size={13} className="animate-spin" aria-hidden="true" />
-                  <span>Running...</span>
-                </>
-              ) : (
-                <>
-                  <Play size={12} fill="currentColor" aria-hidden="true" />
-                  <span>Try API</span>
-                </>
-              )}
+              <BookOpen size={13} className="flex-shrink-0" />
+              <span>Documentation</span>
+              <span className="hidden sm:inline">& Reference</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => setActiveView('try')}
+              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
+                isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
+              } ${
+                activeView === 'try'
+                  ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
+                  : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              }`}
+            >
+              <Play size={11} fill="currentColor" className="flex-shrink-0" />
+              <span>Playground</span>
+              <span className="hidden sm:inline">& Live Run</span>
             </button>
           </div>
-        </div>
-
-        {/* View Switcher: Documentation vs Split Playground */}
-        <div className="flex items-center gap-6 border-b border-[var(--exp-border)] text-xs font-mono">
-          <button
-            type="button"
-            onClick={() => setActiveView('doc')}
-            className={`pb-3 flex items-center gap-2 border-b-2 font-medium transition-colors duration-150 ${
-              activeView === 'doc'
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
-                : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-            }`}
-          >
-            <BookOpen size={14} />
-            <span>Documentation & Reference</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveView('try')}
-            className={`pb-3 flex items-center gap-2 border-b-2 font-medium transition-colors duration-150 ${
-              activeView === 'try'
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
-                : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-            }`}
-          >
-            <Play size={12} fill="currentColor" />
-            <span>Playground & Live Run</span>
-          </button>
-        </div>
 
         {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE ----------------- */}
         {activeView === 'doc' && (
@@ -871,7 +943,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 </div>
 
                 <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] p-2 sm:p-2.5 flex items-center gap-2">
-                  <span className="px-2 py-1 text-xs font-mono font-semibold rounded bg-[var(--exp-surface-elevated)] border border-[var(--exp-border)] text-[var(--exp-text)] select-none flex-shrink-0">
+                  <span className="px-1 text-xs font-mono font-semibold text-[var(--exp-accent)] select-none flex-shrink-0">
                     {method}
                   </span>
                   <input
@@ -1116,6 +1188,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 };
+
+export default ExplorerDetail;

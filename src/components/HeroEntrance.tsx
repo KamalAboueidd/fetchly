@@ -7,7 +7,7 @@ export const HeroEntrance: React.FC = () => {
     <div className="w-full flex flex-col items-center text-center">
       {/* Hero Headline: font-weight 500, letter-spacing -0.035em, line-height 1.04, clamp(44px, 6.6vw, 84px) */}
       <h1 className="hero-anim-1 text-[clamp(44px,6.6vw,84px)] font-medium tracking-[-0.035em] leading-[1.04] text-[var(--on-hero)] max-w-[1000px] mx-auto px-2">
-        Every free API a<br className="hidden sm:inline" /> frontend dev needs.
+        Every free API a<br className="hidden sm:inline" /> developer needs.
       </h1>
 
       {/* Hero Subtext: weight 500, clamp(16px, 1.5vw, 20px), line-height 1.3, max-width 34ch, color var(--on-hero) */}
@@ -20,15 +20,13 @@ export const HeroEntrance: React.FC = () => {
       {/* Hero Buttons: Shared Button component (40px, rounded-[10px], font-medium 15px), gap 12px */}
       <div className="hero-anim-3 mt-7 sm:mt-8 flex flex-row items-center justify-center gap-[12px] w-full px-2">
         <Button href="/explorer" variant="white">
-          Explore APIs
+          Open Explorer
         </Button>
         <Button
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/about"
           variant="outline"
         >
-          View on GitHub
+          Why Fetchly
         </Button>
       </div>
 

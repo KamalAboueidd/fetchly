@@ -16,7 +16,8 @@ export const COMPARE_STICKY_LABEL = false;
 export const EXPLORER_TRY_IT_READY = true;
 
 export const SITE = {
-  githubUrl: "", // Filled when repo URL is provided, e.g. https://github.com/<user>/fetchly
+  githubUrl: "https://github.com/kamalaboueidd",
+  xUrl: "https://x.com/kamalaboueidd",
   authorName: "Kamal Abou Eid",
   authorUrl: "https://kamalaboueidd.site",
   showLogoWatermark: false,

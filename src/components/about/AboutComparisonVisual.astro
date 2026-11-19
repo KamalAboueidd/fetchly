@@ -1,0 +1,241 @@
+---
+// Minimalist Technical Comparison Visual (No Boxed Cards — Pure Visual Diagrammatic Craft)
+import { Image } from 'astro:assets';
+import comparisonLegacyImg from '../../assets/comparison-legacy.webp';
+import comparisonFetchlyImg from '../../assets/comparison-fetchly.webp';
+---
+
+<section class="py-16 sm:py-24 border-b border-[var(--border)] relative overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-14">
+      <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
+        The Reality Check
+      </span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)]">
+        Why building with public APIs used to hurt
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+        Every frontend engineer and mobile builder knows the ritual: finding a list on GitHub, opening Postman, and hitting walls before even rendering a single pixel.
+      </p>
+    </div>
+
+    {/* Dual Visual Flow Comparison — Completely Open, Cardless Architecture */}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      
+      {/* ─── Side A: The Broken Way (Legacy) ─── */}
+      <div class="flex flex-col">
+        {/* Header Bar */}
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-500/70"></span>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">
+              [Legacy Way] The 2 AM CORS Loop
+            </span>
+          </div>
+          <span class="text-[11px] font-mono text-[var(--text-muted)]">~2 to 4 hours wasted</span>
+        </div>
+
+        {/* Visual Artwork: Minimal Broken Circuit Diagram */}
+        <div class="my-6 py-4 flex items-center justify-center">
+          <Image
+            src={comparisonLegacyImg}
+            alt="Legacy broken API loop diagram showing disconnected endpoints and CORS errors"
+            width={640}
+            height={360}
+            class="w-full max-w-[480px] h-auto object-contain select-none"
+            loading="lazy"
+          />
+        </div>
+
+        {/* Minimal Timeline Steps (No card boxes, clean lines & semantic icons) */}
+        <div class="relative pl-6 space-y-5 border-l border-[var(--border)] ml-2">
+          {/* Step 1 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--text-muted)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--text-muted)]">01</span>
+              <h4 class="text-sm font-medium text-[var(--text)]">Search outdated GitHub README list</h4>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              320+ uncurated links with zero indication of whether the remote server is alive, dead, or rate-limited.
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--text-muted)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--text-muted)]">02</span>
+              <h4 class="text-sm font-medium text-[var(--text)]">Setup Postman or write cURL by hand</h4>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Finding out after 30 minutes of setup that you need a secret API key that requires an enterprise signup.
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500/10 text-red-500">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-red-500 font-bold">03</span>
+              <h4 class="text-sm font-medium text-red-600 dark:text-red-400">Browser Console: Blocked by CORS</h4>
+            </div>
+            <p class="text-xs text-red-600/80 dark:text-red-400/80 mt-1 leading-relaxed">
+              `Access-Control-Allow-Origin` missing. Your browser client can't fetch directly without writing an entire proxy backend.
+            </p>
+          </div>
+
+          {/* Step 4 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--text-muted)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--text-muted)]">04</span>
+              <h4 class="text-sm font-medium text-[var(--text)]">Guessing schemas & typing by hand</h4>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Writing Flutter Dart models and TypeScript interfaces from scratch based on outdated documentation.
+            </p>
+          </div>
+        </div>
+
+        {/* Outcome Summary */}
+        <div class="mt-8 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+          <span>Outcome: Frustration & abandoned side project</span>
+          <span class="text-red-500 font-semibold tracking-wider">FAILED</span>
+        </div>
+      </div>
+
+      {/* ─── Side B: The Fetchly Standard (Zero-Friction Flow) ─── */}
+      <div class="flex flex-col">
+        {/* Header Bar */}
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--accent)]/30">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+              [Fetchly Standard] Zero-Friction Flow
+            </span>
+          </div>
+          <span class="text-[11px] font-mono text-[var(--text)] font-medium">~60 seconds to ship</span>
+        </div>
+
+        {/* Visual Artwork: Minimal Clean High-Speed Data Conduit */}
+        <div class="my-6 py-4 flex items-center justify-center">
+          <Image
+            src={comparisonFetchlyImg}
+            alt="Fetchly zero-friction flow diagram showing active health checks, live browser testing, and instant code export"
+            width={640}
+            height={360}
+            class="w-full max-w-[480px] h-auto object-contain select-none"
+            loading="lazy"
+          />
+        </div>
+
+        {/* Minimal Timeline Steps (No card boxes, clean lines & glowing accents) */}
+        <div class="relative pl-6 space-y-5 border-l border-[var(--accent)]/30 ml-2">
+          {/* Step 1 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--accent)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--accent)] font-bold">01</span>
+              <h4 class="text-sm font-medium text-[var(--text)]">Pick a Curated, Health-Checked API</h4>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Every single endpoint is tested and verified regularly. You know the exact uptime and response health before touching code.
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--accent)] font-bold">02</span>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-medium text-[var(--text)]">Run Live in Browser Playground</h4>
+                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">200 OK</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Instant latency check, syntax-highlighted live payload inspection, and interactive query parameter testing in 1 click.
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--accent)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--accent)] font-bold">03</span>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-medium text-[var(--text)]">Clear CORS & Auth Status Upfront</h4>
+                <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--surface-2)] text-[var(--text-muted)]">No Auth Required</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Crystal-clear badges tell you immediately whether the endpoint works in client-side browsers or requires a server-side proxy.
+            </p>
+          </div>
+
+          {/* Step 4 */}
+          <div class="relative">
+            <span class="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[11px] font-mono text-[var(--accent)] font-bold">04</span>
+              <h4 class="text-sm font-medium text-[var(--text)]">Copy Production Code (Flutter, React, Py, cURL)</h4>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+              Instant Dart `http`, modern JS `fetch`, Python requests, or cURL command ready to paste straight into your project.
+            </p>
+          </div>
+        </div>
+
+        {/* Outcome Summary */}
+        <div class="mt-8 pt-4 border-t border-[var(--accent)]/30 flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--text-muted)]">Outcome: Ready to code your UI immediately</span>
+          <span class="text-emerald-500 font-bold tracking-wider">READY TO SHIP</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

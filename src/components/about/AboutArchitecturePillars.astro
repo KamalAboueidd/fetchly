@@ -1,0 +1,246 @@
+---
+// Minimalist 4 Pillars Architecture (Cardless, Transparent Schematics, Zero Icon/Drawing Backgrounds)
+---
+
+<section class="py-16 sm:py-24 border-b border-[var(--border)] relative overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-16">
+      <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
+        Core Capabilities
+      </span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)]">
+        The four pillars of the Fetchly engine
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+        Engineered specifically to accelerate learning, prototyping, and portfolio development without the usual API friction.
+      </p>
+    </div>
+
+    {/* Open 2x2 Architectural Grid — Completely Cardless & Transparent */}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-20">
+      
+      {/* ─── Pillar 1: In-Browser Live Playground ─── */}
+      <div class="flex flex-col group">
+        {/* Visual Schematic (Transparent, No background box) */}
+        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
+          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Terminal Window Outline */}
+            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
+            
+            {/* Window Controls */}
+            <circle cx="24" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
+            <circle cx="38" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
+            <circle cx="52" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
+            
+            {/* Request Line */}
+            <text x="80" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">GET</text>
+            <text x="112" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.7">api.open-meteo.com/v1/forecast</text>
+            
+            {/* Status 200 Badge */}
+            <rect x="420" y="12" width="62" height="18" rx="4" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.3" stroke-width="1" />
+            <text x="432" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#10B981" font-weight="600">200 OK</text>
+            
+            {/* Divider */}
+            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+            
+            {/* Response Stream Visual */}
+            <text x="24" y="62" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">1</text>
+            <text x="44" y="62" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.8">{"{"}</text>
+            
+            <text x="24" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">2</text>
+            <text x="56" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)">"latitude"</text>
+            <text x="135" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.5">:</text>
+            <text x="150" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">31.2001</text>
+            <text x="210" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.3">, // Alexandria, EG</text>
+
+            <text x="24" y="102" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">3</text>
+            <text x="56" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)">"latency"</text>
+            <text x="127" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.5">:</text>
+            <text x="142" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">"28ms"</text>
+            <text x="200" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.3">, // Verified probe</text>
+
+            <text x="24" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">4</text>
+            <text x="44" y="118" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.8">{"}"}</text>
+          </svg>
+        </div>
+
+        {/* Content Details */}
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold text-[var(--accent)] uppercase tracking-wider">
+              01 · Live Testing
+            </span>
+            <span class="text-[var(--border)]">•</span>
+            <span class="text-[11px] font-mono text-[var(--text-muted)]">Zero Postman Required</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight">
+            In-Browser Live Playground
+          </h3>
+
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            Test any endpoint in 1 click without leaving your browser. Inspect response payloads, response headers, real latency metrics, and test custom query parameters on the fly.
+          </p>
+        </div>
+      </div>
+
+      {/* ─── Pillar 2: Honest CORS & Auth Flags ─── */}
+      <div class="flex flex-col group">
+        {/* Visual Schematic (Transparent, No background box) */}
+        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
+          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Outer Grid */}
+            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
+            
+            {/* Header / Origin Line */}
+            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">SECURITY & CORS CLEARANCE MATRIX</text>
+            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+
+            {/* Check 1: CORS */}
+            <circle cx="34" cy="62" r="7" stroke="#10B981" stroke-width="1.5" />
+            <path d="M30.5 62L33 64.5L37.5 59.5" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="52" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">CORS: Open</text>
+            <text x="145" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">`Access-Control-Allow-Origin: *`</text>
+            <text x="410" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="#10B981" font-weight="600">CLIENT OK</text>
+
+            {/* Divider */}
+            <line x1="24" y1="82" x2="476" y2="82" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 4" />
+
+            {/* Check 2: Auth */}
+            <circle cx="34" cy="102" r="7" stroke="var(--accent)" stroke-width="1.5" />
+            <path d="M30.5 102L33 104.5L37.5 99.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="52" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">Auth: Zero Secret Key</text>
+            <text x="210" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">No enterprise registration</text>
+            <text x="400" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)" font-weight="600">ZERO GATES</text>
+          </svg>
+        </div>
+
+        {/* Content Details */}
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold text-[var(--accent)] uppercase tracking-wider">
+              02 · Zero Surprises
+            </span>
+            <span class="text-[var(--border)]">•</span>
+            <span class="text-[11px] font-mono text-[var(--text-muted)]">Upfront Transparency</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight">
+            Honest CORS & Auth Flags
+          </h3>
+
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            No more hidden hurdles. We flag upfront whether an API allows direct browser fetches, if it requires an API key, or if it mandates a backend proxy.
+          </p>
+        </div>
+      </div>
+
+      {/* ─── Pillar 3: Project-Driven Collections ─── */}
+      <div class="flex flex-col group">
+        {/* Visual Schematic (Transparent, No background box) */}
+        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
+          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
+            
+            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">PORTFOLIO ARCHETYPE BLUEPRINTS</text>
+            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+
+            {/* Blueprint Nodes */}
+            <g transform="translate(24, 52)">
+              {/* Node 1 */}
+              <rect x="0" y="0" width="105" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">Flutter App</text>
+              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Mobile · Offline</text>
+            </g>
+
+            <g transform="translate(141, 52)">
+              {/* Node 2 */}
+              <rect x="0" y="0" width="105" height="56" rx="6" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1" />
+              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">E-Commerce</text>
+              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Cart · Catalog</text>
+            </g>
+
+            <g transform="translate(258, 52)">
+              {/* Node 3 */}
+              <rect x="0" y="0" width="105" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">AI Assistant</text>
+              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Stream · Tokens</text>
+            </g>
+
+            <g transform="translate(375, 52)">
+              {/* Node 4 */}
+              <rect x="0" y="0" width="101" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">Analytics</text>
+              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Charts · Metrics</text>
+            </g>
+          </svg>
+        </div>
+
+        {/* Content Details */}
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold text-[var(--accent)] uppercase tracking-wider">
+              03 · Portfolio Ready
+            </span>
+            <span class="text-[var(--border)]">•</span>
+            <span class="text-[11px] font-mono text-[var(--text-muted)]">Archetype Bundles</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight">
+            Project-Driven Collections
+          </h3>
+
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            APIs curated specifically around what developers actually build: Flutter mobile apps, SaaS stores, booking engines, AI assistants, and financial dashboards.
+          </p>
+        </div>
+      </div>
+
+      {/* ─── Pillar 4: Native 4-Stack Code Generators ─── */}
+      <div class="flex flex-col group">
+        {/* Visual Schematic (Transparent, No background box) */}
+        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
+          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
+            
+            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">NATIVE 4-STACK CODE COMPILER</text>
+            <text x="390" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)" font-weight="600">1-CLICK COPY</text>
+            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+
+            {/* Language Stream 1: Dart */}
+            <text x="24" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">Dart</text>
+            <text x="75" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">final res = await http.get(Uri.parse(url));</text>
+
+            {/* Language Stream 2: JavaScript */}
+            <text x="24" y="86" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">JS</text>
+            <text x="75" y="86" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">const data = await (await fetch(url)).json();</text>
+
+            {/* Language Stream 3: Python */}
+            <text x="24" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">Py</text>
+            <text x="75" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">res = requests.get(url).json()</text>
+          </svg>
+        </div>
+
+        {/* Content Details */}
+        <div class="mt-6 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold text-[var(--accent)] uppercase tracking-wider">
+              04 · Multi-Runtime
+            </span>
+            <span class="text-[var(--border)]">•</span>
+            <span class="text-[11px] font-mono text-[var(--text-muted)]">Production Code Snippets</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight">
+            Native 4-Stack Code Generators
+          </h3>
+
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            Copy production-ready code with proper error handling in Flutter (Dart `http`), Modern Web (JavaScript `fetch`), Python (`requests`), and terminal `cURL`.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

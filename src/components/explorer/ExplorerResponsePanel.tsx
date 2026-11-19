@@ -85,20 +85,18 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
           </span>
 
           {isLoading ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] animate-pulse">
-              <span className="w-2 h-2 rounded-full bg-[var(--exp-accent)] animate-ping" />
-              <span>Sending request...</span>
+            <span className="text-xs font-mono text-[var(--exp-accent)]">
+              Sending request...
             </span>
           ) : response ? (
             <div className="flex items-center gap-2 sm:gap-3">
               {/* HTTP Status Badge - borderless & backgroundless */}
               <span
-                className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold ${
+                className={`text-xs font-mono font-semibold ${
                   isSuccess ? 'text-[#27C93F]' : 'text-[#F78C6C]'
                 }`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${isSuccess ? 'bg-[#27C93F]' : 'bg-[#F78C6C]'}`} />
-                <span>{response.status ? `${response.status} ${response.statusText}` : response.statusText}</span>
+                {response.status ? `${response.status} ${response.statusText}` : response.statusText}
               </span>
 
               {/* Latency */}
@@ -188,31 +186,60 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
       {/* Panel Content Body */}
       <div className="p-4 font-mono text-xs max-h-[420px] overflow-y-auto dark-scroll select-all">
         {isLoading ? (
-          <div className="space-y-2 py-6 text-center select-none">
-            <div className="inline-block w-6 h-6 border-2 border-[var(--exp-accent)] border-t-transparent rounded-full animate-spin mb-2" />
-            <p className="text-xs text-[var(--exp-muted)]">Connecting to provider endpoint...</p>
-            <p className="text-[11px] text-[var(--exp-muted)] opacity-60 font-mono truncate max-w-md mx-auto">
-              {api.test_url}
-            </p>
+          <div className="space-y-3 font-mono text-xs select-none">
+            <div className="text-[var(--exp-accent)] font-semibold text-[11px]">
+              Resolving endpoint & awaiting payload...
+            </div>
+
+            {/* Shimmer Response Code Lines */}
+            <div className="space-y-2 pt-1 opacity-70 animate-pulse font-mono text-xs">
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--exp-muted)] opacity-50 text-[10px]">1</span>
+                <span className="text-[var(--exp-text)] font-semibold">&#123;</span>
+              </div>
+              <div className="flex items-center gap-2 pl-4">
+                <span className="text-[var(--exp-muted)] opacity-50 text-[10px]">2</span>
+                <span className="w-16 h-2 rounded bg-[var(--exp-border)] inline-block" />
+                <span className="text-[var(--exp-muted)]">:</span>
+                <span className="w-28 h-2 rounded bg-[var(--exp-accent)]/20 inline-block" />
+              </div>
+              <div className="flex items-center gap-2 pl-4">
+                <span className="text-[var(--exp-muted)] opacity-50 text-[10px]">3</span>
+                <span className="w-20 h-2 rounded bg-[var(--exp-border)] inline-block" />
+                <span className="text-[var(--exp-muted)]">:</span>
+                <span className="w-44 h-2 rounded bg-[var(--exp-border)] inline-block" />
+              </div>
+              <div className="flex items-center gap-2 pl-4">
+                <span className="text-[var(--exp-muted)] opacity-50 text-[10px]">4</span>
+                <span className="w-14 h-2 rounded bg-[var(--exp-border)] inline-block" />
+                <span className="text-[var(--exp-muted)]">: [</span>
+                <span className="w-32 h-2 rounded bg-[var(--exp-accent)]/30 inline-block" />
+                <span className="text-[var(--exp-muted)]">]</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[var(--exp-muted)] opacity-50 text-[10px]">5</span>
+                <span className="text-[var(--exp-text)] font-semibold">&#125;</span>
+              </div>
+            </div>
           </div>
         ) : response ? (
           <div>
-            {/* If Timeout detected */}
+            {/* If Timeout detected - flat, borderless, backgroundless */}
             {isTimeout && (
-              <div className="mb-4 p-3.5 rounded border border-[#F78C6C]/30 bg-[#F78C6C]/10 text-xs font-sans space-y-2 select-none">
+              <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
                 <div className="flex items-center gap-2 font-semibold text-[#F78C6C]">
                   <AlertTriangle size={15} aria-hidden="true" />
-                  <span>Request Timed Out (25s latency limit)</span>
+                  <span>Request Timed Out (10s latency limit)</span>
                 </div>
                 <p className="text-[var(--exp-text)] leading-relaxed">
-                  The request exceeded 25 seconds. Local network / Egyptian ISP DNS routing or provider throttling can introduce latency on direct browser calls. You can open the endpoint directly in a new tab or execute with cURL:
+                  The request exceeded 10 seconds. Local network / Egyptian ISP DNS routing or provider throttling can introduce latency on direct browser calls. You can open the endpoint directly in a new tab or execute with cURL:
                 </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <a
                     href={response.urlRequested}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
                   >
                     <span>Open in new tab</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -220,18 +247,18 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyCurl}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors"
                   >
-                    <Terminal size={12} aria-hidden="true" />
+                    <Copy size={12} aria-hidden="true" />
                     <span>{copiedCurl ? 'Copied cURL!' : 'Copy cURL'}</span>
                   </button>
                 </div>
               </div>
             )}
 
-            {/* If CORS block detected */}
+            {/* If CORS block detected - flat, borderless, backgroundless */}
             {isCors && (
-              <div className="mb-4 p-3.5 rounded border border-[#F78C6C]/30 bg-[#F78C6C]/10 text-xs font-sans space-y-2 select-none">
+              <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
                 <div className="flex items-center gap-2 font-semibold text-[#F78C6C]">
                   <AlertTriangle size={15} aria-hidden="true" />
                   <span>CORS Restriction Detected</span>
@@ -239,12 +266,12 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                 <p className="text-[var(--exp-text)] leading-relaxed">
                   The provider server did not return a permissive <code className="font-mono text-xs text-[var(--exp-accent)]">Access-Control-Allow-Origin</code> header for direct browser fetches. In frontend projects, call this endpoint through your backend server, Next.js API route handler, or a proxy.
                 </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <a
                     href={response.urlRequested}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
                   >
                     <span>Open directly in browser</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -252,9 +279,9 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyCurl}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors"
                   >
-                    <Terminal size={12} aria-hidden="true" />
+                    <Copy size={12} aria-hidden="true" />
                     <span>{copiedCurl ? 'Copied cURL!' : 'Copy cURL'}</span>
                   </button>
                 </div>

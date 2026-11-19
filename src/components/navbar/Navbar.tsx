@@ -11,7 +11,11 @@ import logo from '../../assets/logo.webp';
 
 const clsx = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  border?: boolean;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
   const snap = useSnapshot(uiState);
   const navRef = useRef<HTMLElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -19,6 +23,7 @@ export const Navbar: React.FC = () => {
   // Reliable local state for instant hover reaction
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isHeroExpanded, setIsHeroExpanded] = useState(false);
+  const [hasHeroOnPage, setHasHeroOnPage] = useState(true);
 
   // Logo source resolution
   const logoSrc =
@@ -28,6 +33,14 @@ export const Navbar: React.FC = () => {
 
   // Smooth expanding frame trigger
   useEffect(() => {
+    const heroExists = Boolean(document.getElementById('hero') || document.getElementById('hero-wrapper'));
+    setHasHeroOnPage(heroExists);
+
+    if (!heroExists) {
+      setIsHeroExpanded(true);
+      return;
+    }
+
     const triggerExpansion = () => {
       setIsHeroExpanded(true);
       uiActions.setHeroExpanded(true);
@@ -120,9 +133,9 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Solid background state ONLY when mega menu is open or mobile menu is open (never on scroll)
-  const isSolid = isMegaOpen || snap.isMobileMenuOpen;
-  const isFramed = !isHeroExpanded && !isMegaOpen;
+  // Solid background state: when mega menu is open, mobile menu open, or on interior pages without a hero
+  const isSolid = isMegaOpen || snap.isMobileMenuOpen || !hasHeroOnPage;
+  const isFramed = hasHeroOnPage && !isHeroExpanded && !isMegaOpen;
 
   return (
     <header
@@ -133,7 +146,7 @@ export const Navbar: React.FC = () => {
           : 'top-0 left-0 right-0 w-full rounded-none'
       } ${
         isSolid
-          ? 'bg-[var(--bg)] text-[var(--text)] border-b border-[var(--border)]'
+          ? `bg-[var(--bg)] text-[var(--text)] ${border ? 'border-b border-[var(--border)]' : 'border-b-0'}`
           : 'bg-transparent text-[var(--on-hero)] border-b border-transparent'
       }`}
     >

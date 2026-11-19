@@ -49,6 +49,8 @@ export const ExplorerTabs: React.FC<TabsProps> = ({ apis }) => {
           <div
             key={tabId}
             className={`group relative flex items-center border-r border-[var(--exp-border)] transition-colors duration-150 ${
+              snap.isRunning ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''
+            } ${
               isActive
                 ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-b-2 border-b-[var(--exp-accent)] font-medium'
                 : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent'
@@ -58,12 +60,13 @@ export const ExplorerTabs: React.FC<TabsProps> = ({ apis }) => {
               type="button"
               role="tab"
               id={`tab-${tabId}`}
+              disabled={snap.isRunning}
               aria-selected={isActive}
               aria-controls={`panel-${tabId}`}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={isActive && !snap.isRunning ? 0 : -1}
               onClick={() => explorerActions.setActiveTab(tabId)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="h-full flex items-center gap-2 pl-3.5 pr-2 text-xs font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] focus-visible:z-10"
+              className="h-full flex items-center gap-2 pl-3.5 pr-2 text-xs font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] focus-visible:z-10 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Code size={13} className="text-[var(--exp-muted)]" aria-hidden="true" />
               <span className="truncate max-w-[160px]">{api?.name ?? tabId}</span>
@@ -71,12 +74,13 @@ export const ExplorerTabs: React.FC<TabsProps> = ({ apis }) => {
 
             <button
               type="button"
+              disabled={snap.isRunning}
               aria-label={`Close tab ${api?.name ?? tabId}`}
               onClick={(e) => {
                 e.stopPropagation();
                 explorerActions.closeTab(tabId);
               }}
-              className="p-1 mr-2 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+              className="p-1 mr-2 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <X size={12} aria-hidden="true" />
             </button>

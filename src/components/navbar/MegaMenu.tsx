@@ -51,7 +51,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onMouseEnter, onMous
 
             <div className="mt-4 pt-2">
               <a
-                href="/stack/web"
+                href="/#how-fetchly-compares"
                 onClick={() => uiActions.closeAll()}
                 className="inline-block text-[13px] font-medium text-[var(--accent)] hover:opacity-85 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
               >

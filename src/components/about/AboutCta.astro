@@ -1,0 +1,61 @@
+---
+import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/logo.webp';
+---
+
+<section class="relative py-24 sm:py-36 border-t border-[var(--border)] overflow-hidden">
+  {/* Subtle Technical Canvas Grid */}
+  <div
+    class="absolute inset-0 pointer-events-none opacity-[0.025]"
+    style="background-image: linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px); background-size: 40px 40px;"
+  ></div>
+
+  {/* Soft Ambient Horizon Glow (Zero harsh borders) */}
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[var(--accent)]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+    
+    {/* Floating Fetchly Mark (Transparent, No Background) */}
+    <Image
+      src={logoImg}
+      alt="Fetchly Logo"
+      width={64}
+      height={64}
+      class="w-10 h-10 sm:w-12 sm:h-12 object-contain select-none mb-5 pointer-events-none"
+    />
+
+    {/* Minimalist Monospace Eyebrow */}
+    <span class="text-xs font-mono font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+      Zero Friction · 100% Free Reference
+    </span>
+
+    {/* Bold Confident Architectural Headline */}
+    <h2 class="mt-4 text-4xl sm:text-6xl font-normal tracking-[-0.035em] text-[var(--text)] leading-[1.06] max-w-[18ch]">
+      Start building with verified APIs today.
+    </h2>
+
+    {/* Clean Subtitle */}
+    <p class="mt-5 text-base sm:text-xl text-[var(--text-muted)] max-w-[38ch] leading-relaxed font-normal">
+      No sign-up. No credit card. Just open the Explorer, test your endpoint, copy your snippet, and start shipping.
+    </p>
+
+    {/* High-Craft Action Buttons (Side-by-side on mobile & desktop) */}
+    <div class="mt-8 sm:mt-10 flex flex-row items-center justify-center gap-2.5 sm:gap-3.5">
+      <a
+        href={EXPLORER_PAGE}
+        class="inline-flex items-center justify-center h-10 sm:h-12 px-4 sm:px-8 rounded-[12px] sm:rounded-[14px] bg-[#111111] text-white text-[13px] sm:text-[15px] font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150 whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      >
+        <span>Open Live Explorer</span>
+        <span class="ml-1.5 transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+      </a>
+      <a
+        href={COLLECTIONS_PAGE}
+        class="inline-flex items-center justify-center h-10 sm:h-12 px-4 sm:px-8 rounded-[12px] sm:rounded-[14px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-[13px] sm:text-[15px] font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      >
+        Browse Collections
+      </a>
+    </div>
+
+  </div>
+</section>

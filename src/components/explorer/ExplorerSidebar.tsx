@@ -1,6 +1,43 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { ChevronRight, ChevronDown, Folder, FolderOpen, Code, Search, X, Loader2 } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronDown,
+  Folder,
+  FolderOpen,
+  Code,
+  Search,
+  X,
+  Loader2,
+  CloudSun,
+  Terminal,
+  Atom,
+  BookOpen,
+  DollarSign,
+  Database,
+  Boxes,
+  Image as ImageIcon,
+  Gamepad2,
+  Sparkles,
+  Smile,
+  Cat,
+  Book,
+  Languages,
+  BarChart3,
+  Network,
+  Calendar,
+  MapPin,
+  Compass,
+  Coins,
+  Clock,
+  Rocket,
+  MoonStar,
+  CalendarCheck,
+  Smartphone,
+  ShoppingBag,
+  Briefcase,
+  Bot,
+} from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
 import logo from '../../assets/logo.webp';
@@ -9,6 +46,46 @@ interface SidebarProps {
   collections: ExplorerGroupItem[];
   categories: ExplorerGroupItem[];
   apis: Record<string, ExplorerApiItem>;
+}
+
+// Map each category to a representative semantic icon
+function getCategoryIcon(name: string) {
+  const n = (name || '').toLowerCase();
+  if (n.includes('weather')) return CloudSun;
+  if (n.includes('dev tools') || n.includes('tool')) return Terminal;
+  if (n.includes('science')) return Atom;
+  if (n.includes('reference')) return BookOpen;
+  if (n.includes('finance')) return DollarSign;
+  if (n.includes('database')) return Database;
+  if (n.includes('mock data') || n.includes('mock')) return Boxes;
+  if (n.includes('image') || n.includes('media')) return ImageIcon;
+  if (n.includes('game')) return Gamepad2;
+  if (n.includes('entertainment')) return Sparkles;
+  if (n.includes('anime')) return Smile;
+  if (n.includes('animal')) return Cat;
+  if (n.includes('book')) return Book;
+  if (n.includes('language')) return Languages;
+  if (n.includes('data')) return BarChart3;
+  if (n.includes('network')) return Network;
+  if (n.includes('calendar')) return Calendar;
+  if (n.includes('location')) return MapPin;
+  if (n.includes('map') || n.includes('geo')) return Compass;
+  if (n.includes('crypto')) return Coins;
+  if (n.includes('time')) return Clock;
+  if (n.includes('space')) return Rocket;
+  if (n.includes('arabic') || n.includes('islamic') || n.includes('quran')) return MoonStar;
+  return Folder;
+}
+
+// Map each collection to a representative semantic icon
+function getCollectionIcon(id: string) {
+  const i = (id || '').toLowerCase();
+  if (i.includes('booking')) return CalendarCheck;
+  if (i.includes('flutter')) return Smartphone;
+  if (i.includes('ecommerce') || i.includes('commerce') || i.includes('shop')) return ShoppingBag;
+  if (i.includes('portfolio')) return Briefcase;
+  if (i.includes('ai') || i.includes('bot') || i.includes('chat')) return Bot;
+  return Folder;
 }
 
 // Utility: Normalize search text by ignoring case, whitespace, hyphens, underscores, dots, etc.
@@ -20,7 +97,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
   const snap = useSnapshot(explorerStore);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => setIsMounted(true), 120);
+    return () => clearTimeout(t);
+  }, []);
 
   // Logo source resolution (Astro image import compatibility)
   const logoSrc =
@@ -67,18 +150,22 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
       const catNorm = normalizeSearchText(a.category);
       const noteNorm = a.note ? normalizeSearchText(a.note) : '';
 
-      // Direct normalized match (ignores hyphens, spaces, underscores, case)
+      // Direct normalized match on name, id, category
       if (
         nameNorm.includes(normQ) ||
         idNorm.includes(normQ) ||
-        catNorm.includes(normQ) ||
-        noteNorm.includes(normQ)
+        catNorm.includes(normQ)
       ) {
         return true;
       }
 
       // Check collections
       if (a.collections && a.collections.some((col) => normalizeSearchText(col).includes(normQ))) {
+        return true;
+      }
+
+      // Only search deep notes/descriptions for queries with >= 3 chars so single letters like 's' don't match everything
+      if (normQ.length >= 3 && noteNorm.includes(normQ)) {
         return true;
       }
 
@@ -168,10 +255,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                   <button
                     key={api.id}
                     type="button"
+                    disabled={snap.isRunning}
                     onClick={() => {
                       explorerActions.openApi(api.id);
                     }}
                     className={`w-full flex items-center justify-between px-2 py-1.5 text-xs rounded transition-colors duration-150 ${
+                      snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
+                    } ${
                       isSelected
                         ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] font-medium'
                         : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
@@ -188,6 +278,63 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                 );
               })
             )}
+          </div>
+        ) : !isMounted ? (
+          /* Sidebar Tree Shimmer Skeleton */
+          <div className="p-3 space-y-3 animate-pulse select-none font-mono text-xs">
+            {/* Collections Skeleton */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between py-1 px-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded bg-[var(--exp-border)]" />
+                  <div className="w-20 h-3 rounded bg-[var(--exp-border)]" />
+                </div>
+                <div className="w-5 h-2.5 rounded bg-[var(--exp-border)]/60" />
+              </div>
+              <div className="pl-5 space-y-2 border-l border-[var(--exp-border)]/40 ml-2">
+                <div className="flex items-center justify-between py-0.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
+                    <div className="w-24 h-2.5 rounded bg-[var(--exp-border)]/60" />
+                  </div>
+                  <div className="w-6 h-2 rounded bg-[var(--exp-border)]/40" />
+                </div>
+                <div className="flex items-center justify-between py-0.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
+                    <div className="w-28 h-2.5 rounded bg-[var(--exp-border)]/60" />
+                  </div>
+                  <div className="w-5 h-2 rounded bg-[var(--exp-border)]/40" />
+                </div>
+              </div>
+            </div>
+
+            {/* Categories Skeleton */}
+            <div className="space-y-2 pt-2">
+              <div className="flex items-center justify-between py-1 px-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded bg-[var(--exp-border)]" />
+                  <div className="w-24 h-3 rounded bg-[var(--exp-border)]" />
+                </div>
+                <div className="w-5 h-2.5 rounded bg-[var(--exp-border)]/60" />
+              </div>
+              <div className="pl-5 space-y-2 border-l border-[var(--exp-border)]/40 ml-2">
+                <div className="flex items-center justify-between py-0.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
+                    <div className="w-26 h-2.5 rounded bg-[var(--exp-border)]/60" />
+                  </div>
+                  <div className="w-5 h-2 rounded bg-[var(--exp-border)]/40" />
+                </div>
+                <div className="flex items-center justify-between py-0.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
+                    <div className="w-18 h-2.5 rounded bg-[var(--exp-border)]/60" />
+                  </div>
+                  <div className="w-6 h-2 rounded bg-[var(--exp-border)]/40" />
+                </div>
+              </div>
+            </div>
           </div>
         ) : (
           <>
@@ -224,6 +371,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
               {collections.map((col) => {
                 const groupKey = `col:${col.id}`;
                 const isGroupExpanded = !!snap.expandedGroups[groupKey];
+                const ColIcon = getCollectionIcon(col.id || col.name);
 
                 return (
                   <div key={col.id} className="my-0.5">
@@ -241,11 +389,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                       className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
                     >
                       <div className="flex items-center gap-1.5 truncate">
-                        {isGroupExpanded ? (
-                          <FolderOpen size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        ) : (
-                          <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        )}
+                        <ChevronRight
+                          size={11}
+                          className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                            isGroupExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                          }`}
+                        />
+                        <ColIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         <span className="truncate">{col.name}</span>
                       </div>
                       <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
@@ -265,6 +415,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               key={apiId}
                               type="button"
                               role="treeitem"
+                              disabled={snap.isRunning}
                               aria-selected={isSelected}
                               onClick={() => explorerActions.openApi(apiId)}
                               onKeyDown={(e) => {
@@ -274,6 +425,8 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 }
                               }}
                               className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
+                                snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
+                              } ${
                                 isSelected
                                   ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
                                   : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
@@ -326,6 +479,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
               {categories.map((cat) => {
                 const groupKey = `cat:${cat.id}`;
                 const isGroupExpanded = !!snap.expandedGroups[groupKey];
+                const CatIcon = getCategoryIcon(cat.name || cat.id);
 
                 return (
                   <div key={cat.id} className="my-0.5">
@@ -343,11 +497,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                       className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
                     >
                       <div className="flex items-center gap-1.5 truncate">
-                        {isGroupExpanded ? (
-                          <FolderOpen size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        ) : (
-                          <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        )}
+                        <ChevronRight
+                          size={11}
+                          className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                            isGroupExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                          }`}
+                        />
+                        <CatIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         <span className="truncate">{cat.name}</span>
                       </div>
                       <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
@@ -367,6 +523,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               key={apiId}
                               type="button"
                               role="treeitem"
+                              disabled={snap.isRunning}
                               aria-selected={isSelected}
                               onClick={() => explorerActions.openApi(apiId)}
                               onKeyDown={(e) => {
@@ -376,6 +533,8 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 }
                               }}
                               className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
+                                snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
+                              } ${
                                 isSelected
                                   ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
                                   : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'

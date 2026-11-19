@@ -6,7 +6,6 @@ import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
-import { ExplorerStatusBar } from './ExplorerStatusBar';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
 
@@ -120,13 +119,6 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           <ExplorerDetail apis={apis} explorerTryItReady={explorerTryItReady} />
         </div>
       </div>
-
-      {/* Bottom Status Bar */}
-      <ExplorerStatusBar
-        totalApis={totalApis}
-        totalCollections={totalCollections}
-        totalCategories={totalCategories}
-      />
 
       {/* Mobile Floating Action Capsule Pill (< 1024px) */}
       <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 select-none">

@@ -6,6 +6,7 @@ export interface ExplorerStore {
   expandedGroups: Record<string, boolean>;
   isMobileSidebarOpen: boolean;
   theme: 'dark' | 'light';
+  isRunning: boolean;
 }
 
 export const explorerStore = proxy<ExplorerStore>({
@@ -17,6 +18,7 @@ export const explorerStore = proxy<ExplorerStore>({
   },
   isMobileSidebarOpen: false,
   theme: 'dark',
+  isRunning: false,
 });
 
 function syncUrlToActiveApi(apiId: string | null) {
@@ -28,7 +30,11 @@ function syncUrlToActiveApi(apiId: string | null) {
 }
 
 export const explorerActions = {
+  setIsRunning(running: boolean) {
+    explorerStore.isRunning = running;
+  },
   openApi(id: string, syncUrl = true) {
+    if (explorerStore.isRunning) return;
     if (!explorerStore.openTabs.includes(id)) {
       explorerStore.openTabs.push(id);
     }
@@ -39,6 +45,7 @@ export const explorerActions = {
     }
   },
   closeTab(id: string) {
+    if (explorerStore.isRunning) return;
     const index = explorerStore.openTabs.indexOf(id);
     if (index === -1) return;
 
@@ -57,6 +64,7 @@ export const explorerActions = {
     }
   },
   setActiveTab(id: string, syncUrl = true) {
+    if (explorerStore.isRunning) return;
     explorerStore.activeTab = id;
     if (syncUrl) {
       syncUrlToActiveApi(id);
