@@ -65,6 +65,43 @@ body {
   background: rgba(255, 255, 255, 0.35);
 }
 
+/* Explorer Scoped Theme Tokens - Pure OLED Pitch Darkness */
+.explorer-workspace[data-theme="dark"] {
+  --exp-bg: #000000;              /* True pitch black (0% light) */
+  --exp-surface: #060606;         /* Subtle deep black for sidebar/titlebar */
+  --exp-surface-elevated: #0C0C0C; /* Elevated cards and code containers */
+  --exp-border: rgba(255, 255, 255, 0.08); /* Crisp ultra-thin divider */
+  --exp-text: #F4F4F5;            /* Crisp high contrast white */
+  --exp-muted: #71717A;           /* Clean muted gray */
+  --exp-accent: #FC4628;          /* Fetchly brand logo orange */
+  --exp-brand: #FC4628;
+}
+.explorer-workspace[data-theme="dark"] .dark-scroll {
+  color-scheme: dark;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.explorer-workspace[data-theme="light"] {
+  --exp-bg: var(--bg);
+  --exp-surface: var(--surface);
+  --exp-surface-elevated: var(--surface-2);
+  --exp-border: var(--border);
+  --exp-text: var(--text);
+  --exp-muted: var(--text-muted);
+  --exp-accent: #FC4628;
+  --exp-brand: #FC4628;
+}
+.explorer-workspace[data-theme="light"] .dark-scroll {
+  color-scheme: light;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+.explorer-workspace[data-theme="light"] .dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+.explorer-workspace[data-theme="light"] .dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
 /* Shiki code block line numbers & styling - tight compact line height */
 .shiki-code-wrapper pre.shiki {
   background-color: transparent !important;

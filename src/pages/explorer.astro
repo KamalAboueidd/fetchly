@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/navbar/Navbar';
 import ExplorerApp from '../components/explorer/ExplorerApp';
 import apisRaw from '../data/fetchly-apis.json';
 import { COLLECTIONS } from '../data/collections';
@@ -68,11 +67,8 @@ const totalCategories = categories.length;
 ---
 
 <Layout title="Explorer — Fetchly">
-  <div class="h-screen w-screen flex flex-col bg-[var(--code-bg)] text-[var(--code-text)] overflow-hidden">
-    <div class="relative z-40 flex-shrink-0">
-      <Navbar client:load />
-    </div>
-    <main class="flex-1 min-h-0 pt-14 sm:pt-16">
+  <div class="h-screen w-screen flex flex-col overflow-hidden bg-black">
+    <main class="flex-1 min-h-0 w-full h-full">
       <ExplorerApp
         client:only="react"
         collections={collections}

@@ -20,12 +20,12 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
     <div
       role="tree"
       aria-label="API Explorer Navigation"
-      className="w-[280px] h-full flex flex-col bg-[var(--footer-bg)] text-[var(--code-text)] select-none overflow-hidden"
+      className="w-[280px] h-full flex flex-col bg-[var(--exp-surface)] text-[var(--exp-text)] select-none overflow-hidden"
     >
       {/* Sidebar Header */}
-      <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--footer-border)] flex-shrink-0">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)]">
-          Explorer
+      <div className="h-9 px-4 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+          Workspace Files
         </span>
       </div>
 
@@ -44,7 +44,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                 explorerActions.toggleGroup('root:collections');
               }
             }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           >
             <div className="flex items-center gap-1.5">
               {isCollectionsOpen ? (
@@ -54,7 +54,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
               )}
               <span>Collections</span>
             </div>
-            <span className="text-[11px] font-mono text-[var(--code-muted)]">
+            <span className="text-[11px] font-mono text-[var(--exp-muted)]">
               {collections.length}
             </span>
           </button>
@@ -78,23 +78,23 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                           explorerActions.toggleGroup(groupKey);
                         }
                       }}
-                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--code-text)] hover:bg-[var(--code-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
                     >
                       <div className="flex items-center gap-1.5 truncate">
                         {isGroupExpanded ? (
-                          <FolderOpen size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                          <FolderOpen size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         ) : (
-                          <Folder size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                          <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         )}
                         <span className="truncate">{col.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-[var(--code-muted)] ml-2">
+                      <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
                         {col.count}
                       </span>
                     </button>
 
                     {isGroupExpanded && (
-                      <div role="group" className="pl-4 border-l border-[var(--footer-border)] ml-3 my-0.5 space-y-0.5">
+                      <div role="group" className="pl-4 border-l border-[var(--exp-border)] ml-3 my-0.5 space-y-0.5">
                         {col.apiIds.map((apiId) => {
                           const api = apis[apiId];
                           if (!api) return null;
@@ -113,13 +113,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                   explorerActions.openApi(apiId);
                                 }
                               }}
-                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
                                 isSelected
-                                  ? 'bg-[var(--code-bg)] text-[var(--code-text)] border-l-2 border-[var(--accent)] pl-1.5'
-                                  : 'text-[var(--code-muted)] hover:text-[var(--code-text)] hover:bg-[var(--code-bg)]'
+                                  ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
+                                  : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <Code size={12} className="flex-shrink-0 text-[var(--code-muted)]" aria-hidden="true" />
+                              <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" aria-hidden="true" />
                               <span className="truncate">{api.name}</span>
                             </button>
                           );
@@ -146,7 +146,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                 explorerActions.toggleGroup('root:categories');
               }
             }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           >
             <div className="flex items-center gap-1.5">
               {isCategoriesOpen ? (
@@ -156,7 +156,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
               )}
               <span>Categories</span>
             </div>
-            <span className="text-[11px] font-mono text-[var(--code-muted)]">
+            <span className="text-[11px] font-mono text-[var(--exp-muted)]">
               {categories.length}
             </span>
           </button>
@@ -180,23 +180,23 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                           explorerActions.toggleGroup(groupKey);
                         }
                       }}
-                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--code-text)] hover:bg-[var(--code-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
                     >
                       <div className="flex items-center gap-1.5 truncate">
                         {isGroupExpanded ? (
-                          <FolderOpen size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                          <FolderOpen size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         ) : (
-                          <Folder size={13} className="text-[var(--code-muted)] flex-shrink-0" aria-hidden="true" />
+                          <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
                         )}
                         <span className="truncate">{cat.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-[var(--code-muted)] ml-2">
+                      <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
                         {cat.count}
                       </span>
                     </button>
 
                     {isGroupExpanded && (
-                      <div role="group" className="pl-4 border-l border-[var(--footer-border)] ml-3 my-0.5 space-y-0.5">
+                      <div role="group" className="pl-4 border-l border-[var(--exp-border)] ml-3 my-0.5 space-y-0.5">
                         {cat.apiIds.map((apiId) => {
                           const api = apis[apiId];
                           if (!api) return null;
@@ -215,13 +215,13 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                   explorerActions.openApi(apiId);
                                 }
                               }}
-                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
                                 isSelected
-                                  ? 'bg-[var(--code-bg)] text-[var(--code-text)] border-l-2 border-[var(--accent)] pl-1.5'
-                                  : 'text-[var(--code-muted)] hover:text-[var(--code-text)] hover:bg-[var(--code-bg)]'
+                                  ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
+                                  : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <Code size={12} className="flex-shrink-0 text-[var(--code-muted)]" aria-hidden="true" />
+                              <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" aria-hidden="true" />
                               <span className="truncate">{api.name}</span>
                             </button>
                           );

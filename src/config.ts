@@ -13,7 +13,7 @@ export const COMPARE_ROWS_READY = {
 
 export const COMPARE_STICKY_LABEL = false;
 
-export const EXPLORER_TRY_IT_READY = false;
+export const EXPLORER_TRY_IT_READY = true;
 
 export const SITE = {
   githubUrl: "", // Filled when repo URL is provided, e.g. https://github.com/<user>/fetchly

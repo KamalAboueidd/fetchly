@@ -1,7 +1,8 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { Menu, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
+import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
@@ -20,27 +21,17 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   const snap = useSnapshot(explorerStore);
 
   return (
-    <div className="w-full h-full flex flex-col bg-[var(--code-bg)] text-[var(--code-text)] overflow-hidden font-sans">
-      {/* Mobile Header Bar (< 1024px) */}
-      <div className="lg:hidden h-10 px-4 flex items-center justify-between border-b border-[var(--footer-border)] bg-[var(--footer-bg)] flex-shrink-0">
-        <button
-          type="button"
-          onClick={() => explorerActions.setMobileSidebarOpen(true)}
-          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-          aria-label="Open Explorer Menu"
-        >
-          <Menu size={16} aria-hidden="true" />
-          <span>Explorer</span>
-        </button>
-        <span className="text-xs font-mono text-[var(--code-muted)]">
-          {snap.activeTab ? (apis[snap.activeTab]?.name ?? snap.activeTab) : 'No file'}
-        </span>
-      </div>
+    <div
+      className="explorer-workspace w-full h-full flex flex-col bg-[var(--exp-bg)] text-[var(--exp-text)] overflow-hidden font-sans transition-colors duration-150"
+      data-theme={snap.theme}
+    >
+      {/* Top Workspace Titlebar (Back arrow, Brand, Theme Switcher, GitHub link) */}
+      <ExplorerTitlebar apis={apis} />
 
       {/* Main Workspace Body */}
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
         {/* Desktop Sidebar (>= 1024px) */}
-        <div className="hidden lg:block flex-shrink-0 border-r border-[var(--footer-border)]">
+        <div className="hidden lg:block flex-shrink-0 border-r border-[var(--exp-border)]">
           <ExplorerSidebar
             collections={collections}
             categories={categories}
@@ -64,15 +55,15 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
             />
 
             {/* Drawer Panel */}
-            <div className="relative w-[280px] max-w-[85vw] h-full bg-[var(--footer-bg)] border-r border-[var(--footer-border)] shadow-xl flex flex-col z-10 transition-transform duration-150 ease-out">
-              <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--footer-border)]">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--code-muted)]">
-                  Explorer
+            <div className="relative w-[280px] max-w-[85vw] h-full bg-[var(--exp-surface)] border-r border-[var(--exp-border)] shadow-2xl flex flex-col z-10 transition-transform duration-150 ease-out">
+              <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--exp-border)]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                  Explorer Files
                 </span>
                 <button
                   type="button"
                   onClick={() => explorerActions.setMobileSidebarOpen(false)}
-                  className="p-1 text-[var(--code-muted)] hover:text-[var(--code-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                  className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
                   aria-label="Close Explorer Menu"
                 >
                   <X size={16} aria-hidden="true" />
@@ -90,7 +81,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         )}
 
         {/* Editor Main Area */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[var(--code-bg)]">
+        <div className="flex-1 flex flex-col min-w-0 bg-[var(--exp-bg)]">
           {/* Tab Bar */}
           <ExplorerTabs apis={apis} />
 
@@ -110,4 +101,3 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
 };
 
 export default ExplorerApp;
-

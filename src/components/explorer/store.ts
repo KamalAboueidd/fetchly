@@ -5,6 +5,7 @@ export interface ExplorerStore {
   activeTab: string | null;
   expandedGroups: Record<string, boolean>;
   isMobileSidebarOpen: boolean;
+  theme: 'dark' | 'light';
 }
 
 export const explorerStore = proxy<ExplorerStore>({
@@ -15,6 +16,7 @@ export const explorerStore = proxy<ExplorerStore>({
     'root:categories': false,
   },
   isMobileSidebarOpen: false,
+  theme: 'dark',
 });
 
 export const explorerActions = {
@@ -49,5 +51,7 @@ export const explorerActions = {
   setMobileSidebarOpen(open: boolean) {
     explorerStore.isMobileSidebarOpen = open;
   },
+  toggleTheme() {
+    explorerStore.theme = explorerStore.theme === 'dark' ? 'light' : 'dark';
+  },
 };
-
