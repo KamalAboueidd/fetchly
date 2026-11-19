@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import apisRaw from '../data/fetchly-apis.json';
 import { ApisListSchema, type ApiEntry } from '../types/api';
+import { COLLECTIONS } from '../data/collections';
 
 // 1. Validate all APIs list
 const apis = ApisListSchema.parse(apisRaw);
@@ -55,24 +56,27 @@ export interface ProductCardsData {
 }
 
 export async function getProductCardsData(): Promise<ProductCardsData> {
-  // Compute distinct collections (N) and flutter APIs count (F) dynamically at build time
-  const collectionsSet = new Set<string>();
+  // Compute distinct collections from COLLECTIONS and flutter APIs count dynamically at build time
+  const validCollectionIds = new Set(COLLECTIONS.map((c) => c.id));
+  const activeCollectionsSet = new Set<string>();
   let flutterCount = 0;
 
   for (const api of apis) {
     const list = api.collections ?? [];
     for (const c of list) {
-      collectionsSet.add(c);
+      if (validCollectionIds.has(c)) {
+        activeCollectionsSet.add(c);
+      }
     }
-    if (list.some((c) => c.toLowerCase().includes('flutter'))) {
+    if (list.includes('flutter')) {
       flutterCount++;
     }
   }
 
-  const N = collectionsSet.size;
-  const F = flutterCount;
-  console.log(`collections N=${N} F=${F}`);
-  console.log('distinct collection names:', Array.from(collectionsSet));
+  const collectionsCount = activeCollectionsSet.size;
+  const flutterApisCount = flutterCount;
+  console.log(`collections N=${collectionsCount} F=${flutterApisCount}`);
+  console.log('distinct collection names:', Array.from(activeCollectionsSet));
 
   // Pre-highlight 3-line JavaScript fetch snippet for Open-Meteo overlay card
   const { highlightCodeSafe } = await import('./highlighter');
@@ -90,8 +94,8 @@ export async function getProductCardsData(): Promise<ProductCardsData> {
   }
 
   return {
-    collectionsCount: N,
-    flutterApisCount: F,
+    collectionsCount,
+    flutterApisCount,
     openMeteoSnippetHtml,
   };
 }

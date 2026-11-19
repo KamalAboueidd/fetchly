@@ -13,8 +13,7 @@
     },
     "collections": [
       "booking",
-      "weather",
-      "flutter-starters"
+      "flutter"
     ],
     "cors_expected": true,
     "free_limit": "10,000 calls/day",
@@ -36,8 +35,7 @@
       "User-Agent": "Fetchly"
     },
     "collections": [
-      "dev-tools",
-      "flutter-starters"
+      "flutter"
     ]
   },
   {
@@ -50,10 +48,7 @@
     "auth": "DEMO_KEY",
     "cors": true,
     "headers": {},
-    "collections": [
-      "science",
-      "media-apps"
-    ],
+    "collections": [],
     "free_limit": "30 requests/hour (DEMO_KEY)",
     "cors_expected": true,
     "note": "Astronomy Picture of the Day public API."
@@ -72,9 +67,7 @@
     "note": "Non-commercial use only",
     "headers": {},
     "collections": [
-      "booking",
-      "reference",
-      "knowledge"
+      "booking"
     ]
   },
   {
@@ -89,8 +82,7 @@
     "headers": {},
     "collections": [
       "booking",
-      "ecommerce",
-      "payments"
+      "ecommerce"
     ],
     "free_limit": "Sandbox test mode only",
     "cors_expected": false,
@@ -109,8 +101,7 @@
     "headers": {},
     "collections": [
       "booking",
-      "fullstack",
-      "flutter-starters"
+      "flutter"
     ],
     "free_limit": "500MB database, 2GB bandwidth",
     "cors_expected": true,
@@ -131,8 +122,7 @@
     "note": "Legacy v1 to v4 were removed. v5 needs an account and a Bearer API key, and the response shape differs from v3.1.",
     "headers": {},
     "collections": [
-      "booking",
-      "reference"
+      "booking"
     ],
     "key_in": "header",
     "key_name": "Authorization",
@@ -154,8 +144,7 @@
     "note": "Non-commercial use only",
     "headers": {},
     "collections": [
-      "booking",
-      "finance"
+      "booking"
     ]
   },
   {
