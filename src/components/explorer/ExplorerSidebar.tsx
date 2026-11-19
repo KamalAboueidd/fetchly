@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { ChevronRight, ChevronDown, Folder, FolderOpen, Code, Search, X } from 'lucide-react';
+import { ChevronRight, ChevronDown, Folder, FolderOpen, Code, Search, X, Loader2 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
+import logo from '../../assets/logo.webp';
 
 interface SidebarProps {
   collections: ExplorerGroupItem[];
@@ -10,24 +11,85 @@ interface SidebarProps {
   apis: Record<string, ExplorerApiItem>;
 }
 
+// Utility: Normalize search text by ignoring case, whitespace, hyphens, underscores, dots, etc.
+function normalizeSearchText(str: string): string {
+  return (str || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
+}
+
 export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categories, apis }) => {
   const snap = useSnapshot(explorerStore);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+  const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Logo source resolution (Astro image import compatibility)
+  const logoSrc =
+    typeof logo === 'object' && logo !== null && 'src' in logo
+      ? (logo as { src: string }).src
+      : (logo as unknown as string);
 
   const isCollectionsOpen = !!snap.expandedGroups['root:collections'];
   const isCategoriesOpen = !!snap.expandedGroups['root:categories'];
 
-  // Filtered APIs when search query is entered
+  // Handle search typing with instant loader spinner feedback
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setIsSearching(true);
+
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
+
+    searchTimeoutRef.current = setTimeout(() => {
+      setIsSearching(false);
+    }, 240);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (searchTimeoutRef.current) {
+        clearTimeout(searchTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Filtered APIs when search query is entered (supports normalization, word tokens, and case-insensitivity)
   const filteredApis = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return [];
-    return Object.values(apis).filter(
-      (a) =>
-        a.name.toLowerCase().includes(q) ||
-        a.id.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q) ||
-        (a.note && a.note.toLowerCase().includes(q))
-    );
+    const rawQ = searchQuery.trim().toLowerCase();
+    if (!rawQ) return [];
+
+    const normQ = normalizeSearchText(rawQ);
+    const words = rawQ.split(/\s+/).filter(Boolean);
+
+    return Object.values(apis).filter((a) => {
+      const nameNorm = normalizeSearchText(a.name);
+      const idNorm = normalizeSearchText(a.id);
+      const catNorm = normalizeSearchText(a.category);
+      const noteNorm = a.note ? normalizeSearchText(a.note) : '';
+
+      // Direct normalized match (ignores hyphens, spaces, underscores, case)
+      if (
+        nameNorm.includes(normQ) ||
+        idNorm.includes(normQ) ||
+        catNorm.includes(normQ) ||
+        noteNorm.includes(normQ)
+      ) {
+        return true;
+      }
+
+      // Check collections
+      if (a.collections && a.collections.some((col) => normalizeSearchText(col).includes(normQ))) {
+        return true;
+      }
+
+      // Multi-word token match
+      if (words.length > 1) {
+        const fullHaystack = `${a.name.toLowerCase()} ${a.category.toLowerCase()} ${a.note || ''}`.toLowerCase();
+        return words.every((w) => fullHaystack.includes(w) || normalizeSearchText(fullHaystack).includes(normalizeSearchText(w)));
+      }
+
+      return false;
+    });
   }, [apis, searchQuery]);
 
   return (
@@ -43,21 +105,30 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
         </span>
       </div>
 
-      {/* Quick Search Input */}
+      {/* Quick Search Input with Live Spinner on typing */}
       <div className="p-2 border-b border-[var(--exp-border)] flex-shrink-0">
         <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-xs text-[var(--exp-text)]">
-          <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+          {/* Search icon turns into spinning loader while typing */}
+          {isSearching ? (
+            <Loader2 size={12} className="text-[var(--exp-accent)] animate-spin flex-shrink-0" />
+          ) : (
+            <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+          )}
+
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Search APIs by name, category..."
             className="w-full bg-transparent border-0 text-xs text-[var(--exp-text)] placeholder-[var(--exp-muted)]/60 focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => {
+                setSearchQuery('');
+                setIsSearching(false);
+              }}
               className="p-0.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)]"
               aria-label="Clear search"
             >
@@ -75,8 +146,20 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
               Search Results ({filteredApis.length})
             </span>
             {filteredApis.length === 0 ? (
-              <div className="px-2 py-4 text-xs text-[var(--exp-muted)] text-center">
-                No matching APIs found
+              <div className="px-3 py-10 flex flex-col items-center justify-center text-center select-none space-y-2.5">
+                <img
+                  src={logoSrc}
+                  alt=""
+                  className="w-8 h-8 grayscale opacity-30 object-contain"
+                />
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-[var(--exp-text)] opacity-80">
+                    No matching APIs found
+                  </p>
+                  <p className="text-[11px] text-[var(--exp-muted)] max-w-[190px] leading-relaxed">
+                    No results for &ldquo;{searchQuery}&rdquo;. Try another name or category.
+                  </p>
+                </div>
               </div>
             ) : (
               filteredApis.map((api) => {
