@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { ChevronRight, ChevronDown, Folder, FolderOpen, Code } from 'lucide-react';
+import { ChevronRight, ChevronDown, Folder, FolderOpen, Code, Search, X } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
 
@@ -12,9 +12,23 @@ interface SidebarProps {
 
 export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categories, apis }) => {
   const snap = useSnapshot(explorerStore);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const isCollectionsOpen = !!snap.expandedGroups['root:collections'];
   const isCategoriesOpen = !!snap.expandedGroups['root:categories'];
+
+  // Filtered APIs when search query is entered
+  const filteredApis = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return Object.values(apis).filter(
+      (a) =>
+        a.name.toLowerCase().includes(q) ||
+        a.id.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        (a.note && a.note.toLowerCase().includes(q))
+    );
+  }, [apis, searchQuery]);
 
   return (
     <div
@@ -29,8 +43,71 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
         </span>
       </div>
 
+      {/* Quick Search Input */}
+      <div className="p-2 border-b border-[var(--exp-border)] flex-shrink-0">
+        <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-xs text-[var(--exp-text)]">
+          <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search APIs by name, category..."
+            className="w-full bg-transparent border-0 text-xs text-[var(--exp-text)] placeholder-[var(--exp-muted)]/60 focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="p-0.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)]"
+              aria-label="Clear search"
+            >
+              <X size={11} />
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Tree Content */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden py-2 text-sm font-sans dark-scroll">
+        {searchQuery.trim() ? (
+          <div className="px-2 space-y-1">
+            <span className="block px-2 text-[10px] font-mono text-[var(--exp-muted)] uppercase tracking-wider mb-1">
+              Search Results ({filteredApis.length})
+            </span>
+            {filteredApis.length === 0 ? (
+              <div className="px-2 py-4 text-xs text-[var(--exp-muted)] text-center">
+                No matching APIs found
+              </div>
+            ) : (
+              filteredApis.map((api) => {
+                const isSelected = snap.activeTab === api.id;
+                return (
+                  <button
+                    key={api.id}
+                    type="button"
+                    onClick={() => {
+                      explorerActions.openApi(api.id);
+                    }}
+                    className={`w-full flex items-center justify-between px-2 py-1.5 text-xs rounded transition-colors duration-150 ${
+                      isSelected
+                        ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] font-medium'
+                        : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 truncate">
+                      <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" />
+                      <span className="truncate">{api.name}</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                      {api.category}
+                    </span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        ) : (
+          <>
         {/* Group 1: Collections */}
         <div>
           <button
@@ -234,6 +311,8 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
             </div>
           )}
         </div>
+        </>
+        )}
       </div>
     </div>
   );

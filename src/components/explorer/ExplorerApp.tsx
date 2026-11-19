@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { X } from 'lucide-react';
+import { X, Search, Menu } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
@@ -8,6 +8,7 @@ import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
 import { ExplorerStatusBar } from './ExplorerStatusBar';
 import type { ExplorerProps } from './types';
+import logo from '../../assets/logo.webp';
 
 export const ExplorerApp: React.FC<ExplorerProps> = ({
   collections,
@@ -20,6 +21,11 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   initialApiId = null,
 }) => {
   const snap = useSnapshot(explorerStore);
+
+  const logoSrc =
+    typeof logo === 'object' && logo !== null && 'src' in logo
+      ? (logo as { src: string }).src
+      : (logo as unknown as string);
 
   useEffect(() => {
     let targetId = initialApiId;
@@ -121,6 +127,40 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         totalCollections={totalCollections}
         totalCategories={totalCategories}
       />
+
+      {/* Mobile Floating Action Capsule Pill (< 1024px) */}
+      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 select-none">
+        <button
+          type="button"
+          onClick={() => explorerActions.setMobileSidebarOpen(true)}
+          className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.7)] text-xs font-sans font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] transition-all duration-150 active:scale-95"
+          aria-label="Open APIs list and search"
+        >
+          {/* Left: Brand Icon + APIs label */}
+          <div className="flex items-center gap-1.5 text-[var(--exp-text)]">
+            <img src={logoSrc} alt="" className="w-4 h-4 object-contain" />
+            <span className="font-semibold tracking-tight">APIs</span>
+            <span className="text-[10px] font-mono text-[var(--exp-accent)] bg-[var(--exp-accent)]/15 px-1.5 py-0.2 rounded-full font-semibold">
+              {totalApis}
+            </span>
+          </div>
+
+          <span className="text-[var(--exp-border)] select-none opacity-60" aria-hidden="true">|</span>
+
+          {/* Center: Find / Search */}
+          <div className="flex items-center gap-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors">
+            <Search size={13} aria-hidden="true" />
+            <span>Find</span>
+          </div>
+
+          <span className="text-[var(--exp-border)] select-none opacity-60" aria-hidden="true">|</span>
+
+          {/* Right: Hamburger icon */}
+          <div className="text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors">
+            <Menu size={14} aria-hidden="true" />
+          </div>
+        </button>
+      </div>
     </div>
   );
 };

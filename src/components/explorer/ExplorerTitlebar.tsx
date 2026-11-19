@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { ArrowLeft, Sun, Moon, Menu } from 'lucide-react';
+import { ArrowLeft, Sun, Moon } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import logo from '../../assets/logo.webp';
@@ -20,18 +20,8 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis }) => {
 
   return (
     <header className="h-[44px] px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface)] flex-shrink-0 select-none z-20">
-      {/* Left: Back Arrow + Brand & Mobile Menu */}
+      {/* Left: Back Arrow + Brand */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* Mobile Sidebar Trigger (< 1024px) */}
-        <button
-          type="button"
-          onClick={() => explorerActions.setMobileSidebarOpen(true)}
-          className="lg:hidden p-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
-          aria-label="Open Explorer Tree"
-        >
-          <Menu size={16} aria-hidden="true" />
-        </button>
-
         {/* Back to Home Arrow Link */}
         <a
           href="/"
