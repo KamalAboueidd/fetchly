@@ -5,6 +5,19 @@ const MAX_REDIRECTS = 3;
 const TIMEOUT_MS = 15000;
 const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
+// Specific path restrictions for multi-tenant or general-purpose CDNs in the allowlist
+const HOST_ALLOWED_PATH_PREFIXES = {
+  'cdn.jsdelivr.net': ['/npm/@fawazahmed0/currency-api'],
+};
+
+function isPathAllowedForHost(urlObj) {
+  const allowedPrefixes = HOST_ALLOWED_PATH_PREFIXES[urlObj.hostname];
+  if (!allowedPrefixes) {
+    return true;
+  }
+  return allowedPrefixes.some((prefix) => urlObj.pathname.startsWith(prefix));
+}
+
 function parseAllowedOrigins(env) {
   const raw = (env && env.ALLOWED_ORIGINS) || 'http://localhost:4321';
   return raw

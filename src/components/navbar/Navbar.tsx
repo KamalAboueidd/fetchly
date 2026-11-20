@@ -258,15 +258,8 @@ export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
           </Button>
         </div>
 
-        {/* Right Actions: Mobile (Shared Button 36px + menu trigger) */}
-        <div className={clsx('flex', 'md:hidden', 'items-center', 'gap-2')}>
-          <Button
-            href="/explorer"
-            size="sm"
-            variant={isSolid ? 'black' : 'white'}
-          >
-            Open Explorer
-          </Button>
+        {/* Right Actions: Mobile (Menu trigger only) */}
+        <div className={clsx('flex', 'md:hidden', 'items-center')}>
           <button
             type="button"
             onClick={() => uiActions.toggleMobileMenu()}

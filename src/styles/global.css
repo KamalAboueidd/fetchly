@@ -75,6 +75,9 @@ body {
   --exp-muted: #71717A;           /* Clean muted gray */
   --exp-accent: #FC4628;          /* Fetchly brand logo orange */
   --exp-brand: #FC4628;
+  --exp-skeleton: #24252A;        /* High-contrast solid soft charcoal for dark skeleton */
+  --exp-skeleton-card: #111215;   /* Elevated card surface for preview container */
+  --exp-skeleton-card-border: rgba(255, 255, 255, 0.09); /* Soft border for card container */
 }
 .explorer-workspace[data-theme="dark"] .dark-scroll {
   color-scheme: dark;
@@ -90,6 +93,9 @@ body {
   --exp-muted: var(--text-muted);
   --exp-accent: #FC4628;
   --exp-brand: #FC4628;
+  --exp-skeleton: #E5E3DC;        /* Warm soft neutral block matching design reference */
+  --exp-skeleton-card: #F0EDE6;   /* Clean soft preview card container */
+  --exp-skeleton-card-border: #DCD9D0;
 }
 .explorer-workspace[data-theme="light"] .dark-scroll {
   color-scheme: light;
@@ -100,6 +106,21 @@ body {
 }
 .explorer-workspace[data-theme="light"] .dark-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.3);
+}
+
+@keyframes exp-pulse-glow {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.998);
+  }
+}
+
+.exp-skeleton-shimmer {
+  animation: exp-pulse-glow 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* Shiki code block line numbers & styling - tight compact line height */

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
 import { X, Menu } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
@@ -6,6 +6,7 @@ import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
+import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
 
@@ -20,6 +21,15 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   initialApiId = null,
 }) => {
   const snap = useSnapshot(explorerStore);
+  const [isWorkspaceLoading, setIsWorkspaceLoading] = useState(true);
+
+  // Initial Workspace Shimmer Duration (2 seconds)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsWorkspaceLoading(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const logoSrc =
     typeof logo === 'object' && logo !== null && 'src' in logo
@@ -49,6 +59,10 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [initialApiId, apis]);
+
+  if (isWorkspaceLoading) {
+    return <ExplorerWorkspaceSkeleton />;
+  }
 
   return (
     <div

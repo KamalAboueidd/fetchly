@@ -90,39 +90,103 @@ function generateCodeSnippet(lang: 'js' | 'curl' | 'python' | 'dart', url: strin
   }
 }
 
-// Sleek Shimmer Detail Skeleton
+// Rich Shimmer Detail Skeleton for API Switching (matching visual design reference)
 const DetailSkeleton: React.FC = () => (
-  <div className="max-w-4xl space-y-6 animate-pulse select-none font-mono">
+  <div className="w-full space-y-8 exp-skeleton-shimmer select-none font-sans" aria-busy="true">
     {/* Header Skeleton */}
-    <div className="border-b border-[var(--exp-border)] pb-5 space-y-2.5">
-      <div className="flex items-center gap-2.5">
-        <div className="w-44 h-7 rounded bg-[var(--exp-border)]/80" />
-        <div className="w-12 h-5 rounded bg-[var(--exp-border)]/50" />
-        <div className="w-24 h-5 rounded bg-[var(--exp-border)]/50" />
+    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-[var(--exp-border)] pb-6">
+      <div className="space-y-3">
+        {/* Title + Status chips */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="h-8 w-48 rounded-lg bg-[var(--exp-skeleton)]" />
+          <div className="h-6 w-14 rounded-md bg-[var(--exp-skeleton)] opacity-80" />
+          <div className="h-6 w-28 rounded-md bg-[var(--exp-skeleton)] opacity-70" />
+        </div>
+        <div className="flex items-center gap-2 pt-1">
+          <div className="h-4 w-20 rounded-md bg-[var(--exp-skeleton)] opacity-70" />
+          <div className="h-4 w-16 rounded-md bg-[var(--exp-skeleton)] opacity-60" />
+          <div className="h-4 w-16 rounded-md bg-[var(--exp-skeleton)] opacity-60" />
+        </div>
       </div>
-      <div className="w-32 h-3 rounded bg-[var(--exp-border)]/40" />
+      <div className="flex items-center gap-3">
+        <div className="h-8 w-24 rounded-lg bg-[var(--exp-skeleton)] opacity-80" />
+        <div className="h-8 w-28 rounded-lg bg-[var(--exp-skeleton)]" />
+      </div>
     </div>
 
-    {/* Tab Bar Skeleton */}
-    <div className="flex items-center gap-4 sm:gap-6 border-b border-[var(--exp-border)] pb-2.5">
-      <div className="w-28 h-4 rounded bg-[var(--exp-border)]/70" />
-      <div className="w-24 h-4 rounded bg-[var(--exp-border)]/40" />
-    </div>
+    {/* Content Grid: Left docs & chips, Right large preview card */}
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-10 items-start">
+      {/* Left Column (Matching user design reference) */}
+      <div className="xl:col-span-7 space-y-6">
+        {/* 1. Header Pill */}
+        <div className="h-6 w-36 rounded-lg bg-[var(--exp-skeleton)]" />
 
-    {/* Content Section Skeleton */}
-    <div className="space-y-4 pt-1">
-      <div className="space-y-1.5">
-        <div className="w-36 h-3 rounded bg-[var(--exp-border)]/60" />
-        <div className="w-full max-w-lg h-4 rounded bg-[var(--exp-border)]/40" />
-        <div className="w-full max-w-md h-4 rounded bg-[var(--exp-border)]/30" />
+        {/* 2. Four Multiline Description Bars (Exact Reference Rhythm: 100%, 92%, 84%, 64%) */}
+        <div className="space-y-2.5 pt-1">
+          <div className="h-3.5 w-full rounded-md bg-[var(--exp-skeleton)]" />
+          <div className="h-3.5 w-[92%] rounded-md bg-[var(--exp-skeleton)]" />
+          <div className="h-3.5 w-[84%] rounded-md bg-[var(--exp-skeleton)]" />
+          <div className="h-3.5 w-[64%] rounded-md bg-[var(--exp-skeleton)]" />
+        </div>
+
+        {/* 3. Category / Tag Pill Badges */}
+        <div className="pt-2 flex items-center gap-2">
+          <div className="h-7 w-28 rounded-lg bg-[var(--exp-skeleton)]" />
+          <div className="h-7 w-20 rounded-lg bg-[var(--exp-skeleton)] opacity-70" />
+        </div>
+
+        {/* 4. Action Chips (Exact 4 Rounded Squares from Reference) */}
+        <div className="flex items-center gap-3 pt-2">
+          <div className="w-10 h-10 rounded-xl bg-[var(--exp-skeleton)]" />
+          <div className="w-10 h-10 rounded-xl bg-[var(--exp-skeleton)]" />
+          <div className="w-10 h-10 rounded-xl bg-[var(--exp-skeleton)]" />
+          <div className="w-10 h-10 rounded-xl bg-[var(--exp-skeleton)]" />
+        </div>
+
+        {/* 5. Documented Parameters Table Skeleton */}
+        <div className="space-y-3 pt-4">
+          <div className="flex items-center justify-between">
+            <div className="h-4 w-44 rounded-md bg-[var(--exp-skeleton)]" />
+            <div className="h-4 w-20 rounded-md bg-[var(--exp-skeleton)] opacity-60" />
+          </div>
+
+          <div className="rounded-2xl border border-[var(--exp-skeleton-card-border)] bg-[var(--exp-skeleton-card)] p-4 space-y-3">
+            <div className="h-7 w-full rounded-lg bg-[var(--exp-skeleton)]/50" />
+            <div className="h-6 w-full rounded-lg bg-[var(--exp-skeleton)]/40" />
+            <div className="h-6 w-full rounded-lg bg-[var(--exp-skeleton)]/40" />
+            <div className="h-6 w-full rounded-lg bg-[var(--exp-skeleton)]/40" />
+          </div>
+        </div>
       </div>
 
-      <div className="space-y-2 pt-2">
-        <div className="w-48 h-3 rounded bg-[var(--exp-border)]/60" />
-        <div className="space-y-2 rounded border border-[var(--exp-border)] p-3 bg-[var(--exp-surface)]/40">
-          <div className="w-full h-5 rounded bg-[var(--exp-border)]/50" />
-          <div className="w-full h-5 rounded bg-[var(--exp-border)]/40" />
-          <div className="w-full h-5 rounded bg-[var(--exp-border)]/40" />
+      {/* Right Column: Large Rounded Card Container (Reference Right-Side Preview) */}
+      <div className="xl:col-span-5 space-y-4">
+        <div className="rounded-3xl border border-[var(--exp-skeleton-card-border)] bg-[var(--exp-skeleton-card)] p-6 space-y-5 min-h-[360px] flex flex-col justify-between shadow-sm">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--exp-skeleton-card-border)] pb-3">
+              <div className="h-4 w-32 rounded-md bg-[var(--exp-skeleton)]" />
+              <div className="h-4 w-16 rounded-md bg-[var(--exp-skeleton)] opacity-60" />
+            </div>
+
+            <div className="h-10 rounded-xl bg-[var(--exp-skeleton)]/40 border border-[var(--exp-skeleton-card-border)] px-3 flex items-center gap-2">
+              <div className="h-4 w-12 rounded bg-[var(--exp-skeleton)]" />
+              <div className="h-3 w-40 rounded bg-[var(--exp-skeleton)] opacity-70" />
+            </div>
+
+            <div className="h-44 rounded-2xl bg-[var(--exp-skeleton)]/30 border border-[var(--exp-skeleton-card-border)] p-4 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="h-3 w-28 rounded bg-[var(--exp-skeleton)]" />
+                <div className="h-2.5 w-48 rounded bg-[var(--exp-skeleton)] opacity-60" />
+                <div className="h-2.5 w-36 rounded bg-[var(--exp-skeleton)] opacity-60" />
+              </div>
+              <div className="h-2.5 w-24 rounded bg-[var(--exp-skeleton)] opacity-40" />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            <div className="h-8 w-24 rounded-lg bg-[var(--exp-skeleton)] opacity-70" />
+            <div className="h-9 w-28 rounded-xl bg-[var(--exp-skeleton)]" />
+          </div>
         </div>
       </div>
     </div>
@@ -156,7 +220,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   // Reset states whenever user selects a different tab/API
   useEffect(() => {
     setIsDetailLoading(true);
-    const timer = setTimeout(() => setIsDetailLoading(false), 140);
+    const timer = setTimeout(() => setIsDetailLoading(false), 650);
 
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
