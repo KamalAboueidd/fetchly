@@ -17,6 +17,8 @@ import {
   ChevronUp,
   BookOpen,
   AlertTriangle,
+  X,
+  Zap,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
@@ -24,6 +26,7 @@ import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePane
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY } from '../../config';
+import logo from '../../assets/logo.webp';
 
 interface DetailProps {
   apis: Record<string, ExplorerApiItem>;
@@ -216,10 +219,17 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const [customKey, setCustomKey] = useState('');
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [hadDirectFailure, setHadDirectFailure] = useState(false);
+  const [showProxyModal, setShowProxyModal] = useState(false);
+
+  const logoSrc =
+    typeof logo === 'object' && logo !== null && 'src' in logo
+      ? (logo as { src: string }).src
+      : (logo as unknown as string);
 
   // Reset states whenever user selects a different tab/API
   useEffect(() => {
     setIsDetailLoading(true);
+    setShowProxyModal(false);
     const timer = setTimeout(() => setIsDetailLoading(false), 650);
 
     if (snap.activeTab && apis[snap.activeTab]) {
@@ -437,6 +447,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     } catch (err: any) {
       clearTimeout(timeoutId);
       setHadDirectFailure(true);
+      const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
+      if (PROXY_READY && PROXY_URL && isAuthNone) {
+        setShowProxyModal(true);
+      }
       const timeMs = Math.round(performance.now() - startTime);
       const isTimeout = timedOut || err?.name === 'AbortError';
 
@@ -464,6 +478,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     const requestUrl = editableUrl || api.test_url;
     if (!requestUrl) return;
 
+    setShowProxyModal(false);
     setActiveView('try');
     setIsLoading(true);
     explorerActions.setIsRunning(true);
@@ -1337,7 +1352,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
                   }}
-                  onSendViaProxy={handleExecuteProxy}
+                  onSendViaProxy={() => setShowProxyModal(true)}
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-6 flex flex-col items-center justify-center text-center bg-transparent min-h-[200px]">
@@ -1633,7 +1648,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
                   }}
-                  onSendViaProxy={handleExecuteProxy}
+                  onSendViaProxy={() => setShowProxyModal(true)}
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-8 sm:p-12 flex flex-col items-center justify-center text-center bg-transparent min-h-[380px]">
@@ -1655,6 +1670,85 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
           </div>
         )}
       </div>
+      )}
+
+      {/* Fetchly Proxy Opt-in Modal */}
+      {showProxyModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-150"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="proxy-modal-title"
+          onClick={() => setShowProxyModal(false)}
+        >
+          <div
+            className="relative w-full max-w-sm rounded-3xl bg-[#09090b] p-6 sm:p-7 shadow-[0_25px_80px_rgba(0,0,0,0.9)] text-center space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Close Button */}
+            <button
+              type="button"
+              onClick={() => setShowProxyModal(false)}
+              className="absolute top-4 right-4 p-1.5 rounded-full text-zinc-500 hover:text-white hover:bg-white/10 transition-colors border-0"
+              aria-label="Close dialog"
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+
+            {/* Fetchly Logo Header */}
+            <div className="flex flex-col items-center gap-2.5 pt-1">
+              <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center shadow-lg p-2.5">
+                <img src={logoSrc} alt="Fetchly" className="w-full h-full object-contain" />
+              </div>
+              <div className="space-y-0.5">
+                <h3 id="proxy-modal-title" className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  Direct Request Blocked
+                </h3>
+                <p className="text-xs text-zinc-400 font-mono">
+                  {api.name}
+                </p>
+              </div>
+            </div>
+
+            {/* Concise Recap (Borderless) */}
+            <div className="text-xs text-zinc-300 leading-relaxed bg-white/[0.04] rounded-2xl p-3.5 text-center space-y-1 font-sans">
+              <p>
+                Direct browser request was blocked (CORS / network).
+              </p>
+              <p className="text-zinc-400">
+                Fetchly can securely route and run it via Cloudflare proxy.
+              </p>
+            </div>
+
+            {/* Trust & Safety (Borderless) */}
+            <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 text-xs font-medium">
+              <ShieldCheck size={16} className="flex-shrink-0" />
+              <span>100% Safe • Read-only GET • Cloudflare Edge</span>
+            </div>
+
+            {/* Action Buttons (Cancel has ZERO border) */}
+            <div className="flex items-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowProxyModal(false)}
+                className="flex-1 h-10 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition-colors bg-transparent border-0 outline-none cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProxyModal(false);
+                  handleExecuteProxy();
+                }}
+                disabled={isLoading}
+                className="flex-1 h-10 rounded-xl text-xs font-semibold bg-white text-black hover:bg-zinc-200 transition-colors shadow-md border-0 outline-none cursor-pointer"
+              >
+                Fetch via Proxy
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
