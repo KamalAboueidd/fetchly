@@ -1675,14 +1675,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       {/* Fetchly Proxy Opt-in Modal */}
       {showProxyModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
           aria-labelledby="proxy-modal-title"
           onClick={() => setShowProxyModal(false)}
         >
           <div
-            className="relative w-full max-w-sm rounded-3xl bg-[#09090b] p-6 sm:p-7 shadow-[0_25px_80px_rgba(0,0,0,0.9)] text-center space-y-4"
+            className="relative w-full max-w-sm rounded-3xl bg-[#000000] p-6 sm:p-7 shadow-[0_30px_100px_rgba(0,0,0,1)] text-center space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Close Button */}
@@ -1695,16 +1695,26 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               <X size={15} aria-hidden="true" />
             </button>
 
-            {/* Fetchly Logo Header */}
+            {/* Header: Fetchly + Cloudflare Logos */}
             <div className="flex flex-col items-center gap-2.5 pt-1">
-              <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center shadow-lg p-2.5">
-                <img src={logoSrc} alt="Fetchly" className="w-full h-full object-contain" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-11 h-11 rounded-2xl bg-black flex items-center justify-center p-2 shadow-sm">
+                  <img src={logoSrc} alt="Fetchly" className="w-full h-full object-contain" />
+                </div>
+                <span className="text-zinc-600 text-xs font-mono font-bold">➔</span>
+                <div className="w-11 h-11 rounded-2xl bg-black flex items-center justify-center p-2 shadow-sm">
+                  {/* Official Cloudflare Cloud Icon */}
+                  <svg viewBox="0 0 48 32" className="w-7 h-7 text-[#F38020]" fill="currentColor" aria-label="Cloudflare">
+                    <path d="M38.5 13.5c-.8-5.3-5.3-9.5-10.8-9.5-4.5 0-8.4 2.8-9.9 6.8C16.8 10.3 15.4 10 14 10c-5 0-9 4-9 9 0 .4 0 .7.1 1.1C2.1 21.2 0 23.9 0 27c0 4.4 3.6 8 8 8h30.5c5.2 0 9.5-4.3 9.5-9.5 0-4.8-3.6-8.8-8.5-9.4l-.5-.6z" />
+                  </svg>
+                </div>
               </div>
+
               <div className="space-y-0.5">
                 <h3 id="proxy-modal-title" className="text-base sm:text-lg font-bold text-white tracking-tight">
                   Direct Request Blocked
                 </h3>
-                <p className="text-xs text-zinc-400 font-mono">
+                <p className="text-xs text-zinc-500 font-mono">
                   {api.name}
                 </p>
               </div>
