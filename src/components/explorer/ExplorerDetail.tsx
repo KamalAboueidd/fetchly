@@ -675,16 +675,16 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto dark-scroll">
-                    <table className="w-full text-left text-xs sm:text-sm font-sans">
+                  <div className="overflow-x-auto dark-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <table className="w-full text-left text-xs sm:text-sm font-sans min-w-[660px]">
                       <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
                         <tr>
-                          <th className="py-2.5 pr-4 font-medium">Parameter</th>
-                          <th className="py-2.5 pr-4 font-medium">Type</th>
-                          <th className="py-2.5 pr-4 font-medium">Placement</th>
-                          <th className="py-2.5 pr-4 font-medium">Required</th>
-                          <th className="py-2.5 pr-4 font-medium">Description</th>
-                          <th className="py-2.5 font-medium text-right">Action</th>
+                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Parameter</th>
+                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Type</th>
+                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Placement</th>
+                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Required</th>
+                          <th className="py-2.5 pr-4 font-medium min-w-[240px]">Description</th>
+                          <th className="py-2.5 font-medium text-right whitespace-nowrap">Action</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--exp-border)]">
@@ -692,33 +692,33 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                           const isQuery = param.in === 'query';
                           return (
                             <tr key={param.name} className="hover:text-[var(--exp-accent)] transition-colors">
-                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-semibold">
+                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-semibold whitespace-nowrap">
                                 {param.name}
                               </td>
-                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs">
+                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs whitespace-nowrap">
                                 {param.type}
                               </td>
-                              <td className="py-2.5 pr-4 font-mono text-xs">
+                              <td className="py-2.5 pr-4 font-mono text-xs whitespace-nowrap">
                                 {/* Clean text-only placement (no border, no boxed background) */}
                                 <span
-                                  className={`font-semibold uppercase tracking-wider text-xs ${
+                                  className={`font-semibold uppercase tracking-wider text-xs whitespace-nowrap ${
                                     isQuery ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'
                                   }`}
                                 >
                                   {param.in}
                                 </span>
                               </td>
-                              <td className="py-2.5 pr-4 text-xs font-mono">
+                              <td className="py-2.5 pr-4 text-xs font-mono whitespace-nowrap">
                                 {param.required ? (
                                   <span className="text-[var(--syn-number)] font-semibold">required</span>
                                 ) : (
                                   <span className="text-[var(--exp-muted)]">optional</span>
                                 )}
                               </td>
-                              <td className="py-2.5 pr-4 text-[var(--exp-text)] max-w-sm">
+                              <td className="py-2.5 pr-4 text-[var(--exp-text)] min-w-[240px]">
                                 <p className="leading-relaxed">{param.description}</p>
                                 {param.allowedValues && param.allowedValues.length > 0 && (
-                                  <div className="flex flex-wrap items-center gap-1 mt-1">
+                                  <div className="flex flex-wrap items-center gap-1 mt-1.5">
                                     <span className="text-xs text-[var(--exp-muted)] select-none">Options:</span>
                                     {param.allowedValues.map((val) => (
                                       <code
@@ -731,18 +731,18 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                                   </div>
                                 )}
                               </td>
-                              <td className="py-2.5 text-right flex-shrink-0">
+                              <td className="py-2.5 text-right flex-shrink-0 whitespace-nowrap">
                                 {isQuery ? (
                                   <button
                                     type="button"
                                     onClick={() => handleAddOrUpdateParam(param.name, param.defaultValue || '')}
-                                    className="text-xs sm:text-sm font-mono text-[var(--exp-accent)] hover:underline"
+                                    className="text-xs sm:text-sm font-mono text-[var(--exp-accent)] hover:underline whitespace-nowrap"
                                     title={`Inject ?${param.name}=${param.defaultValue || ''} into playground`}
                                   >
                                     + Test in Playground
                                   </button>
                                 ) : (
-                                  <span className="text-xs font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none">
+                                  <span className="text-xs font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none whitespace-nowrap">
                                     in URL path
                                   </span>
                                 )}
@@ -804,25 +804,25 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   Primary data attributes & fields
                 </span>
-                <div className="overflow-x-auto dark-scroll">
-                  <table className="w-full text-left text-xs sm:text-sm font-sans">
+                <div className="overflow-x-auto dark-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
+                  <table className="w-full text-left text-xs sm:text-sm font-sans min-w-[520px]">
                     <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
                       <tr>
-                        <th className="py-2.5 pr-4 font-medium">Field</th>
-                        <th className="py-2.5 pr-4 font-medium">Type</th>
-                        <th className="py-2.5 font-medium">Description</th>
+                        <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Field</th>
+                        <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Type</th>
+                        <th className="py-2.5 font-medium min-w-[200px]">Description</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--exp-border)]">
                       {insights.keyFields.map((field) => (
                         <tr key={field.name} className="hover:text-[var(--exp-accent)] transition-colors">
-                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-medium">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-medium whitespace-nowrap">
                             {field.name}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs whitespace-nowrap">
                             {field.type}
                           </td>
-                          <td className="py-2.5 text-[var(--exp-text)]">
+                          <td className="py-2.5 text-[var(--exp-text)] min-w-[200px]">
                             {field.description}
                           </td>
                         </tr>

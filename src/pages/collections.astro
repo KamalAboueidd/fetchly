@@ -10,46 +10,46 @@ import { EXPLORER_PAGE, SITE } from '../config';
 const COLLECTION_METADATA: Record<
   string,
   {
+    displayName?: string;
     tagline: string;
     description: string;
     idealFor: string[];
-    accentColor: string;
   }
 > = {
   flutter: {
-    tagline: 'Native Mobile Stacks',
+    displayName: 'Web & Mobile Apps',
+    tagline: 'Universal Frontend Stacks',
     description:
-      'Fast, mobile-friendly endpoints with lightweight JSON payloads and zero secret key friction. Perfect for testing Flutter, Android, or iOS apps with Dart http.',
-    idealFor: ['Flutter / Dart', 'Offline Caching', 'Real-time Feeds'],
-    accentColor: 'var(--accent)',
+      'Universal, CORS-friendly endpoints with instant JSON responses. Built for both modern Web applications (React, Next.js, Vue) and Mobile apps (Flutter, Android, iOS).',
+    idealFor: ['Web & Mobile', 'React / Next.js', 'Flutter / Dart', 'Zero Key Friction'],
   },
   booking: {
+    displayName: 'Booking & Travel Apps',
     tagline: 'Travel & Location Engines',
     description:
-      'Geocoding, route planning, live weather forecasts, and astronomical time data to build complete hotel, flight, or trip booking engines.',
+      'Geocoding, route planning, live weather forecasts, and astronomical time data to build complete hotel, flight, or travel booking engines for web and mobile.',
     idealFor: ['Hotel / Flight Booking', 'Maps & Routing', 'Global Weather'],
-    accentColor: 'var(--accent)',
   },
   ecommerce: {
-    tagline: 'Catalog & Storefront Mockups',
+    displayName: 'E-Commerce & Storefronts',
+    tagline: 'Catalog & Retail Mockups',
     description:
-      'Realistic products, categories, shopping carts, mock checkouts, and sandbox payments to prototype and build production-grade retail stores.',
+      'Realistic products, categories, shopping carts, mock checkouts, and sandbox payments to prototype and build production-grade retail stores and SaaS storefronts.',
     idealFor: ['Shopping Carts', 'Payment Sandbox', 'Product Catalogs'],
-    accentColor: 'var(--accent)',
   },
   portfolio: {
+    displayName: 'Portfolio & Showcase Sites',
     tagline: 'Developer Showcase Stacks',
     description:
-      'Visually engaging APIs like NASA imagery, GitHub developer metrics, and global flags to assemble impressive portfolio apps that wow hiring managers.',
+      'Visually engaging APIs like NASA imagery, GitHub developer metrics, and global flags to assemble impressive portfolio apps and dashboards that wow recruiters.',
     idealFor: ['Portfolio Apps', 'Data Dashboards', 'Interactive Charts'],
-    accentColor: 'var(--accent)',
   },
   'ai-chatbot': {
+    displayName: 'AI Chatbots & Assistants',
     tagline: 'Conversational Knowledge',
     description:
-      'Free language definitions, knowledge bases, and text processing utilities to power conversational AI agents, smart tools, and prompt assistants.',
+      'Free language definitions, knowledge bases, and text processing utilities to power conversational AI agents, smart tools, and prompt assistants on web and mobile.',
     idealFor: ['AI Assistants', 'Language Tools', 'Semantic Search'],
-    accentColor: 'var(--accent)',
   },
 };
 
@@ -59,13 +59,14 @@ const collectionsData = COLLECTIONS.map((col) => {
     (a) => Array.isArray(a.collections) && a.collections.includes(col.id)
   );
   const meta = COLLECTION_METADATA[col.id] || {
+    displayName: col.name,
     tagline: 'Project Stacks',
     description: 'Curated APIs for developers building real-world applications.',
     idealFor: ['Frontend & Mobile Projects'],
-    accentColor: 'var(--accent)',
   };
   return {
     ...col,
+    name: meta.displayName || col.name,
     ...meta,
     count: matchingApis.length,
     apis: matchingApis,
@@ -103,17 +104,15 @@ const totalArchetypes = collectionsData.length;
           Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
         </p>
 
-        {/* Stats Pill Badges */}
+        {/* Stats Summary Badges (Clean, no colored dots) */}
         <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono">
-          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
-            <span><strong>{totalArchetypes}</strong> Project Archetypes</span>
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
+            <strong>{totalArchetypes}</strong> Project Archetypes
           </div>
-          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span><strong>100%</strong> Tested & Verified</span>
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
+            <strong>100%</strong> Tested & Verified
           </div>
-          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
+          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
             Total Library: <strong>{totalApisCount}</strong> APIs
           </div>
         </div>
@@ -151,14 +150,14 @@ const totalArchetypes = collectionsData.length;
                   {col.description}
                 </p>
 
-                {/* Ideal For Tags */}
-                <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                {/* Ideal For Tags (Subtle, matching Explorer tags) */}
+                <div class="mt-4 flex flex-wrap items-center gap-2">
                   {col.idealFor.map((tag) => (
                     <span
                       key={tag}
-                      class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)]"
+                      class="text-[11px] font-mono text-[var(--text-muted)]"
                     >
-                      {tag}
+                      #{tag}
                     </span>
                   ))}
                 </div>
@@ -190,10 +189,10 @@ const totalArchetypes = collectionsData.length;
 
                           <div class="flex items-center gap-1.5 flex-shrink-0">
                             <span
-                              class={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                              class={`text-[11px] font-mono font-medium ${
                                 isNoKey
-                                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                                  : 'bg-[var(--surface-2)] text-[var(--text-muted)]'
+                                  ? 'text-[var(--ok)]'
+                                  : 'text-[var(--text-muted)]'
                               }`}
                             >
                               {isNoKey ? 'No Key' : 'Key'}
