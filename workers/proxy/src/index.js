@@ -146,6 +146,11 @@ export default {
       return jsonResponse({ error: 'host not allowed' }, 403, origin, allowedOrigins);
     }
 
+    // Path prefix check for restricted hosts (e.g. cdn.jsdelivr.net)
+    if (!isPathAllowedForHost(targetUrl)) {
+      return jsonResponse({ error: 'host not allowed' }, 403, origin, allowedOrigins);
+    }
+
     // Prepare forward headers: only Accept + User-Agent
     const forwardHeaders = new Headers();
     const acceptHeader = request.headers.get('Accept');
@@ -238,6 +243,15 @@ export default {
         }
 
         if (!allowlistSet.has(nextUrl.hostname)) {
+          return jsonResponse(
+            { error: 'redirect to a host that is not allowed' },
+            502,
+            origin,
+            allowedOrigins
+          );
+        }
+
+        if (!isPathAllowedForHost(nextUrl)) {
           return jsonResponse(
             { error: 'redirect to a host that is not allowed' },
             502,

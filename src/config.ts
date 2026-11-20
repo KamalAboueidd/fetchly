@@ -27,6 +27,6 @@ export const SITE = {
 export const EXPLORER_PAGE = "/explorer";
 export const COLLECTIONS_PAGE = "/collections";
 
-export const PROXY_URL = "";
+export const PROXY_URL = "https://fetchly-proxy.kamalaboueid.workers.dev";
 export const PROXY_READY = PROXY_URL !== "";
 
