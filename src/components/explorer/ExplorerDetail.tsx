@@ -1689,7 +1689,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
             <button
               type="button"
               onClick={() => setShowProxyModal(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-zinc-500 hover:text-white hover:bg-white/10 transition-colors border-0"
+              className="absolute top-4 right-4 p-1.5 text-zinc-500 hover:text-[var(--accent)] transition-colors border-0 bg-transparent hover:bg-transparent cursor-pointer"
               aria-label="Close dialog"
             >
               <X size={15} aria-hidden="true" />

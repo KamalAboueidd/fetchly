@@ -155,7 +155,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           <div className="flex items-center gap-1.5 text-[var(--exp-text)]">
             <img src={logoSrc} alt="" className="w-4 h-4 object-contain" />
             <span className="font-semibold tracking-tight">APIs</span>
-            <span className="text-[10px] font-mono text-[var(--exp-accent)] bg-[var(--exp-border)] px-1.5 py-0.2 rounded-full font-semibold">
+            <span className="text-[11px] font-mono text-[var(--exp-accent)] font-semibold">
               {totalApis}
             </span>
           </div>
