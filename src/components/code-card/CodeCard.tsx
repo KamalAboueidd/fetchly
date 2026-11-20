@@ -42,7 +42,7 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
       {/* Central Connector Node on Left Edge (where both input curves meet) */}
       <span
         id="code-anchor-left"
-        className="hidden lg:flex items-center justify-center absolute -left-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-30"
+        className="hidden lg:flex items-center justify-center absolute -left-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full pointer-events-none z-30"
         aria-hidden="true"
       >
         <span className="w-3.5 h-3.5 rounded-full bg-[var(--accent)]" />
@@ -52,7 +52,7 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
       {/* Central Connector Node on Right Edge (where both output curves leave) */}
       <span
         id="code-anchor-right"
-        className="hidden lg:flex items-center justify-center absolute -right-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full bg-white shadow-md border border-[var(--border)] pointer-events-none z-30"
+        className="hidden lg:flex items-center justify-center absolute -right-[9px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] rounded-full pointer-events-none z-30"
         aria-hidden="true"
       >
         <span className="w-3.5 h-3.5 rounded-full bg-[var(--accent)]" />
