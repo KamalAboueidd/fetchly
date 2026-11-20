@@ -187,7 +187,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
     >
       {/* Sidebar Header */}
       <div className="h-9 px-4 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+        <span className="text-[11px] font-medium text-[var(--exp-muted)]">
           Workspace Files
         </span>
       </div>
@@ -229,7 +229,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
       <div className="flex-1 overflow-y-auto overflow-x-hidden py-2 text-sm font-sans dark-scroll">
         {searchQuery.trim() ? (
           <div className="px-2 space-y-1">
-            <span className="block px-2 text-[10px] font-mono text-[var(--exp-muted)] uppercase tracking-wider mb-1">
+            <span className="block px-2 text-[10px] font-mono text-[var(--exp-muted)] mb-1">
               Search Results ({filteredApis.length})
             </span>
             {filteredApis.length === 0 ? (
@@ -351,7 +351,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                 explorerActions.toggleGroup('root:collections');
               }
             }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           >
             <div className="flex items-center gap-1.5">
               {isCollectionsOpen ? (
@@ -459,7 +459,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                 explorerActions.toggleGroup('root:categories');
               }
             }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           >
             <div className="flex items-center gap-1.5">
               {isCategoriesOpen ? (

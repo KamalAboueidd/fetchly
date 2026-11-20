@@ -16,7 +16,7 @@ export const COMPARE_STICKY_LABEL = false;
 export const EXPLORER_TRY_IT_READY = true;
 
 export const SITE = {
-  githubUrl: "https://github.com/kamalaboueidd",
+  githubUrl: "https://github.com/KamalAboueidd/fetchly",
   xUrl: "https://x.com/kamalaboueidd",
   authorName: "Kamal Abou Eid",
   authorUrl: "https://kamalaboueidd.site",
@@ -26,3 +26,7 @@ export const SITE = {
 
 export const EXPLORER_PAGE = "/explorer";
 export const COLLECTIONS_PAGE = "/collections";
+
+export const PROXY_URL = "";
+export const PROXY_READY = PROXY_URL !== "";
+

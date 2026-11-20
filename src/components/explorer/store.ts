@@ -5,6 +5,7 @@ export interface ExplorerStore {
   activeTab: string | null;
   expandedGroups: Record<string, boolean>;
   isMobileSidebarOpen: boolean;
+  isSidebarCollapsed: boolean;
   theme: 'dark' | 'light';
   isRunning: boolean;
 }
@@ -17,6 +18,7 @@ export const explorerStore = proxy<ExplorerStore>({
     'root:categories': false,
   },
   isMobileSidebarOpen: false,
+  isSidebarCollapsed: false,
   theme: 'dark',
   isRunning: false,
 });
@@ -75,6 +77,12 @@ export const explorerActions = {
   },
   setMobileSidebarOpen(open: boolean) {
     explorerStore.isMobileSidebarOpen = open;
+  },
+  toggleSidebar() {
+    explorerStore.isSidebarCollapsed = !explorerStore.isSidebarCollapsed;
+  },
+  setSidebarCollapsed(collapsed: boolean) {
+    explorerStore.isSidebarCollapsed = collapsed;
   },
   toggleTheme() {
     explorerStore.theme = explorerStore.theme === 'dark' ? 'light' : 'dark';

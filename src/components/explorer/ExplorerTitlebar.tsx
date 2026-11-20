@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { ArrowLeft, Sun, Moon } from 'lucide-react';
+import { ArrowLeft, Sun, Moon, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import logo from '../../assets/logo.webp';
@@ -36,6 +36,21 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis }) => {
 
         <span className="text-[var(--exp-border)]" aria-hidden="true">/</span>
         <span className="text-xs font-mono font-medium text-[var(--exp-muted)]">Explorer</span>
+
+        {/* Sidebar Toggle Button for Desktop */}
+        <button
+          type="button"
+          onClick={explorerActions.toggleSidebar}
+          className="hidden lg:inline-flex items-center justify-center p-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          title={snap.isSidebarCollapsed ? "Open sidebar" : "Collapse sidebar"}
+          aria-label={snap.isSidebarCollapsed ? "Open sidebar" : "Collapse sidebar"}
+        >
+          {snap.isSidebarCollapsed ? (
+            <PanelLeftOpen size={15} aria-hidden="true" />
+          ) : (
+            <PanelLeftClose size={15} aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       {/* Center: Active API Breadcrumb (Desktop) */}

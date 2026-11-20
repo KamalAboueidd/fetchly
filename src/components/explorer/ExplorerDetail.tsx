@@ -16,11 +16,14 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
+  AlertTriangle,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
 import { getApiInsights } from './apiInsights';
+import { Button } from '../../components/ui/Button';
+import { PROXY_URL, PROXY_READY } from '../../config';
 
 interface DetailProps {
   apis: Record<string, ExplorerApiItem>;
@@ -148,6 +151,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [customKey, setCustomKey] = useState('');
   const [showKeyInput, setShowKeyInput] = useState(false);
+  const [hadDirectFailure, setHadDirectFailure] = useState(false);
 
   // Reset states whenever user selects a different tab/API
   useEffect(() => {
@@ -171,6 +175,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     setIsLoading(false);
     setCustomKey('');
     setShowKeyInput(false);
+    setHadDirectFailure(false);
 
     return () => clearTimeout(timer);
   }, [snap.activeTab, apis]);
@@ -227,7 +232,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     const rebuilt = buildUrlFromParams(baseUrlState, updated);
     setEditableUrl(rebuilt);
     setIsParamsOpen(true);
-    setActiveView('try');
+    if (typeof window !== 'undefined' && window.innerWidth < 1536) {
+      setActiveView('try');
+    }
   };
 
   // Remove query parameter
@@ -317,8 +324,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
           : customKey.trim();
     }
 
+    let timedOut = false;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
 
     try {
       const res = await fetch(targetUrl, {
@@ -345,13 +356,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
         respHeaders[key] = val;
       });
 
-      // Skeleton in response for exactly 3 seconds as requested
-      const skeletonDuration = 3000;
-      const elapsed = performance.now() - startTime;
-      if (elapsed < skeletonDuration) {
-        await new Promise((resolve) => setTimeout(resolve, skeletonDuration - elapsed));
-      }
-
       setLiveResponse({
         status: res.status,
         statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
@@ -363,30 +367,116 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
         headers: respHeaders,
         urlRequested: targetUrl,
       });
+      if (res.ok) {
+        setHadDirectFailure(false);
+      }
     } catch (err: any) {
       clearTimeout(timeoutId);
+      setHadDirectFailure(true);
       const timeMs = Math.round(performance.now() - startTime);
-      const isTimeout = err?.name === 'AbortError';
-      const isTypeError = err instanceof TypeError;
-
-      // Skeleton in response for exactly 3 seconds as requested
-      const skeletonDuration = 3000;
-      const elapsed = performance.now() - startTime;
-      if (elapsed < skeletonDuration) {
-        await new Promise((resolve) => setTimeout(resolve, skeletonDuration - elapsed));
-      }
+      const isTimeout = timedOut || err?.name === 'AbortError';
 
       setLiveResponse({
         status: null,
-        statusText: isTimeout ? 'Timeout (10s)' : isTypeError ? 'CORS / Network Error' : 'Request Failed',
+        statusText: isTimeout ? 'No response' : 'Request failed',
         timeMs,
         sizeBytes: 0,
         body: isTimeout
-          ? 'Request timed out after 10 seconds.\n\nDiagnostic Causes:\n1. Local ISP/DNS latency or routing slowdown in Egypt (e.g. typicode blocked by WE).\n2. Provider endpoint is currently under high load or rate-limiting.\n3. Calling directly from browser web origin may require a server proxy.'
-          : `Network error: ${err?.message || 'Failed to fetch'}.\n\nNote: The provider server may not have returned CORS headers for direct browser calls.`,
+          ? 'No response after 15 seconds.'
+          : 'The browser could not complete this request. From JavaScript, CORS, DNS, a dropped connection and an ad blocker all look the same. Open the browser console (F12) to see the exact reason.',
         isError: true,
-        errorType: isTimeout ? 'timeout' : isTypeError ? 'cors' : 'network',
+        errorType: isTimeout ? 'timeout' : 'network',
         urlRequested: targetUrl,
+      });
+    } finally {
+      setIsLoading(false);
+      explorerActions.setIsRunning(false);
+    }
+  };
+
+  // Send Live HTTP Request via Fetchly Proxy
+  const handleExecuteProxy = async () => {
+    if (!PROXY_READY || !PROXY_URL) return;
+    const requestUrl = editableUrl || api.test_url;
+    if (!requestUrl) return;
+
+    setActiveView('try');
+    setIsLoading(true);
+    explorerActions.setIsRunning(true);
+    setLiveResponse(null);
+    const startTime = performance.now();
+
+    let targetUrl = requestUrl;
+    if (customKey.trim()) {
+      targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
+    }
+
+    const proxyTargetUrl = `${PROXY_URL}?url=${encodeURIComponent(targetUrl)}`;
+
+    let timedOut = false;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
+
+    try {
+      const res = await fetch(proxyTargetUrl, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      const timeMs = Math.round(performance.now() - startTime);
+      const text = await res.text();
+      const sizeBytes = new Blob([text]).size;
+
+      let bodyFormatted = text;
+      try {
+        const parsed = JSON.parse(text);
+        bodyFormatted = JSON.stringify(parsed, null, 2);
+      } catch {
+        // preserve text
+      }
+
+      const respHeaders: Record<string, string> = {};
+      res.headers.forEach((val, key) => {
+        respHeaders[key] = val;
+      });
+
+      setLiveResponse({
+        status: res.status,
+        statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
+        timeMs,
+        sizeBytes,
+        body: bodyFormatted,
+        isError: !res.ok,
+        errorType: res.ok ? undefined : 'http',
+        headers: respHeaders,
+        urlRequested: targetUrl,
+        isProxy: true,
+        proxySuccessAfterDirectFailure: hadDirectFailure && res.ok,
+      });
+    } catch (err: any) {
+      clearTimeout(timeoutId);
+      const timeMs = Math.round(performance.now() - startTime);
+      const isTimeout = timedOut || err?.name === 'AbortError';
+
+      setLiveResponse({
+        status: null,
+        statusText: isTimeout ? 'No response' : 'Request failed',
+        timeMs,
+        sizeBytes: 0,
+        body: isTimeout
+          ? 'No response after 15 seconds.'
+          : 'The browser could not complete this request. From JavaScript, CORS, DNS, a dropped connection and an ad blocker all look the same. Open the browser console (F12) to see the exact reason.',
+        isError: true,
+        errorType: isTimeout ? 'timeout' : 'network',
+        urlRequested: targetUrl,
+        isProxy: true,
       });
     } finally {
       setIsLoading(false);
@@ -406,7 +496,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       {isDetailLoading ? (
         <DetailSkeleton />
       ) : (
-        <div className={`${activeView === 'try' ? 'max-w-6xl' : 'max-w-4xl'} space-y-6 transition-all duration-150`}>
+        <div className={`${activeView === 'try' ? (snap.isSidebarCollapsed ? 'max-w-none' : 'max-w-6xl') : (snap.isSidebarCollapsed ? 'max-w-none 2xl:max-w-none' : 'max-w-4xl 2xl:max-w-none')} space-y-6 transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none`}>
           {/* Top Header Row */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
@@ -469,22 +559,22 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     handleExecuteTryIt();
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded transition-colors duration-150 ${
+                className={`inline-flex items-center gap-1.5 font-semibold rounded-md transition-opacity duration-150 ${
                   !hasTestUrl
-                    ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
+                    ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent h-[28px] px-2.5 text-xs'
                     : isLoading
-                    ? 'bg-[var(--exp-accent)] text-white opacity-80 cursor-wait'
-                    : 'bg-[var(--exp-accent)] text-white hover:opacity-90 shadow-sm cursor-pointer'
+                    ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] opacity-80 cursor-wait border border-[var(--exp-border)] h-[28px] px-2.5 text-xs'
+                    : 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] hover:opacity-80 border border-[var(--exp-border)] h-[28px] px-2.5 text-xs'
                 }`}
               >
                 {isLoading ? (
                   <>
-                    <RotateCw size={13} className="animate-spin" aria-hidden="true" />
+                    <RotateCw size={11} className="animate-spin" aria-hidden="true" />
                     <span>Running...</span>
                   </>
                 ) : (
                   <>
-                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                    <Play size={10} fill="currentColor" aria-hidden="true" />
                     <span>Try API</span>
                   </>
                 )}
@@ -493,7 +583,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
           </div>
 
           {/* View Switcher: Documentation vs Split Playground (Disabled during active run) */}
-          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-[11px] sm:text-xs font-mono">
+          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono">
             <button
               type="button"
               disabled={isLoading}
@@ -506,7 +596,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
               }`}
             >
-              <BookOpen size={13} className="flex-shrink-0" />
+              <BookOpen size={14} className="flex-shrink-0" />
               <span>Documentation</span>
               <span className="hidden sm:inline">& Reference</span>
             </button>
@@ -523,7 +613,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
               }`}
             >
-              <Play size={11} fill="currentColor" className="flex-shrink-0" />
+              <Play size={12} fill="currentColor" className="flex-shrink-0" />
               <span>Playground</span>
               <span className="hidden sm:inline">& Live Run</span>
             </button>
@@ -531,35 +621,37 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
         {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE ----------------- */}
         {activeView === 'doc' && (
-          <div className="space-y-8 animate-fadeIn">
-            {/* Developer Insights & Documentation Content */}
+          <div className="grid grid-cols-1 2xl:grid-cols-12 gap-8 items-start animate-fadeIn">
+            {/* Left Column: Full Documentation & Reference */}
+            <div className="2xl:col-span-7 space-y-8 min-w-0">
+              {/* Developer Insights & Documentation Content */}
             <div className="space-y-6 text-sm font-sans">
               {/* What this API delivers */}
-              <div className="space-y-1">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <div className="space-y-1.5">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   What this API delivers
                 </span>
-                <p className="text-[var(--exp-text)] leading-relaxed text-sm">
+                <p className="text-[var(--exp-text)] leading-relaxed text-sm sm:text-base">
                   {insights.whatItDoes}
                 </p>
               </div>
 
               {/* Response structure */}
-              <div className="space-y-1">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <div className="space-y-1.5">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   Response Payload Format
                 </span>
-                <p className="font-mono text-xs text-[var(--exp-accent)] py-0.5">
+                <p className="font-mono text-xs sm:text-sm text-[var(--exp-accent)] py-0.5">
                   {insights.responseFormat}
                 </p>
               </div>
 
               {/* How to query & use this endpoint */}
-              <div className="space-y-2">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <div className="space-y-2.5">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   How to query & use this endpoint
                 </span>
-                <div className="space-y-2 text-xs text-[var(--exp-text)]">
+                <div className="space-y-2 text-xs sm:text-sm text-[var(--exp-text)]">
                   {insights.howToUse.map((step, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 py-0.5">
                       <span className="font-mono text-[var(--exp-accent)] font-semibold select-none flex-shrink-0">
@@ -575,24 +667,24 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               {insights.parameters && insights.parameters.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                    <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                       Documented Parameters (Official Reference)
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--exp-muted)]">
+                    <span className="text-xs font-mono text-[var(--exp-muted)]">
                       {insights.parameters.length} parameters documented
                     </span>
                   </div>
 
                   <div className="overflow-x-auto dark-scroll">
-                    <table className="w-full text-left text-xs font-sans">
+                    <table className="w-full text-left text-xs sm:text-sm font-sans">
                       <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
                         <tr>
-                          <th className="py-2 pr-4 font-medium">Parameter</th>
-                          <th className="py-2 pr-4 font-medium">Type</th>
-                          <th className="py-2 pr-4 font-medium">Placement</th>
-                          <th className="py-2 pr-4 font-medium">Required</th>
-                          <th className="py-2 pr-4 font-medium">Description</th>
-                          <th className="py-2 font-medium text-right">Action</th>
+                          <th className="py-2.5 pr-4 font-medium">Parameter</th>
+                          <th className="py-2.5 pr-4 font-medium">Type</th>
+                          <th className="py-2.5 pr-4 font-medium">Placement</th>
+                          <th className="py-2.5 pr-4 font-medium">Required</th>
+                          <th className="py-2.5 pr-4 font-medium">Description</th>
+                          <th className="py-2.5 font-medium text-right">Action</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--exp-border)]">
@@ -603,22 +695,22 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                               <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-semibold">
                                 {param.name}
                               </td>
-                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-[11px]">
+                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs">
                                 {param.type}
                               </td>
-                              <td className="py-2.5 pr-4 font-mono text-[11px]">
+                              <td className="py-2.5 pr-4 font-mono text-xs">
                                 {/* Clean text-only placement (no border, no boxed background) */}
                                 <span
-                                  className={`font-semibold uppercase tracking-wider text-[11px] ${
-                                    isQuery ? 'text-[var(--exp-accent)]' : 'text-purple-400'
+                                  className={`font-semibold uppercase tracking-wider text-xs ${
+                                    isQuery ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'
                                   }`}
                                 >
                                   {param.in}
                                 </span>
                               </td>
-                              <td className="py-2.5 pr-4 text-[11px] font-mono">
+                              <td className="py-2.5 pr-4 text-xs font-mono">
                                 {param.required ? (
-                                  <span className="text-[#F78C6C] font-semibold">required</span>
+                                  <span className="text-[var(--syn-number)] font-semibold">required</span>
                                 ) : (
                                   <span className="text-[var(--exp-muted)]">optional</span>
                                 )}
@@ -627,11 +719,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                                 <p className="leading-relaxed">{param.description}</p>
                                 {param.allowedValues && param.allowedValues.length > 0 && (
                                   <div className="flex flex-wrap items-center gap-1 mt-1">
-                                    <span className="text-[10px] text-[var(--exp-muted)] select-none">Options:</span>
+                                    <span className="text-xs text-[var(--exp-muted)] select-none">Options:</span>
                                     {param.allowedValues.map((val) => (
                                       <code
                                         key={val}
-                                        className="px-1.5 py-0.2 rounded bg-[var(--exp-surface)] text-[10px] text-[var(--exp-accent)] font-mono border border-[var(--exp-border)]"
+                                        className="px-1.5 py-0.2 rounded bg-[var(--exp-surface)] text-xs text-[var(--exp-accent)] font-mono border border-[var(--exp-border)]"
                                       >
                                         {val}
                                       </code>
@@ -644,13 +736,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                                   <button
                                     type="button"
                                     onClick={() => handleAddOrUpdateParam(param.name, param.defaultValue || '')}
-                                    className="text-xs font-mono text-[var(--exp-accent)] hover:underline"
+                                    className="text-xs sm:text-sm font-mono text-[var(--exp-accent)] hover:underline"
                                     title={`Inject ?${param.name}=${param.defaultValue || ''} into playground`}
                                   >
                                     + Test in Playground
                                   </button>
                                 ) : (
-                                  <span className="text-[10px] font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none">
+                                  <span className="text-xs font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none">
                                     in URL path
                                   </span>
                                 )}
@@ -666,8 +758,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
               {/* Ready-to-run example queries */}
               {insights.exampleQueries && insights.exampleQueries.length > 0 && (
-                <div className="space-y-2">
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <div className="space-y-2.5">
+                  <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                     Ready-to-run example queries
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -679,7 +771,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                           handleUrlInputChange(ex.query);
                           setActiveView('try');
                         }}
-                        className="px-2.5 py-1 text-xs font-mono rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                        className="px-3 py-1.5 text-xs sm:text-sm font-mono rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
                         title={ex.description}
                       >
                         {ex.label}
@@ -690,11 +782,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               )}
 
               {/* What you can build with it */}
-              <div className="space-y-2">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <div className="space-y-2.5">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   What you can build with it
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
                   {insights.appIdeas.map((idea, idx) => (
                     <div
                       key={idx}
@@ -708,17 +800,17 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               </div>
 
               {/* Primary data attributes */}
-              <div className="space-y-2">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <div className="space-y-2.5">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   Primary data attributes & fields
                 </span>
                 <div className="overflow-x-auto dark-scroll">
-                  <table className="w-full text-left text-xs font-sans">
+                  <table className="w-full text-left text-xs sm:text-sm font-sans">
                     <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
                       <tr>
-                        <th className="py-2 pr-4 font-medium">Field</th>
-                        <th className="py-2 pr-4 font-medium">Type</th>
-                        <th className="py-2 font-medium">Description</th>
+                        <th className="py-2.5 pr-4 font-medium">Field</th>
+                        <th className="py-2.5 pr-4 font-medium">Type</th>
+                        <th className="py-2.5 font-medium">Description</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--exp-border)]">
@@ -727,7 +819,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                           <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-medium">
                             {field.name}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-[11px]">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs">
                             {field.type}
                           </td>
                           <td className="py-2.5 text-[var(--exp-text)]">
@@ -744,11 +836,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
             {/* Authentication Guide (Displayed when API requires key or service) */}
             {!isNoKey && (
               <div className="space-y-3">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   Authentication Guide
                 </span>
 
-                <div className="font-sans text-xs divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
+                <div className="font-sans text-xs sm:text-sm divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
                   {api.key_in && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
                       <span className="text-[var(--exp-muted)] uppercase tracking-wider">Key Placement</span>
@@ -793,10 +885,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                         href={api.key_signup_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-accent)] hover:underline font-medium"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-accent)] hover:underline font-medium"
                       >
                         <span>Get API key from provider developer portal</span>
-                        <ExternalLink size={12} aria-hidden="true" />
+                        <ExternalLink size={13} aria-hidden="true" />
                       </a>
                     </div>
                   )}
@@ -806,11 +898,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
             {/* Specifications & Policy Table */}
             <div className="space-y-3">
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                 API Specifications & Policy
               </span>
 
-              <div className="font-sans text-xs divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
+              <div className="font-sans text-xs sm:text-sm divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
                   <span className="text-[var(--exp-muted)] uppercase tracking-wider">CORS Support</span>
                   <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
@@ -843,13 +935,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
             {/* Integration Example (JavaScript) */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
                   Quickstart Integration (JavaScript)
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
                 >
                   {copiedCode ? (
                     <>
@@ -872,8 +964,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               </div>
             </div>
 
-            {/* Bottom Callout Banner to Switch to Playground */}
-            <div className="p-5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Bottom Callout Banner to Switch to Playground (Visible on < 2xl screens) */}
+            <div className="2xl:hidden p-5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm font-semibold text-[var(--exp-text)]">Ready to test this endpoint live?</h4>
                 <p className="text-xs text-[var(--exp-muted)] mt-0.5">
@@ -886,14 +978,316 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   setActiveView('try');
                   if (hasTestUrl && !liveResponse) handleExecuteTryIt();
                 }}
-                className="px-4 py-2 rounded text-xs font-semibold bg-[var(--exp-accent)] text-white hover:opacity-90 transition-opacity flex items-center gap-2 flex-shrink-0"
+                className="px-4 py-2 rounded text-xs font-semibold bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] border border-[var(--exp-border)] hover:opacity-80 transition-opacity flex items-center gap-2 flex-shrink-0"
               >
                 <Play size={12} fill="currentColor" />
                 <span>Open Split Playground</span>
               </button>
             </div>
           </div>
-        )}
+
+          {/* Right Column: Live Interactive Playground (Active on Extra-Large Screens) */}
+          <div className="hidden 2xl:block 2xl:col-span-5 sticky top-4 space-y-4 min-w-0">
+            <div className="flex items-center justify-between border-b border-[var(--exp-border)] pb-2.5">
+              <div className="flex items-center gap-2">
+                <Play size={12} fill="currentColor" className="text-[var(--exp-accent)]" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-text)]">
+                  Live Playground
+                </span>
+              </div>
+              <span className="text-[11px] font-mono text-[var(--exp-muted)]">
+                Side-by-Side Sandbox
+              </span>
+            </div>
+
+            {/* Endpoint URL Bar */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                  Request Endpoint
+                </span>
+
+                <div className="flex items-center gap-3">
+                  {isUrlModified && (
+                    <button
+                      type="button"
+                      onClick={handleResetUrl}
+                      className="inline-flex items-center gap-1 text-[11px] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                      title="Reset to original test endpoint"
+                    >
+                      <RotateCcw size={11} aria-hidden="true" />
+                      <span>Reset URL</span>
+                    </button>
+                  )}
+
+                  {hasTestUrl && (
+                    <button
+                      type="button"
+                      onClick={handleCopyUrl}
+                      className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                    >
+                      {copiedUrl ? (
+                        <>
+                          <Check size={13} className="text-[var(--exp-accent)]" />
+                          <span className="text-[var(--exp-accent)]">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={13} aria-hidden="true" />
+                          <span>Copy URL</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] p-2 sm:p-2.5 flex items-center gap-2">
+                <span className="px-1 text-xs font-mono font-semibold text-[var(--exp-accent)] select-none flex-shrink-0">
+                  {method}
+                </span>
+                <input
+                  type="text"
+                  value={editableUrl}
+                  onChange={(e) => handleUrlInputChange(e.target.value)}
+                  placeholder="https://api.example.com/v1/..."
+                  className="flex-1 bg-transparent border-0 font-mono text-xs text-[var(--exp-text)] focus:outline-none placeholder-[var(--exp-muted)]/50"
+                />
+              </div>
+
+              {/* Mixed Content Warning */}
+              {typeof window !== 'undefined' &&
+                window.location.protocol === 'https:' &&
+                editableUrl.trim().toLowerCase().startsWith('http://') && (
+                  <div className="flex items-center gap-1.5 text-xs text-[var(--syn-number)]">
+                    <AlertTriangle size={13} aria-hidden="true" />
+                    <span>This URL is not HTTPS, so browsers block it from a secure page.</span>
+                  </div>
+                )}
+            </div>
+
+            {/* Query Parameters Box */}
+            <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
+              <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+                <button
+                  type="button"
+                  onClick={() => setIsParamsOpen(!isParamsOpen)}
+                  className="flex items-center gap-2 text-xs font-semibold text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                >
+                  {isParamsOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  <span>Query Parameters</span>
+                  {paramsList.length > 0 && (
+                    <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-accent)]">
+                      {paramsList.length}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleAddParam}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                  title="Add new query parameter"
+                >
+                  <Plus size={12} />
+                  <span>Add Param</span>
+                </button>
+              </div>
+
+              {isParamsOpen && (
+                <div className="p-2 sm:p-3 space-y-2">
+                  {paramsList.length === 0 ? (
+                    <div className="py-2.5 text-center text-xs text-[var(--exp-muted)]">
+                      No active query parameters.{' '}
+                      <button
+                        type="button"
+                        onClick={handleAddParam}
+                        className="text-[var(--exp-accent)] hover:underline font-medium"
+                      >
+                        + Add Param
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {paramsList.map((param) => (
+                        <div key={param.id} className="flex items-center gap-2 font-mono text-xs">
+                          <input
+                            type="text"
+                            value={param.key}
+                            onChange={(e) => handleParamChange(param.id, 'key', e.target.value)}
+                            placeholder="key"
+                            className="w-1/3 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] focus:outline-none focus:border-[var(--exp-accent)]"
+                          />
+                          <span className="text-[var(--exp-muted)]">=</span>
+                          <input
+                            type="text"
+                            value={param.value}
+                            onChange={(e) => handleParamChange(param.id, 'value', e.target.value)}
+                            placeholder="value"
+                            className="flex-1 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] focus:outline-none focus:border-[var(--exp-accent)]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveParam(param.id)}
+                            className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-muted)] transition-colors duration-150 rounded"
+                            title="Delete parameter"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Optional Custom API Key Input */}
+            {isKey && (
+              <div className="pt-1">
+                {!showKeyInput ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowKeyInput(true)}
+                    className="text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] underline transition-colors duration-150"
+                  >
+                    + Have your own API key? Click here to test with it
+                  </button>
+                ) : (
+                  <div className="p-3 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs">
+                    <span className="text-[var(--exp-muted)] font-mono select-none flex-shrink-0">
+                      Your {api.key_name || 'API Key'}:
+                    </span>
+                    <input
+                      type="password"
+                      value={customKey}
+                      onChange={(e) => setCustomKey(e.target.value)}
+                      placeholder="Enter key to inject into request..."
+                      className="flex-1 px-2.5 py-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] font-mono focus:outline-none focus:border-[var(--exp-accent)] text-xs"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Ready Code Snippet Generation Box */}
+            <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
+              <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+                <div className="flex items-center gap-3 text-xs font-mono">
+                  <button
+                    type="button"
+                    onClick={() => setCodeLang('js')}
+                    className={`transition-colors duration-150 ${
+                      codeLang === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    }`}
+                  >
+                    JS
+                  </button>
+                  <span className="text-[var(--exp-border)]">|</span>
+                  <button
+                    type="button"
+                    onClick={() => setCodeLang('curl')}
+                    className={`transition-colors duration-150 ${
+                      codeLang === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    }`}
+                  >
+                    cURL
+                  </button>
+                  <span className="text-[var(--exp-border)]">|</span>
+                  <button
+                    type="button"
+                    onClick={() => setCodeLang('python')}
+                    className={`transition-colors duration-150 ${
+                      codeLang === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    }`}
+                  >
+                    Python
+                  </button>
+                  <span className="text-[var(--exp-border)]">|</span>
+                  <button
+                    type="button"
+                    onClick={() => setCodeLang('dart')}
+                    className={`transition-colors duration-150 ${
+                      codeLang === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    }`}
+                  >
+                    Flutter
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyCode}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                >
+                  {copiedCode ? (
+                    <>
+                      <Check size={12} className="text-[var(--exp-accent)]" />
+                      <span className="text-[var(--exp-accent)]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={12} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="p-3 font-mono text-xs overflow-x-auto dark-scroll bg-[var(--exp-bg)] max-h-40">
+                <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+                  {currentSnippet}
+                </pre>
+              </div>
+            </div>
+
+            {/* Big Send Request Trigger Button */}
+            {!hasTestUrl ? (
+              <button
+                type="button"
+                disabled
+                className="w-full justify-center border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent rounded-[10px] h-[36px] text-[14px] font-semibold inline-flex items-center gap-2.5"
+              >
+                Send Live Request
+              </button>
+            ) : isLoading ? (
+              <Button variant="black" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
+                <RotateCw size={14} className="animate-spin" aria-hidden="true" />
+                <span>Sending…</span>
+              </Button>
+            ) : (
+              <Button variant="black" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
+                <Play size={12} fill="currentColor" aria-hidden="true" />
+                <span>Send Live Request</span>
+              </Button>
+            )}
+
+            {/* Live Response Output Panel */}
+            <div className="space-y-4 pt-1">
+              {isLoading || liveResponse ? (
+                <ExplorerResponsePanel
+                  api={api}
+                  response={liveResponse}
+                  isLoading={isLoading}
+                  onClear={() => {
+                    setLiveResponse(null);
+                    setHadDirectFailure(false);
+                  }}
+                  onSendViaProxy={handleExecuteProxy}
+                />
+              ) : (
+                <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-6 flex flex-col items-center justify-center text-center bg-transparent min-h-[200px]">
+                  <Play size={24} className="text-[var(--exp-muted)] mb-2" />
+                  <h4 className="text-xs font-semibold text-[var(--exp-text)]">Live Response Sandbox</h4>
+                  <p className="text-[11px] text-[var(--exp-muted)] mt-1 max-w-xs leading-relaxed">
+                    Click <strong>Send Live Request</strong> to fire an HTTP request and inspect the response directly beside the documentation.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
         {/* ----------------- VIEW 2: SPLIT PLAYGROUND & LIVE RUN ----------------- */}
         {activeView === 'try' && (
@@ -954,6 +1348,16 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     className="flex-1 bg-transparent border-0 font-mono text-xs text-[var(--exp-text)] focus:outline-none placeholder-[var(--exp-muted)]/50"
                   />
                 </div>
+
+                {/* Mixed Content Warning */}
+                {typeof window !== 'undefined' &&
+                  window.location.protocol === 'https:' &&
+                  editableUrl.trim().toLowerCase().startsWith('http://') && (
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--syn-number)]">
+                      <AlertTriangle size={13} aria-hidden="true" />
+                      <span>This URL is not HTTPS, so browsers block it from a secure page.</span>
+                    </div>
+                  )}
               </div>
 
               {/* Query Parameters Box */}
@@ -1019,7 +1423,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                             <button
                               type="button"
                               onClick={() => handleRemoveParam(param.id)}
-                              className="p-1 text-[var(--exp-muted)] hover:text-[#F78C6C] transition-colors duration-150 rounded"
+                              className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-muted)] transition-colors duration-150 rounded"
                               title="Delete parameter"
                             >
                               <Trash2 size={13} />
@@ -1133,30 +1537,25 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               </div>
 
               {/* Big Send Request Trigger Button */}
-              <button
-                type="button"
-                disabled={!hasTestUrl || isLoading}
-                onClick={() => handleExecuteTryIt()}
-                className={`w-full py-2.5 px-4 rounded text-xs font-semibold flex items-center justify-center gap-2 transition-opacity duration-150 ${
-                  !hasTestUrl
-                    ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
-                    : isLoading
-                    ? 'bg-[var(--exp-accent)] text-white opacity-80 cursor-wait'
-                    : 'bg-[var(--exp-accent)] text-white hover:opacity-90 shadow-md cursor-pointer'
-                }`}
-              >
-                {isLoading ? (
-                  <>
-                    <RotateCw size={14} className="animate-spin" aria-hidden="true" />
-                    <span>Sending Live Request...</span>
-                  </>
-                ) : (
-                  <>
-                    <Play size={12} fill="currentColor" aria-hidden="true" />
-                    <span>Send Live Request</span>
-                  </>
-                )}
-              </button>
+              {!hasTestUrl ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full justify-center border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent rounded-[10px] h-[36px] text-[14px] font-semibold inline-flex items-center gap-2.5"
+                >
+                  Send Live Request
+                </button>
+              ) : isLoading ? (
+                <Button variant="black" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
+                  <RotateCw size={14} className="animate-spin" aria-hidden="true" />
+                  <span>Sending…</span>
+                </Button>
+              ) : (
+                <Button variant="black" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                  <span>Send Live Request</span>
+                </Button>
+              )}
             </div>
 
             {/* Right Column: Live Response Run */}
@@ -1166,11 +1565,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   api={api}
                   response={liveResponse}
                   isLoading={isLoading}
-                  onClear={() => setLiveResponse(null)}
+                  onClear={() => {
+                    setLiveResponse(null);
+                    setHadDirectFailure(false);
+                  }}
+                  onSendViaProxy={handleExecuteProxy}
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-8 sm:p-12 flex flex-col items-center justify-center text-center bg-transparent min-h-[380px]">
-                  <Play size={32} className="text-[var(--exp-accent)] opacity-60 mb-3" />
+                  <Play size={32} className="text-[var(--exp-muted)] mb-3" />
                   <h4 className="text-sm font-semibold text-[var(--exp-text)]">Live Response Sandbox</h4>
                   <p className="text-xs text-[var(--exp-muted)] mt-1.5 max-w-sm leading-relaxed">
                     Click <strong>Send Live Request</strong> on the left to fire a real HTTP request and inspect the live response body, HTTP status, and latency right here side-by-side.
@@ -1178,7 +1581,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   <button
                     type="button"
                     onClick={() => handleExecuteTryIt()}
-                    className="mt-4 px-3.5 py-1.5 text-xs font-mono font-medium rounded border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                    className="mt-4 px-3.5 py-1.5 text-xs font-mono font-medium rounded border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-text)] hover:border-[var(--exp-border)] transition-colors duration-150"
                   >
                     Run Sample Request
                   </button>

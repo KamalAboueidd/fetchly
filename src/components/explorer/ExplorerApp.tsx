@@ -60,13 +60,22 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
 
       {/* Main Workspace Body */}
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
-        {/* Desktop Sidebar (>= 1024px) */}
-        <div className="hidden lg:block flex-shrink-0 border-r border-[var(--exp-border)]">
-          <ExplorerSidebar
-            collections={collections}
-            categories={categories}
-            apis={apis}
-          />
+        {/* Desktop Sidebar (>= 1024px) with smooth slide transition */}
+        <div
+          className={`hidden lg:block flex-shrink-0 overflow-hidden transition-[width,opacity] duration-300 ease-in-out motion-reduce:transition-none ${
+            snap.isSidebarCollapsed
+              ? 'w-0 opacity-0 border-r-0 pointer-events-none'
+              : 'w-[280px] opacity-100 border-r border-[var(--exp-border)]'
+          }`}
+          aria-hidden={snap.isSidebarCollapsed}
+        >
+          <div className="w-[280px] h-full">
+            <ExplorerSidebar
+              collections={collections}
+              categories={categories}
+              apis={apis}
+            />
+          </div>
         </div>
 
         {/* Mobile Sidebar Drawer (< 1024px) */}
@@ -87,7 +96,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
             {/* Drawer Panel */}
             <div className="relative w-[280px] max-w-[85vw] h-full bg-[var(--exp-surface)] border-r border-[var(--exp-border)] shadow-2xl flex flex-col z-10 transition-transform duration-150 ease-out">
               <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--exp-border)]">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="text-xs font-semibold text-[var(--exp-muted)]">
                   Explorer Files
                 </span>
                 <button
@@ -132,7 +141,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           <div className="flex items-center gap-1.5 text-[var(--exp-text)]">
             <img src={logoSrc} alt="" className="w-4 h-4 object-contain" />
             <span className="font-semibold tracking-tight">APIs</span>
-            <span className="text-[10px] font-mono text-[var(--exp-accent)] bg-[var(--exp-accent)]/15 px-1.5 py-0.2 rounded-full font-semibold">
+            <span className="text-[10px] font-mono text-[var(--exp-accent)] bg-[var(--exp-border)] px-1.5 py-0.2 rounded-full font-semibold">
               {totalApis}
             </span>
           </div>

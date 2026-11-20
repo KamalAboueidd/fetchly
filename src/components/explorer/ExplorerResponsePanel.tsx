@@ -10,6 +10,8 @@ import {
   Terminal,
 } from 'lucide-react';
 import type { ExplorerApiItem } from './types';
+import { Button } from '../ui/Button';
+import { PROXY_READY } from '../../config';
 
 export interface LiveResponse {
   status: number | null;
@@ -18,9 +20,11 @@ export interface LiveResponse {
   sizeBytes: number;
   body: string;
   isError: boolean;
-  errorType?: 'cors' | 'network' | 'timeout' | 'http';
+  errorType?: 'network' | 'timeout' | 'http';
   headers?: Record<string, string>;
   urlRequested: string;
+  isProxy?: boolean;
+  proxySuccessAfterDirectFailure?: boolean;
 }
 
 interface ResponsePanelProps {
@@ -28,6 +32,7 @@ interface ResponsePanelProps {
   response: LiveResponse | null;
   isLoading: boolean;
   onClear: () => void;
+  onSendViaProxy?: () => void;
 }
 
 export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
@@ -35,6 +40,7 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   response,
   isLoading,
   onClear,
+  onSendViaProxy,
 }) => {
   const [activeTab, setActiveTab] = useState<'body' | 'headers'>('body');
   const [copied, setCopied] = useState(false);
@@ -72,43 +78,52 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   };
 
   const isSuccess = response && response.status && response.status >= 200 && response.status < 300;
-  const isCors = response?.errorType === 'cors';
   const isTimeout = response?.errorType === 'timeout';
+  const isNetworkFail = response?.errorType === 'network';
+  const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
+  const showProxyButton = PROXY_READY && isAuthNone && !response?.isProxy && (isTimeout || isNetworkFail);
 
   return (
     <div className="rounded-lg border border-[var(--exp-border)] bg-[var(--exp-bg)] overflow-hidden space-y-0 transition-all duration-150">
       {/* Panel Top Status Bar */}
-      <div className="h-11 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-transparent select-none">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+      <div className="h-10 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-transparent select-none gap-2">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-nowrap overflow-hidden">
+          <span className="text-[11px] font-medium text-[var(--exp-muted)] flex-shrink-0 whitespace-nowrap">
             Response
           </span>
 
           {isLoading ? (
-            <span className="text-xs font-mono text-[var(--exp-accent)]">
+            <span className="text-[11px] font-mono text-[var(--exp-accent)] whitespace-nowrap">
               Sending request...
             </span>
           ) : response ? (
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-nowrap">
               {/* HTTP Status Badge - borderless & backgroundless */}
               <span
-                className={`text-xs font-mono font-semibold ${
-                  isSuccess ? 'text-[#27C93F]' : 'text-[#F78C6C]'
+                className={`text-[11px] font-mono font-semibold whitespace-nowrap flex-shrink-0 ${
+                  isSuccess ? 'text-[var(--ok)]' : 'text-[var(--syn-number)]'
                 }`}
               >
                 {response.status ? `${response.status} ${response.statusText}` : response.statusText}
               </span>
 
               {/* Latency */}
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--exp-muted)]">
-                <Clock size={12} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+                <Clock size={11} aria-hidden="true" />
                 <span>{response.timeMs} ms</span>
               </span>
 
+              {/* Proxy indicator */}
+              {response.isProxy && (
+                <span className="inline-flex text-[10px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+                  (proxy)
+                </span>
+              )}
+
               {/* Size */}
               {response.sizeBytes > 0 && (
-                <span className="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--exp-muted)]">
-                  <HardDrive size={12} aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+                  <HardDrive size={11} aria-hidden="true" />
                   <span>
                     {response.sizeBytes < 1024
                       ? `${response.sizeBytes} B`
@@ -122,9 +137,9 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
 
         {/* Right Controls: Tabs + Copy + Clear */}
         {response && !isLoading && (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 whitespace-nowrap">
             {/* View Switcher: Body / Headers (borderless, no boxed background) */}
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex items-center gap-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('body')}
@@ -154,17 +169,17 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent transition-colors duration-150"
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent transition-colors duration-150"
               title="Copy response content"
             >
               {copied ? (
                 <>
-                  <Check size={12} className="text-[var(--exp-accent)]" aria-hidden="true" />
+                  <Check size={11} className="text-[var(--exp-accent)]" aria-hidden="true" />
                   <span className="text-[var(--exp-accent)] text-[11px]">Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy size={12} aria-hidden="true" />
+                  <Copy size={11} aria-hidden="true" />
                   <span className="text-[11px]">Copy</span>
                 </>
               )}
@@ -177,7 +192,7 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent transition-colors duration-150"
               title="Clear response"
             >
-              <RotateCcw size={13} aria-hidden="true" />
+              <RotateCcw size={12} aria-hidden="true" />
             </button>
           </div>
         )}
@@ -224,47 +239,29 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
           </div>
         ) : response ? (
           <div>
-            {/* If Timeout detected - flat, borderless, backgroundless */}
-            {isTimeout && (
-              <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
-                <div className="flex items-center gap-2 font-semibold text-[#F78C6C]">
-                  <AlertTriangle size={15} aria-hidden="true" />
-                  <span>Request Timed Out (10s latency limit)</span>
+            {/* If Proxy Request - clearly label result */}
+            {response.isProxy && (
+              <div className="mb-4 py-2 text-xs font-sans space-y-1 select-none">
+                <div className="font-medium text-[var(--exp-text)]">
+                  Sent from Fetchly&apos;s server, not from your browser.
                 </div>
-                <p className="text-[var(--exp-text)] leading-relaxed">
-                  The request exceeded 10 seconds. Local network / Egyptian ISP DNS routing or provider throttling can introduce latency on direct browser calls. You can open the endpoint directly in a new tab or execute with cURL:
-                </p>
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <a
-                    href={response.urlRequested}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
-                  >
-                    <span>Open in new tab</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyCurl}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors"
-                  >
-                    <Copy size={12} aria-hidden="true" />
-                    <span>{copiedCurl ? 'Copied cURL!' : 'Copy cURL'}</span>
-                  </button>
-                </div>
+                {response.proxySuccessAfterDirectFailure && (
+                  <p className="text-[var(--exp-muted)] leading-relaxed">
+                    The server could reach this API but your browser could not. In a browser app you will likely need your own backend or a proxy.
+                  </p>
+                )}
               </div>
             )}
 
-            {/* If CORS block detected - flat, borderless, backgroundless */}
-            {isCors && (
+            {/* If Timeout detected - flat, borderless, backgroundless */}
+            {isTimeout && (
               <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
-                <div className="flex items-center gap-2 font-semibold text-[#F78C6C]">
+                <div className="flex items-center gap-2 font-semibold text-[var(--syn-number)]">
                   <AlertTriangle size={15} aria-hidden="true" />
-                  <span>CORS Restriction Detected</span>
+                  <span>No response</span>
                 </div>
                 <p className="text-[var(--exp-text)] leading-relaxed">
-                  The provider server did not return a permissive <code className="font-mono text-xs text-[var(--exp-accent)]">Access-Control-Allow-Origin</code> header for direct browser fetches. In frontend projects, call this endpoint through your backend server, Next.js API route handler, or a proxy.
+                  No response after 15 seconds.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <a
@@ -284,6 +281,58 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                     <Copy size={12} aria-hidden="true" />
                     <span>{copiedCurl ? 'Copied cURL!' : 'Copy cURL'}</span>
                   </button>
+                  {showProxyButton && onSendViaProxy && (
+                    <Button
+                      variant="black"
+                      size="sm"
+                      onClick={onSendViaProxy}
+                      disabled={isLoading}
+                    >
+                      Send via Fetchly proxy
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* If fetch rejected (TypeError / network error) - flat, borderless, backgroundless */}
+            {isNetworkFail && (
+              <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
+                <div className="flex items-center gap-2 font-semibold text-[var(--syn-number)]">
+                  <AlertTriangle size={15} aria-hidden="true" />
+                  <span>Request failed</span>
+                </div>
+                <p className="text-[var(--exp-text)] leading-relaxed">
+                  The browser could not complete this request. From JavaScript, CORS, DNS, a dropped connection and an ad blocker all look the same. Open the browser console (F12) to see the exact reason.
+                </p>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <a
+                    href={response.urlRequested}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
+                  >
+                    <span>Open directly in browser</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyCurl}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors"
+                  >
+                    <Copy size={12} aria-hidden="true" />
+                    <span>{copiedCurl ? 'Copied cURL!' : 'Copy cURL'}</span>
+                  </button>
+                  {showProxyButton && onSendViaProxy && (
+                    <Button
+                      variant="black"
+                      size="sm"
+                      onClick={onSendViaProxy}
+                      disabled={isLoading}
+                    >
+                      Send via Fetchly proxy
+                    </Button>
+                  )}
                 </div>
               </div>
             )}
