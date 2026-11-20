@@ -328,7 +328,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     setParamsList(parsed.params);
   };
 
-  const isNoKey = api.key_type === 'none' || !api.key_type;
+  const authStr = (api.auth || '').toLowerCase();
+  const isNoKey = authStr === 'none' || api.key_type === 'none' || (!api.auth && !api.key_type);
   const isKey = !isNoKey;
   const hasTestUrl = Boolean(editableUrl || api.test_url);
   const isUrlModified = editableUrl !== (api.test_url || '');
@@ -336,13 +337,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
   const authBadgeLabel = isNoKey
     ? 'No Auth Required'
-    : api.key_type === 'user_key'
+    : api.key_type === 'user_key' || authStr === 'key' || authStr === 'api key'
     ? 'API Key Required'
-    : api.key_type === 'oauth2'
+    : api.key_type === 'oauth2' || authStr === 'oauth2'
     ? 'OAuth 2.0'
     : api.key_type === 'service_account'
     ? 'Service Account'
-    : 'Authenticated';
+    : (api.auth || 'Authenticated');
 
   // Copy current URL
   const handleCopyUrl = async () => {

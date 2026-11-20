@@ -11,6 +11,7 @@ export interface ExplorerApiItem {
   docs: string | null;
   collections: string[];
   status: string | null;
+  key_type?: string | null;
   key_in?: string | null;
   key_name?: string | null;
   key_signup_url?: string | null;

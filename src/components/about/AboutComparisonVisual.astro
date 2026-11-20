@@ -1,16 +1,24 @@
 ---
 // Minimalist Technical Comparison Visual (Pure Code & Diagrammatic Craft)
+import AboutHairlineFigure from './AboutHairlineFigure';
 ---
 
 <section class="py-16 sm:py-24 border-b border-[var(--border)] relative overflow-hidden">
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-14">
-      <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)]">
-        Why building with public APIs used to hurt
-      </h2>
-      <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
-        Every frontend engineer and mobile builder knows the ritual: finding a list on GitHub, opening Postman, and hitting walls before even rendering a single pixel.
-      </p>
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12 sm:mb-16">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)]">
+          Why building with public APIs used to hurt
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+          Every frontend engineer and mobile builder knows the ritual: finding a list on GitHub, opening Postman, and hitting walls before even rendering a single pixel.
+        </p>
+      </div>
+
+      <!-- Hairline Interactive Animated Figure: Riffle Card Stack -->
+      <div class="flex-shrink-0 self-center md:self-auto">
+        <AboutHairlineFigure client:only="react" />
+      </div>
     </div>
 
     {/* Dual Visual Flow Comparison */}
@@ -18,22 +26,14 @@
       
       {/* ─── Side A: The Broken Way ─── */}
       <div class="flex flex-col">
-        {/* Header Bar: Clean without dot or [Legacy Way] */}
-        <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-red-500">
-            The 2 AM CORS Loop
-          </span>
-          <span class="text-[11px] font-mono text-[var(--text-muted)]">~2 to 4 hours wasted</span>
-        </div>
-
         {/* Real Dark Interactive Code Box: CORS Failure */}
-        <div class="my-6">
-          <div class="w-full rounded-2xl bg-[var(--surface)] border border-red-500/20 overflow-hidden font-mono text-xs select-none">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-red-500/20 bg-red-500/5">
+        <div class="mb-6">
+          <div class="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden font-mono text-xs select-none shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)]">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-black/20">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500/50 flex-shrink-0"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 flex-shrink-0"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
                 <span class="ml-1 font-bold text-red-400 flex-shrink-0">GET</span>
                 <span class="text-zinc-400 truncate">random-api.herokuapp.com/data</span>
               </div>
@@ -107,22 +107,14 @@
 
       {/* ─── Side B: Zero-Friction Flow ─── */}
       <div class="flex flex-col">
-        {/* Header Bar: Clean without dot or [Fetchly Standard] */}
-        <div class="flex items-center justify-between pb-3 border-b border-[var(--accent)]/30">
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Zero-Friction Flow
-          </span>
-          <span class="text-[11px] font-mono text-[var(--text)] font-medium">~60 seconds to ship</span>
-        </div>
-
         {/* Real Dark Interactive Code Box: 200 OK without background */}
-        <div class="my-6">
-          <div class="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden font-mono text-xs select-none shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)]">
+        <div class="mb-6">
+          <div class="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden font-mono text-xs select-none shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)]">
             <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-black/20">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600/60 flex-shrink-0"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600/60 flex-shrink-0"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-600/60 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 flex-shrink-0"></span>
                 <span class="ml-1 font-bold text-[var(--accent)] flex-shrink-0">GET</span>
                 <span class="text-[var(--text-muted)] truncate">api.open-meteo.com/v1/forecast</span>
               </div>
@@ -144,7 +136,7 @@
           <div class="relative">
             <div class="flex items-baseline gap-2">
               <span class="text-[11px] font-mono text-[var(--accent)] font-semibold">01</span>
-              <h4 class="text-sm font-medium text-[var(--text)]">Search 90+ verified APIs with Ctrl+K</h4>
+              <h4 class="text-sm font-medium text-[var(--text)]">Search 130+ verified APIs with Ctrl+K</h4>
             </div>
             <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
               Every API is scored by real probe uptime, response time in milliseconds, and authenticated key requirements.
