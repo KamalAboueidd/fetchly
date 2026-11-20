@@ -13,10 +13,11 @@ const {
   title = 'Fetchly — Free API Reference for Frontend & Mobile Developers',
   description = 'A curated reference of free APIs with live examples, ready-to-copy code for React, Flutter and more, and honest notes on keys, CORS and limits.',
   noindex = false,
-  image = 'https://fetchhly.vercel.app/favicon.png',
+  image = 'https://fetchly.kamaal.online/favicon.png',
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, 'https://fetchhly.vercel.app').href;
+const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
 <!doctype html>
@@ -55,11 +56,11 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://fetchhly.vercel.app').
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       'name': 'Fetchly',
-      'url': 'https://fetchhly.vercel.app',
+      'url': 'https://fetchly.kamaal.online',
       'description': description,
       'potentialAction': {
         '@type': 'SearchAction',
-        'target': 'https://fetchhly.vercel.app/explorer?q={search_term_string}',
+        'target': 'https://fetchly.kamaal.online/explorer?q={search_term_string}',
         'query-input': 'required name=search_term_string'
       }
     })} />

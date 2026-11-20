@@ -120,19 +120,19 @@ console.log(data);`;
                 Fetchly is an open directory of free application programming interfaces (APIs). Each entry lists its key requirement, CORS behavior, free tier limit, and practical notes. Fetchly includes an in-browser workspace where developers can send requests directly from the page and copy code snippets for common programming environments.
               </p>
               
-              {/* Stat cards: uniform token text color, sentence case labels, no mono */}
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
-                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-center">
-                  <span class="block text-2xl font-normal text-[var(--text)]">{totalApisCount}</span>
-                  <span class="text-xs text-[var(--text-muted)] font-sans mt-1 block">APIs in catalog</span>
+              {/* Stat bar: single container, 3 columns side-by-side on mobile & desktop, subtle divider line */}
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] grid grid-cols-3 divide-x divide-[var(--border)] my-4 overflow-hidden">
+                <div class="py-3 px-2 sm:p-4 text-center">
+                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{totalApisCount}</span>
+                  <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">APIs in catalog</span>
                 </div>
-                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-center">
-                  <span class="block text-2xl font-normal text-[var(--text)]">{noKeyApisCount}</span>
-                  <span class="text-xs text-[var(--text-muted)] font-sans mt-1 block">Require no key</span>
+                <div class="py-3 px-2 sm:p-4 text-center">
+                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{noKeyApisCount}</span>
+                  <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">Require no key</span>
                 </div>
-                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-center">
-                  <span class="block text-2xl font-normal text-[var(--text)]">{categoriesCount}</span>
-                  <span class="text-xs text-[var(--text-muted)] font-sans mt-1 block">Categories</span>
+                <div class="py-3 px-2 sm:p-4 text-center">
+                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{categoriesCount}</span>
+                  <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">Categories</span>
                 </div>
               </div>
 
@@ -754,7 +754,7 @@ console.log(data);`;
         <aside class="hidden lg:block w-[220px] flex-shrink-0 self-stretch relative">
           <nav
             aria-label="On this page"
-            class="sticky top-[88px] max-h-[calc(100vh-100px)] overflow-y-auto space-y-3 pr-2 scrollbar-none"
+            class="sticky top-[88px] max-h-[calc(100vh-100px)] overflow-y-auto space-y-3 pr-2 docs-toc-scroll"
           >
             <span class="block font-sans text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold mb-3 select-none">
               On this page

@@ -29,8 +29,44 @@ const html = await highlightCodeSafe(code, lang);
       </div>
     </div>
   </div>
-  <div class="p-4 overflow-x-auto text-[var(--code-text)] selection:bg-[var(--accent)] selection:text-[var(--surface)]" set:html={html} />
+  <div class="code-scroll p-4 overflow-x-auto text-[var(--code-text)] selection:bg-[var(--accent)] selection:text-[var(--surface)]" set:html={html} />
 </div>
+
+<style>
+  .code-scroll,
+  .code-scroll :global(pre) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+  .code-scroll::-webkit-scrollbar,
+  .code-scroll :global(pre)::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+  }
+  .code-scroll::-webkit-scrollbar-track,
+  .code-scroll :global(pre)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .code-scroll::-webkit-scrollbar-thumb,
+  .code-scroll :global(pre)::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+  }
+  .code-scroll::-webkit-scrollbar-thumb:hover,
+  .code-scroll :global(pre)::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .code-scroll::-webkit-scrollbar-button,
+  .code-scroll :global(pre)::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  .code-scroll::-webkit-scrollbar-corner,
+  .code-scroll :global(pre)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+</style>
 
 <script is:inline>
   document.querySelectorAll('[data-copy-trigger]').forEach((btn) => {

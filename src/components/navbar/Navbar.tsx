@@ -6,7 +6,6 @@ import { uiState, uiActions } from '../../stores/ui';
 import { navLinks } from '../../data/navigation';
 import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
-import { Button } from '../ui/Button';
 import logo from '../../assets/logo.webp';
 
 const clsx = (...classes: (string | boolean | undefined | null)[]) => classes.filter(Boolean).join(' ');
@@ -151,112 +150,134 @@ export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
       }`}
     >
       <div className={clsx('max-w-[1200px]', 'mx-auto', 'px-4', 'sm:px-6', 'lg:px-8', 'h-14', 'sm:h-16', 'flex', 'items-center', 'justify-between')}>
-        {/* Left: Brand Logo + Wordmark (just icon + "Fetchly") */}
-        <div className={clsx('flex', 'items-center', 'gap-7', 'sm:gap-9')}>
-          <a
-            href="/"
-            aria-label="Fetchly Home"
-            onClick={() => {
-              setIsMegaOpen(false);
-              uiActions.closeAll();
-            }}
-            className={clsx('flex', 'items-center', 'gap-2.5', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]', 'focus-visible:ring-offset-2', 'rounded')}
+        {/* Left: Brand Logo + Wordmark */}
+        <a
+          href="/"
+          aria-label="Fetchly Home"
+          onClick={() => {
+            setIsMegaOpen(false);
+            uiActions.closeAll();
+          }}
+          className={clsx('flex', 'items-center', 'gap-2.5', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]', 'focus-visible:ring-offset-2', 'rounded')}
+        >
+          <img
+            src={logoSrc}
+            width={26}
+            height={26}
+            alt=""
+            className={clsx('w-6', 'h-6', 'sm:w-7', 'sm:h-7', 'flex-shrink-0')}
+          />
+          <span
+            className={`text-[17px] sm:text-[19px] font-bold tracking-tight leading-none transition-colors duration-150 ${
+              isSolid ? 'text-[var(--text)]' : 'text-[var(--on-hero)]'
+            }`}
           >
-            <img
-              src={logoSrc}
-              width={26}
-              height={26}
-              alt=""
-              className={clsx('w-6', 'h-6', 'sm:w-7', 'sm:h-7', 'flex-shrink-0')}
-            />
-            <span
-              className={`text-[17px] sm:text-[19px] font-bold tracking-tight leading-none transition-colors duration-150 ${
-                isSolid ? 'text-[var(--text)]' : 'text-[var(--on-hero)]'
-              }`}
-            >
-              Fetchly
-            </span>
-          </a>
+            Fetchly
+          </span>
+        </a>
 
-          {/* Desktop Navigation Links */}
-          <nav
-            aria-label="Main Navigation"
-            className={clsx('hidden', 'md:flex', 'items-center', 'gap-7')}
-          >
-            {navLinks.map((link) => {
-              if (link.hasMegaMenu) {
-                return (
-                  <div
-                    key={link.label}
-                    className={clsx('relative', 'h-16', 'flex', 'items-center')}
-                    onMouseEnter={openMega}
-                    onMouseLeave={closeMega}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setIsMegaOpen((prev: boolean) => !prev)}
-                      aria-expanded={isMegaOpen}
-                      aria-controls="mega-menu"
-                      className={`inline-flex items-center gap-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded py-1 ${
-                        isSolid
-                          ? isMegaOpen
-                            ? 'text-[var(--text)]'
-                            : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-                          : 'text-white/90 hover:text-white'
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                      {isMegaOpen ? (
-                        <ChevronUp
-                          className={clsx('w-3.5', 'h-3.5')}
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <ChevronDown
-                          className={clsx('w-3.5', 'h-3.5')}
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                  </div>
-                );
-              }
-
+        {/* Right: Desktop Navigation Links + GitHub Icon */}
+        <nav
+          aria-label="Main Navigation"
+          className={clsx('hidden', 'md:flex', 'items-center', 'gap-6', 'lg:gap-7')}
+        >
+          {navLinks.map((link) => {
+            if (link.label === 'GitHub') {
               return (
                 <a
                   key={link.label}
                   href={link.href}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  onClick={() => {
-                    setIsMegaOpen(false);
-                    uiActions.closeAll();
-                  }}
-                  className={`text-[15px] font-medium tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded py-1 ${
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className={`flex items-center justify-center p-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded ${
                     isSolid
                       ? 'text-[var(--text-muted)] hover:text-[var(--text)]'
-                      : 'text-white/90 hover:text-white'
+                      : 'text-white/70 hover:text-white'
                   }`}
                 >
-                  {link.label}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="w-[17px] h-[17px]"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
                 </a>
               );
-            })}
-          </nav>
-        </div>
+            }
 
-        {/* Right Actions: Desktop (Sign in removed, shared Button 36px) */}
-        <div className={clsx('hidden', 'md:flex', 'items-center')}>
-          <Button
-            href="/explorer"
-            size="sm"
-            variant={isSolid ? 'black' : 'white'}
-          >
-            Open Explorer
-          </Button>
-        </div>
+            if (link.hasMegaMenu) {
+              return (
+                <div
+                  key={link.label}
+                  className={clsx('relative', 'h-14 sm:h-16', 'flex', 'items-center')}
+                  onMouseEnter={openMega}
+                  onMouseLeave={closeMega}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setIsMegaOpen((prev: boolean) => !prev)}
+                    aria-expanded={isMegaOpen}
+                    aria-controls="mega-menu"
+                    className={`inline-flex items-center gap-1 text-[13.5px] font-normal tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded py-1 ${
+                      isSolid
+                        ? isMegaOpen
+                          ? 'text-[var(--text)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                        : isMegaOpen
+                          ? 'text-white'
+                          : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isMegaOpen ? (
+                      <ChevronUp
+                        className="w-3 h-3"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <ChevronDown
+                        className="w-3 h-3"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                onClick={() => {
+                  setIsMegaOpen(false);
+                  uiActions.closeAll();
+                }}
+                className={`text-[13.5px] font-normal tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded py-1 ${
+                  isSolid
+                    ? 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    : 'text-white/70 hover:text-white'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
 
         {/* Right Actions: Mobile (Menu trigger only) */}
         <div className={clsx('flex', 'md:hidden', 'items-center')}>

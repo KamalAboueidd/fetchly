@@ -65,6 +65,73 @@ body {
   background: rgba(255, 255, 255, 0.35);
 }
 
+/* Custom Sleek Scrollbars for Code Blocks & Docs */
+.code-scroll,
+.docs-code-block div[class*="overflow-x-auto"],
+.docs-code-block pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.code-scroll::-webkit-scrollbar,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar,
+.docs-code-block pre::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.code-scroll::-webkit-scrollbar-track,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar-track,
+.docs-code-block pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-scroll::-webkit-scrollbar-thumb,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar-thumb,
+.docs-code-block pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+.code-scroll::-webkit-scrollbar-thumb:hover,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar-thumb:hover,
+.docs-code-block pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.code-scroll::-webkit-scrollbar-button,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar-button,
+.docs-code-block pre::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.code-scroll::-webkit-scrollbar-corner,
+.docs-code-block div[class*="overflow-x-auto"]::-webkit-scrollbar-corner,
+.docs-code-block pre::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Docs light scroll for TOC and light containers */
+.docs-toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.docs-toc-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.docs-toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docs-toc-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+.docs-toc-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+.docs-toc-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Explorer Scoped Theme Tokens - Pure OLED Pitch Darkness */
 .explorer-workspace[data-theme="dark"] {
   --exp-bg: #000000;              /* True pitch black (0% light) */
