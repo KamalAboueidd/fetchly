@@ -109,25 +109,3 @@ const data = getFeaturesData();
     </div>
   </div>
 </section>
-
-<!-- Exact inline script requested (zero dependencies, ~330 bytes unminified) -->
-<script is:inline>
-  const svgs = document.querySelectorAll('.illus');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    svgs.forEach((s) => s.pauseAnimations());
-  } else {
-    const io = new IntersectionObserver((es) =>
-      es.forEach((e) =>
-        e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations()
-      )
-    );
-    svgs.forEach((s) => {
-      s.pauseAnimations();
-      io.observe(s);
-    });
-    document.addEventListener('visibilitychange', () =>
-      svgs.forEach((s) => (document.hidden ? s.pauseAnimations() : s.unpauseAnimations()))
-    );
-  }
-</script>
