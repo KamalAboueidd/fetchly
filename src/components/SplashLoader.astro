@@ -62,10 +62,14 @@ const logoSrc =
     // Mark as seen
     sessionStorage.setItem('fetchly_splash_seen', '1');
 
-    // Smooth fast progress animation
+    // Smooth 1-second calibrated progress animation
     requestAnimationFrame(() => {
-      if (bar) bar.style.width = '65%';
+      if (bar) bar.style.width = '35%';
     });
+
+    setTimeout(() => {
+      if (bar) bar.style.width = '75%';
+    }, 350);
 
     setTimeout(() => {
       if (bar) bar.style.width = '100%';
@@ -73,9 +77,9 @@ const logoSrc =
         status.textContent = 'HTTP 200 OK';
         status.style.color = '#27C93F';
       }
-    }, 280);
+    }, 650);
 
-    // Fade out and reveal the site smoothly at ~600ms
+    // Fade out and reveal the site smoothly at exactly 1s (1000ms)
     setTimeout(() => {
       splash.style.opacity = '0';
       splash.style.transform = 'translateY(-6px)';
@@ -83,7 +87,7 @@ const logoSrc =
       setTimeout(() => {
         splash.style.display = 'none';
       }, 300);
-    }, 620);
+    }, 1000);
   })();
 </script>
 
