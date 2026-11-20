@@ -5,13 +5,17 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  image?: string;
 }
 
 const {
   title = 'Fetchly — Free API Reference for Frontend & Mobile Developers',
   description = 'A curated reference of free APIs with live examples, ready-to-copy code for React, Flutter and more, and honest notes on keys, CORS and limits.',
   noindex = false,
+  image = 'https://fetchhly.vercel.app/favicon.png',
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, 'https://fetchhly.vercel.app').href;
 ---
 
 <!doctype html>
@@ -21,11 +25,43 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FAFAF8" />
-    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content="Fetchly" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:site" content="@kamalaboueidd" />
+    <meta name="twitter:creator" content="@kamalaboueidd" />
 
     <!-- Favicon links (public/) -->
     <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      'name': 'Fetchly',
+      'url': 'https://fetchhly.vercel.app',
+      'description': description,
+      'potentialAction': {
+        '@type': 'SearchAction',
+        'target': 'https://fetchhly.vercel.app/explorer?q={search_term_string}',
+        'query-input': 'required name=search_term_string'
+      }
+    })} />
 
     <title>{title}</title>
   </head>

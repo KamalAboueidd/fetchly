@@ -1,28 +1,260 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
+import Footer from '../components/footer/Footer.astro';
+import apisRaw from '../data/fetchly-apis.json';
+import { COLLECTIONS } from '../data/collections';
+import { EXPLORER_PAGE, SITE } from '../config';
+
+// Collection definitions with rich archetype metadata
+const COLLECTION_METADATA: Record<
+  string,
+  {
+    tagline: string;
+    description: string;
+    idealFor: string[];
+    accentColor: string;
+  }
+> = {
+  flutter: {
+    tagline: 'Native Mobile Stacks',
+    description:
+      'Fast, mobile-friendly endpoints with lightweight JSON payloads and zero secret key friction. Perfect for testing Flutter, Android, or iOS apps with Dart http.',
+    idealFor: ['Flutter / Dart', 'Offline Caching', 'Real-time Feeds'],
+    accentColor: 'var(--accent)',
+  },
+  booking: {
+    tagline: 'Travel & Location Engines',
+    description:
+      'Geocoding, route planning, live weather forecasts, and astronomical time data to build complete hotel, flight, or trip booking engines.',
+    idealFor: ['Hotel / Flight Booking', 'Maps & Routing', 'Global Weather'],
+    accentColor: 'var(--accent)',
+  },
+  ecommerce: {
+    tagline: 'Catalog & Storefront Mockups',
+    description:
+      'Realistic products, categories, shopping carts, mock checkouts, and sandbox payments to prototype and build production-grade retail stores.',
+    idealFor: ['Shopping Carts', 'Payment Sandbox', 'Product Catalogs'],
+    accentColor: 'var(--accent)',
+  },
+  portfolio: {
+    tagline: 'Developer Showcase Stacks',
+    description:
+      'Visually engaging APIs like NASA imagery, GitHub developer metrics, and global flags to assemble impressive portfolio apps that wow hiring managers.',
+    idealFor: ['Portfolio Apps', 'Data Dashboards', 'Interactive Charts'],
+    accentColor: 'var(--accent)',
+  },
+  'ai-chatbot': {
+    tagline: 'Conversational Knowledge',
+    description:
+      'Free language definitions, knowledge bases, and text processing utilities to power conversational AI agents, smart tools, and prompt assistants.',
+    idealFor: ['AI Assistants', 'Language Tools', 'Semantic Search'],
+    accentColor: 'var(--accent)',
+  },
+};
+
+// Process collections with matching APIs from fetchly-apis.json
+const collectionsData = COLLECTIONS.map((col) => {
+  const matchingApis = (apisRaw as any[]).filter(
+    (a) => Array.isArray(a.collections) && a.collections.includes(col.id)
+  );
+  const meta = COLLECTION_METADATA[col.id] || {
+    tagline: 'Project Stacks',
+    description: 'Curated APIs for developers building real-world applications.',
+    idealFor: ['Frontend & Mobile Projects'],
+    accentColor: 'var(--accent)',
+  };
+  return {
+    ...col,
+    ...meta,
+    count: matchingApis.length,
+    apis: matchingApis,
+  };
+});
+
+const totalApisCount = (apisRaw as any[]).length;
+const totalArchetypes = collectionsData.length;
 ---
 
-<Layout title="Collections — Fetchly" noindex={true}>
+<Layout
+  title="API Collections — Curated Stacks for Real-World Projects | Fetchly"
+  description="Explore hand-picked public API collections organized by project archetype: Flutter mobile apps, e-commerce stores, booking engines, AI chatbots, and portfolio sites."
+>
   <Navbar client:load />
 
-  <main class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-28 pb-16">
-    <div class="max-w-[600px] mx-auto flex flex-col items-center">
-      <h1 class="text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)]">
-        Collections
-      </h1>
-      <p class="mt-4 text-[18px] text-[var(--text-muted)] leading-relaxed">
-        This page is coming soon.
-      </p>
-      <div class="mt-8">
-        <a
-          href="/"
-          class="inline-flex items-center justify-center h-[48px] px-6 rounded-[14px] bg-[#111111] text-white text-[16px] font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
-        >
-          Back to home
-        </a>
-      </div>
-    </div>
-  </main>
-</Layout>
+  <main id="main-content" class="min-h-screen pt-24 sm:pt-28 pb-20">
+    {/* Hero Section */}
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--text)] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[var(--text)] font-semibold">Collections</span>
+      </nav>
 
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
+          Curated Archetype Stacks
+        </span>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)] leading-tight">
+          APIs organized by what you're actually building
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
+        </p>
+
+        {/* Stats Pill Badges */}
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono">
+          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            <span><strong>{totalArchetypes}</strong> Project Archetypes</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span><strong>100%</strong> Tested & Verified</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
+            Total Library: <strong>{totalApisCount}</strong> APIs
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Collections Grid Section */}
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        {collectionsData.map((col) => {
+          const firstApiId = col.apis[0]?.id || '';
+          return (
+            <div
+              key={col.id}
+              class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col justify-between hover:border-[var(--accent)]/40 transition-colors duration-150 group"
+            >
+              <div>
+                {/* Header Row: Tagline + Count Badge */}
+                <div class="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+                  <div>
+                    <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
+                      {col.tagline}
+                    </span>
+                    <h2 class="text-2xl font-semibold text-[var(--text)] mt-1 tracking-tight">
+                      {col.name}
+                    </h2>
+                  </div>
+                  <span class="text-xs font-mono px-3 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] font-semibold flex-shrink-0">
+                    {col.count} {col.count === 1 ? 'API' : 'APIs'}
+                  </span>
+                </div>
+
+                {/* Description */}
+                <p class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
+                  {col.description}
+                </p>
+
+                {/* Ideal For Tags */}
+                <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                  {col.idealFor.map((tag) => (
+                    <span
+                      key={tag}
+                      class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Included APIs Preview */}
+                <div class="mt-6 pt-4 border-t border-[var(--border)]">
+                  <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-3">
+                    <span class="uppercase tracking-wider">Included APIs ({col.apis.length})</span>
+                    <span>Click to inspect</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {col.apis.map((api) => {
+                      const isNoKey = api.auth && api.auth.toString().trim().toLowerCase() === 'none';
+                      return (
+                        <a
+                          key={api.id}
+                          href={`/explorer/${api.id}`}
+                          class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-2 group/api no-underline"
+                        >
+                          <div class="min-w-0">
+                            <span class="block text-xs font-medium text-[var(--text)] group-hover/api:text-[var(--accent)] transition-colors truncate">
+                              {api.name}
+                            </span>
+                            <span class="block text-[10px] font-mono text-[var(--text-muted)] truncate">
+                              {api.category}
+                            </span>
+                          </div>
+
+                          <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <span
+                              class={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                                isNoKey
+                                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                  : 'bg-[var(--surface-2)] text-[var(--text-muted)]'
+                              }`}
+                            >
+                              {isNoKey ? 'No Key' : 'Key'}
+                            </span>
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Footer: Action Button */}
+              <div class="mt-8 pt-4 border-t border-[var(--border)] flex items-center justify-between">
+                <a
+                  href={`/explorer/${firstApiId}`}
+                  class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--accent)] hover:underline"
+                >
+                  <span>Explore Stack in Live Explorer</span>
+                  <span>→</span>
+                </a>
+
+                <span class="text-[11px] font-mono text-[var(--text-muted)]">
+                  Free & Verified
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    {/* Bottom Callout Banner */}
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-12 text-center flex flex-col items-center">
+        <h3 class="text-2xl sm:text-3xl font-normal text-[var(--text)] tracking-tight">
+          Need a specific API collection for your stack?
+        </h3>
+        <p class="mt-3 text-sm sm:text-base text-[var(--text-muted)] max-w-xl leading-relaxed">
+          Have an idea for a collection or want to contribute an endpoint? Fetchly is an open directory created by developers for developers.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={EXPLORER_PAGE}
+            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[#111111] text-white text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150"
+          >
+            Open Live Explorer
+          </a>
+          <a
+            href="https://github.com/KamalAboueidd/fetchly/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150"
+          >
+            Suggest a Collection on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

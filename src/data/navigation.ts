@@ -1,12 +1,6 @@
-import {
-  type NavLink,
-  type MegaMenuData,
-  NavLinkSchema,
-  MegaMenuDataSchema,
-} from '../types/navigation';
-import { z } from 'zod';
+import type { NavLink, MegaMenuData } from '../types/navigation';
 
-const rawNavLinks: NavLink[] = [
+export const navLinks: NavLink[] = [
   { label: 'Browse', href: '/browse', hasMegaMenu: true },
   { label: 'Collections', href: '/collections' },
   { label: 'Explorer', href: '/explorer' },
@@ -14,7 +8,7 @@ const rawNavLinks: NavLink[] = [
   { label: 'GitHub', href: 'https://github.com', external: true },
 ];
 
-const rawMegaMenuData: MegaMenuData = {
+export const megaMenuData: MegaMenuData = {
   stacks: [
     {
       title: 'Web',
@@ -51,7 +45,3 @@ const rawMegaMenuData: MegaMenuData = {
   ],
   seeAllCategoriesHref: '/explorer',
 };
-
-// Strict validation with Zod
-export const navLinks: NavLink[] = z.array(NavLinkSchema).parse(rawNavLinks);
-export const megaMenuData: MegaMenuData = MegaMenuDataSchema.parse(rawMegaMenuData);
