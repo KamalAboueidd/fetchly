@@ -4,10 +4,10 @@ export const COMPARE_ROWS_READY = {
   limits: true,
   keys: true,
   deadFlagged: true,
-  readyCode: false,
-  tryIt: false,
+  readyCode: true,
+  tryIt: true,
   dailyChecks: false,
-  collections: false,
+  collections: true,
   bilingual: false,
 };
 
