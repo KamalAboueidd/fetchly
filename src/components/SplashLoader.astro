@@ -1,0 +1,88 @@
+---
+import logo from '../assets/logo.webp';
+
+const logoSrc =
+  typeof logo === 'object' && logo !== null && 'src' in logo
+    ? (logo as { src: string }).src
+    : (logo as unknown as string);
+---
+
+<div
+  id="fetchly-splash"
+  class="fixed inset-0 z-[99999] bg-[#050505] flex flex-col items-center justify-center select-none transition-all duration-300 ease-out"
+  aria-hidden="true"
+>
+  <div class="flex flex-col items-center">
+    {/* Minimal Fetchly Brand Icon + Name */}
+    <div class="flex items-center gap-3">
+      <img
+        src={logoSrc}
+        alt="Fetchly"
+        width="32"
+        height="32"
+        class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+      />
+      <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+        Fetchly
+      </span>
+    </div>
+
+    {/* Ultra-minimal 1.5px laser progress line */}
+    <div class="w-32 sm:w-36 h-[2px] bg-white/[0.08] rounded-full overflow-hidden mt-6 relative">
+      <div
+        id="splash-progress"
+        class="h-full w-0 bg-[#FC4628] rounded-full transition-all duration-400 ease-out shadow-[0_0_10px_rgba(252,70,40,0.8)]"
+      ></div>
+    </div>
+
+    {/* Clean Monospace Signal Status */}
+    <span
+      id="splash-status"
+      class="text-[10px] sm:text-[11px] font-mono text-zinc-500 tracking-wider mt-3"
+    >
+      connecting...
+    </span>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const splash = document.getElementById('fetchly-splash');
+    const bar = document.getElementById('splash-progress');
+    const status = document.getElementById('splash-status');
+
+    if (!splash) return;
+
+    // Only show once per browser session for fast navigation
+    if (sessionStorage.getItem('fetchly_splash_seen')) {
+      splash.style.display = 'none';
+      return;
+    }
+
+    // Mark as seen
+    sessionStorage.setItem('fetchly_splash_seen', '1');
+
+    // Smooth fast progress animation
+    requestAnimationFrame(() => {
+      if (bar) bar.style.width = '65%';
+    });
+
+    setTimeout(() => {
+      if (bar) bar.style.width = '100%';
+      if (status) {
+        status.textContent = 'HTTP 200 OK';
+        status.style.color = '#27C93F';
+      }
+    }, 280);
+
+    // Fade out and reveal the site smoothly at ~600ms
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      splash.style.transform = 'translateY(-6px)';
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => {
+        splash.style.display = 'none';
+      }, 300);
+    }, 620);
+  })();
+</script>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SplashLoader from '../components/SplashLoader.astro';
 
 interface Props {
   title?: string;
@@ -66,6 +67,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://fetchhly.vercel.app').
     <title>{title}</title>
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-white">
+    <SplashLoader />
     <slot />
   </body>
 </html>
