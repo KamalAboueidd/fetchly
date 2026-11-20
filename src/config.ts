@@ -30,3 +30,18 @@ export const COLLECTIONS_PAGE = "/collections";
 export const PROXY_URL = "https://fetchly-proxy.kamalaboueid.workers.dev";
 export const PROXY_READY = PROXY_URL !== "";
 
+export const FEATURES = {
+  tryIt: true,
+  responsePanel: true,
+  codeSnippets: true,
+  authBadges: true,
+  corsBadges: true,
+  limitsAndNotes: true,
+  commandPalette: false,
+  collectionsPage: true,
+  statusPage: false,
+  proxy: PROXY_READY,
+  arabic: false,
+  suggestApi: false,
+};
+

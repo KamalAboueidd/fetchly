@@ -32,4 +32,10 @@
   --footer-muted: #A8A8A3;
   --footer-border: rgba(255, 255, 255, 0.14);
   --footer-wordmark: rgba(255, 255, 255, 0.06);
+
+  /* Docs Layout Rhythm tokens */
+  --docs-section-pt-desktop: 64px;
+  --docs-section-pt-mobile: 40px;
+  --docs-p-gap: 16px;
+  --docs-h3-mt: 32px;
 }
