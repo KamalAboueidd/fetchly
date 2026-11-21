@@ -1,0 +1,19 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/navbar/Navbar';
+import FooterMinimal from '../../../components/footer/FooterMinimal.astro';
+import { SupportCards } from '../../../components/support/SupportCards';
+---
+
+<Layout
+  title="Support Our Project — Fetchly"
+  description="Support Fetchly via InstaPay or Mobile Wallet (Etisalat Cash) to help keep public API exploration and developer tools free for everyone."
+>
+  <Navbar client:load />
+
+  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-32 pb-16">
+    <SupportCards client:load />
+  </main>
+
+  <FooterMinimal />
+</Layout>
