@@ -757,7 +757,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                             {sub.apis.map((api) => {
                                               const apiDomId = `tree:col:${col.id}:cat:${sub.categoryName}:api:${api.id}`;
                                               const isApiActive = activeTreeId === apiDomId;
-                                              const isSelected = snap.activeTab === api.id;
+                                              const isSelected = selectedTreeDomId === apiDomId;
 
                                               return (
                                                 <div
@@ -767,26 +767,31 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                                   data-api-id={api.id}
                                                   aria-selected={isSelected}
                                                   tabIndex={isApiActive ? 0 : -1}
-                                                  onFocus={() => setActiveTreeId(apiDomId)}
-                                                  onClick={() =>
+                                                  onFocus={() => {
+                                                    setActiveTreeId(apiDomId);
+                                                    setSelectedTreeDomId(apiDomId);
+                                                  }}
+                                                  onClick={() => {
+                                                    setSelectedTreeDomId(apiDomId);
+                                                    setActiveTreeId(apiDomId);
                                                     explorerActions.openApi(
                                                       api.id,
                                                       true,
                                                       apis,
                                                       collections,
                                                       categories
-                                                    )
-                                                  }
+                                                    );
+                                                  }}
                                                   className={`h-7 pl-11 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
                                                     isSelected
-                                                      ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[42px] font-medium'
+                                                      ? 'bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] font-medium'
                                                       : isApiActive
-                                                      ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                                      ? 'bg-[var(--exp-surface-2)] text-[var(--exp-text)]'
                                                       : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
                                                   }`}
                                                 >
                                                   <div className="flex items-center gap-1.5 truncate">
-                                                    <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                                    <Code size={12} className={isSelected ? 'text-[var(--exp-accent)] flex-shrink-0' : 'text-[var(--exp-muted)] flex-shrink-0'} />
                                                     <span className="truncate">{api.name}</span>
                                                   </div>
                                                   {api.auth && api.auth !== 'none' && (
@@ -807,7 +812,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                   flatApis.map((api) => {
                                     const apiDomId = `tree:col:${col.id}:api:${api.id}`;
                                     const isApiActive = activeTreeId === apiDomId;
-                                    const isSelected = snap.activeTab === api.id;
+                                    const isSelected = selectedTreeDomId === apiDomId;
 
                                     return (
                                       <div
@@ -817,26 +822,31 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                         data-api-id={api.id}
                                         aria-selected={isSelected}
                                         tabIndex={isApiActive ? 0 : -1}
-                                        onFocus={() => setActiveTreeId(apiDomId)}
-                                        onClick={() =>
+                                        onFocus={() => {
+                                          setActiveTreeId(apiDomId);
+                                          setSelectedTreeDomId(apiDomId);
+                                        }}
+                                        onClick={() => {
+                                          setSelectedTreeDomId(apiDomId);
+                                          setActiveTreeId(apiDomId);
                                           explorerActions.openApi(
                                             api.id,
                                             true,
                                             apis,
                                             collections,
                                             categories
-                                          )
-                                        }
+                                          );
+                                        }}
                                         className={`h-7 pl-8 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
                                           isSelected
-                                            ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[30px] font-medium'
+                                            ? 'bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] font-medium'
                                             : isApiActive
-                                            ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                            ? 'bg-[var(--exp-surface-2)] text-[var(--exp-text)]'
                                             : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
                                         }`}
                                       >
                                         <div className="flex items-center gap-1.5 truncate">
-                                          <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                          <Code size={12} className={isSelected ? 'text-[var(--exp-accent)] flex-shrink-0' : 'text-[var(--exp-muted)] flex-shrink-0'} />
                                           <span className="truncate">{api.name}</span>
                                         </div>
                                         {api.auth && api.auth !== 'none' && (
@@ -944,7 +954,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 {catApis.map((api) => {
                                   const apiDomId = `tree:cat:${cat.id}:api:${api.id}`;
                                   const isApiActive = activeTreeId === apiDomId;
-                                  const isSelected = snap.activeTab === api.id;
+                                  const isSelected = selectedTreeDomId === apiDomId;
 
                                   return (
                                     <div
@@ -954,26 +964,31 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                       data-api-id={api.id}
                                       aria-selected={isSelected}
                                       tabIndex={isApiActive ? 0 : -1}
-                                      onFocus={() => setActiveTreeId(apiDomId)}
-                                      onClick={() =>
+                                      onFocus={() => {
+                                        setActiveTreeId(apiDomId);
+                                        setSelectedTreeDomId(apiDomId);
+                                      }}
+                                      onClick={() => {
+                                        setSelectedTreeDomId(apiDomId);
+                                        setActiveTreeId(apiDomId);
                                         explorerActions.openApi(
                                           api.id,
                                           true,
                                           apis,
                                           collections,
                                           categories
-                                        )
-                                      }
+                                        );
+                                      }}
                                       className={`h-7 pl-8 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
                                         isSelected
-                                          ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[30px] font-medium'
+                                          ? 'bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] font-medium'
                                           : isApiActive
-                                          ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                          ? 'bg-[var(--exp-surface-2)] text-[var(--exp-text)]'
                                           : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
                                       }`}
                                     >
                                       <div className="flex items-center gap-1.5 truncate">
-                                        <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                        <Code size={12} className={isSelected ? 'text-[var(--exp-accent)] flex-shrink-0' : 'text-[var(--exp-muted)] flex-shrink-0'} />
                                         <span className="truncate">{api.name}</span>
                                       </div>
                                       {api.auth && api.auth !== 'none' && (

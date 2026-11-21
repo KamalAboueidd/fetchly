@@ -1052,7 +1052,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       {isDetailLoading ? (
         <DetailSkeleton />
       ) : (
-        <div className={`${activeView === 'try' ? (snap.isSidebarCollapsed ? 'max-w-none' : 'max-w-6xl') : (snap.isSidebarCollapsed ? 'max-w-none 2xl:max-w-none' : 'max-w-4xl 2xl:max-w-none')} space-y-6 transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none`}>
+        <div className="max-w-none space-y-6">
           {/* Top Header Row */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
@@ -1152,7 +1152,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             <button
               type="button"
               disabled={isLoading}
-              onClick={() => setActiveView('doc')}
+              onClick={() => {
+                setActiveView('doc');
+                if (typeof window !== 'undefined') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
               className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
@@ -1169,7 +1174,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             <button
               type="button"
               disabled={isLoading}
-              onClick={() => setActiveView('try')}
+              onClick={() => {
+                if (typeof window !== 'undefined' && window.innerWidth >= 1280) {
+                  const el = document.getElementById('playground-column');
+                  el?.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  setActiveView('try');
+                }
+              }}
               className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
@@ -1184,11 +1196,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </button>
           </div>
 
-        {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE ----------------- */}
-        {activeView === 'doc' && (
-          <div className="grid grid-cols-1 2xl:grid-cols-12 gap-8 items-start animate-fadeIn">
+        {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE (SIDE-BY-SIDE ON LARGE SCREENS) ----------------- */}
+        <div className={`${activeView === 'doc' ? 'block' : 'hidden xl:block'} animate-fadeIn`}>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
             {/* Left Column: Full Documentation & Reference */}
-            <div className="2xl:col-span-7 space-y-8 min-w-0">
+            <div className="xl:col-span-7 space-y-8 min-w-0">
               {/* Developer Insights & Documentation Content */}
             <div className="space-y-6 text-sm font-sans">
               {/* What this API delivers */}
@@ -1537,8 +1549,36 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               </div>
             </div>
 
-            {/* Bottom Callout Banner to Switch to Playground (Visible on < 2xl screens) */}
-            <div className="2xl:hidden p-5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* Documentation Bottom Links: Compare & Suggestions (Only under Documentation) */}
+            <div className="pt-6 pb-2 border-t border-[var(--exp-border)] flex items-center gap-3 text-xs text-[var(--exp-muted)] font-sans flex-wrap">
+              <a
+                href={`/compare?ids=${encodeURIComponent(api.id)}`}
+                className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+              >
+                Compare
+              </a>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <a
+                href="https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+              >
+                Suggest an API
+              </a>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <a
+                href={`https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml&api_id=${encodeURIComponent(api.id)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+              >
+                Report a problem with this API
+              </a>
+            </div>
+
+            {/* Bottom Callout Banner to Switch to Playground (Visible on small screens < xl only) */}
+            <div className="xl:hidden p-5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm font-semibold text-[var(--exp-text)]">Ready to test this endpoint live?</h4>
                 <p className="text-xs text-[var(--exp-muted)] mt-0.5">
@@ -1559,8 +1599,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Live Interactive Playground (Active on Extra-Large Screens) */}
-          <div className="hidden 2xl:block 2xl:col-span-5 sticky top-4 space-y-4 min-w-0">
+          {/* Right Column: Live Interactive Playground (Active on Large Screens >= xl) */}
+          <div id="playground-column" className="hidden xl:block xl:col-span-5 sticky top-4 space-y-4 min-w-0">
             <div className="flex items-center justify-between border-b border-[var(--exp-border)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Play size={12} fill="currentColor" className="text-[var(--exp-accent)]" />
@@ -1835,11 +1875,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
         </div>
-      )}
+      </div>
 
-        {/* ----------------- VIEW 2: SPLIT PLAYGROUND & LIVE RUN ----------------- */}
+        {/* ----------------- VIEW 2: SPLIT PLAYGROUND & LIVE RUN (SMALL SCREENS < xl ONLY) ----------------- */}
         {activeView === 'try' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start animate-fadeIn">
+          <div className="xl:hidden grid grid-cols-1 lg:grid-cols-2 gap-6 items-start animate-fadeIn">
             {/* Left Column: Request & Code Builder */}
             <div className="space-y-4">
               {/* Endpoint URL Bar */}
@@ -2112,35 +2152,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
         )}
-        {/* API Detail Footer (C2) */}
-        <div className="pt-6 pb-2 mt-8 border-t border-[var(--exp-border)] flex items-center justify-between text-xs text-[var(--exp-muted)] flex-wrap gap-4 font-sans">
-          <div className="flex items-center gap-3">
-            <a
-              href={`/compare?ids=${encodeURIComponent(api.id)}`}
-              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
-            >
-              Compare
-            </a>
-            <span aria-hidden="true" className="opacity-40">·</span>
-            <a
-              href="https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
-            >
-              Suggest an API
-            </a>
-            <span aria-hidden="true" className="opacity-40">·</span>
-            <a
-              href={`https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml&api_id=${encodeURIComponent(api.id)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
-            >
-              Report a problem with this API
-            </a>
-          </div>
-        </div>
       </div>
       )}
 

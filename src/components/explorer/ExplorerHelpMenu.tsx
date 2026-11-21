@@ -10,7 +10,6 @@ import {
   PlusCircle,
   Bug,
   ExternalLink,
-  Keyboard,
   Compass,
   MessageSquarePlus,
 } from 'lucide-react';
@@ -29,7 +28,7 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
   activeApiId,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState<'features' | 'contribute' | 'shortcuts'>('features');
+  const [activeTab, setActiveTab] = useState<'features' | 'contribute'>('features');
 
   // Close on Escape or click outside
   useEffect(() => {
@@ -94,8 +93,8 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
         </button>
       </div>
 
-      {/* Clean Flat Tabs (No background boxes) */}
-      <div className="flex items-center border-b border-[var(--exp-border)] px-4 pt-1 gap-2 flex-shrink-0">
+      {/* Clean Flat Tabs (2 tabs only, spaced comfortably apart) */}
+      <div className="flex items-center border-b border-[var(--exp-border)] px-4 pt-1 gap-7 flex-shrink-0">
         <button
           type="button"
           onClick={() => setActiveTab('features')}
@@ -120,19 +119,6 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
         >
           <MessageSquarePlus size={13} className="text-[var(--exp-accent)]" />
           <span>Suggest & Report</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('shortcuts')}
-          className={`flex items-center gap-1.5 py-2 text-xs font-medium border-b-2 transition-all cursor-pointer bg-transparent ${
-            activeTab === 'shortcuts'
-              ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
-              : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-          }`}
-        >
-          <Keyboard size={13} className="text-[var(--exp-accent)]" />
-          <span>Shortcuts</span>
         </button>
       </div>
 
@@ -264,47 +250,6 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
                   <ExternalLink size={11} />
                 </a>
               </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'shortcuts' && (
-          <div className="space-y-3">
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[var(--exp-muted)]">Search APIs</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-[var(--exp-surface-elevated)] border border-[var(--exp-border)] font-mono text-[10.5px] text-[var(--exp-text)]">
-                  /
-                </kbd>
-              </div>
-
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[var(--exp-muted)]">Close Menu / Modal</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-[var(--exp-surface-elevated)] border border-[var(--exp-border)] font-mono text-[10.5px] text-[var(--exp-text)]">
-                  Esc
-                </kbd>
-              </div>
-
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[var(--exp-muted)]">Compare API</span>
-                <span className="font-mono text-[11px] text-[var(--exp-accent)]">
-                  ⇄ Compare
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-[var(--exp-border)] flex flex-wrap gap-2 text-xs">
-              <a href="/docs" className="text-[var(--exp-accent)] hover:underline text-[11px]">
-                Documentation ↗
-              </a>
-              <span className="opacity-30 text-[var(--exp-muted)]">·</span>
-              <a href="/status" className="text-[var(--exp-accent)] hover:underline text-[11px]">
-                API Status ↗
-              </a>
-              <span className="opacity-30 text-[var(--exp-muted)]">·</span>
-              <a href="/proxy" className="text-[var(--exp-accent)] hover:underline text-[11px]">
-                Proxy Details ↗
-              </a>
             </div>
           </div>
         )}
