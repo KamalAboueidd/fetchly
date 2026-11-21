@@ -45,6 +45,7 @@ ${knowledgeStr}
      Here is Open-Meteo, which provides weather forecasts without an API key.
      [[api:open-meteo]]
      The server will strip these markers and present the interactive cards automatically.
+    - NO CODE DISCLAIMERS: Never append disclaimers like "Written by the assistant" or "Check against the provider's docs" to code snippets. Provide clean, production-ready code directly.
 ${activeMode === 'fallback' && fallbackContext ? `
 5. FALLBACK CONTEXT:
 ${JSON.stringify(fallbackContext)}

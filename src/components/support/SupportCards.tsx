@@ -7,7 +7,6 @@ import etisalatLogo from '../../assets/etisalat-cash.png';
 export const SupportCards: React.FC = () => {
   const [copiedIPA, setCopiedIPA] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [revealName, setRevealName] = useState(false);
 
   const ipaAddress = 'kamelelmorsy2004@instapay';
   const instapayLink = 'https://ipn.eg/S/kamelelmorsy2004/instapay/05NrxU';
@@ -95,7 +94,7 @@ export const SupportCards: React.FC = () => {
             </p>
 
             {/* QR Code Container */}
-            <div className="w-full max-w-[130px] sm:max-w-[210px] bg-white p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[var(--border)]/70 mb-2.5 sm:mb-4 flex flex-col items-center shadow-sm">
+            <div className="w-full max-w-[130px] sm:max-w-[210px] bg-white p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border border-[var(--border)]/70 mb-2.5 sm:mb-4 flex flex-col items-center shadow-sm select-none">
               <img
                 src={qrSrc}
                 alt="InstaPay QR Code"
@@ -103,10 +102,10 @@ export const SupportCards: React.FC = () => {
               />
             </div>
 
-            {/* IPA Address Text */}
-            <div className="w-full py-1 sm:py-2 mb-2 sm:mb-4">
-              <span className="text-[10px] sm:text-[13px] font-mono text-[var(--text)] font-semibold break-all select-all leading-tight">
-                {ipaAddress}
+            {/* IPA Address (Masked for privacy, copy button copies full IPA) */}
+            <div className="w-full py-1 sm:py-2 mb-2 sm:mb-4 select-none">
+              <span className="text-[10px] sm:text-[13px] font-mono text-[var(--text-muted)] tracking-widest select-none pointer-events-none inline-block leading-tight">
+                ••••••••••••••••••••••••
               </span>
             </div>
           </div>
@@ -181,14 +180,9 @@ export const SupportCards: React.FC = () => {
                 {cashNumber}
               </span>
 
-              <span
-                onClick={() => setRevealName(!revealName)}
-                className={`text-[10px] sm:text-xs text-[var(--text-muted)] mb-0.5 sm:mb-1 transition-all duration-200 select-none cursor-pointer ${
-                  revealName ? 'blur-none' : 'blur-[5px] hover:blur-none'
-                }`}
-                title="Click or hover to reveal"
-              >
-                Kamal El Morsy
+              {/* Personal Name (Masked for privacy) */}
+              <span className="text-[10px] sm:text-xs text-[var(--text-muted)] mb-0.5 sm:mb-1 tracking-widest select-none pointer-events-none inline-block">
+                ••••••••••••••••
               </span>
 
               <span className="text-[9px] sm:text-[11px] text-[var(--text-muted)]/75 mt-0.5 sm:mt-1 max-w-[260px] leading-tight">

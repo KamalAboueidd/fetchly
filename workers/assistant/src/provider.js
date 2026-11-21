@@ -275,7 +275,7 @@ Future<void> fetchApiData() async {
 }
 \`\`\`
 
-Written by the assistant. Check it against the provider's docs.`;
+`;
     yield { type: 'text', delta: flutterCode };
     yield { type: 'done' };
     return;
@@ -392,7 +392,7 @@ export function useDebounce<T>(value: T, delayMs: number): T {
 }
 \`\`\`
 
-Written by the assistant. Check it against the provider's docs.`;
+`;
   } else if (text.includes('process') && text.includes('thread')) {
     answer = "الفرق الجوهري بين Process و Thread:\n\n1. Process (العملية): برنامج قيد التنفيذ وله مساحة ذاكرة مستقلة (Address Space). لا يمكن لعملية قراءة ذاكرة عملية أخرى مباشرة بدون Inter-Process Communication (IPC).\n2. Thread (الخيط): وحدة تنفيذ أصغر تتبع عملية معينة وتشارك نفس مساحة الذاكرة والموارد مع باقي الخيوط داخل نفس العملية، مما يجعل التبديل بينها (Context Switch) أسرع لكن يتطلب مزامنة (Synchronization) لمنع تعارض البيانات.";
   } else if (text.includes('jwt') || text.includes('localstorage')) {
@@ -421,7 +421,7 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
 }
 \`\`\`
 
-Written by the assistant. Check it against the provider's docs.`;
+`;
   } else if (locale === 'ar') {
     answer = "أهلاً بك! أنا مساعد Ask Fetchly، رفيقك البرمجي على المنصة. أستطيع إجابتك على أي استفسار حول تطوير البرمجيات، معمارية التطبيقات، خيارات التقنيات، أو مساعدتك في العثور على واجهات البرمجة المناسبة لمشروعك. كيف يمكنني مساعدتك؟";
   } else {

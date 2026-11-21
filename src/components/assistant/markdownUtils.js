@@ -95,14 +95,12 @@ export function renderMarkdownToHtml(rawText) {
         inCode = false;
         const codeContent = escapeHtml(codeLines.join('\n'));
         out.push(
-          `<div class="my-3 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--code-bg)] text-[var(--code-text)] text-xs font-mono" dir="ltr">` +
-          `<div class="flex items-center justify-between px-3 py-1.5 bg-[var(--code-surface)] border-b border-[var(--code-border)] text-[11px] text-[var(--code-muted)] select-none">` +
-          `<span>${codeLang || 'code'}</span>` +
+          `<div class="my-3 rounded-xl overflow-hidden border border-[var(--code-border)] bg-[var(--code-bg)] text-[var(--code-text)] text-xs font-mono shadow-sm" dir="ltr">` +
+          `<div class="flex items-center justify-between px-3.5 py-1.5 bg-[var(--code-surface)] border-b border-[var(--code-border)] text-[11px] text-[var(--code-muted)] select-none">` +
+          `<div class="flex items-center gap-1.5 font-medium lowercase"><span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span><span class="font-semibold text-[var(--code-text)] opacity-90">${codeLang || 'code'}</span></div>` +
           `</div>` +
-          `<pre class="p-3 overflow-x-auto leading-relaxed"><code>${codeContent}</code></pre>` +
-          `<div class="px-3 py-1 border-t border-[var(--code-border)] text-[10px] text-[var(--code-muted)] bg-[var(--code-surface)]">` +
-          `Written by the assistant. Check it against the provider&#39;s docs.` +
-          `</div></div>`
+          `<pre class="p-3.5 overflow-x-auto dark-scroll leading-relaxed text-[12px] font-mono select-text text-[var(--code-text)] bg-[var(--code-bg)]"><code>${codeContent}</code></pre>` +
+          `</div>`
         );
       }
       continue;
