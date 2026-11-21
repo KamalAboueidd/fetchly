@@ -1,4 +1,4 @@
-export const TEXT_MODEL = "llama-3.3-70b-versatile";
+export const TEXT_MODEL = "openai/gpt-oss-120b";
 export const VISION_MODEL = "llama-3.2-11b-vision-preview";
 export const STT_MODEL = "whisper-large-v3";
 

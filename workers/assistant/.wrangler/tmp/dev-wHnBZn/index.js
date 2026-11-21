@@ -28,7 +28,7 @@ globalThis.fetch = new Proxy(globalThis.fetch, {
 });
 
 // src/config.js
-var TEXT_MODEL = "llama-3.3-70b-versatile";
+var TEXT_MODEL = "openai/gpt-oss-120b";
 var GROQ_BASE_URL = "https://api.groq.com/openai/v1";
 var LIMITS = {
   MAX_TURNS: 20,
@@ -3705,6 +3705,10 @@ async function* mockStreamGenerator(messages, locale = "en") {
   }
   const isStatsQuery = text.includes("how many apis") || text.includes("total apis") || text.includes("how many categories") || text.includes("how many collections") || text.includes("without key") || text.includes("no key") || text.includes("flutter collection") || text.includes("require an api key") || text.includes("require key") || text.includes("categories exist") || text.includes("collections are there") || text.includes("kam api") || text.includes("\u0643\u0645 api") || text.includes("\u0643\u0645 \u0639\u062F\u062F") || text.includes("\u0643\u0627\u0645 api");
   if (isStatsQuery) {
+    yield {
+      type: "thought",
+      delta: "Evaluating query for Fetchly catalog metrics and statistics...\nQuerying tool: catalog_stats()...\nSystem telemetry retrieved successfully.\nStructuring response with catalog figures...\n"
+    };
     const stats = executeTool("catalog_stats");
     let msg = "";
     if (text.includes("without key") || text.includes("no key") || text.includes("\u0628\u062F\u0648\u0646 \u0645\u0641\u062A\u0627\u062D")) {
@@ -3725,12 +3729,20 @@ async function* mockStreamGenerator(messages, locale = "en") {
     return;
   }
   if (text.includes("cors") && (text.includes("error") || text.includes("handle") || text.includes("fix"))) {
+    yield {
+      type: "thought",
+      delta: "Analyzing CORS browser security inquiry...\nEvaluating HTTP headers, server proxy patterns, and Fetchly proxy capabilities...\nSynthesizing architectural guidance...\n"
+    };
     const corsAnswer = "To handle CORS errors in frontend applications: 1. Check if the target API returns Access-Control-Allow-Origin headers. 2. If it does not support browser requests, route the request through your own backend or a serverless proxy. 3. Fetchly provides an integrated proxy for public endpoints when direct client fetching is blocked by browser security.";
     yield { type: "text", delta: corsAnswer };
     yield { type: "done" };
     return;
   }
   if ((text.includes("flutter") || text.includes("\u0641\u0644\u0627\u062A\u0631")) && (text.includes("http") || text.includes("package") || text.includes("\u0631\u0628\u0637") || text.includes("\u0627\u0631\u0628\u0637"))) {
+    yield {
+      type: "thought",
+      delta: "Analyzing Flutter HTTP integration inquiry...\nEvaluating pub.dev http package implementation and JSON decoding...\nGenerating clean Dart sample code...\n"
+    };
     const flutterCode = `\u0644\u0631\u0628\u0637 \u0623\u064A API \u0641\u064A \u062A\u0637\u0628\u064A\u0642 Flutter \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u062D\u0632\u0645\u0629 http:
 
 \`\`\`dart
@@ -3769,6 +3781,14 @@ Written by the assistant. Check it against the provider's docs.`;
     const searchResult = executeTool("search_apis", { query: q, auth: authFilter, cors_expected: corsFilter, limit: 2 });
     const items = searchResult.results || [];
     if (items.length > 0) {
+      yield {
+        type: "thought",
+        delta: `Evaluating user request query '${q}' against Fetchly system catalog...
+Querying tool: search_apis(query="${q}", auth=${authFilter || "any"}, cors_expected=${corsFilter ?? "any"})...
+Located ${items.length} matching endpoint${items.length === 1 ? "" : "s"}. Parsing catalog metadata...
+Structuring response recommendations...
+`
+      };
       let explanation = locale === "ar" ? `\u0628\u0646\u0627\u0621\u064B \u0639\u0644\u0649 \u0637\u0644\u0628\u0643\u060C \u0625\u0644\u064A\u0643 \u062E\u064A\u0627\u0631\u0627\u062A \u0645\u0646\u0627\u0633\u0628\u0629 \u0645\u0646 \u062F\u0644\u064A\u0644 \u0648\u0627\u062C\u0647\u0627\u062A \u0627\u0644\u0628\u0631\u0645\u062C\u0629:
 
 ` : `Based on your request, here are recommended endpoints from the catalog:
@@ -3803,6 +3823,10 @@ Written by the assistant. Check it against the provider's docs.`;
       return;
     }
   }
+  yield {
+    type: "thought",
+    delta: "Analyzing user inquiry and conversation context...\nEvaluating technical parameters...\nFormulating assistant response...\n"
+  };
   let answer = "";
   if (text.includes("pizza") || text.includes("dough")) {
     answer = "Traditional Neapolitan pizza dough uses four simple ingredients: high-protein 00 wheat flour, clean water (about 60-65% hydration), fine sea salt (about 2.5-3%), and fresh or active dry yeast. Mix the ingredients into a smooth ball, knead thoroughly until gluten develops, and let it undergo a slow fermentation (either 8 to 24 hours at room temperature, or 24 to 72 hours cold in the refrigerator). Divide into dough balls (panetti) 4 to 6 hours before baking in an ultra-hot oven.";
@@ -3877,35 +3901,67 @@ async function* groqToolStreamGenerator(messages, env, signal) {
   if (!apiKey) {
     throw new Error("GROQ_API_KEY_MISSING");
   }
+  const candidateModels = [
+    env.TEXT_MODEL,
+    TEXT_MODEL,
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
+  ].filter(Boolean);
+  const uniqueModels = [...new Set(candidateModels)];
+  yield {
+    type: "thought",
+    delta: "Analyzing user inquiry and conversation context...\n"
+  };
   const systemPrompt = buildSystemPrompt("tools");
   const chatMessages = [
     { role: "system", content: systemPrompt },
     ...messages
   ];
+  let selectedModel = uniqueModels[0];
   let toolRound = 0;
   const maxToolRounds = LIMITS.MAX_TOOL_CALLS;
   while (toolRound < maxToolRounds) {
-    const toolResp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: TEXT_MODEL,
-        messages: chatMessages,
-        tools: TOOL_DEFINITIONS,
-        tool_choice: "auto",
-        temperature: 0.3,
-        max_tokens: LIMITS.MAX_OUTPUT_TOKENS
-      }),
-      signal
-    });
-    if (!toolResp.ok) {
-      const errJson = await toolResp.json().catch(() => ({}));
-      throw new Error(errJson.error?.message || `Provider HTTP ${toolResp.status}`);
+    let resData;
+    for (const modelCandidate of uniqueModels) {
+      try {
+        const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: modelCandidate,
+            messages: chatMessages,
+            tools: TOOL_DEFINITIONS,
+            tool_choice: "auto",
+            temperature: 0.3,
+            max_tokens: LIMITS.MAX_OUTPUT_TOKENS
+          }),
+          signal
+        });
+        if (resp.ok) {
+          selectedModel = modelCandidate;
+          resData = await resp.json();
+          break;
+        }
+        const errJson = await resp.json().catch(() => ({}));
+        const errMsg = errJson.error?.message || `Provider HTTP ${resp.status}`;
+        if (resp.status === 404 || resp.status === 400 || errMsg.includes("does not exist") || errMsg.includes("access")) {
+          continue;
+        }
+        throw new Error(errMsg);
+      } catch (err) {
+        if (err.name === "AbortError") throw err;
+        if (modelCandidate === uniqueModels[uniqueModels.length - 1]) {
+          throw err;
+        }
+      }
     }
-    const resData = await toolResp.json();
+    if (!resData) {
+      throw new Error("No candidate model available on provider");
+    }
     const choice = resData.choices?.[0];
     const message = choice?.message;
     if (!message) {
@@ -3922,7 +3978,17 @@ async function* groqToolStreamGenerator(messages, env, signal) {
         } catch {
           fnArgs = {};
         }
+        yield {
+          type: "thought",
+          delta: `Consulting Fetchly system tool: ${fnName}(${Object.keys(fnArgs).length > 0 ? JSON.stringify(fnArgs) : ""})...
+`
+        };
         const toolResult = executeTool(fnName, fnArgs);
+        yield {
+          type: "thought",
+          delta: `Retrieved system data from ${fnName}. Evaluating records and preparing recommendations...
+`
+        };
         chatMessages.push({
           tool_call_id: tc.id,
           role: "tool",
@@ -3934,6 +4000,10 @@ async function* groqToolStreamGenerator(messages, env, signal) {
       break;
     }
   }
+  yield {
+    type: "thought",
+    delta: "Synthesizing response with architectural guidance...\n"
+  };
   const streamResp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
     method: "POST",
     headers: {
@@ -3941,7 +4011,7 @@ async function* groqToolStreamGenerator(messages, env, signal) {
       "Authorization": `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: TEXT_MODEL,
+      model: selectedModel,
       messages: chatMessages,
       stream: true,
       temperature: 0.3,
@@ -3950,7 +4020,8 @@ async function* groqToolStreamGenerator(messages, env, signal) {
     signal
   });
   if (!streamResp.ok) {
-    throw new Error(`Provider streaming HTTP ${streamResp.status}`);
+    const errText = await streamResp.text().catch(() => "");
+    throw new Error(`Provider streaming HTTP ${streamResp.status}: ${errText}`);
   }
   const reader = streamResp.body.getReader();
   const decoder = new TextDecoder();

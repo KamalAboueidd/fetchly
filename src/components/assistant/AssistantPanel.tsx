@@ -46,6 +46,27 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  // Lock background page scroll while panel is open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const originalOverflow = document.body.style.overflow;
+    const originalOverscroll = document.body.style.overscrollBehavior;
+    const originalTouchAction = document.body.style.touchAction;
+
+    document.body.style.overflow = 'hidden';
+    document.body.style.overscrollBehavior = 'none';
+    if (window.innerWidth < 640) {
+      document.body.style.touchAction = 'none';
+    }
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      document.body.style.overscrollBehavior = originalOverscroll;
+      document.body.style.touchAction = originalTouchAction;
+    };
+  }, [isOpen]);
+
   // Mobile visualViewport handling for virtual keyboard
   useEffect(() => {
     if (!isOpen) return;
@@ -59,22 +80,26 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
     };
 
     vv.addEventListener('resize', handleResize);
-    return () => vv.removeEventListener('resize', handleResize);
+    return () => {
+      vv.removeEventListener('resize', handleResize);
+      if (panelRef.current) {
+        panelRef.current.style.height = '';
+      }
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 pointer-events-none flex sm:items-end sm:justify-end p-0 sm:p-4"
+      className="fixed inset-0 z-50 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end sm:justify-end p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Ask Fetchly Assistant"
     >
-      {/* Mobile backdrop */}
+      {/* Mobile backdrop (visual dimming only, pointer-events-none prevents closing when typing on mobile) */}
       <div
-        className="fixed inset-0 bg-[var(--text)]/20 sm:hidden pointer-events-auto"
-        onClick={onClose}
+        className="fixed inset-0 bg-[var(--text)]/20 sm:hidden pointer-events-none"
         aria-hidden="true"
       />
 

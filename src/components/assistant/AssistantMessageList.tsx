@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import type { AssistantMessage } from './types.ts';
 import { AssistantRecommendationCard } from './AssistantRecommendationCard.tsx';
 import { MarkdownRenderer } from './markdown.tsx';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Brain, ChevronDown } from 'lucide-react';
 
 interface Props {
   messages: AssistantMessage[];
@@ -77,6 +77,26 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
               </div>
             ) : (
               <div className="w-full text-xs text-[var(--text)]">
+                {/* Thought / Reasoning Block */}
+                {msg.thought && (
+                  <details
+                    className="mb-3 text-xs group"
+                    open={msg.isStreaming && !msg.content}
+                  >
+                    <summary className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-md hover:bg-[var(--surface-2)] cursor-pointer font-mono text-[11px] text-[var(--text-muted)] transition-colors select-none">
+                      <Brain size={13} className="text-[var(--accent)] shrink-0 animate-pulse" />
+                      <span>{msg.isStreaming && !msg.content ? 'Thinking...' : 'Thought process'}</span>
+                      <ChevronDown size={12} className="group-open:rotate-180 transition-transform duration-150 text-[var(--text-muted)]" />
+                    </summary>
+                    <div
+                      dir="ltr"
+                      className="mt-1 px-1 py-0.5 text-[11px] font-mono leading-relaxed text-[var(--text-muted)] whitespace-pre-wrap select-text max-h-48 overflow-y-auto"
+                    >
+                      {msg.thought}
+                    </div>
+                  </details>
+                )}
+
                 {msg.content ? (
                   <MarkdownRenderer content={msg.content} />
                 ) : null}

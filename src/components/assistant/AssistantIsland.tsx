@@ -8,6 +8,11 @@ import { AssistantComposer } from './AssistantComposer.tsx';
 import { ASSISTANT_URL } from '../../config.ts';
 
 export const AssistantIsland: React.FC = () => {
+  // Safeguard: do not mount on support / donation pages
+  if (typeof window !== 'undefined' && /\/(support|donat)/i.test(window.location.pathname)) {
+    return null;
+  }
+
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -125,7 +130,15 @@ export const AssistantIsland: React.FC = () => {
           try {
             const event: AssistantStreamEvent = JSON.parse(trimmedLine.slice(6));
 
-            if (event.type === 'text') {
+            if (event.type === 'thought') {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantMsgId
+                    ? { ...m, thought: (m.thought || '') + event.delta }
+                    : m
+                )
+              );
+            } else if (event.type === 'text') {
               setMessages((prev) =>
                 prev.map((m) =>
                   m.id === assistantMsgId

@@ -14,12 +14,14 @@ export interface AssistantMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  thought?: string;
   recommendations?: AssistantRecommendation[];
   isStreaming?: boolean;
   error?: string;
 }
 
 export type AssistantStreamEvent =
+  | { type: 'thought'; delta: string }
   | { type: 'text'; delta: string }
   | { type: 'recs_pending' }
   | { type: 'recs'; items: AssistantRecommendation[] }

@@ -18,9 +18,9 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    const maxHeight = 8 * 20; // ~160px
+    const maxHeight = 8 * 18; // ~144px
     const newHeight = Math.min(el.scrollHeight, maxHeight);
-    el.style.height = `${Math.max(newHeight, 38)}px`;
+    el.style.height = `${Math.max(newHeight, 32)}px`;
   }, [text]);
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -30,7 +30,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
     onSendMessage(trimmed);
     setText('');
     if (textareaRef.current) {
-      textareaRef.current.style.height = '38px';
+      textareaRef.current.style.height = '32px';
     }
   };
 
@@ -48,10 +48,10 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
       : 'This chat is not saved by Fetchly. If you close or refresh the page it is gone. Your messages are sent to Groq to write replies.';
 
   return (
-    <div className="p-3 border-t border-[var(--border)] bg-[var(--surface)] shrink-0">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+    <div className="px-3 py-2 border-t border-[var(--border)] bg-[var(--surface)] shrink-0">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-1.5">
         {/* Input container */}
-        <div className="flex items-end gap-2 p-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] focus-within:border-[var(--accent)] transition-colors duration-150">
+        <div className="flex items-end gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] focus-within:border-[var(--accent)] transition-colors duration-150">
           <textarea
             ref={textareaRef}
             value={text}
@@ -59,7 +59,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
             onKeyDown={handleKeyDown}
             placeholder="Ask about free APIs or anything else…"
             rows={1}
-            className="flex-1 bg-transparent border-0 outline-none resize-none px-2 py-1 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] leading-relaxed min-h-[38px] max-h-[160px]"
+            className="flex-1 bg-transparent border-0 outline-none resize-none px-2 py-1 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] leading-relaxed min-h-[32px] max-h-[144px]"
             aria-label="Ask about free APIs or anything else"
           />
 
@@ -68,10 +68,10 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
               <button
                 type="button"
                 onClick={onStop}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                 aria-label="Stop generation"
               >
-                <Square size={13} />
+                <Square size={12} />
               </button>
             ) : (
               <Button
@@ -79,10 +79,10 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
                 variant="black"
                 size="sm"
                 disabled={!text.trim()}
-                className="!h-8 !px-2.5 !rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
+                className="!h-7 !w-7 !p-0 !min-w-0 !rounded-lg disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center"
                 aria-label="Send"
               >
-                <ArrowUp size={14} />
+                <ArrowUp size={13} />
               </Button>
             )}
           </div>
