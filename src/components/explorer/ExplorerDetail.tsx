@@ -29,11 +29,15 @@ import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
 import { toTypeScript, toDart, toZod, toPascalCase } from '../../lib/models/index';
+import { ExplorerStatusBar } from './ExplorerStatusBar';
 import logo from '../../assets/logo.webp';
 
 interface DetailProps {
   apis: Record<string, ExplorerApiItem>;
   explorerTryItReady?: boolean;
+  totalApis?: number;
+  totalCategories?: number;
+  matchingCount?: number;
 }
 
 interface QueryParam {
@@ -428,7 +432,12 @@ const DetailSkeleton: React.FC = () => (
   </div>
 );
 
-export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
+export const ExplorerDetail: React.FC<DetailProps> = ({
+  apis,
+  totalApis,
+  totalCategories,
+  matchingCount,
+}) => {
   const snap = useSnapshot(explorerStore);
 
   // View state: 'doc' (Deep Documentation) or 'try' (Side-by-side Playground)
@@ -2223,6 +2232,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
           </div>
         </div>
       )}
+
+      {/* Minimal Centered Footer (Only appears when scrolling all the way to the end) */}
+      <ExplorerStatusBar />
     </div>
   );
 };

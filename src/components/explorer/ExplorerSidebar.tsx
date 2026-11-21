@@ -105,6 +105,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
   const snap = useSnapshot(explorerStore);
   const treeContainerRef = useRef<HTMLDivElement>(null);
   const [activeTreeId, setActiveTreeId] = useState<string | null>(null);
+  const [selectedTreeDomId, setSelectedTreeDomId] = useState<string | null>(null);
 
   const isFilterActive =
     snap.searchQuery.trim().length > 0 || snap.authFilter !== 'all' || snap.corsFilter;
@@ -368,6 +369,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
   useEffect(() => {
     if (visibleTreeItems.length === 0) {
       setActiveTreeId(null);
+      setSelectedTreeDomId(null);
       return;
     }
 
@@ -376,12 +378,28 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
         const found = visibleTreeItems.find((i) => i.apiId === snap.activeTab);
         if (found) {
           setActiveTreeId(found.domId);
+          setSelectedTreeDomId(found.domId);
           return;
         }
       }
       setActiveTreeId(visibleTreeItems[0].domId);
     }
   }, [visibleTreeItems, snap.activeTab, activeTreeId]);
+
+  // Keep selectedTreeDomId in sync with activeTab without multiple duplicates
+  useEffect(() => {
+    if (!snap.activeTab) {
+      setSelectedTreeDomId(null);
+      return;
+    }
+    if (selectedTreeDomId && selectedTreeDomId.endsWith(`:api:${snap.activeTab}`)) {
+      return;
+    }
+    const matching = visibleTreeItems.find((i) => i.apiId === snap.activeTab);
+    if (matching) {
+      setSelectedTreeDomId(matching.domId);
+    }
+  }, [snap.activeTab, visibleTreeItems, selectedTreeDomId]);
 
   // Scroll activeTab API into view respecting prefers-reduced-motion (B3)
   useEffect(() => {

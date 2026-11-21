@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Menu } from 'lucide-react';
+import { X, Menu, HelpCircle } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
-import { ExplorerStatusBar } from './ExplorerStatusBar';
+import { ExplorerHelpMenu } from './ExplorerHelpMenu';
 import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
@@ -23,6 +23,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
 }) => {
   const snap = useSnapshot(explorerStore);
   const [isWorkspaceLoading, setIsWorkspaceLoading] = useState(true);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   // Initial Workspace Shimmer Duration (2 seconds)
   useEffect(() => {
@@ -192,12 +193,24 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </div>
       </div>
 
-      {/* Explorer Status Bar (B4) */}
-      <ExplorerStatusBar
-        totalApis={totalApis}
-        totalCollections={totalCollections}
-        totalCategories={totalCategories}
-        matchingCount={matchingCount}
+      {/* Floating Circled Help Button (Always accessible at bottom-right, NO border, NO bg, hover turns accent) */}
+      <button
+        type="button"
+        data-help-trigger="true"
+        onClick={() => setIsHelpOpen((prev) => !prev)}
+        className="fixed bottom-4 right-4 sm:right-6 z-40 p-1.5 rounded-full bg-transparent border-0 outline-none text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors cursor-pointer select-none"
+        title="Explorer Guide & Help"
+        aria-label="Explorer Guide & Help"
+      >
+        <HelpCircle size={22} className="transition-colors" />
+      </button>
+
+      {/* Explorer Help Popover Menu */}
+      <ExplorerHelpMenu
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        activeApiName={snap.activeTabId ? apis[snap.activeTabId]?.name : undefined}
+        activeApiId={snap.activeTabId ? apis[snap.activeTabId]?.id : undefined}
       />
 
       {/* Mobile Floating Action Capsule Pill (< 1024px) */}
