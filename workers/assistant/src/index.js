@@ -141,8 +141,17 @@ export default {
               }
             } catch (err) {
               console.error('Provider execution error:', err && err.message ? err.message : err);
-              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', code: 'unavailable' })}\n\n`));
-              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'done' })}\n\n`));
+              // Graceful fallback to local catalog stream if provider hits rate limit or error
+              try {
+                for await (const fallbackEvent of mockStreamGenerator(messages, locale)) {
+                  if (fallbackEvent.type !== 'thought') {
+                    controller.enqueue(encoder.encode(`data: ${JSON.stringify(fallbackEvent)}\n\n`));
+                  }
+                }
+              } catch {
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', code: 'unavailable' })}\n\n`));
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'done' })}\n\n`));
+              }
             } finally {
               controller.close();
             }

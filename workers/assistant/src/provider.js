@@ -443,10 +443,9 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
 
   const candidateModels = [
     env.TEXT_MODEL,
-    TEXT_MODEL,
-    'openai/gpt-oss-120b',
     'openai/gpt-oss-20b',
-    'qwen/qwen3.8-27b'
+    'qwen/qwen3.8-27b',
+    'openai/gpt-oss-120b'
   ].filter(Boolean);
   const uniqueModels = [...new Set(candidateModels)];
 
@@ -463,7 +462,7 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
 
   let selectedModel = uniqueModels[0];
   let toolRound = 0;
-  const maxToolRounds = LIMITS.MAX_TOOL_CALLS; // max 4
+  const maxToolRounds = 2; // Keep at 2 rounds to stay well within free TPM budget
 
   // Multi-round non-streamed tool execution loop
   while (toolRound < maxToolRounds) {
@@ -499,24 +498,36 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
         if (resp.status === 404 || resp.status === 400 || errMsg.includes('does not exist') || errMsg.includes('access')) {
           continue; // Try next candidate
         }
+        if (resp.status === 429) {
+          // Rate limited on this model candidate, try next or break
+          continue;
+        }
         throw new Error(errMsg);
       } catch (err) {
         if (err.name === 'AbortError') throw err;
         if (modelCandidate === uniqueModels[uniqueModels.length - 1]) {
-          throw err;
+          break;
         }
       }
     }
 
     if (!resData) {
-      throw new Error('No candidate model available on provider');
+      // Fallback seamlessly to local catalog synthesizer
+      const lastUserMsg = messages[messages.length - 1]?.content || '';
+      const isArabic = /[\u0600-\u06FF]/.test(lastUserMsg);
+      for await (const fallbackEvent of mockStreamGenerator(messages, isArabic ? 'ar' : 'en')) {
+        if (fallbackEvent.type !== 'thought') {
+          yield fallbackEvent;
+        }
+      }
+      return;
     }
 
     const choice = resData.choices?.[0];
     const message = choice?.message;
 
     if (!message) {
-      throw new Error('Empty provider message');
+      break;
     }
 
     if (message.tool_calls && message.tool_calls.length > 0) {
@@ -537,7 +548,21 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
           delta: `Consulting Fetchly system tool: ${fnName}(${Object.keys(fnArgs).length > 0 ? JSON.stringify(fnArgs) : ''})...\n`
         };
 
-        const toolResult = executeTool(fnName, fnArgs);
+        const rawResult = executeTool(fnName, fnArgs);
+        let toolResult = rawResult;
+        // Compact results to prevent TPM explosion
+        if (Array.isArray(rawResult?.results)) {
+          toolResult = {
+            results: rawResult.results.slice(0, 3).map(r => ({
+              id: r.id,
+              name: r.name,
+              category: r.category,
+              auth: r.auth,
+              cors: r.cors_expected,
+              free_limit: r.free_limit
+            }))
+          };
+        }
 
         yield {
           type: 'thought',
@@ -580,8 +605,15 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   });
 
   if (!streamResp.ok) {
-    const errText = await streamResp.text().catch(() => '');
-    throw new Error(`Provider streaming HTTP ${streamResp.status}: ${errText}`);
+    // If rate-limited or failed on streaming, smoothly fall back to local generator
+    const lastUserMsg = messages[messages.length - 1]?.content || '';
+    const isArabic = /[\u0600-\u06FF]/.test(lastUserMsg);
+    for await (const fallbackEvent of mockStreamGenerator(messages, isArabic ? 'ar' : 'en')) {
+      if (fallbackEvent.type !== 'thought') {
+        yield fallbackEvent;
+      }
+    }
+    return;
   }
 
   const reader = streamResp.body.getReader();

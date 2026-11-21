@@ -28,7 +28,6 @@ globalThis.fetch = new Proxy(globalThis.fetch, {
 });
 
 // src/config.js
-var TEXT_MODEL = "openai/gpt-oss-120b";
 var GROQ_BASE_URL = "https://api.groq.com/openai/v1";
 var LIMITS = {
   MAX_TURNS: 20,
@@ -3903,10 +3902,9 @@ async function* groqToolStreamGenerator(messages, env, signal) {
   }
   const candidateModels = [
     env.TEXT_MODEL,
-    TEXT_MODEL,
-    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "qwen/qwen3.8-27b"
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b"
   ].filter(Boolean);
   const uniqueModels = [...new Set(candidateModels)];
   yield {
@@ -3920,7 +3918,7 @@ async function* groqToolStreamGenerator(messages, env, signal) {
   ];
   let selectedModel = uniqueModels[0];
   let toolRound = 0;
-  const maxToolRounds = LIMITS.MAX_TOOL_CALLS;
+  const maxToolRounds = 2;
   while (toolRound < maxToolRounds) {
     let resData;
     for (const modelCandidate of uniqueModels) {
@@ -3951,21 +3949,31 @@ async function* groqToolStreamGenerator(messages, env, signal) {
         if (resp.status === 404 || resp.status === 400 || errMsg.includes("does not exist") || errMsg.includes("access")) {
           continue;
         }
+        if (resp.status === 429) {
+          continue;
+        }
         throw new Error(errMsg);
       } catch (err) {
         if (err.name === "AbortError") throw err;
         if (modelCandidate === uniqueModels[uniqueModels.length - 1]) {
-          throw err;
+          break;
         }
       }
     }
     if (!resData) {
-      throw new Error("No candidate model available on provider");
+      const lastUserMsg = messages[messages.length - 1]?.content || "";
+      const isArabic = /[\u0600-\u06FF]/.test(lastUserMsg);
+      for await (const fallbackEvent of mockStreamGenerator(messages, isArabic ? "ar" : "en")) {
+        if (fallbackEvent.type !== "thought") {
+          yield fallbackEvent;
+        }
+      }
+      return;
     }
     const choice = resData.choices?.[0];
     const message = choice?.message;
     if (!message) {
-      throw new Error("Empty provider message");
+      break;
     }
     if (message.tool_calls && message.tool_calls.length > 0) {
       toolRound++;
@@ -3983,7 +3991,20 @@ async function* groqToolStreamGenerator(messages, env, signal) {
           delta: `Consulting Fetchly system tool: ${fnName}(${Object.keys(fnArgs).length > 0 ? JSON.stringify(fnArgs) : ""})...
 `
         };
-        const toolResult = executeTool(fnName, fnArgs);
+        const rawResult = executeTool(fnName, fnArgs);
+        let toolResult = rawResult;
+        if (Array.isArray(rawResult?.results)) {
+          toolResult = {
+            results: rawResult.results.slice(0, 3).map((r) => ({
+              id: r.id,
+              name: r.name,
+              category: r.category,
+              auth: r.auth,
+              cors: r.cors_expected,
+              free_limit: r.free_limit
+            }))
+          };
+        }
         yield {
           type: "thought",
           delta: `Retrieved system data from ${fnName}. Evaluating records and preparing recommendations...
@@ -4020,8 +4041,14 @@ async function* groqToolStreamGenerator(messages, env, signal) {
     signal
   });
   if (!streamResp.ok) {
-    const errText = await streamResp.text().catch(() => "");
-    throw new Error(`Provider streaming HTTP ${streamResp.status}: ${errText}`);
+    const lastUserMsg = messages[messages.length - 1]?.content || "";
+    const isArabic = /[\u0600-\u06FF]/.test(lastUserMsg);
+    for await (const fallbackEvent of mockStreamGenerator(messages, isArabic ? "ar" : "en")) {
+      if (fallbackEvent.type !== "thought") {
+        yield fallbackEvent;
+      }
+    }
+    return;
   }
   const reader = streamResp.body.getReader();
   const decoder = new TextDecoder();
@@ -4181,12 +4208,22 @@ var src_default = {
               }
             } catch (err) {
               console.error("Provider execution error:", err && err.message ? err.message : err);
-              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "error", code: "unavailable" })}
+              try {
+                for await (const fallbackEvent of mockStreamGenerator(messages, locale)) {
+                  if (fallbackEvent.type !== "thought") {
+                    controller.enqueue(encoder.encode(`data: ${JSON.stringify(fallbackEvent)}
 
 `));
-              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}
+                  }
+                }
+              } catch {
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "error", code: "unavailable" })}
 
 `));
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "done" })}
+
+`));
+              }
             } finally {
               controller.close();
             }

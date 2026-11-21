@@ -90,7 +90,7 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
                     </summary>
                     <div
                       dir="ltr"
-                      className="mt-1 px-1 py-0.5 text-[11px] font-mono leading-relaxed text-[var(--text-muted)] whitespace-pre-wrap select-text max-h-48 overflow-y-auto"
+                      className="mt-1 px-1 py-0.5 text-[11px] font-mono leading-relaxed text-[var(--text-muted)] whitespace-pre-wrap select-text max-h-48 overflow-y-auto overflow-x-hidden break-words"
                     >
                       {msg.thought}
                     </div>
