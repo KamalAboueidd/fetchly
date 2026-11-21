@@ -1,0 +1,92 @@
+{
+  "id": "the-color-api",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:09.693Z",
+  "url": "https://www.thecolorapi.com/id?hex=FF5500",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 958,
+  "data": {
+    "hex": {
+      "value": "#FF5500",
+      "clean": "FF5500"
+    },
+    "rgb": {
+      "fraction": {
+        "r": 1,
+        "g": 0.3333333333333333,
+        "b": 0
+      },
+      "r": 255,
+      "g": 85,
+      "b": 0,
+      "value": "rgb(255, 85, 0)"
+    },
+    "hsl": {
+      "fraction": {
+        "h": 0.05555555555555547,
+        "s": 1,
+        "l": 0.5
+      },
+      "h": 20,
+      "s": 100,
+      "l": 50,
+      "value": "hsl(20, 100%, 50%)"
+    },
+    "hsv": {
+      "fraction": {
+        "h": 0.05555555555555547,
+        "s": 1,
+        "v": 1
+      },
+      "value": "hsv(20, 100%, 100%)",
+      "h": 20,
+      "s": 100,
+      "v": 100
+    },
+    "name": {
+      "value": "International Orange",
+      "closest_named_hex": "#FF4F00",
+      "exact_match_name": false,
+      "distance": 38
+    },
+    "cmyk": {
+      "fraction": {
+        "c": 0,
+        "m": 0.6666666666666667,
+        "y": 1,
+        "k": 0
+      },
+      "value": "cmyk(0, 67, 100, 0)",
+      "c": 0,
+      "m": 67,
+      "y": 100,
+      "k": 0
+    },
+    "XYZ": {
+      "fraction": {
+        "X": 0.5316,
+        "Y": 0.45099999999999996,
+        "Z": 0.05903333333333333
+      },
+      "value": "XYZ(53, 45, 6)",
+      "X": 53,
+      "Y": 45,
+      "Z": 6
+    },
+    "image": {
+      "bare": "https://www.thecolorapi.com/id?format=svg&named=false&hex=FF5500",
+      "named": "https://www.thecolorapi.com/id?format=svg&hex=FF5500"
+    },
+    "contrast": {
+      "value": "#000000"
+    },
+    "_links": {
+      "self": {
+        "href": "/id?hex=FF5500"
+      }
+    },
+    "_embedded": {}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "open-meteo-air-quality",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:41.017Z",
+  "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=30.04&longitude=31.23&current=pm10",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 300,
+  "data": {
+    "latitude": 30,
+    "longitude": 31.2,
+    "generationtime_ms": 0.08928775787353516,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 14,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm10": "μg/m³"
+    },
+    "current": {
+      "time": "2026-11-21T00:00",
+      "interval": 3600,
+      "pm10": 58.3
+    }
+  }
+}

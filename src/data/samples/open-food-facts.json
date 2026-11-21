@@ -1,0 +1,15 @@
+{
+  "id": "open-food-facts",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:13.160Z",
+  "url": "https://world.openfoodfacts.org/api/v0/product/737628064500.json",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 72,
+  "data": {
+    "code": "0737628064500",
+    "status": 0,
+    "status_verbose": "product not found"
+  }
+}

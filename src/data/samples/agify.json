@@ -1,0 +1,15 @@
+{
+  "id": "agify",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:29.116Z",
+  "url": "https://api.agify.io?name=michael",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 42,
+  "data": {
+    "count": 311558,
+    "name": "michael",
+    "age": 57
+  }
+}

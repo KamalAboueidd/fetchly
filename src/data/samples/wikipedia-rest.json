@@ -1,0 +1,59 @@
+{
+  "id": "wikipedia-rest",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:28:37.421Z",
+  "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8; profile=\"https://www.mediawiki.org/wiki/Specs/Summary/1.5.0\"",
+  "trimmed": false,
+  "original_bytes": 3490,
+  "data": {
+    "type": "standard",
+    "title": "Earth",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Earth</span></span>",
+    "namespace": {
+      "id": 0,
+      "text": ""
+    },
+    "wikibase_item": "Q2",
+    "titles": {
+      "canonical": "Earth",
+      "normalized": "Earth",
+      "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Earth</span></span>"
+    },
+    "pageid": 9228,
+    "thumbnail": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/330px-Meteosat-12-fci-march-equinox-2025-noon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 330,
+      "height": 330
+    },
+    "originalimage": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/3840px-Meteosat-12-fci-march-equinox-2025-noon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 12261,
+      "height": 12261
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1385809319",
+    "tid": "b8983d00-e0d0-11f1-96b1-507703a776db",
+    "timestamp": "2026-11-15T08:44:08Z",
+    "description": "Third planet from the Sun",
+    "description_source": "local",
+    "content_urls": {
+      "desktop": {
+        "page": "https://en.wikipedia.org/wiki/Earth",
+        "revisions": "https://en.wikipedia.org/wiki/Earth?action=history",
+        "edit": "https://en.wikipedia.org/wiki/Earth?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Earth"
+      },
+      "mobile": {
+        "page": "https://en.wikipedia.org/wiki/Earth",
+        "revisions": "https://en.wikipedia.org/wiki/Special:History/Earth",
+        "edit": "https://en.wikipedia.org/wiki/Earth?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Earth"
+      }
+    },
+    "extract": "Earth is the third planet from the Sun and the only astronomical object known to harbor life. This is made possible by Earth being an ocean world, the only one in the Solar System sustaining liquid surface water. Almost all of Earth's water is contained in its ocean, which covers 70.8% of Earth's crust. The remaining 29.2% of Earth's crust is dry land, which is predominantly located within Earth's land hemisphere in the form of continental landmasses. Most of Earth's land is at least somewhat humid and covered by vegetation, while large ice sheets at Earth's polar deserts retain more water than Earth's groundwater, lakes, rivers, and atmospheric water combined. Earth's crust consists of slowly moving tectonic plates, which interact to produce mountain ranges, volcanoes, and earthquakes. Earth has a liquid outer core that generates a magnetosphere capable of deflecting most of the destructive solar wind and cosmic radiation.",
+    "extract_html": "<p><b>Earth</b> is the third planet from the Sun and the only astronomical object known to harbor life. This is made possible by Earth being an ocean world, the only one in the Solar System sustaining liquid surface water. Almost all of Earth's water is contained in its ocean, which covers 70.8% of Earth's crust. The remaining 29.2% of Earth's crust is dry land, which is predominantly located within Earth's land hemisphere in the form of continental landmasses. Most of Earth's land is at least somewhat humid and covered by vegetation, while large ice sheets at Earth's polar deserts retain more water than Earth's groundwater, lakes, rivers, and atmospheric water combined. Earth's crust consists of slowly moving tectonic plates, which interact to produce mountain ranges, volcanoes, and earthquakes. Earth has a liquid outer core that generates a magnetosphere capable of deflecting most of the destructive solar wind and cosmic radiation.</p>"
+  }
+}

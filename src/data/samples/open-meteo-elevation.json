@@ -1,0 +1,15 @@
+{
+  "id": "open-meteo-elevation",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:41.807Z",
+  "url": "https://api.open-meteo.com/v1/elevation?latitude=30.04&longitude=31.23",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 20,
+  "data": {
+    "elevation": [
+      14
+    ]
+  }
+}

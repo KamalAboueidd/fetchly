@@ -1,0 +1,32 @@
+{
+  "id": "nominatim",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:42.900Z",
+  "url": "https://nominatim.openstreetmap.org/search?q=Cairo&format=json&limit=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 415,
+  "data": [
+    {
+      "place_id": 430921998,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "osm_type": "relation",
+      "osm_id": 5466227,
+      "lat": "30.0443879",
+      "lon": "31.2357257",
+      "class": "place",
+      "type": "city",
+      "place_rank": 16,
+      "importance": 0.7515178427815343,
+      "addresstype": "city",
+      "name": "القاهرة",
+      "display_name": "القاهرة, مصر",
+      "boundingbox": [
+        "29.7483062",
+        "30.3209168",
+        "31.2200331"
+      ]
+    }
+  ]
+}

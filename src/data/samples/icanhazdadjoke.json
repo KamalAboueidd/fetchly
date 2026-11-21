@@ -1,0 +1,15 @@
+{
+  "id": "icanhazdadjoke",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:08.128Z",
+  "url": "https://icanhazdadjoke.com/",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 119,
+  "data": {
+    "id": "mOR7h392TCd",
+    "joke": "Why are basketball players messy eaters? Because they are always dribbling.",
+    "status": 200
+  }
+}

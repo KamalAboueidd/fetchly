@@ -1,0 +1,14 @@
+{
+  "id": "random-fox",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:08.674Z",
+  "url": "https://randomfox.ca/floof/",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 89,
+  "data": {
+    "image": "https://randomfox.ca/images/17.jpg",
+    "link": "https://randomfox.ca/?i=17"
+  }
+}

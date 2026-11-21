@@ -1,0 +1,70 @@
+{
+  "id": "lobsters",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:28.496Z",
+  "url": "https://lobste.rs/hottest.json",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": true,
+  "original_bytes": 14278,
+  "data": [
+    {
+      "short_id": "cmifpg",
+      "created_at": "2026-11-20T08:46:49.946-06:00",
+      "title": "Levent Alpoge Claims Proof of Riemann Hypothesis",
+      "url": "https://alpo.ge/remark.pdf",
+      "score": 67,
+      "flags": 4,
+      "comment_count": 29,
+      "description": "",
+      "description_plain": "",
+      "submitter_user": "mitsuhiko",
+      "user_is_author": false,
+      "tags": [
+        "math",
+        "pdf"
+      ],
+      "short_id_url": "https://lobste.rs/s/cmifpg",
+      "comments_url": "https://lobste.rs/s/cmifpg/levent_alpoge_claims_proof_riemann"
+    },
+    {
+      "short_id": "kkglbw",
+      "created_at": "2026-11-20T04:02:03.889-06:00",
+      "title": "Vim Classic 8.3.1 released",
+      "url": "https://vim-classic.org/news/vim-8.3.1-released.html",
+      "score": 51,
+      "flags": 1,
+      "comment_count": 9,
+      "description": "",
+      "description_plain": "",
+      "submitter_user": "FedericoSchonborn",
+      "user_is_author": false,
+      "tags": [
+        "editors",
+        "release"
+      ],
+      "short_id_url": "https://lobste.rs/s/kkglbw",
+      "comments_url": "https://lobste.rs/s/kkglbw/vim_classic_8_3_1_released"
+    },
+    {
+      "short_id": "vo5jve",
+      "created_at": "2026-11-20T04:33:36.402-06:00",
+      "title": "Removing binder.c",
+      "url": "https://lwn.net/Articles/1102982/",
+      "score": 57,
+      "flags": 0,
+      "comment_count": 5,
+      "description": "",
+      "description_plain": "",
+      "submitter_user": "fanf",
+      "user_is_author": false,
+      "tags": [
+        "android",
+        "linux",
+        "rust"
+      ],
+      "short_id_url": "https://lobste.rs/s/vo5jve",
+      "comments_url": "https://lobste.rs/s/vo5jve/removing_binder_c"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "opentdb",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:24.100Z",
+  "url": "https://opentdb.com/api.php?amount=1",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 314,
+  "data": {
+    "response_code": 0,
+    "results": [
+      {
+        "type": "multiple",
+        "difficulty": "medium",
+        "category": "Entertainment: Video Games",
+        "question": "In &quot;Call Of Duty: Zombies&quot;, which map features the &quot;Fly Trap&quot; easter egg?",
+        "correct_answer": "Der Riese",
+        "incorrect_answers": [
+          "Tranzit",
+          "Call Of The Dead",
+          "Shi No Numa"
+        ]
+      }
+    ]
+  }
+}

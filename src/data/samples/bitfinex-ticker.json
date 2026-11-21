@@ -1,0 +1,15 @@
+{
+  "id": "bitfinex-ticker",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:54.756Z",
+  "url": "https://api-pub.bitfinex.com/v2/ticker/tBTCUSD",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 99,
+  "data": [
+    59274,
+    4.06830765,
+    59296
+  ]
+}

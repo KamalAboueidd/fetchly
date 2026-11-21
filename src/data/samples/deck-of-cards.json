@@ -1,0 +1,16 @@
+{
+  "id": "deck-of-cards",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:07.517Z",
+  "url": "https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 79,
+  "data": {
+    "success": true,
+    "deck_id": "ojk3ah5nzdpd",
+    "remaining": 52,
+    "shuffled": true
+  }
+}

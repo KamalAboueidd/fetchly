@@ -1,0 +1,13 @@
+{
+  "id": "lyrics-ovh",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:27.382Z",
+  "url": "https://api.lyrics.ovh/v1/Coldplay/Yellow",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 978,
+  "data": {
+    "lyrics": "Look at the stars\nLook how they shine for you\nAnd everything you do\nYeah' they were all Yellow\nI came along\nI wrote a song for you\nAnd all the things you do\nand it was called Yellow\nSo then I took my turn\nOh what a thing to have done\nAnd it was all Yellow\nYour skin\nOh yeah' your skin and bones\nTurn into something beautiful\nDo you know? you know I love you so\nYou know I love you so\nI swam across\nI jumped across for you\nOh what a thing to do\nCause you were all Yellow\nI drew a line\nI drew a line for you\nOh what a thing to do\nAnd it was all Yellow\nYour skin\nOh yeah your skin and bones\nTurn into something beautiful\nDo you know?\nFor you I'd bleed myself dry\nFor you I'd bleed myself dry\nIt's true\nLook how they shine for you\nLook how they shine for you\nLook how they shine for\nLook how they shine for you\nLook how they shine for you\nLook how they shine\nLook at the stars\nLook how they shine for you\nAnd all the things you do"
+  }
+}

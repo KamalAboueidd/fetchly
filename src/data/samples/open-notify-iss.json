@@ -1,0 +1,18 @@
+{
+  "id": "open-notify-iss",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:06.036Z",
+  "url": "http://api.open-notify.org/iss-now.json",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 113,
+  "data": {
+    "timestamp": 1795221010,
+    "iss_position": {
+      "latitude": "-39.6291",
+      "longitude": "35.1414"
+    },
+    "message": "success"
+  }
+}

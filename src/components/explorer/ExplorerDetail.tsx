@@ -26,7 +26,7 @@ import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
-import { PROXY_URL, PROXY_READY } from '../../config';
+import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
 import logo from '../../assets/logo.webp';
 
 interface DetailProps {
@@ -93,6 +93,232 @@ function generateCodeSnippet(lang: 'js' | 'curl' | 'python' | 'dart', url: strin
       return `const res = await fetch("${url}");\nif (!res.ok) {\n  throw new Error(\`HTTP error \${res.status}\`);\n}\nconst data = await res.json();\nconsole.log(data);`;
   }
 }
+
+type SnippetTab = 'js' | 'curl' | 'python' | 'dart' | 'sample' | 'models';
+type ModelSubTab = 'ts' | 'dart' | 'zod';
+
+interface ApiModelData {
+  id: string;
+  trimmed: boolean;
+  sample_source: string;
+  fetched_at: string;
+  sample: string;
+  ts: string;
+  dart: string;
+  zod: string;
+}
+
+interface ExplorerCodeAndModelBoxProps {
+  api: ExplorerApiItem;
+  method: string;
+  editableUrl: string;
+  snippetTab: SnippetTab;
+  setSnippetTab: (tab: SnippetTab) => void;
+  modelSubTab: ModelSubTab;
+  setModelSubTab: (subTab: ModelSubTab) => void;
+  modelData: ApiModelData | null | undefined;
+  isLoadingModel: boolean;
+  copiedCode: boolean;
+  onCopy: () => void;
+  maxCodeHeight?: string;
+}
+
+const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
+  api,
+  method,
+  editableUrl,
+  snippetTab,
+  setSnippetTab,
+  modelSubTab,
+  setModelSubTab,
+  modelData,
+  isLoadingModel,
+  copiedCode,
+  onCopy,
+  maxCodeHeight = 'max-h-80',
+}) => {
+  const currentSnippet = generateCodeSnippet(
+    snippetTab === 'sample' || snippetTab === 'models' ? 'js' : snippetTab,
+    editableUrl || api.test_url || '',
+    method
+  );
+
+  const isModelOrSample = snippetTab === 'sample' || snippetTab === 'models';
+  const hasContentToCopy = isModelOrSample
+    ? snippetTab === 'sample'
+      ? Boolean(modelData?.sample)
+      : Boolean(modelData)
+    : Boolean(currentSnippet);
+
+  return (
+    <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
+      {/* Top Bar: Tabs & Copy */}
+      <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+        <div className="flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
+          <button
+            type="button"
+            onClick={() => setSnippetTab('js')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            JS
+          </button>
+          <span className="text-[var(--exp-border)] select-none">|</span>
+          <button
+            type="button"
+            onClick={() => setSnippetTab('curl')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            cURL
+          </button>
+          <span className="text-[var(--exp-border)] select-none">|</span>
+          <button
+            type="button"
+            onClick={() => setSnippetTab('python')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Python
+          </button>
+          <span className="text-[var(--exp-border)] select-none">|</span>
+          <button
+            type="button"
+            onClick={() => setSnippetTab('dart')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Flutter
+          </button>
+          <span className="text-[var(--exp-border)] select-none">|</span>
+          <button
+            type="button"
+            onClick={() => setSnippetTab('sample')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Sample
+          </button>
+          <span className="text-[var(--exp-border)] select-none">|</span>
+          <button
+            type="button"
+            onClick={() => setSnippetTab('models')}
+            className={`transition-colors duration-150 ${
+              snippetTab === 'models' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Models
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={onCopy}
+          disabled={!hasContentToCopy}
+          className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
+        >
+          {copiedCode ? (
+            <>
+              <Check size={12} className="text-[var(--exp-accent)]" />
+              <span className="text-[var(--exp-accent)]">Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy size={12} />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Models Sub-tabs Row */}
+      {snippetTab === 'models' && (
+        <div className="flex items-center gap-2 px-3 py-1.5 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)]/60 text-xs font-mono">
+          <button
+            type="button"
+            onClick={() => setModelSubTab('ts')}
+            className={`px-2 py-0.5 rounded text-[11px] transition-colors duration-150 ${
+              modelSubTab === 'ts'
+                ? 'bg-[var(--exp-accent)] text-white font-medium'
+                : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            TypeScript
+          </button>
+          <button
+            type="button"
+            onClick={() => setModelSubTab('dart')}
+            className={`px-2 py-0.5 rounded text-[11px] transition-colors duration-150 ${
+              modelSubTab === 'dart'
+                ? 'bg-[var(--exp-accent)] text-white font-medium'
+                : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Dart
+          </button>
+          <button
+            type="button"
+            onClick={() => setModelSubTab('zod')}
+            className={`px-2 py-0.5 rounded text-[11px] transition-colors duration-150 ${
+              modelSubTab === 'zod'
+                ? 'bg-[var(--exp-accent)] text-white font-medium'
+                : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+            }`}
+          >
+            Zod
+          </button>
+        </div>
+      )}
+
+      {/* Mandatory Label for Models */}
+      {snippetTab === 'models' && modelData && (
+        <div className="px-3 py-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface)] text-[11px] text-[var(--exp-muted)] font-sans leading-relaxed">
+          Generated from one saved response. Optional fields may be missing and number types may be approximate. Check the provider&apos;s docs.
+        </div>
+      )}
+
+      {/* Mandatory Label for Sample */}
+      {snippetTab === 'sample' && modelData && (
+        <div className="px-3 py-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface)] text-[11px] text-[var(--exp-muted)] font-sans leading-relaxed">
+          Saved response from {modelData.fetched_at?.split('T')[0] || 'recent'} ({modelData.sample_source || 'github-actions'}). Trimmed to {SAMPLE_MAX_ITEMS} items per list. Not a live result.
+        </div>
+      )}
+
+      {/* Content Area */}
+      <div className={`p-3 font-mono text-xs overflow-x-auto overflow-y-auto dark-scroll bg-[var(--exp-bg)] ${maxCodeHeight}`}>
+        {isModelOrSample ? (
+          isLoadingModel ? (
+            <div className="py-6 text-center text-xs text-[var(--exp-muted)] font-mono flex items-center justify-center gap-2">
+              <RotateCw size={13} className="animate-spin text-[var(--exp-muted)]" />
+              <span>Loading saved data…</span>
+            </div>
+          ) : !modelData ? (
+            <div className="py-8 text-center text-xs text-[var(--exp-muted)] font-sans">
+              No saved sample yet
+            </div>
+          ) : snippetTab === 'sample' ? (
+            <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+              {modelData.sample}
+            </pre>
+          ) : (
+            <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+              {modelSubTab === 'ts' ? modelData.ts : modelSubTab === 'dart' ? modelData.dart : modelData.zod}
+            </pre>
+          )
+        ) : (
+          <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+            {currentSnippet}
+          </pre>
+        )}
+      </div>
+    </div>
+  );
+};
 
 // Rich Shimmer Detail Skeleton for API Switching (matching visual design reference)
 const DetailSkeleton: React.FC = () => (
@@ -202,7 +428,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
   // View state: 'doc' (Deep Documentation) or 'try' (Side-by-side Playground)
   const [activeView, setActiveView] = useState<'doc' | 'try'>('doc');
-  const [codeLang, setCodeLang] = useState<'js' | 'curl' | 'python' | 'dart'>('js');
+  const [snippetTab, setSnippetTab] = useState<SnippetTab>('js');
+  const [modelSubTab, setModelSubTab] = useState<ModelSubTab>('ts');
+  const [modelsCache, setModelsCache] = useState<Record<string, ApiModelData | null>>({});
+  const [isLoadingModel, setIsLoadingModel] = useState(false);
 
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -272,6 +501,35 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
     return () => clearTimeout(timer);
   }, [snap.activeTab, apis]);
+
+  // Lazy fetch models when user selects 'sample' or 'models' tab
+  useEffect(() => {
+    if ((snippetTab === 'sample' || snippetTab === 'models') && snap.activeTab) {
+      const apiId = snap.activeTab;
+      if (modelsCache[apiId] === undefined) {
+        setIsLoadingModel(true);
+        fetch(`/data/models/${apiId}.json`)
+          .then((res) => {
+            if (!res.ok) {
+              setModelsCache((prev) => ({ ...prev, [apiId]: null }));
+              return null;
+            }
+            return res.json();
+          })
+          .then((data) => {
+            if (data) {
+              setModelsCache((prev) => ({ ...prev, [apiId]: data }));
+            }
+          })
+          .catch(() => {
+            setModelsCache((prev) => ({ ...prev, [apiId]: null }));
+          })
+          .finally(() => {
+            setIsLoadingModel(false);
+          });
+      }
+    }
+  }, [snippetTab, snap.activeTab, modelsCache]);
 
   if (!snap.activeTab || !apis[snap.activeTab]) {
     return (
@@ -405,11 +663,26 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     }
   };
 
-  // Copy code snippet
+  // Copy code snippet or generated model/sample
   const handleCopyCode = async () => {
-    const snippet = generateCodeSnippet(codeLang, editableUrl || api.test_url || '', method);
+    let textToCopy = '';
+    const cached = modelsCache[api.id];
+    if (snippetTab === 'sample') {
+      textToCopy = cached?.sample || '';
+    } else if (snippetTab === 'models') {
+      if (cached) {
+        if (modelSubTab === 'ts') textToCopy = cached.ts;
+        else if (modelSubTab === 'dart') textToCopy = cached.dart;
+        else if (modelSubTab === 'zod') textToCopy = cached.zod;
+      }
+    } else {
+      textToCopy = generateCodeSnippet(snippetTab, editableUrl || api.test_url || '', method);
+    }
+
+    if (!textToCopy) return;
+
     try {
-      await navigator.clipboard.writeText(snippet);
+      await navigator.clipboard.writeText(textToCopy);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 2000);
     } catch {
@@ -616,7 +889,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     }
   };
 
-  const currentSnippet = generateCodeSnippet(codeLang, editableUrl || api.test_url || '', method);
+  const currentSnippet = generateCodeSnippet('js', editableUrl || api.test_url || '', method);
 
   return (
     <div
@@ -1072,7 +1345,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 </span>
                 <button
                   type="button"
-                  onClick={handleCopyCode}
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(currentSnippet);
+                      setCopiedCode(true);
+                      setTimeout(() => setCopiedCode(false), 2000);
+                    } catch {
+                      // ignore
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
                 >
                   {copiedCode ? (
@@ -1328,76 +1609,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
               </div>
             )}
 
-            {/* Ready Code Snippet Generation Box */}
-            <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
-              <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
-                <div className="flex items-center gap-3 text-xs font-mono">
-                  <button
-                    type="button"
-                    onClick={() => setCodeLang('js')}
-                    className={`transition-colors duration-150 ${
-                      codeLang === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                    }`}
-                  >
-                    JS
-                  </button>
-                  <span className="text-[var(--exp-border)]">|</span>
-                  <button
-                    type="button"
-                    onClick={() => setCodeLang('curl')}
-                    className={`transition-colors duration-150 ${
-                      codeLang === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                    }`}
-                  >
-                    cURL
-                  </button>
-                  <span className="text-[var(--exp-border)]">|</span>
-                  <button
-                    type="button"
-                    onClick={() => setCodeLang('python')}
-                    className={`transition-colors duration-150 ${
-                      codeLang === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                    }`}
-                  >
-                    Python
-                  </button>
-                  <span className="text-[var(--exp-border)]">|</span>
-                  <button
-                    type="button"
-                    onClick={() => setCodeLang('dart')}
-                    className={`transition-colors duration-150 ${
-                      codeLang === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                    }`}
-                  >
-                    Flutter
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
-                >
-                  {copiedCode ? (
-                    <>
-                      <Check size={12} className="text-[var(--exp-accent)]" />
-                      <span className="text-[var(--exp-accent)]">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={12} />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="p-3 font-mono text-xs overflow-x-auto dark-scroll bg-[var(--exp-bg)] max-h-40">
-                <pre className="text-[var(--exp-text)] leading-relaxed select-all">
-                  {currentSnippet}
-                </pre>
-              </div>
-            </div>
+            {/* Ready Code Snippet & Models Box */}
+            <ExplorerCodeAndModelBox
+              api={api}
+              method={method}
+              editableUrl={editableUrl}
+              snippetTab={snippetTab}
+              setSnippetTab={setSnippetTab}
+              modelSubTab={modelSubTab}
+              setModelSubTab={setModelSubTab}
+              modelData={modelsCache[api.id]}
+              isLoadingModel={isLoadingModel}
+              copiedCode={copiedCode}
+              onCopy={handleCopyCode}
+              maxCodeHeight="max-h-60"
+            />
 
             {/* Big Send Request Trigger Button */}
             {!hasTestUrl ? (
@@ -1652,77 +1878,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 </div>
               )}
 
-              {/* Ready Code Snippet Generation Box */}
-              <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
-                <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
-                  {/* Lang Switcher */}
-                  <div className="flex items-center gap-3 text-xs font-mono">
-                    <button
-                      type="button"
-                      onClick={() => setCodeLang('js')}
-                      className={`transition-colors duration-150 ${
-                        codeLang === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                      }`}
-                    >
-                      JS
-                    </button>
-                    <span className="text-[var(--exp-border)]">|</span>
-                    <button
-                      type="button"
-                      onClick={() => setCodeLang('curl')}
-                      className={`transition-colors duration-150 ${
-                        codeLang === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                      }`}
-                    >
-                      cURL
-                    </button>
-                    <span className="text-[var(--exp-border)]">|</span>
-                    <button
-                      type="button"
-                      onClick={() => setCodeLang('python')}
-                      className={`transition-colors duration-150 ${
-                        codeLang === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                      }`}
-                    >
-                      Python
-                    </button>
-                    <span className="text-[var(--exp-border)]">|</span>
-                    <button
-                      type="button"
-                      onClick={() => setCodeLang('dart')}
-                      className={`transition-colors duration-150 ${
-                        codeLang === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
-                      }`}
-                    >
-                      Flutter
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
-                  >
-                    {copiedCode ? (
-                      <>
-                        <Check size={12} className="text-[var(--exp-accent)]" />
-                        <span className="text-[var(--exp-accent)]">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="p-3 font-mono text-xs overflow-x-auto dark-scroll bg-[var(--exp-bg)]">
-                  <pre className="text-[var(--exp-text)] leading-relaxed select-all">
-                    {currentSnippet}
-                  </pre>
-                </div>
-              </div>
+              {/* Ready Code Snippet & Models Box */}
+              <ExplorerCodeAndModelBox
+                api={api}
+                method={method}
+                editableUrl={editableUrl}
+                snippetTab={snippetTab}
+                setSnippetTab={setSnippetTab}
+                modelSubTab={modelSubTab}
+                setModelSubTab={setModelSubTab}
+                modelData={modelsCache[api.id]}
+                isLoadingModel={isLoadingModel}
+                copiedCode={copiedCode}
+                onCopy={handleCopyCode}
+                maxCodeHeight="max-h-80"
+              />
 
               {/* Big Send Request Trigger Button */}
               {!hasTestUrl ? (

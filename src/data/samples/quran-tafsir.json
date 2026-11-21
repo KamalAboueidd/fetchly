@@ -1,0 +1,20 @@
+{
+  "id": "quran-tafsir",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:03.379Z",
+  "url": "https://api.quran.com/api/v4/quran/tafsirs/16?chapter_number=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 95,
+  "data": {
+    "tafsirs": [],
+    "meta": {
+      "tafsir_name": null,
+      "author_name": null,
+      "filters": {
+        "chapter_number": "1"
+      }
+    }
+  }
+}

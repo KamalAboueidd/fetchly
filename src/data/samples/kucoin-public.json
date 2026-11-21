@@ -1,0 +1,23 @@
+{
+  "id": "kucoin-public",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:54.860Z",
+  "url": "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=BTC-USDT",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 202,
+  "data": {
+    "code": "200000",
+    "data": {
+      "time": 1795221116836,
+      "sequence": "40926049124",
+      "price": "59079.9",
+      "size": "0.00005235",
+      "bestBid": "59079.9",
+      "bestBidSize": "0.22229735",
+      "bestAsk": "59080",
+      "bestAskSize": "0.91551993"
+    }
+  }
+}

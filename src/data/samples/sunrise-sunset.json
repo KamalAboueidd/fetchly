@@ -1,0 +1,26 @@
+{
+  "id": "sunrise-sunset",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:34.058Z",
+  "url": "https://api.sunrise-sunset.org/json?lat=30.0444&lng=31.2357",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 365,
+  "data": {
+    "results": {
+      "sunrise": "4:25:05 AM",
+      "sunset": "2:56:41 PM",
+      "solar_noon": "9:40:53 AM",
+      "day_length": "10:31:36",
+      "civil_twilight_begin": "3:59:35 AM",
+      "civil_twilight_end": "3:22:11 PM",
+      "nautical_twilight_begin": "3:30:27 AM",
+      "nautical_twilight_end": "3:51:19 PM",
+      "astronomical_twilight_begin": "3:01:47 AM",
+      "astronomical_twilight_end": "4:19:59 PM"
+    },
+    "status": "OK",
+    "tzid": "UTC"
+  }
+}

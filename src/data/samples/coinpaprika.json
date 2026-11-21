@@ -1,0 +1,42 @@
+{
+  "id": "coinpaprika",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:58.216Z",
+  "url": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 839,
+  "data": {
+    "id": "btc-bitcoin",
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "rank": 1,
+    "total_supply": 20115009,
+    "max_supply": 21000000,
+    "beta_value": 1.06129,
+    "first_data_at": "2010-07-17T00:00:00Z",
+    "last_updated": "2026-11-21T00:29:13Z",
+    "quotes": {
+      "USD": {
+        "price": 58961.620924505754,
+        "volume_24h": 40547729168.30573,
+        "volume_24h_change_24h": 81.43000030517578,
+        "market_cap": 1186013535551,
+        "market_cap_change_24h": -5.28000020980835,
+        "percent_change_15m": 0.10999999940395355,
+        "percent_change_30m": 0.25,
+        "percent_change_1h": -0.009999999776482582,
+        "percent_change_6h": 0.2800000011920929,
+        "percent_change_12h": -4.199999809265137,
+        "percent_change_24h": -5.289999961853027,
+        "percent_change_7d": -13.710000038146973,
+        "percent_change_30d": -27.649999618530273,
+        "percent_change_1y": -30.899999618530273,
+        "ath_price": 126173.1777846797,
+        "ath_date": "2025-10-06T19:00:40Z",
+        "percent_from_price_ath": -53.29
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "ip-api",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:01.260Z",
+  "url": "http://ip-api.com/json/",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 251,
+  "data": {
+    "status": "success",
+    "country": "Egypt",
+    "countryCode": "EG",
+    "region": "C",
+    "regionName": "Cairo Governorate",
+    "city": "Cairo",
+    "zip": "",
+    "lat": 30.0507,
+    "lon": 31.2489,
+    "timezone": "Africa/Cairo",
+    "isp": "TE Data",
+    "org": "",
+    "as": "AS8452 TE-AS",
+    "query": "154.189.33.128"
+  }
+}

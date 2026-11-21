@@ -1,0 +1,15 @@
+{
+  "id": "coingecko",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:52.358Z",
+  "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 25,
+  "data": {
+    "bitcoin": {
+      "usd": 58928
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "aladhan",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:06.125Z",
+  "url": "https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 1280,
+  "data": {
+    "code": 200,
+    "status": "OK",
+    "data": {
+      "timings": {
+        "Fajr": "04:54",
+        "Sunrise": "06:25",
+        "Dhuhr": "11:41",
+        "Asr": "14:37",
+        "Sunset": "16:57",
+        "Maghrib": "16:57",
+        "Isha": "18:18",
+        "Imsak": "04:44",
+        "Midnight": "23:41",
+        "Firstthird": "21:26",
+        "Lastthird": "01:55"
+      },
+      "date": {
+        "readable": "21 Nov 2026",
+        "timestamp": "1795237200",
+        "hijri": {
+          "date": "11-06-1448",
+          "format": "DD-MM-YYYY",
+          "day": "11",
+          "weekday": {
+            "en": "Al Sabt",
+            "ar": "السبت"
+          },
+          "month": {
+            "number": 6,
+            "en": "Jumādá al-ākhirah",
+            "ar": "جُمادى الآخرة",
+            "days": 29
+          },
+          "year": "1448",
+          "designation": {
+            "abbreviated": "AH",
+            "expanded": "Anno Hegirae"
+          },
+          "holidays": [],
+          "adjustedHolidays": [],
+          "method": "HJCoSA"
+        },
+        "gregorian": {
+          "date": "21-11-2026",
+          "format": "DD-MM-YYYY",
+          "day": "21",
+          "weekday": {
+            "en": "Saturday"
+          },
+          "month": {
+            "number": 11,
+            "en": "November"
+          },
+          "year": "2026",
+          "designation": {
+            "abbreviated": "AD",
+            "expanded": "Anno Domini"
+          },
+          "lunarSighting": false
+        }
+      },
+      "meta": {
+        "latitude": 8.8888888,
+        "longitude": 7.7777777,
+        "timezone": "Africa/Cairo",
+        "method": {
+          "id": 5,
+          "name": "Egyptian General Authority of Survey",
+          "params": {
+            "Fajr": 19.5,
+            "Isha": 17.5
+          },
+          "location": {
+            "latitude": 30.0444196,
+            "longitude": 31.2357116
+          }
+        },
+        "latitudeAdjustmentMethod": "ANGLE_BASED",
+        "midnightMode": "STANDARD",
+        "school": "STANDARD",
+        "offset": {
+          "Imsak": 0,
+          "Fajr": 0,
+          "Sunrise": 0,
+          "Dhuhr": 0,
+          "Asr": 0,
+          "Maghrib": 0,
+          "Sunset": 0,
+          "Isha": 0,
+          "Midnight": 0
+        }
+      }
+    }
+  }
+}

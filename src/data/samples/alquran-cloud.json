@@ -1,0 +1,66 @@
+{
+  "id": "alquran-cloud",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:07.818Z",
+  "url": "https://api.alquran.cloud/v1/surah/1",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": true,
+  "original_bytes": 1845,
+  "data": {
+    "code": 200,
+    "status": "OK",
+    "data": {
+      "number": 1,
+      "name": "سُورَةُ ٱلْفَاتِحَةِ",
+      "englishName": "Al-Faatiha",
+      "englishNameTranslation": "The Opening",
+      "revelationType": "Meccan",
+      "numberOfAyahs": 7,
+      "ayahs": [
+        {
+          "number": 1,
+          "text": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ\n",
+          "numberInSurah": 1,
+          "juz": 1,
+          "manzil": 1,
+          "page": 1,
+          "ruku": 1,
+          "hizbQuarter": 1,
+          "sajda": false
+        },
+        {
+          "number": 2,
+          "text": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَـٰلَمِینَ\n",
+          "numberInSurah": 2,
+          "juz": 1,
+          "manzil": 1,
+          "page": 1,
+          "ruku": 1,
+          "hizbQuarter": 1,
+          "sajda": false
+        },
+        {
+          "number": 3,
+          "text": "ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ\n",
+          "numberInSurah": 3,
+          "juz": 1,
+          "manzil": 1,
+          "page": 1,
+          "ruku": 1,
+          "hizbQuarter": 1,
+          "sajda": false
+        }
+      ],
+      "edition": {
+        "identifier": "quran-uthmani-quran-academy",
+        "language": "ar",
+        "name": "القرآن الكريم برسم العثماني (quran-academy)",
+        "englishName": "Modified Quran Uthmani Text from the Quran Academy to work with the Kitab font",
+        "format": "text",
+        "type": "quran",
+        "direction": "rtl"
+      }
+    }
+  }
+}

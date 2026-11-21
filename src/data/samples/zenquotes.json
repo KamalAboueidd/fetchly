@@ -1,0 +1,17 @@
+{
+  "id": "zenquotes",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:15.287Z",
+  "url": "https://zenquotes.io/api/random",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 219,
+  "data": [
+    {
+      "q": "Be willing to be a beginner every single morning.",
+      "a": "Meister Eckhart",
+      "h": "<blockquote>&ldquo;Be willing to be a beginner every single morning.&rdquo; &mdash; <footer>Meister Eckhart</footer></blockquote>"
+    }
+  ]
+}

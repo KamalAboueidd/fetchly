@@ -1,0 +1,13 @@
+{
+  "id": "ipify",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:31.066Z",
+  "url": "https://api.ipify.org?format=json",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 23,
+  "data": {
+    "ip": "154.189.33.128"
+  }
+}

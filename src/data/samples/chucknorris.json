@@ -1,0 +1,19 @@
+{
+  "id": "chucknorris",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:12.249Z",
+  "url": "https://api.chucknorris.io/jokes/random",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 382,
+  "data": {
+    "categories": [],
+    "created_at": "2020-01-05 13:42:26.447675",
+    "icon_url": "https://api.chucknorris.io/img/avatar/chuck-norris.png",
+    "id": "5rQO4oFQSeOJuvN-vK5t_w",
+    "updated_at": "2020-01-05 13:42:26.447675",
+    "url": "https://api.chucknorris.io/jokes/5rQO4oFQSeOJuvN-vK5t_w",
+    "value": "When Chuck Norris says 'pull my finger', consider that a polite warning that you very soon will be atomized."
+  }
+}

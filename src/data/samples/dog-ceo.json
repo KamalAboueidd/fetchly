@@ -1,0 +1,14 @@
+{
+  "id": "dog-ceo",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:25.602Z",
+  "url": "https://dog.ceo/api/breeds/image/random",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 88,
+  "data": {
+    "message": "https://images.dog.ceo/breeds/vizsla/n02100583_3027.jpg",
+    "status": "success"
+  }
+}

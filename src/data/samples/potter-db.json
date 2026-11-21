@@ -1,0 +1,139 @@
+{
+  "id": "potter-db",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:56.606Z",
+  "url": "https://api.potterdb.com/v1/characters",
+  "http_status": 200,
+  "content_type": "application/vnd.api+json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 73827,
+  "data": {
+    "data": [
+      {
+        "id": "5dbb65f9-f1c0-4d30-a124-9f5af27949b9",
+        "type": "character",
+        "attributes": {
+          "slug": "1980s-hogwarts-gobstones-tournament-champion",
+          "alias_names": [],
+          "animagus": null,
+          "blood_status": "Pure-blood or half-blood",
+          "boggart": null,
+          "born": "Between 1 September 1971 and 31 August 1972",
+          "died": "c. 1986 or after (aged 14 at least), Great Lake, Hogwarts School of Witchcraft and Wizardry",
+          "eye_color": "Green",
+          "family_members": [
+            "Parents"
+          ],
+          "gender": "Male",
+          "hair_color": "Black",
+          "height": null,
+          "house": "Hufflepuff",
+          "image": "https://static.wikia.nocookie.net/harrypotter/images/5/57/Huff_boy_FR4_MA.jpg",
+          "jobs": [],
+          "marital_status": null,
+          "name": "1980s Hogwarts Gobstones Tournament champion",
+          "nationality": "British or Irish",
+          "patronus": null,
+          "romances": [],
+          "skin_color": "White",
+          "species": "Human",
+          "titles": [],
+          "wands": [],
+          "weight": null,
+          "wiki": "https://harrypotter.fandom.com/wiki/1980s_Hogwarts_Gobstones_Tournament_champion"
+        },
+        "links": {
+          "self": "/v1/characters/5dbb65f9-f1c0-4d30-a124-9f5af27949b9"
+        }
+      },
+      {
+        "id": "39a8fc6c-019f-413a-b499-8dcaa1d74d43",
+        "type": "character",
+        "attributes": {
+          "slug": "1980s-hogwarts-gobstones-tournament-champion-s-parents",
+          "alias_names": [],
+          "animagus": null,
+          "blood_status": null,
+          "boggart": null,
+          "born": null,
+          "died": null,
+          "eye_color": null,
+          "family_members": [
+            "Son"
+          ],
+          "gender": "Male, female",
+          "hair_color": null,
+          "height": null,
+          "house": null,
+          "image": null,
+          "jobs": [],
+          "marital_status": "Married",
+          "name": "1980s Hogwarts Gobstones Tournament champion's parents",
+          "nationality": null,
+          "patronus": null,
+          "romances": [],
+          "skin_color": null,
+          "species": "Human",
+          "titles": [],
+          "wands": [],
+          "weight": null,
+          "wiki": "https://harrypotter.fandom.com/wiki/1980s_Hogwarts_Gobstones_Tournament_champion's_parents"
+        },
+        "links": {
+          "self": "/v1/characters/39a8fc6c-019f-413a-b499-8dcaa1d74d43"
+        }
+      },
+      {
+        "id": "268b7867-2b4a-4236-aac7-0e2a11fd13e0",
+        "type": "character",
+        "attributes": {
+          "slug": "1992-gryffindor-vs-slytherin-quidditch-match-spectators",
+          "alias_names": [],
+          "animagus": null,
+          "blood_status": null,
+          "boggart": null,
+          "born": null,
+          "died": null,
+          "eye_color": null,
+          "family_members": [],
+          "gender": null,
+          "hair_color": null,
+          "height": null,
+          "house": null,
+          "image": null,
+          "jobs": [],
+          "marital_status": null,
+          "name": "1992 Gryffindor vs Slytherin Quidditch match spectators",
+          "nationality": null,
+          "patronus": null,
+          "romances": [],
+          "skin_color": null,
+          "species": null,
+          "titles": [],
+          "wands": [],
+          "weight": null,
+          "wiki": "https://harrypotter.fandom.com/wiki/1992_Gryffindor_vs_Slytherin_Quidditch_match_spectators"
+        },
+        "links": {
+          "self": "/v1/characters/268b7867-2b4a-4236-aac7-0e2a11fd13e0"
+        }
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "current": 1,
+        "next": 2,
+        "last": 55,
+        "records": 5410
+      },
+      "copyright": "Copyright © Potter DB 2026",
+      "generated_at": "2026-08-09T21:26:26.616Z"
+    },
+    "links": {
+      "self": "https://api.potterdb.com/v1/characters",
+      "current": "https://api.potterdb.com/v1/characters?page[number]=1",
+      "next": "https://api.potterdb.com/v1/characters?page[number]=2",
+      "last": "https://api.potterdb.com/v1/characters?page[number]=55"
+    }
+  }
+}

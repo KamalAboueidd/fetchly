@@ -1,0 +1,149 @@
+{
+  "id": "usgs-earthquakes",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:14.016Z",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 3975,
+  "data": {
+    "type": "FeatureCollection",
+    "metadata": {
+      "generated": 1795221015000,
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5",
+      "title": "USGS Earthquakes",
+      "status": 200,
+      "api": "2.8.4",
+      "limit": 5,
+      "offset": 1
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "mag": 2.4,
+          "place": "22 km W of Ivanof Bay, Alaska",
+          "time": 1795220929467,
+          "updated": 1795220971173,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xamber",
+          "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=aka2026xamber&format=geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 89,
+          "net": "ak",
+          "code": "a2026xamber",
+          "ids": ",aka2026xamber,",
+          "sources": ",ak,",
+          "types": ",origin,phase-data,",
+          "nst": 8,
+          "dmin": 0.3,
+          "rms": 0.4,
+          "gap": 323,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 2.4 - 22 km W of Ivanof Bay, Alaska"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -159.833,
+            55.865,
+            5
+          ]
+        },
+        "id": "aka2026xamber"
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "mag": 2.3,
+          "place": "17 km SSE of Tok, Alaska",
+          "time": 1795220769087,
+          "updated": 1795220895214,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xalyuy",
+          "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=aka2026xalyuy&format=geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 81,
+          "net": "ak",
+          "code": "a2026xalyuy",
+          "ids": ",aka2026xalyuy,",
+          "sources": ",ak,",
+          "types": ",origin,phase-data,",
+          "nst": 19,
+          "dmin": 0.3,
+          "rms": 0.7,
+          "gap": 90,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 2.3 - 17 km SSE of Tok, Alaska"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -142.911,
+            63.18,
+            5
+          ]
+        },
+        "id": "aka2026xalyuy"
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "mag": 2.51,
+          "place": "3 km ENE of Nanawale Estates, Hawaii",
+          "time": 1795220487300,
+          "updated": 1795220702510,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75073882",
+          "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=hv75073882&format=geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 97,
+          "net": "hv",
+          "code": "75073882",
+          "ids": ",hv75073882,",
+          "sources": ",hv,",
+          "types": ",origin,phase-data,",
+          "nst": 9,
+          "dmin": 0.1455,
+          "rms": 0.129999995,
+          "gap": 277,
+          "magType": "md",
+          "type": "earthquake",
+          "title": "M 2.5 - 3 km ENE of Nanawale Estates, Hawaii"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -154.880172729492,
+            19.5201663970947,
+            76.0500030517578
+          ]
+        },
+        "id": "hv75073882"
+      }
+    ],
+    "bbox": [
+      -159.833,
+      19.520166397095,
+      -0.10000000149012
+    ]
+  }
+}

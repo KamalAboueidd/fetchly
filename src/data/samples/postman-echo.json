@@ -1,0 +1,26 @@
+{
+  "id": "postman-echo",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:02.297Z",
+  "url": "https://postman-echo.com/get?test=fetchly",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 359,
+  "data": {
+    "args": {
+      "test": "fetchly"
+    },
+    "headers": {
+      "host": "postman-echo.com",
+      "accept-encoding": "gzip, br",
+      "sec-fetch-mode": "cors",
+      "accept-language": "*",
+      "user-agent": "Fetchly-verify/1.0 (+https://github.com/KamalAboueidd/fetchly)",
+      "x-forwarded-proto": "https",
+      "accept": "application/json",
+      "origin": "https://fetchly.example"
+    },
+    "url": "https://postman-echo.com/get?test=fetchly"
+  }
+}

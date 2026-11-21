@@ -1,0 +1,25 @@
+{
+  "id": "httpbin",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:01.271Z",
+  "url": "https://httpbin.org/get",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 414,
+  "data": {
+    "args": {},
+    "headers": {
+      "Accept": "application/json, */*",
+      "Accept-Encoding": "br, gzip, deflate",
+      "Accept-Language": "*",
+      "Host": "httpbin.org",
+      "Origin": "https://fetchly.example",
+      "Sec-Fetch-Mode": "cors",
+      "User-Agent": "Fetchly-verify/1.0 (+https://github.com/KamalAboueidd/fetchly)"
+    },
+    "method": "GET",
+    "origin": "154.189.33.128",
+    "url": "https://httpbin.org/get"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "bigdatacloud-reverse",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:43.563Z",
+  "url": "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=30.04&longitude=31.23&localityLanguage=en",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 1938,
+  "data": {
+    "latitude": 30.04,
+    "lookupSource": "coordinates",
+    "longitude": 31.23,
+    "localityLanguageRequested": "en",
+    "continent": "Africa",
+    "continentCode": "AF",
+    "countryName": "Egypt",
+    "countryCode": "EG",
+    "principalSubdivision": "Al Qahirah",
+    "principalSubdivisionCode": "EG-C",
+    "city": "Cairo",
+    "locality": "Misr al Qadimah",
+    "postcode": "",
+    "plusCode": "8G2H26RJ+22",
+    "localityInfo": {
+      "administrative": [
+        {
+          "name": "Egypt",
+          "description": "country in Africa and Asia",
+          "isoName": "Egypt",
+          "order": 4,
+          "adminLevel": 2,
+          "isoCode": "EG",
+          "wikidataId": "Q79",
+          "geonameId": 357994
+        },
+        {
+          "name": "Cairo",
+          "description": "capital city of Egypt",
+          "order": 5,
+          "adminLevel": 4,
+          "wikidataId": "Q85",
+          "geonameId": 360630
+        },
+        {
+          "name": "Al Qahirah",
+          "description": "governorate of Egypt",
+          "isoName": "Al Qahirah",
+          "order": 6,
+          "adminLevel": 4,
+          "isoCode": "EG-C",
+          "wikidataId": "Q30805",
+          "geonameId": 360631
+        }
+      ],
+      "informative": [
+        {
+          "name": "Africa",
+          "description": "continent",
+          "isoName": "Africa",
+          "order": 1,
+          "isoCode": "AF",
+          "wikidataId": "Q15",
+          "geonameId": 6255146
+        },
+        {
+          "name": "Sahara",
+          "description": "desert on the African continent",
+          "order": 2,
+          "wikidataId": "Q6583",
+          "geonameId": 2212709
+        },
+        {
+          "name": "Africa/Cairo",
+          "description": "time zone",
+          "order": 3
+        }
+      ]
+    }
+  }
+}

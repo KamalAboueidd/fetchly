@@ -1,0 +1,15 @@
+{
+  "id": "hacker-news",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:02.555Z",
+  "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 4501,
+  "data": [
+    50579568,
+    50581260,
+    50574968
+  ]
+}

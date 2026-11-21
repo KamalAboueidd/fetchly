@@ -1,0 +1,59 @@
+{
+  "id": "rss2json",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:29.578Z",
+  "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fnews.ycombinator.com%2Frss",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": true,
+  "original_bytes": 4574,
+  "data": {
+    "status": "ok",
+    "feed": {
+      "url": "https://news.ycombinator.com/rss",
+      "title": "Hacker News",
+      "link": "https://news.ycombinator.com/",
+      "author": "",
+      "description": "Links for the intellectually curious, ranked by readers.",
+      "image": ""
+    },
+    "items": [
+      {
+        "title": "Hurried Announcement: Alessandro Masullo GRH",
+        "pubDate": "2026-11-20 18:33:14",
+        "link": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
+        "guid": "3bd6907183ce89c8b81d94886d161e4d",
+        "author": "",
+        "thumbnail": "",
+        "description": "<a href=\"https://news.ycombinator.com/item?id=50579568\">Comments</a>",
+        "content": "<a href=\"https://news.ycombinator.com/item?id=50579568\">Comments</a>",
+        "enclosure": [],
+        "categories": []
+      },
+      {
+        "title": "Inkling 2 Mini",
+        "pubDate": "2026-11-20 20:12:19",
+        "link": "https://thinkingmachines.ai/news/inkling-2-mini/",
+        "guid": "31abf5bbd1107d8dff8c375d55332925",
+        "author": "",
+        "thumbnail": "",
+        "description": "<a href=\"https://news.ycombinator.com/item?id=50581260\">Comments</a>",
+        "content": "<a href=\"https://news.ycombinator.com/item?id=50581260\">Comments</a>",
+        "enclosure": [],
+        "categories": []
+      },
+      {
+        "title": "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]",
+        "pubDate": "2026-11-20 14:16:21",
+        "link": "https://alpo.ge/remark.pdf",
+        "guid": "688925b75071d9ef273fa9a570a6f460",
+        "author": "",
+        "thumbnail": "",
+        "description": "<a href=\"https://news.ycombinator.com/item?id=50574968\">Comments</a>",
+        "content": "<a href=\"https://news.ycombinator.com/item?id=50574968\">Comments</a>",
+        "enclosure": [],
+        "categories": []
+      }
+    ]
+  }
+}

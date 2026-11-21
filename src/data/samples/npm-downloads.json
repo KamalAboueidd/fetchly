@@ -1,0 +1,16 @@
+{
+  "id": "npm-downloads",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:30:03.703Z",
+  "url": "https://api.npmjs.org/downloads/point/last-week/react",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 81,
+  "data": {
+    "downloads": 275243399,
+    "start": "2026-11-13",
+    "end": "2026-11-19",
+    "package": "react"
+  }
+}

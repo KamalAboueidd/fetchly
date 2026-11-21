@@ -1,0 +1,24 @@
+{
+  "id": "datamuse",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:23.395Z",
+  "url": "https://api.datamuse.com/words?rel_syn=fast",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": true,
+  "original_bytes": 1923,
+  "data": [
+    {
+      "word": "profligate",
+      "score": 76037
+    },
+    {
+      "word": "prompt",
+      "score": 54044
+    },
+    {
+      "word": "libertine",
+      "score": 34038
+    }
+  ]
+}

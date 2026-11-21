@@ -1,0 +1,23 @@
+{
+  "id": "carbon-intensity",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:03.647Z",
+  "url": "https://api.carbonintensity.org.uk/intensity",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 187,
+  "data": {
+    "data": [
+      {
+        "from": "2026-11-21T00:00Z",
+        "to": "2026-11-21T00:30Z",
+        "intensity": {
+          "forecast": 225,
+          "actual": 213,
+          "index": "high"
+        }
+      }
+    ]
+  }
+}

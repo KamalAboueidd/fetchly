@@ -1,0 +1,59 @@
+{
+  "id": "sunrisesunset-io",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:30.637Z",
+  "url": "https://api.sunrisesunset.io/json?lat=30.0444&lng=31.2357",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 956,
+  "data": {
+    "results": {
+      "date": "2026-11-21",
+      "sunrise": "6:24:09 AM",
+      "sunset": "4:57:23 PM",
+      "first_light": "5:00:46 AM",
+      "last_light": "6:20:46 PM",
+      "dawn": "5:58:34 AM",
+      "dusk": "5:22:59 PM",
+      "solar_noon": "11:40:54 AM",
+      "golden_hour": "4:22:35 PM",
+      "day_length": "10:33:14",
+      "nautical_twilight_begin": "5:29:26 AM",
+      "nautical_twilight_end": "5:52:07 PM",
+      "timezone": "Africa/Cairo",
+      "utc_offset": 120,
+      "sun_altitude": 40.02,
+      "sun_azimuth": 180,
+      "sunrise_azimuth": 112.53,
+      "sunset_azimuth": 247.35,
+      "moonrise": "2:26:35 PM",
+      "moonset": "2:44:52 AM",
+      "moon_illumination": 86.39,
+      "moon_phase": "Waxing Gibbous",
+      "moon_phase_value": 0.38,
+      "moon_always_up": false,
+      "moon_always_down": false,
+      "elevation": 25,
+      "sun_status": "normal",
+      "golden_hour_morning": {
+        "begin": "6:08:24 AM",
+        "end": "6:58:57 AM"
+      },
+      "golden_hour_evening": {
+        "begin": "4:22:35 PM",
+        "end": "5:13:08 PM"
+      },
+      "blue_hour_morning": {
+        "begin": "5:58:34 AM",
+        "end": "6:08:24 AM"
+      },
+      "blue_hour_evening": {
+        "begin": "5:13:08 PM",
+        "end": "5:22:59 PM"
+      }
+    },
+    "status": "OK",
+    "tzid": "Africa/Cairo"
+  }
+}

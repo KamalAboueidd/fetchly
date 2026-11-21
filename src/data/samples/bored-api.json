@@ -1,0 +1,19 @@
+{
+  "id": "bored-api",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:11.227Z",
+  "url": "https://bored.api.lewagon.com/api/activity",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 149,
+  "data": {
+    "activity": "Learn how to iceskate or rollerskate",
+    "type": "recreational",
+    "participants": 1,
+    "price": 0.1,
+    "link": "",
+    "key": "5947957",
+    "accessibility": 0.25
+  }
+}

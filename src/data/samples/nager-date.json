@@ -1,0 +1,51 @@
+{
+  "id": "nager-date",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:35.163Z",
+  "url": "https://date.nager.at/api/v3/PublicHolidays/2026/EG",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 2771,
+  "data": [
+    {
+      "date": "2026-01-07",
+      "localName": "عيد الميلاد المجيد",
+      "name": "Christmas Day (Orthodox)",
+      "countryCode": "EG",
+      "fixed": false,
+      "global": true,
+      "counties": null,
+      "launchYear": null,
+      "types": [
+        "Public"
+      ]
+    },
+    {
+      "date": "2026-01-29",
+      "localName": "عيد الثورة 25 يناير",
+      "name": "Revolution Day 2011 / National Police Day",
+      "countryCode": "EG",
+      "fixed": false,
+      "global": true,
+      "counties": null,
+      "launchYear": null,
+      "types": [
+        "Public"
+      ]
+    },
+    {
+      "date": "2026-04-13",
+      "localName": "Sham El-Nessim",
+      "name": "Easter Monday",
+      "countryCode": "EG",
+      "fixed": false,
+      "global": true,
+      "counties": null,
+      "launchYear": null,
+      "types": [
+        "Public"
+      ]
+    }
+  ]
+}

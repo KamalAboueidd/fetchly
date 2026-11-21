@@ -1,0 +1,50 @@
+{
+  "id": "musicbrainz",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:25.252Z",
+  "url": "https://musicbrainz.org/ws/2/artist/5b11f4ce-a62d-471e-81fc-a69a8278c7da?fmt=json",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": false,
+  "original_bytes": 682,
+  "data": {
+    "ipis": [],
+    "begin-area": {
+      "disambiguation": "",
+      "type": null,
+      "name": "Aberdeen",
+      "sort-name": "Aberdeen",
+      "type-id": null,
+      "id": "a640b45c-c173-49b1-8030-973603e895b5"
+    },
+    "type": "Group",
+    "area": {
+      "disambiguation": "",
+      "id": "489ce91b-6658-3307-9877-795b68554c98",
+      "sort-name": "United States",
+      "iso-3166-1-codes": [
+        "US"
+      ],
+      "name": "United States",
+      "type": null,
+      "type-id": null
+    },
+    "id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+    "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+    "country": "US",
+    "life-span": {
+      "ended": true,
+      "begin": "1987",
+      "end": "1994-04-05"
+    },
+    "end-area": null,
+    "isnis": [
+      "0000000123486830"
+    ],
+    "name": "Nirvana",
+    "sort-name": "Nirvana",
+    "gender": null,
+    "gender-id": null,
+    "disambiguation": "1980s–1990s US grunge band"
+  }
+}

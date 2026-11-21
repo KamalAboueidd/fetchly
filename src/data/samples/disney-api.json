@@ -1,0 +1,48 @@
+{
+  "id": "disney-api",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:04.146Z",
+  "url": "https://api.disneyapi.dev/character/308",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 667,
+  "data": {
+    "info": {
+      "count": 1,
+      "totalPages": 1,
+      "previousPage": null,
+      "nextPage": null
+    },
+    "data": {
+      "_id": 308,
+      "films": [
+        "Tangled",
+        "Tangled: Before Ever After"
+      ],
+      "shortFilms": [
+        "Tangled Ever After",
+        "Hare Peace",
+        "The Simpsons: May the 12th Be With You"
+      ],
+      "tvShows": [
+        "Once Upon a Time",
+        "Tangled: The Series"
+      ],
+      "videoGames": [
+        "Disney Princess Enchanting Storybooks",
+        "Hidden Worlds",
+        "Disney Crossy Road"
+      ],
+      "parkAttractions": [
+        "Celebrate the Magic",
+        "Jingle Bell, Jingle BAM!"
+      ],
+      "allies": [],
+      "enemies": [],
+      "name": "Queen Arianna",
+      "imageUrl": "https://static.wikia.nocookie.net/disney/images/1/15/Arianna_Tangled.jpg",
+      "url": "https://api.disneyapi.dev/characters/308"
+    }
+  }
+}

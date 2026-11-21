@@ -1,0 +1,89 @@
+{
+  "id": "cdnjs-api",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:56.771Z",
+  "url": "https://api.cdnjs.com/libraries/react",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": true,
+  "original_bytes": 53399,
+  "data": {
+    "name": "react",
+    "latest": "https://cdnjs.cloudflare.com/ajax/libs/react/19.3.1/cjs/react.production.min.js",
+    "sri": "sha512-7sosxMqYZyW6f2wcLhDBteocBukDPHggWfJjbdIIvBzJz/W5AQ0qlcycx5njnXvhyy42va9YB2LG5Y9d7OhHqQ==",
+    "description": "React is a JavaScript library for building user interfaces.",
+    "keywords": [
+      "react",
+      "jsx",
+      "transformer"
+    ],
+    "version": "19.3.1",
+    "filename": "cjs/react.production.min.js",
+    "homepage": "https://facebook.github.io/react/",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/facebook/react"
+    },
+    "autoupdate": {
+      "source": "npm",
+      "target": "react"
+    },
+    "versions": [
+      "19.3.1",
+      "19.3.0",
+      "19.3.0-canary-ff8f88fc-20260915"
+    ],
+    "assets": [
+      {
+        "version": "19.3.1",
+        "files": [
+          "cjs/react-compiler-runtime.development.js",
+          "cjs/react-compiler-runtime.development.min.js",
+          "cjs/react-compiler-runtime.production.js"
+        ],
+        "rawFiles": [
+          "cjs/react-compiler-runtime.development.js",
+          "cjs/react-compiler-runtime.development.min.js",
+          "cjs/react-compiler-runtime.production.js"
+        ],
+        "sri": {
+          "cjs/react-compiler-runtime.development.js": "sha512-/C8YYhdxDlZozW8TPt+CZJjWPn0dUVbl1EQBTOHPta1yf/fA4uAwtVQtZdDGwfHpnDaFgkGJZLMMK+o3yNqLTw==",
+          "cjs/react-compiler-runtime.development.min.js": "sha512-LFwX7idmDCw/fBPHwQR2lFc67n/ruRYIM5WJgCbe2mA8I/jFH+WA7TE+9G3FTVURdI64YcD55YpK1hGkyKJGLw==",
+          "cjs/react-compiler-runtime.production.js": "sha512-1qFyDdnxRLAq/fvSw4Y1LpBa0Abnf/LYJbI1dGfbA1cokICIqdrZEA85pwNcV5mWA7nzwXZWbVv4jEEPnxRAuA==",
+          "cjs/react-compiler-runtime.production.min.js": "sha512-svT5rBzQqSBef4OrbeZz2VSUy4bxiuNx+QqtL3ShOaRbKyYrOtY3Oyf5rs3b4QAuz+2rAqWOgnT9p5Xot+OG3A==",
+          "cjs/react-compiler-runtime.profiling.js": "sha512-NU2t/IKdQZyLtUXijIi97FL3atnJS4TDrcWAmArtnmGEFLUpCD5TPoFY9pBeOXlUKRBntlRTXB4DZfzcehU1jg==",
+          "cjs/react-compiler-runtime.profiling.min.js": "sha512-sjBRO/cUDcD3j0aJY1OJqoZcgnIdtQUToKglmQCYVOgUosu5Ia4vG+1zgr6fBO0QDHdbBEWccQxVfprAfXkDZg==",
+          "cjs/react-jsx-dev-runtime.development.js": "sha512-gz8eEVkqCCIBggmzh5eUpITtDdVcRnhBTVI6k8+hAikCa9LkXKXHYKRUyZa8aO3keePk6zXPB6upOnIsHSFJCA==",
+          "cjs/react-jsx-dev-runtime.development.min.js": "sha512-aFZVPQT+kqfj6FYc2VlpS/SbEsTSKggXZ08Kv2HvroKUnfsgiC4S8vyBfb11effHoGZJrMZdzw0b5bZffQ1V/g==",
+          "cjs/react-jsx-dev-runtime.production.js": "sha512-OLvq9bwXw+ggYvbjaVGFlp0ScQl6q71quraZEUnCB0dicA6eXeSgPcTTZeQYrw5oJ2TgvdOpXXoQeKEiM99aYA==",
+          "cjs/react-jsx-dev-runtime.production.min.js": "sha512-RefiZ8SORXPGxDvmIC6Pz0/OFNLiUS++5eWxKpzfUxDsJwIuQ+qI67wsC8ti0K86T87Qy3XGOEH0CJkSe5PF5g==",
+          "cjs/react-jsx-dev-runtime.profiling.js": "sha512-wswTb3+BsKS1ZxzIjbaQm9XGyh93XpFx7V8GKoCeWiZAe0MXgc4jUXuFhOiRIMl8nwL+uo14wT4CRzP+MwilWA==",
+          "cjs/react-jsx-dev-runtime.profiling.min.js": "sha512-muxW7J1rnx+/RSz3Ve4S4JloZfgHnRp431o+jRDuWAnoXAskyPjVsULF5AUdmCqPtnGhja0+IYoDZdQmLflANQ==",
+          "cjs/react-jsx-dev-runtime.react-server.development.js": "sha512-1zweL827yR3EqhZI66UxDprBFieoMd/yvCHmzu11PjZQEnMJrOOekDlabtbB+9iIUyDcyzFJpcGG8TwykQMdSA==",
+          "cjs/react-jsx-dev-runtime.react-server.development.min.js": "sha512-13og/wIr4vl4UeH1Y7mV2Y5BFx7QA46ylqqKl6A7w/Q20wP5tpZg2OwUt6KYHehpqzbhwQ6qfP4hvXz/1GDc5Q==",
+          "cjs/react-jsx-dev-runtime.react-server.production.js": "sha512-XkvkV4S/DfapUv3Dn+w8byPtkolH3MlnfpFdvcQCaJsOJdz17FAZX9EDkuSsO6JFD1NIPidYUY5r+eRxKMMQ0Q==",
+          "cjs/react-jsx-dev-runtime.react-server.production.min.js": "sha512-5oK7E+kExEzeTd5QKvSSrVTuYormc9LpHtZUDr/EHQw5SxIpv0J6ENZiDEAhuepqz6eC8i2A7SyZec10ZMaebA==",
+          "cjs/react-jsx-runtime.development.js": "sha512-RSC7sYY50gzM+QYeMjN6MD7vkvTXnorWaRAeYZp43dSUSVg3CcqieWV23s5YUIYQXxlcfUVgHgh+qdpFRtvvYw==",
+          "cjs/react-jsx-runtime.development.min.js": "sha512-Xa2D2xaUpikzq/35KUYs+ODjSOFjdB0RGrm0UGXskROxcPnwIEXfUQ/hw5yTalQZx1iAGWP4lNPjPWQEgWSlOg==",
+          "cjs/react-jsx-runtime.production.js": "sha512-hnQ/XwpNoC7l07vfUBvibCmClQ6XzLgueWUtdFz3Rsdoe8+s6/lTKQSqH17FWJjO+vXKJA8QowQtg1RFOoR5wg==",
+          "cjs/react-jsx-runtime.production.min.js": "sha512-8LVgQ96ZHfWFKPItSEIhSSUYe6QBtIUlhftQdmnmcL3dWTWDVhbjdFK5W0eETQEMH4d/JTD5fhsWHFIqZPuiEA==",
+          "cjs/react-jsx-runtime.profiling.js": "sha512-4sN1qCDF6UVjuGE94A+vtDru60b/2jBsScPiEvp6Qswe9Et0BE+ovennWF5Vr4VjpOQavLeHEYpu5OTT679R1g==",
+          "cjs/react-jsx-runtime.profiling.min.js": "sha512-NCgLkb+YHmGYsZv04W6Gq8oQf7IFNiaijpUfQ++kWgT91wcVAWmNfBweCz5cTCN7vZvR3g7ddEZOJkuJ9oMhBw==",
+          "cjs/react-jsx-runtime.react-server.development.js": "sha512-3qQQP+9WxT6ozeUTFdv78pfhJFradX357Y//XQBY4wTZ6st6dGHXYbVuSF/yg6xo8zcON7IyPJJJKjRsiKMCRQ==",
+          "cjs/react-jsx-runtime.react-server.development.min.js": "sha512-Wz7V8oArpfWIatIZrNSDGAc7x75Gglq9/7A3Q+nH21+SKkxZ+2LlntnxAm1X11qCfINW+KU8aSxvZjOsqv0eJw==",
+          "cjs/react-jsx-runtime.react-server.production.js": "sha512-RlXzYzVeltEebAzVOU4j3D7GpFCnn3i4Tjy4REK7Cf7+kvOWCDNmiyWErUqu9gOBEROYmYfcHW+NEERIEl16rg==",
+          "cjs/react-jsx-runtime.react-server.production.min.js": "sha512-YsTDwNlM8VFUGKAEfQkqGDxtNd10R/5XmiGe+zE01kqtSjOH0uXUWj0zWO/O68N8Tadzpz4meHN7B2lSA6NgOA==",
+          "cjs/react.development.js": "sha512-GoTOyBZ4HmKSKMZin+aYe9lmIGr71SZP2hSo//+vkNbTUnXnA0S4cxI2kQ27z5JwY6lCkItWvp1RFkM2GJL9mQ==",
+          "cjs/react.development.min.js": "sha512-imW/ZbGTdPQn9fUmRfKZW0xo4n/BEkIOkLzYICTcPM5QMawpH0b4WCm65Jjf8IrOrIhJDmfZlRFLhQJPOvzRlQ==",
+          "cjs/react.production.js": "sha512-AIZa7uwoANx/crujRs0iSz+uv+QGD8isT3Q0fGssLHd9Ujn+kJQokO9g7mJpAmHHv4NJ3aj2lQqeaCQlz7J9jA==",
+          "cjs/react.production.min.js": "sha512-7sosxMqYZyW6f2wcLhDBteocBukDPHggWfJjbdIIvBzJz/W5AQ0qlcycx5njnXvhyy42va9YB2LG5Y9d7OhHqQ==",
+          "cjs/react.react-server.development.js": "sha512-gp+MzEDrzRzI4305gAPvfbrLtyVLGfcgYsocZGu0i5NB3bCzAQjh4g6ZRvf70GMHZRhPRHT32JD7xoL/VHbb5Q==",
+          "cjs/react.react-server.development.min.js": "sha512-RI8FbyJHvQ8JZmV6olSg31/9KB0EQqowoT+OwJ/smVATzxriQag8HDKD28uvllhcmv3mWKI8o9oDgCoT6Ev9hQ==",
+          "cjs/react.react-server.production.js": "sha512-YSptrc5TNLfyNvMBfw9C2EFnRRWXhXeqbCHLXYkG4/A438WDEsMkgiWvGmnwU8vNPqIr6yNYicutc/KE7Wi1PQ==",
+          "cjs/react.react-server.production.min.js": "sha512-ZKMuZXSI7rEIcWZwnFA5QJ2UTUomoNkmLDN2HxZOyOLgGwnPW4h1mGKtyUYkKCt/zDtwC+qAI9pe/0AZ693fXA=="
+        }
+      }
+    ]
+  }
+}

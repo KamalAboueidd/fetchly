@@ -1,0 +1,62 @@
+{
+  "id": "huggingface-hub",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:31:22.704Z",
+  "url": "https://huggingface.co/api/models?limit=5",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "trimmed": true,
+  "original_bytes": 2222,
+  "data": [
+    {
+      "_id": "6af59d978821ec19d207687e",
+      "id": "higurashi-ai/Haru-4B",
+      "likes": 5383,
+      "trendingScore": 313.5,
+      "private": false,
+      "downloads": 7323,
+      "tags": [
+        "safetensors",
+        "haru",
+        "speech"
+      ],
+      "pipeline_tag": "audio-to-audio",
+      "createdAt": "2026-11-12T11:05:59.000Z",
+      "modelId": "higurashi-ai/Haru-4B"
+    },
+    {
+      "_id": "6afaa82f95e0fc80dec1838d",
+      "id": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "likes": 861,
+      "trendingScore": 293,
+      "private": false,
+      "downloads": 1874,
+      "tags": [
+        "peft",
+        "safetensors",
+        "trl"
+      ],
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "peft",
+      "createdAt": "2026-11-16T06:52:31.000Z",
+      "modelId": "harness-hub/Qwen3.8-27B-pi-adapted"
+    },
+    {
+      "_id": "6a72f2e302294c7d32dd278e",
+      "id": "Qwen/Qwen3.8-27B",
+      "likes": 20800,
+      "trendingScore": 231.5,
+      "private": false,
+      "downloads": 6454419,
+      "tags": [
+        "transformers",
+        "safetensors",
+        "qwen3_5"
+      ],
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "transformers",
+      "createdAt": "2026-08-05T08:22:59.000Z",
+      "modelId": "Qwen/Qwen3.8-27B"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "osrm",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:51.036Z",
+  "url": "https://router.project-osrm.org/route/v1/driving/31.2357,30.0444;31.3,30.1?overview=false",
+  "http_status": 200,
+  "content_type": "application/json; charset=UTF-8",
+  "trimmed": false,
+  "original_bytes": 647,
+  "data": {
+    "code": "Ok",
+    "routes": [
+      {
+        "legs": [
+          {
+            "steps": [],
+            "weight": 668.3,
+            "summary": "",
+            "duration": 668.3,
+            "distance": 10616.2
+          }
+        ],
+        "weight_name": "routability",
+        "weight": 668.3,
+        "duration": 668.3,
+        "distance": 10616.2
+      }
+    ],
+    "waypoints": [
+      {
+        "hint": "H95Shf___38DAAAABgAAAAwAAAAAAAAAE0-5QH9qoECeKK5BAAAAAAMAAAAGAAAADAAAAAAAAADFHgAA7JzcAaNwygF0ntwB8HDKAQQAfwoAAAAA",
+        "location": [
+          31.235308,
+          30.044323
+        ],
+        "name": "ميدان التحرير",
+        "distance": 38.76455958
+      },
+      {
+        "hint": "7yjRhf___381AAAARgAAAAAAAAAAAAAAEHSiQnDDz0EAAAAAAAAAADUAAABGAAAAAAAAAAAAAADFHgAAmJndASNKywGgmd0BIErLAQAAvwwAAAAA",
+        "location": [
+          31.299992,
+          30.100003
+        ],
+        "name": "شارع القصر الجمهوري",
+        "distance": 0.8395938473
+      }
+    ]
+  }
+}

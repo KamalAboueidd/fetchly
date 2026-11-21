@@ -1,0 +1,59 @@
+{
+  "id": "aladhan-calendar",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:32:03.860Z",
+  "url": "https://api.aladhan.com/v1/gToH?date=20-11-2026",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 632,
+  "data": {
+    "code": 200,
+    "status": "OK",
+    "data": {
+      "hijri": {
+        "date": "10-06-1448",
+        "format": "DD-MM-YYYY",
+        "day": "10",
+        "weekday": {
+          "en": "Al Juma'a",
+          "ar": "الجمعة"
+        },
+        "month": {
+          "number": 6,
+          "en": "Jumādá al-ākhirah",
+          "ar": "جُمادى الآخرة",
+          "days": 29
+        },
+        "year": "1448",
+        "designation": {
+          "abbreviated": "AH",
+          "expanded": "Anno Hegirae"
+        },
+        "holidays": [
+          "Urs of Muhammad Bābā as-Samasi ق"
+        ],
+        "adjustedHolidays": [],
+        "method": "HJCoSA"
+      },
+      "gregorian": {
+        "date": "20-11-2026",
+        "format": "DD-MM-YYYY",
+        "day": "20",
+        "weekday": {
+          "en": "Friday"
+        },
+        "month": {
+          "number": 11,
+          "en": "November"
+        },
+        "year": "2026",
+        "designation": {
+          "abbreviated": "AD",
+          "expanded": "Anno Domini"
+        },
+        "lunarSighting": false
+      }
+    }
+  }
+}

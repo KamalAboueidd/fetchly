@@ -1,0 +1,14 @@
+{
+  "id": "binance-market-data",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:56.832Z",
+  "url": "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "trimmed": false,
+  "original_bytes": 45,
+  "data": {
+    "symbol": "BTCUSDT",
+    "price": "59064.01000000"
+  }
+}

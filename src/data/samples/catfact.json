@@ -1,0 +1,14 @@
+{
+  "id": "catfact",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:26.097Z",
+  "url": "https://catfact.ninja/fact",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 84,
+  "data": {
+    "fact": "Baking chocolate is the most dangerous chocolate to your cat.",
+    "length": 61
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "coinbase-spot",
+  "source": "github-actions",
+  "fetched_at": "2026-11-21T00:29:52.967Z",
+  "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+  "http_status": 200,
+  "content_type": "application/json",
+  "trimmed": false,
+  "original_bytes": 61,
+  "data": {
+    "data": {
+      "amount": "58926.055",
+      "base": "BTC",
+      "currency": "USD"
+    }
+  }
+}
