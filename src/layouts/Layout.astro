@@ -69,7 +69,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-clip selection:bg-[var(--accent)] selection:text-white">
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-white w-full max-w-full">
     <SplashLoader />
     <slot />
     {ASSISTANT_READY && <AssistantIsland client:idle />}

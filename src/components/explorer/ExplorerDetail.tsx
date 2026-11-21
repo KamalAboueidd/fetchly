@@ -160,62 +160,62 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
   return (
     <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
       {/* Top Bar: Tabs & Copy */}
-      <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
-        <div className="flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
+      <div className="min-h-9 px-3 py-1 flex items-center justify-between gap-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+        <div className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
           <button
             type="button"
             onClick={() => setSnippetTab('js')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
             JS
           </button>
-          <span className="text-[var(--exp-border)] select-none">|</span>
+          <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('curl')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
             cURL
           </button>
-          <span className="text-[var(--exp-border)] select-none">|</span>
+          <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('python')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
             Python
           </button>
-          <span className="text-[var(--exp-border)] select-none">|</span>
+          <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('dart')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
             Flutter
           </button>
-          <span className="text-[var(--exp-border)] select-none">|</span>
+          <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('sample')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
             Sample
           </button>
-          <span className="text-[var(--exp-border)] select-none">|</span>
+          <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('models')}
-            className={`transition-colors duration-150 ${
+            className={`shrink-0 transition-colors duration-150 ${
               snippetTab === 'models' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
             }`}
           >
@@ -227,16 +227,16 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
           type="button"
           onClick={onCopy}
           disabled={!hasContentToCopy}
-          className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
+          className="shrink-0 ml-2 pl-2 border-l border-[var(--exp-border)]/40 inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
         >
           {copiedCode ? (
             <>
-              <Check size={12} className="text-[var(--exp-accent)]" />
+              <Check size={12} className="text-[var(--exp-accent)] shrink-0" />
               <span className="text-[var(--exp-accent)]">Copied</span>
             </>
           ) : (
             <>
-              <Copy size={12} />
+              <Copy size={12} className="shrink-0" />
               <span>Copy</span>
             </>
           )}

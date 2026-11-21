@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Menu, HelpCircle } from 'lucide-react';
+import { X, Menu, HelpCircle, Monitor } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
@@ -24,6 +24,8 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   const snap = useSnapshot(explorerStore);
   const [isWorkspaceLoading, setIsWorkspaceLoading] = useState(true);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [isPillVisible, setIsPillVisible] = useState(true);
+  const [showDesktopRecommendation, setShowDesktopRecommendation] = useState(false);
 
   // Initial Workspace Shimmer Duration (2 seconds)
   useEffect(() => {
@@ -31,6 +33,42 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       setIsWorkspaceLoading(false);
     }, 2000);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Show desktop recommendation dialog on mobile once per session
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const isMobile = window.innerWidth < 1024;
+      const dismissed = sessionStorage.getItem('fetchly_desktop_hint_dismissed');
+      if (isMobile && !dismissed) {
+        setShowDesktopRecommendation(true);
+      }
+    }
+  }, []);
+
+  // Hide mobile floating action pill when scrolling down, show when scrolling up
+  useEffect(() => {
+    let lastScrollY = 0;
+    const handleScroll = (e: Event) => {
+      const target = e.target as HTMLElement | Document;
+      const currentScrollY =
+        target === document || target === document.documentElement
+          ? window.pageYOffset || document.documentElement.scrollTop
+          : (target as HTMLElement).scrollTop ?? 0;
+
+      const diff = currentScrollY - lastScrollY;
+      if (Math.abs(diff) > 8) {
+        if (diff > 0 && currentScrollY > 30) {
+          setIsPillVisible(false);
+        } else {
+          setIsPillVisible(true);
+        }
+        lastScrollY = currentScrollY;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    return () => window.removeEventListener('scroll', handleScroll, { capture: true });
   }, []);
 
   const logoSrc =
@@ -214,7 +252,11 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       />
 
       {/* Mobile Floating Action Capsule Pill (< 1024px) */}
-      <div className="lg:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-40 select-none">
+      <div
+        className={`lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 select-none transition-all duration-300 ease-in-out ${
+          isPillVisible ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0 pointer-events-none'
+        }`}
+      >
         <button
           type="button"
           onClick={() => explorerActions.setMobileSidebarOpen(true)}
@@ -238,6 +280,52 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           </div>
         </button>
       </div>
+
+      {/* Mobile Desktop Recommendation Dialog with Backdrop Blur */}
+      {showDesktopRecommendation && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="desktop-rec-title"
+        >
+          <div
+            className="fixed inset-0"
+            onClick={() => {
+              sessionStorage.setItem('fetchly_desktop_hint_dismissed', '1');
+              setShowDesktopRecommendation(false);
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-sm rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] p-5 sm:p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] flex items-center justify-center mb-4 shadow-sm">
+              <Monitor size={24} />
+            </div>
+            <h3
+              id="desktop-rec-title"
+              className="text-base font-bold text-[var(--exp-text)] mb-2 font-sans"
+            >
+              تجربة الديسك توب أفضل وأشمل
+            </h3>
+            <p className="text-xs text-[var(--exp-muted)] leading-relaxed mb-1.5 font-sans">
+              تصفح الـ APIs، تشغيل الـ Endpoints، ومقارنة الأكواد والاستجابات مصمم بشكل مثالي لشاشات الكمبيوتر والديسك توب.
+            </p>
+            <p className="text-[11px] text-[var(--exp-muted)]/75 leading-relaxed mb-5 font-sans">
+              Fetchly is best experienced on desktop devices for testing endpoints and inspecting live responses.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.setItem('fetchly_desktop_hint_dismissed', '1');
+                setShowDesktopRecommendation(false);
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[var(--exp-accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer outline-none"
+            >
+              فهمت، متابعة على الهاتف
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
