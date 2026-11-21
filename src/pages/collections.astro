@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
-import Footer from '../components/footer/Footer.astro';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.webp';
 import apisRaw from '../data/fetchly-apis.json';
 import { COLLECTIONS } from '../data/collections';
-import { EXPLORER_PAGE, SITE } from '../config';
+import { EXPLORER_PAGE } from '../config';
+import { CollectionsHub } from '../components/collections/CollectionsHub';
 
 // Collection definitions with rich archetype metadata
 const COLLECTION_METADATA: Record<
@@ -20,7 +23,7 @@ const COLLECTION_METADATA: Record<
     displayName: 'Web & Mobile Apps',
     tagline: 'Universal Frontend Stacks',
     description:
-      'Universal, CORS-friendly endpoints with instant JSON responses. Built for both modern Web applications (React, Next.js, Vue) and Mobile apps (Flutter, Android, iOS).',
+      'Universal, CORS-friendly endpoints with instant JSON responses. Built for modern Web applications (React, Next.js, Vue) and Mobile apps (Flutter, Android, iOS).',
     idealFor: ['Web & Mobile', 'React / Next.js', 'Flutter / Dart', 'Zero Key Friction'],
   },
   booking: {
@@ -65,9 +68,11 @@ const collectionsData = COLLECTIONS.map((col) => {
     idealFor: ['Frontend & Mobile Projects'],
   };
   return {
-    ...col,
+    id: col.id,
     name: meta.displayName || col.name,
-    ...meta,
+    tagline: meta.tagline,
+    description: meta.description,
+    idealFor: meta.idealFor,
     count: matchingApis.length,
     apis: matchingApis,
   };
@@ -85,14 +90,7 @@ const totalArchetypes = collectionsData.length;
 
   <main id="main-content" class="min-h-screen pt-24 sm:pt-28 pb-20">
     {/* Hero Section */}
-    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-        <a href="/" class="hover:text-[var(--text)] transition-colors">Home</a>
-        <span>/</span>
-        <span class="text-[var(--text)] font-semibold">Collections</span>
-      </nav>
-
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
       <div class="max-w-3xl">
         <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
           Curated Archetype Stacks
@@ -104,130 +102,33 @@ const totalArchetypes = collectionsData.length;
           Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
         </p>
 
-        {/* Stats Summary Badges (Clean, no colored dots) */}
-        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono">
-          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
-            <strong>{totalArchetypes}</strong> Project Archetypes
-          </div>
-          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
-            <strong>100%</strong> Tested & Verified
-          </div>
-          <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
-            Total Library: <strong>{totalApisCount}</strong> APIs
-          </div>
+        {/* Stats Summary Badges (Clean, no boxes, no borders) */}
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[var(--text-muted)]">
+          <span><strong class="text-[var(--text)] font-semibold">{totalArchetypes}</strong> Project Archetypes</span>
+          <span class="opacity-30">•</span>
+          <span><strong class="text-[var(--text)] font-semibold">100%</strong> Tested & Verified</span>
+          <span class="opacity-30">•</span>
+          <span>Total Library: <strong class="text-[var(--text)] font-semibold">{totalApisCount}</strong> APIs</span>
         </div>
       </div>
     </section>
 
-    {/* Collections Grid Section */}
+    {/* Interactive Collections Showcase Component */}
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        {collectionsData.map((col) => {
-          const firstApiId = col.apis[0]?.id || '';
-          return (
-            <div
-              key={col.id}
-              class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col justify-between hover:border-[var(--accent)]/40 transition-colors duration-150 group"
-            >
-              <div>
-                {/* Header Row: Tagline + Count Badge */}
-                <div class="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-                  <div>
-                    <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
-                      {col.tagline}
-                    </span>
-                    <h2 class="text-2xl font-semibold text-[var(--text)] mt-1 tracking-tight">
-                      {col.name}
-                    </h2>
-                  </div>
-                  <span class="text-xs font-mono px-3 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] font-semibold flex-shrink-0">
-                    {col.count} {col.count === 1 ? 'API' : 'APIs'}
-                  </span>
-                </div>
-
-                {/* Description */}
-                <p class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
-                  {col.description}
-                </p>
-
-                {/* Ideal For Tags (Subtle, matching Explorer tags) */}
-                <div class="mt-4 flex flex-wrap items-center gap-2">
-                  {col.idealFor.map((tag) => (
-                    <span
-                      key={tag}
-                      class="text-[11px] font-mono text-[var(--text-muted)]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Included APIs Preview */}
-                <div class="mt-6 pt-4 border-t border-[var(--border)]">
-                  <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] mb-3">
-                    <span class="uppercase tracking-wider">Included APIs ({col.apis.length})</span>
-                    <span>Click to inspect</span>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {col.apis.map((api) => {
-                      const isNoKey = api.auth && api.auth.toString().trim().toLowerCase() === 'none';
-                      return (
-                        <a
-                          key={api.id}
-                          href={`/explorer/${api.id}`}
-                          class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-2 group/api no-underline"
-                        >
-                          <div class="min-w-0">
-                            <span class="block text-xs font-medium text-[var(--text)] group-hover/api:text-[var(--accent)] transition-colors truncate">
-                              {api.name}
-                            </span>
-                            <span class="block text-[10px] font-mono text-[var(--text-muted)] truncate">
-                              {api.category}
-                            </span>
-                          </div>
-
-                          <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <span
-                              class={`text-[11px] font-mono font-medium ${
-                                isNoKey
-                                  ? 'text-[var(--ok)]'
-                                  : 'text-[var(--text-muted)]'
-                              }`}
-                            >
-                              {isNoKey ? 'No Key' : 'Key'}
-                            </span>
-                          </div>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Card Footer: Action Button */}
-              <div class="mt-8 pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                <a
-                  href={`/explorer/${firstApiId}`}
-                  class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--accent)] hover:underline"
-                >
-                  <span>Explore Stack in Live Explorer</span>
-                  <span>→</span>
-                </a>
-
-                <span class="text-[11px] font-mono text-[var(--text-muted)]">
-                  Free & Verified
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <CollectionsHub client:load collections={collectionsData} />
     </section>
 
-    {/* Bottom Callout Banner */}
-    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-12 text-center flex flex-col items-center">
+    {/* Bottom Callout Section (Direct on screen, no boxed card or border) */}
+    <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
+      <div class="py-12 sm:py-16 text-center flex flex-col items-center">
+        {/* Fetchly Mark Logo Alone (No text, just the brand mark) */}
+        <Image
+          src={logoImg}
+          alt=""
+          width={36}
+          height={36}
+          class="w-9 h-9 object-contain mb-4 select-none opacity-90"
+        />
         <h3 class="text-2xl sm:text-3xl font-normal text-[var(--text)] tracking-tight">
           Need a specific API collection for your stack?
         </h3>
@@ -238,7 +139,7 @@ const totalArchetypes = collectionsData.length;
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href={EXPLORER_PAGE}
-            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[#111111] text-white text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:bg-[#2A2A2A] transition-colors duration-150"
+            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:opacity-90 transition-opacity duration-150"
           >
             Open Live Explorer
           </a>
@@ -255,5 +156,5 @@ const totalArchetypes = collectionsData.length;
     </section>
   </main>
 
-  <Footer />
+  <FooterMinimal />
 </Layout>

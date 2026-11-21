@@ -14,6 +14,7 @@ import {
 import type { ApiEntry } from '../../types/api';
 import type { StatusHistory } from '../../lib/status';
 import { FetchlyCubeIllustration } from './FetchlyCubeIllustration';
+import { CompareApiDropdown } from './CompareApiDropdown';
 
 interface CompareAppProps {
   apis: ApiEntry[];
@@ -105,6 +106,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   });
 
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showMobileNotice, setShowMobileNotice] = useState(true);
 
   // Sync URL when selectedIds change
   const syncUrl = useCallback((ids: string[]) => {
@@ -462,6 +464,22 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
 
   return (
     <div className="w-full space-y-8 font-sans">
+      {/* Minimal Mobile Top Banner (md:hidden, no emojis, clean dismiss button) */}
+      {showMobileNotice && (
+        <div className="md:hidden flex items-center justify-between gap-3 p-2.5 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/80 text-xs text-[var(--text-muted)] shadow-xs">
+          <p className="leading-snug font-medium text-[var(--text)] text-[11px]">
+            Side-by-side comparison is best viewed on a desktop screen.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowMobileNotice(false)}
+            className="px-2.5 py-1 rounded-md text-[11px] font-medium text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-2)] flex-shrink-0 transition-colors"
+          >
+            Got it
+          </button>
+        </div>
+      )}
+
       {/* Top Header & Context */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border)] pb-8">
         <div className="space-y-3 max-w-2xl">
@@ -521,7 +539,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors duration-150 flex items-center gap-2 ${
                   isMatch
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--text-muted)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2)]/60'
                 }`}
               >
                 <span>{preset.name}</span>
@@ -626,25 +644,16 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                         )}
                       </div>
 
-                      {/* Native select with styled container and optgroup */}
-                      <div className="relative">
-                        <select
-                          value={api.id}
-                          onChange={(e) => handleSelectApi(idx, e.target.value)}
-                          aria-label={`Select API for column ${idx + 1}`}
-                          className="w-full text-xs font-semibold py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all cursor-pointer truncate shadow-xs"
-                        >
-                          {categories.map((cat) => (
-                            <optgroup key={cat} label={cat}>
-                              {apisByCategory[cat].map((item) => (
-                                <option key={item.id} value={item.id}>
-                                  {item.name}
-                                </option>
-                              ))}
-                            </optgroup>
-                          ))}
-                        </select>
-                      </div>
+                      {/* Modern Styled Dropdown Component with Search, Categories, and Disabled Duplicates */}
+                      <CompareApiDropdown
+                        currentApi={api}
+                        slotIndex={idx}
+                        allApis={apis}
+                        categories={categories}
+                        apisByCategory={apisByCategory}
+                        selectedIds={selectedIds}
+                        onSelect={handleSelectApi}
+                      />
 
                       {/* Direct Link to Explorer Sandbox */}
                       <div className="pt-0.5">

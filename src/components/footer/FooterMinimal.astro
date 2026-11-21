@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../../assets/logo.webp';
+import { SITE } from '../../config';
+
+interface Props {
+  className?: string;
+  dark?: boolean;
+}
+
+const { className = '', dark = false } = Astro.props;
+const currentYear = new Date().getFullYear();
+const githubUrl = SITE.githubUrl || 'https://github.com/KamalAboueidd/fetchly';
+const contactUrl = `${githubUrl}/issues`;
+---
+
+<footer
+  aria-label="Compact Footer"
+  class:list={[
+    "w-full border-t transition-colors select-none",
+    dark
+      ? "bg-[#0A0B0E] border-[#1E2028] text-[#8B949E]"
+      : "bg-[var(--bg)] border-[var(--border)] text-[var(--text-muted)]",
+    className,
+  ]}
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs">
+    {/* Left: Brand mark + Copyright */}
+    <div class="flex items-center gap-2">
+      <a
+        href="/"
+        aria-label="Fetchly Home"
+        class="inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+      >
+        <Image
+          src={logoImg}
+          alt=""
+          width={16}
+          height={16}
+          class="w-4 h-4 object-contain flex-shrink-0"
+        />
+        <span class:list={["font-semibold tracking-tight", dark ? "text-[#E6EDF3]" : "text-[var(--text)]"]}>
+          Fetchly
+        </span>
+      </a>
+      <span class="opacity-60">&copy; {currentYear} Fetchly, Inc.</span>
+    </div>
+
+    {/* Right: Inline Links */}
+    <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
+      <a
+        href="/terms"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Terms
+      </a>
+      <a
+        href="/privacy"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Privacy
+      </a>
+      <a
+        href="/security"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Security
+      </a>
+      <a
+        href="/status"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Status
+      </a>
+      <a
+        href="/proxy"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Proxy
+      </a>
+      <a
+        href="/docs"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Docs
+      </a>
+      <a
+        href={contactUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        Contact
+      </a>
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--accent)] transition-colors"
+      >
+        GitHub
+      </a>
+    </nav>
+  </div>
+</footer>
+

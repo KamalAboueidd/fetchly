@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+---
+
+<Layout
+  title="Privacy Policy — Fetchly"
+  description="Zero tracking, zero cookies, zero server-side token storage. Read Fetchly's transparent privacy architecture."
+>
+  <Navbar client:load />
+
+  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header */}
+      <header class="border-b border-[var(--border)] pb-8 mb-10">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">
+            Privacy Directive
+          </span>
+          <span class="text-xs font-mono text-[var(--text-muted)]">
+            Effective: November 2026
+          </span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)]">
+          Privacy Policy
+        </h1>
+        <p class="mt-3 text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
+          We believe developer tools should respect user privacy by architectural design. Fetchly collects zero personal identifiers, uses zero tracking cookies, and never intercepts your API payloads.
+        </p>
+
+        {/* Commitment Badge Card */}
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex flex-col gap-1">
+            <span class="text-xs font-mono text-[var(--accent)] font-semibold">01 / COOKIES</span>
+            <span class="text-[13px] font-medium text-[var(--text)]">Zero Advertising Trackers</span>
+            <span class="text-xs text-[var(--text-muted)] leading-normal">No third-party trackers, pixels, or ad fingerprinting scripts.</span>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex flex-col gap-1">
+            <span class="text-xs font-mono text-[var(--accent)] font-semibold">02 / CREDENTIALS</span>
+            <span class="text-[13px] font-medium text-[var(--text)]">In-Memory Keys Only</span>
+            <span class="text-xs text-[var(--text-muted)] leading-normal">API keys live exclusively in your local browser memory.</span>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex flex-col gap-1">
+            <span class="text-xs font-mono text-[var(--accent)] font-semibold">03 / ACCOUNTS</span>
+            <span class="text-[13px] font-medium text-[var(--text)]">No User Registration</span>
+            <span class="text-xs text-[var(--text-muted)] leading-normal">All features, downloads, and code generators are completely open.</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Sections */}
+      <div class="space-y-10 text-[14.5px] leading-relaxed text-[var(--text)]">
+        {/* Section 1 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">01.</span>
+            Data We Do Not Collect
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            Unlike traditional platforms, Fetchly does not collect or log:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-[var(--text-muted)]">
+            <li>Personal names, email addresses, phone numbers, or passwords.</li>
+            <li>Browser fingerprinting parameters or cross-site tracking IDs.</li>
+            <li>API authorization headers, bearer tokens, or query keys submitted in the sandbox.</li>
+            <li>Payment details, credit card numbers, or billing addresses.</li>
+          </ul>
+        </section>
+
+        {/* Section 2 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">02.</span>
+            Client-Side Local Storage & Preferences
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            To provide a fluid developer experience, Fetchly stores minimal non-personal UI state locally on your machine using standard browser storage APIs:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--text-muted)]">
+            <li>
+              <strong class="text-[var(--text)]">Theme Preference:</strong> Stored in <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">localStorage</code> to remember your selected dark or light mode.
+            </li>
+            <li>
+              <strong class="text-[var(--text)]">Active Tab & Filters:</strong> Stored in memory / <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">sessionStorage</code> to restore your open API tabs during your current browsing session.
+            </li>
+            <li>
+              <strong class="text-[var(--text)]">Interactive API Keys:</strong> Temporary test keys entered in the Explorer are retained in Valtio reactive store / <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">sessionStorage</code> and destroyed when the session or browser tab is closed.
+            </li>
+          </ul>
+        </section>
+
+        {/* Section 3 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">03.</span>
+            Automated Status Monitoring & Probe Telemetry
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            Fetchly performs automated daily endpoint checks to verify API health, latency, and CORS support. These probes originate from serverless scheduled runners and record only public technical metrics (HTTP status codes, latency in milliseconds, and CORS header configurations). No user traffic or user IP addresses are associated with health probe records.
+          </p>
+        </section>
+
+        {/* Section 4 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">04.</span>
+            Direct Third-Party Network Requests
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            When you interact with an API endpoint via Fetchly's interactive sandbox, your browser may issue network requests directly to that third-party server (e.g., <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">api.open-meteo.com</code>). Those requests are subject to the privacy policies and server logging practices of the target API provider.
+          </p>
+        </section>
+
+        {/* Section 5 */}
+        <section class="space-y-3 border-t border-[var(--border)] pt-8">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">05.</span>
+            Contact Regarding Privacy
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            Fetchly is an open-source project created by Kamal Abou Eid. If you have questions about privacy or technical data handling, please open an issue on our
+            <a
+              href="https://github.com/KamalAboueidd/fetchly"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--accent)] hover:underline ml-1"
+            >
+              GitHub repository
+            </a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <FooterMinimal />
+</Layout>
+

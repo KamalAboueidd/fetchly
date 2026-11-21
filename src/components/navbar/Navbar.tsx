@@ -287,10 +287,10 @@ export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
             aria-expanded={snap.isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={snap.isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className={`h-[36px] w-[36px] rounded-[10px] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+            className={`h-[36px] w-[36px] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none ${
               isSolid
-                ? 'bg-black/5 text-[var(--text)] hover:bg-black/10'
-                : 'bg-white/10 text-white hover:bg-white/20'
+                ? 'text-[var(--text)] hover:text-[var(--accent)]'
+                : 'text-white hover:opacity-80'
             }`}
           >
             {snap.isMobileMenuOpen ? (

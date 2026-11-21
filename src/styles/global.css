@@ -293,9 +293,26 @@ body {
   min-height: 100vh !important;
 }
 
+/* Always-spinning loader animation */
+@keyframes fetchlySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-loader {
+  display: inline-block !important;
+  transform-origin: center center !important;
+  animation: fetchlySpin 0.75s linear infinite !important;
+  will-change: transform;
+}
+
 /* Accessibility: respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.spin-loader):not([class*="spin"]),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

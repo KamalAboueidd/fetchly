@@ -32,6 +32,19 @@ export const ExplorerStatusBar: React.FC<StatusBarProps> = ({
           <span>{totalApis} APIs · {totalCategories} categories</span>
         )}
       </div>
+      <div className="hidden sm:flex items-center gap-2.5 text-[10.5px] font-mono text-[var(--exp-muted)]">
+        <a href="/terms" className="hover:text-[var(--exp-text)] transition-colors">Terms</a>
+        <span className="opacity-30">·</span>
+        <a href="/privacy" className="hover:text-[var(--exp-text)] transition-colors">Privacy</a>
+        <span className="opacity-30">·</span>
+        <a href="/security" className="hover:text-[var(--exp-text)] transition-colors">Security</a>
+        <span className="opacity-30">·</span>
+        <a href="/status" className="hover:text-[var(--exp-text)] transition-colors">Status</a>
+        <span className="opacity-30">·</span>
+        <a href="/proxy" className="hover:text-[var(--exp-text)] transition-colors">Proxy</a>
+        <span className="opacity-30">·</span>
+        <a href="/docs" className="hover:text-[var(--exp-text)] transition-colors">Docs</a>
+      </div>
     </footer>
   );
 };

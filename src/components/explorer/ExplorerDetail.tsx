@@ -456,6 +456,42 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [hadDirectFailure, setHadDirectFailure] = useState(false);
   const [showProxyModal, setShowProxyModal] = useState(false);
+  const [keyToast, setKeyToast] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    requirement: string;
+  } | null>(null);
+
+  // Auto-dismiss key alert after 4 seconds
+  useEffect(() => {
+    if (!keyToast?.visible) return;
+    const timer = setTimeout(() => {
+      setKeyToast((prev) => (prev ? { ...prev, visible: false } : null));
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [keyToast?.visible]);
+
+  const triggerKeyAlert = (apiItem?: ExplorerApiItem) => {
+    const targetApi = apiItem || (snap.activeTab ? apis[snap.activeTab] : null);
+    if (!targetApi) return;
+    const isTargetNoKey =
+      (targetApi.auth || '').toLowerCase() === 'none' ||
+      targetApi.key_type === 'none' ||
+      (!targetApi.auth && !targetApi.key_type);
+    if (isTargetNoKey) return;
+
+    const keyName = targetApi.key_name || (targetApi.key_in === 'header' ? 'Authorization' : 'apiKey');
+    const location = targetApi.key_in === 'header' ? 'Header' : 'Param';
+    const requirement = `${location}: ${keyName}`;
+
+    setKeyToast({
+      visible: true,
+      title: 'API Key Required',
+      message: `Requires ${keyName} (${location}) to authorize requests`,
+      requirement,
+    });
+  };
 
   const logoSrc =
     typeof logo === 'object' && logo !== null && 'src' in logo
@@ -503,6 +539,17 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     setCustomKey('');
     setShowKeyInput(false);
     setHadDirectFailure(false);
+
+    if (snap.activeTab && apis[snap.activeTab]) {
+      const curApi = apis[snap.activeTab];
+      const curIsNoKey =
+        (curApi.auth || '').toLowerCase() === 'none' ||
+        curApi.key_type === 'none' ||
+        (!curApi.auth && !curApi.key_type);
+      if (!curIsNoKey) {
+        triggerKeyAlert(curApi);
+      }
+    }
 
     return () => clearTimeout(timer);
   }, [snap.activeTab, apis]);
@@ -709,6 +756,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     let targetUrl = requestUrl;
     if (customKey.trim()) {
       targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
+    } else if (targetUrl.includes('{KEY}') || isKey) {
+      triggerKeyAlert(api);
     }
 
     const reqHeaders: Record<string, string> = {
@@ -792,6 +841,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       });
       if (res.ok) {
         setHadDirectFailure(false);
+      } else if (res.status === 401 || res.status === 403 || isKey) {
+        triggerKeyAlert(api);
       }
     } catch (err: any) {
       clearTimeout(timeoutId);
@@ -842,6 +893,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     let targetUrl = requestUrl;
     if (customKey.trim()) {
       targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
+    } else if (targetUrl.includes('{KEY}') || isKey) {
+      triggerKeyAlert(api);
     }
 
     const proxyTargetUrl = `${PROXY_URL}?url=${encodeURIComponent(targetUrl)}`;
@@ -947,8 +1000,46 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       role="tabpanel"
       id={`panel-${api.id}`}
       aria-labelledby={`tab-${api.id}`}
-      className="flex-1 h-full overflow-y-auto bg-[var(--exp-bg)] text-[var(--exp-text)] p-4 sm:p-8 dark-scroll"
+      className="relative flex-1 h-full overflow-y-auto bg-[var(--exp-bg)] text-[var(--exp-text)] p-4 sm:p-8 dark-scroll"
     >
+      {/* Sleek Floating API Key Alert Toast (Appears on top-right, compact, 4s auto-dismiss) */}
+      {keyToast?.visible && (
+        <aside
+          role="alert"
+          aria-live="assertive"
+          className="fixed top-5 right-5 z-50 max-w-sm w-auto shadow-2xl rounded-r-xl rounded-l-none border border-[var(--exp-border)] border-l-4 border-l-amber-500 bg-[var(--exp-surface)] text-[var(--exp-text)] py-2.5 px-3.5 flex items-center gap-3 backdrop-blur-md select-none animate-in fade-in slide-in-from-right-4 duration-150"
+        >
+          {/* Bare Fetchly Logo (no box, no background) */}
+          <img
+            src={logoSrc}
+            alt=""
+            width={18}
+            height={18}
+            className="w-4 h-4 object-contain flex-shrink-0"
+          />
+
+          {/* Toast Text */}
+          <div className="flex-1 min-w-0 pr-1">
+            <span className="block text-[11px] font-mono font-semibold text-amber-500 uppercase tracking-wider">
+              {keyToast.title}
+            </span>
+            <p className="text-xs text-[var(--exp-text)] truncate mt-0.5">
+              {keyToast.message}
+            </p>
+          </div>
+
+          {/* Dismiss button */}
+          <button
+            type="button"
+            onClick={() => setKeyToast((prev) => (prev ? { ...prev, visible: false } : null))}
+            className="p-1 rounded-md text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-surface-2)] transition-colors flex-shrink-0"
+            aria-label="Dismiss alert"
+          >
+            <X size={13} />
+          </button>
+        </aside>
+      )}
+
       {isDetailLoading ? (
         <DetailSkeleton />
       ) : (

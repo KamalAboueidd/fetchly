@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
-import Footer from '../components/footer/Footer.astro';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import apisRaw from '../data/fetchly-apis.json';
 import { readHistory } from '../lib/status';
 import { CompareApp } from '../components/compare/CompareApp';
@@ -22,6 +22,6 @@ const apis = apisRaw as ApiEntry[];
       <CompareApp client:visible apis={apis} statusHistory={history} />
     </div>
   </main>
-  <Footer />
+  <FooterMinimal />
 </Layout>
 

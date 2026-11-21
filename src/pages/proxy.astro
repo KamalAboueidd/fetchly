@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import { PROXY_URL } from '../config';
+---
+
+<Layout
+  title="CORS & Cloudflare Edge Proxy — Fetchly"
+  description="How Fetchly handles CORS blocks, upstream timeouts, and edge routing using Cloudflare Workers for seamless in-browser API prototyping."
+>
+  <Navbar client:load />
+
+  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header */}
+      <header class="border-b border-[var(--border)] pb-8 mb-10">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">
+            Infrastructure & Routing
+          </span>
+          <span class="text-xs font-mono text-[var(--text-muted)]">
+            Powered by Cloudflare Workers
+          </span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)]">
+          CORS & Cloudflare Edge Proxy
+        </h1>
+        <p class="mt-3 text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
+          Why do public APIs fail in the browser, why do health probes report timeouts, and how does our serverless Cloudflare Workers proxy solve CORS restrictions?
+        </p>
+
+        {/* Quick Summary */}
+        <div class="mt-6 py-2 text-xs text-[var(--text-muted)] leading-relaxed space-y-2">
+          <div class="font-semibold text-[var(--text)] flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Key Architecture Takeaways:
+          </div>
+          <p>
+            1. <strong>Why "Down" or Timeout?</strong> Upstream APIs frequently enforce rate limits, lack global DNS peering, or restrict browser origins. When a probe takes &gt;10s, it times out.
+          </p>
+          <p>
+            2. <strong>The CORS Dilemma:</strong> An API might be 100% healthy on your terminal (<code class="bg-[var(--surface-2)] px-1 py-0.5 rounded">curl</code>), but fail instantly in React or Vue because of missing <code class="bg-[var(--surface-2)] px-1 py-0.5 rounded">Access-Control-Allow-Origin</code> headers.
+          </p>
+          <p>
+            3. <strong>Cloudflare Edge Proxy:</strong> We deploy distributed Cloudflare Workers in 330+ cities worldwide to inject valid CORS headers on the fly without logging payloads.
+          </p>
+        </div>
+      </header>
+
+      {/* Cloudflare Visual Architecture Diagram */}
+      <section class="mb-12">
+        <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] mb-4 flex items-center gap-2">
+          <span class="text-xs font-mono text-[var(--text-muted)]">01.</span>
+          Request Lifecycle & Architecture
+        </h2>
+
+        <div class="py-6 w-full">
+          {/* Visual SVG Flow Diagram */}
+          <div class="w-full flex flex-col md:flex-row items-center justify-between gap-6 py-2">
+            {/* Step 1: Client Browser */}
+            <div class="flex-1 w-full flex flex-col items-center text-center py-2">
+              <div class="flex items-center justify-center text-[var(--accent)] mb-2">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-semibold text-[var(--text)]">Frontend Client</span>
+              <span class="text-[11px] text-[var(--text-muted)] mt-0.5">React · Vue · Browser</span>
+              <span class="mt-2 text-[11px] font-mono text-rose-500 font-medium">Blocked by CORS natively</span>
+            </div>
+
+            {/* Connecting Arrow 1 */}
+            <div class="flex flex-col items-center text-[var(--text-muted)] select-none">
+              <span class="text-[10px] font-mono text-[var(--text-muted)] mb-1">Encrypted HTTPS</span>
+              <div class="flex items-center gap-1">
+                <div class="h-0.5 w-6 sm:w-10 bg-[var(--border)] relative overflow-hidden">
+                  <div class="absolute inset-0 bg-[#F38020] animate-[pulse_1.5s_infinite]"></div>
+                </div>
+                <span class="text-xs">&rarr;</span>
+              </div>
+            </div>
+
+            {/* Step 2: Cloudflare Edge Worker */}
+            <div class="flex-1 w-full flex flex-col items-center text-center py-2 relative">
+              {/* Cloudflare Cloud Logo Icon without background or border */}
+              <div class="flex items-center justify-center text-[#F38020] mb-2">
+                <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.39 12.33c-.23-.97-.83-1.8-1.68-2.32.22-.64.24-1.34.06-2-.41-1.46-1.64-2.5-3.13-2.65-.67-.07-1.34.07-1.92.4-.73-.8-1.74-1.26-2.82-1.26-1.8 0-3.34 1.25-3.76 3.01-.89.2-1.65.75-2.11 1.54-.47.8-.57 1.76-.28 2.64C1.3 12.28.3 13.62.3 15.22.3 17.3 2 19 4.09 19h14.18c2.05 0 3.73-1.68 3.73-3.73 0-1.73-1.19-3.23-2.89-3.62l-.72-.16v-.76zM18.27 18H4.09c-1.53 0-2.77-1.24-2.77-2.78 0-1.25.82-2.35 2.03-2.69l1.17-.33.24-1.2c.28-1.39 1.51-2.4 2.94-2.4.67 0 1.3.22 1.83.65l.79.64.66-.78c.45-.53 1.09-.85 1.78-.9.99-.07 1.93.53 2.33 1.48l.42 1 .98-.44c.48-.22 1.01-.26 1.52-.1.97.29 1.63 1.15 1.68 2.15l.04.83.79.28c1.17.41 1.95 1.53 1.95 2.79 0 1.65-1.35 3-3 3z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-semibold text-[var(--text)]">Cloudflare Edge Proxy</span>
+              <span class="text-[11px] text-[#F38020] font-medium mt-0.5">330+ Global PoPs</span>
+              <span class="mt-2 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-medium">
+                Injects CORS: *
+              </span>
+            </div>
+
+            {/* Connecting Arrow 2 */}
+            <div class="flex flex-col items-center text-[var(--text-muted)] select-none">
+              <span class="text-[10px] font-mono text-[var(--text-muted)] mb-1">Direct Edge Fetch</span>
+              <div class="flex items-center gap-1">
+                <div class="h-0.5 w-6 sm:w-10 bg-[var(--border)] relative overflow-hidden">
+                  <div class="absolute inset-0 bg-emerald-500 animate-[pulse_1.5s_infinite]"></div>
+                </div>
+                <span class="text-xs">&rarr;</span>
+              </div>
+            </div>
+
+            {/* Step 3: Target API */}
+            <div class="flex-1 w-full flex flex-col items-center text-center py-2">
+              <div class="flex items-center justify-center text-[var(--accent)] mb-2">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-semibold text-[var(--text)]">Target Public API</span>
+              <span class="text-[11px] text-[var(--text-muted)] mt-0.5">Weather · Finance · Mock</span>
+              <span class="mt-2 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-medium">200 OK Raw Response</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Deep-Dive Sections */}
+      <div class="space-y-10 text-[14.5px] leading-relaxed text-[var(--text)]">
+        {/* Section 2 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">02.</span>
+            What Does "Down" Mean in the Status Dashboard?
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            When you see an API marked as <span class="text-rose-500 font-medium">Down</span> with a high latency (e.g. <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">10186 ms</code>), it does not necessarily mean the whole service is bankrupt. It usually indicates one of three technical events:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-[var(--text-muted)]">
+            <li>
+              <strong>Connection Timeout (&gt; 10 Seconds):</strong> The health probe imposes a strict 10-second deadline. If an API’s server is overwhelmed, undergoing cold-starts, or throttling international traffic, the probe records <code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded font-mono">UND_ERR_CONNECT_TIMEOUT</code>.
+            </li>
+            <li>
+              <strong>Rate Limit Exhaustion (429 Too Many Requests):</strong> Public APIs without authentication (like Frankfurter or public JSON endpoints) can hit global IP rate limits when accessed concurrently.
+            </li>
+            <li>
+              <strong>CORS Policy Rejection:</strong> In the browser sandbox, if an API responds with valid JSON but omits cross-origin permissions, the browser immediately cancels the request with a silent Network Error.
+            </li>
+          </ul>
+        </section>
+
+        {/* Section 3 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">03.</span>
+            How the Cloudflare Edge Proxy Fixes It
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            Our Cloudflare Worker acts as a lightweight reverse-proxy sitting between your browser and the target server:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-3">
+            <div class="py-2">
+              <div class="text-xs font-mono font-semibold text-[#F38020] uppercase mb-1">CORS Header Injection</div>
+              <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                Appends <code class="font-mono text-[11px] bg-[var(--surface-2)] px-1 py-0.5 rounded">Access-Control-Allow-Origin: *</code> and handles HTTP <code class="font-mono text-[11px] bg-[var(--surface-2)] px-1 py-0.5 rounded">OPTIONS</code> preflight requests instantly.
+              </p>
+            </div>
+            <div class="py-2">
+              <div class="text-xs font-mono font-semibold text-[#F38020] uppercase mb-1">Global Anycast Routing</div>
+              <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                Cloudflare's edge network connects to the API from the nearest data center, minimizing international routing latency and avoiding regional ISP blocks.
+              </p>
+            </div>
+            <div class="py-2">
+              <div class="text-xs font-mono font-semibold text-[#F38020] uppercase mb-1">Zero Logging & Ephemeral</div>
+              <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                The worker is completely stateless. Request headers, auth tokens, and response bodies are streamed directly without being logged to disk or database.
+              </p>
+            </div>
+            <div class="py-2">
+              <div class="text-xs font-mono font-semibold text-[#F38020] uppercase mb-1">SSL & Protocol Upgrade</div>
+              <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                Upgrades insecure HTTP endpoints to verified TLS 1.3, ensuring modern browsers don't block requests under Mixed Content security policies.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4 */}
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">04.</span>
+            How to Use the Proxy in Code
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            If you are building a React, Next.js, or Flutter prototype and encounter CORS errors on a public API, you can route your requests through Fetchly's edge worker:
+          </p>
+
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[#0C0D10] text-[#E8E6E0] font-mono text-xs overflow-x-auto">
+            <span class="text-[#6B6D76]">// Direct URL with CORS block:</span><br/>
+            <span class="text-rose-400">const url = 'https://api.example.com/data';</span><br/><br/>
+            <span class="text-[#6B6D76]">// Wrapped through Fetchly Cloudflare Edge Proxy:</span><br/>
+            <span class="text-emerald-400">const proxyUrl = `{PROXY_URL}?url=` + encodeURIComponent(url);</span><br/><br/>
+            <span class="text-[#82AAFF]">const</span> res = <span class="text-[#82AAFF]">await</span> fetch(proxyUrl);<br/>
+            <span class="text-[#82AAFF]">const</span> data = <span class="text-[#82AAFF]">await</span> res.json();
+          </div>
+        </section>
+
+        {/* Section 5 */}
+        <section class="space-y-3 border-t border-[var(--border)] pt-8">
+          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--text-muted)]">05.</span>
+            Production Recommendation
+          </h2>
+          <p class="text-[var(--text-muted)]">
+            Fetchly's public proxy is meant for hackathons, prototyping, and educational evaluation. For production commercial applications, we always advise setting up your own lightweight Cloudflare Worker or backend API route (Next.js route handler / Express server) to control your own rate limits, caching rules, and secrets.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <FooterMinimal />
+</Layout>

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
-import Footer from '../components/footer/Footer.astro';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import Button from '../components/ui/Button';
 import DocsBadge from '../components/docs/DocsBadge.astro';
 import DocsCodeBlock from '../components/docs/DocsCodeBlock.astro';
@@ -333,6 +333,74 @@ console.log(data);`;
                 </div>
               </dl>
 
+              {/* Architecture Comparison Table: No-Key vs Keyed vs Service */}
+              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+                Deep Dive: APIs With a Key vs. APIs Without a Key
+              </h3>
+              <p>
+                Public endpoints generally fall into two broad developer experiences: instant zero-setup (No-Key) and authenticated quota-tracked (Key / Service). Here is how they compare across real-world engineering dimensions:
+              </p>
+
+              <div class="overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
+                <table class="w-full text-left font-sans text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                      <th class="py-2.5 px-3 sm:px-4 font-semibold">Dimension</th>
+                      <th class="py-2.5 px-3 sm:px-4 font-semibold text-emerald-600 dark:text-emerald-400">No-Key APIs ({noKeyApisCount})</th>
+                      <th class="py-2.5 px-3 sm:px-4 font-semibold text-blue-600 dark:text-blue-400">Keyed APIs ({keyApisList.length})</th>
+                      <th class="py-2.5 px-3 sm:px-4 font-semibold text-purple-600 dark:text-purple-400">Service APIs ({serviceApisList.length})</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)] text-[var(--text)] text-xs sm:text-sm">
+                    <tr>
+                      <td class="py-2.5 px-3 sm:px-4 font-medium">Setup Friction</td>
+                      <td class="py-2.5 px-3 sm:px-4 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Zero accounts (Instant)</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">1–2 min portal signup</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Full cloud console & project</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 sm:px-4 font-medium">Rate Limits</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Shared IP pool (e.g. 60/hr)</td>
+                      <td class="py-2.5 px-3 sm:px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">Dedicated per-key quota</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Tiered enterprise limits</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 sm:px-4 font-medium">Frontend Safety</td>
+                      <td class="py-2.5 px-3 sm:px-4 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">100% safe in browser</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-amber-600 dark:text-amber-400 font-medium">Requires backend / proxy</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-rose-500 font-medium">Never expose in client</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 sm:px-4 font-medium">Time to First Call</td>
+                      <td class="py-2.5 px-3 sm:px-4 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">&lt; 5 seconds</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">2–5 minutes</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">10–15 minutes</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 sm:px-4 font-medium">Best For</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Hackathons, widgets, tutorials</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Personal apps, high usage</td>
+                      <td class="py-2.5 px-3 sm:px-4 text-[var(--text-muted)]">Databases, auth, production</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 space-y-1.5">
+                  <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">When to choose No-Key:</span>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Ideal when you want zero barriers. You don't have to give your email or credit card to third parties. If you are building a student portfolio, a quick demo, or an open-source tool, No-Key APIs let your users run your project immediately without setting up their own `.env` files.
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 space-y-1.5">
+                  <span class="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">When a Key is necessary:</span>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Providers require keys when compute costs are non-trivial (e.g. NASA APOD high-res imagery, CoinGecko financial feeds). A key guarantees you won't be throttled by someone else sharing your IP address (like in a university lab or coworking space).
+                  </p>
+                </div>
+              </div>
+
               <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Examples of Passing API Keys</h3>
               <p>Keys are commonly supplied in one of two ways:</p>
               
@@ -481,11 +549,87 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 6: free-limits */}
-          <section id="free-limits" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+          {/* Section 6: edge-proxy */}
+          <section id="edge-proxy" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
                 <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">06</span>
+                Edge Proxy & Cloudflare Routing
+              </span>
+              <a href="#edge-proxy" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Edge Proxy and Cloudflare">#</a>
+            </h2>
+            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+              {inShortSummaries['edge-proxy']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+              <p>
+                What is an Edge Proxy, and why is it a vital tool for modern web and mobile developers? Think of a reverse proxy as an international diplomatic courier: your browser cannot directly access an API server that blocks cross-origin traffic, so the proxy receives your request at a nearby edge node, fetches the remote resource over a direct server-to-server connection, stamps it with permissive CORS headers, and returns it safely to your client application.
+              </p>
+
+              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+                How the Cloudflare Edge Proxy Helps Us (5 Core Superpowers)
+              </h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-1.5">
+                  <div class="text-xs font-mono font-semibold text-[#F38020] uppercase">1. Bypasses Browser CORS Restrictions</div>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Automatically injects <code>Access-Control-Allow-Origin: *</code> and handles HTTP <code>OPTIONS</code> preflight checks in &lt;15ms at the edge, unlocking APIs that would otherwise fail in React, Vue, or Angular.
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-1.5">
+                  <div class="text-xs font-mono font-semibold text-[#F38020] uppercase">2. Mixed-Content & SSL Upgrading</div>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Modern browsers forbid secure HTTPS applications from calling plain HTTP endpoints. The Cloudflare proxy terminates TLS 1.3 at the edge and fetches the target endpoint securely.
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-1.5">
+                  <div class="text-xs font-mono font-semibold text-[#F38020] uppercase">3. Distributed Anycast Network (330+ Cities)</div>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Deployed on Cloudflare Workers across 330+ locations globally. Requests are handled at the data center closest to the user, eliminating regional ISP latency and circumventing localized network blocks.
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-1.5">
+                  <div class="text-xs font-mono font-semibold text-[#F38020] uppercase">4. Ephemeral Zero-Storage Streaming</div>
+                  <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+                    The proxy operates completely statelessly in memory. It never writes payloads, queries, or headers to disk, guaranteeing zero surveillance and total privacy.
+                  </p>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+                How to Route Requests Through Fetchly's Edge Proxy
+              </h3>
+              <p>
+                To call any CORS-restricted public API in your client code, simply prefix the destination URL with Fetchly's edge worker:
+              </p>
+
+              <div class="p-4 rounded-xl border border-[var(--border)] bg-[#0C0D10] text-[#E8E6E0] font-mono text-xs overflow-x-auto my-3">
+                <span class="text-[#6B6D76]">// Direct call (fails with CORS error in browser):</span><br/>
+                <span class="text-rose-400">const url = 'https://api.example.com/data';</span><br/><br/>
+                <span class="text-[#6B6D76]">// Wrapped with Fetchly Cloudflare Edge Proxy:</span><br/>
+                <span class="text-emerald-400">const proxyUrl = 'https://fetchly-proxy.kamalaboueid.workers.dev/?url=' + encodeURIComponent(url);</span><br/><br/>
+                <span class="text-[#82AAFF]">const</span> res = <span class="text-[#82AAFF]">await</span> fetch(proxyUrl);<br/>
+                <span class="text-[#82AAFF]">const</span> data = <span class="text-[#82AAFF]">await</span> res.json();
+              </div>
+
+              <div class="pt-2">
+                <a
+                  href="/proxy"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
+                >
+                  <span>Explore the interactive architecture and flow diagram on the /proxy page</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 7: free-limits */}
+          <section id="free-limits" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">07</span>
                 Free Limits & Quotas
               </span>
               <a href="#free-limits" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Free Limits and Quotas">#</a>
@@ -524,11 +668,11 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 7: who-is-it-for */}
+          {/* Section 8: who-is-it-for */}
           <section id="who-is-it-for" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">07</span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">08</span>
                 Who is Fetchly For?
               </span>
               <a href="#who-is-it-for" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Who is Fetchly For?">#</a>
@@ -585,11 +729,11 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 8: features */}
+          {/* Section 9: features */}
           <section id="features" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">08</span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">09</span>
                 Features Overview
               </span>
               <a href="#features" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Features Overview">#</a>
@@ -612,11 +756,11 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 9: workflow */}
+          {/* Section 10: workflow */}
           <section id="workflow" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">09</span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">10</span>
                 Step-by-Step Workflow
               </span>
               <a href="#workflow" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Step-by-Step Workflow">#</a>
@@ -658,11 +802,11 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 10: how-we-test */}
+          {/* Section 11: how-we-test */}
           <section id="how-we-test" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">10</span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">11</span>
                 How Automated Testing Works
               </span>
               <a href="#how-we-test" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to How Automated Testing Works">#</a>
@@ -680,11 +824,11 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 11: faq */}
+          {/* Section 12: faq */}
           <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">11</span>
+                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">12</span>
                 Frequently Asked Questions
               </span>
               <a href="#faq" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Frequently Asked Questions">#</a>
@@ -778,7 +922,7 @@ console.log(data);`;
     </div>
   </main>
 
-  <Footer />
+  <FooterMinimal />
 
   {/* Tiny inline IntersectionObserver script for active heading highlight */}
   <script is:inline>

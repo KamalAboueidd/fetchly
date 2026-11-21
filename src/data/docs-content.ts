@@ -101,9 +101,11 @@ export const inShortSummaries: Record<string, string> = {
   'requests-and-responses':
     'In short: Every HTTP interaction combines an address, method, and parameters, returning a status code and JSON payload.',
   'api-keys':
-    'In short: API keys identify your application to providers and must be kept on a backend server rather than exposed in client code.',
+    'In short: API keys identify your application to providers. Learn the critical differences between No-Key, Keyed, and Service endpoints.',
   'cors-and-browsers':
     'In short: CORS is a browser-only restriction that blocks web pages from reading cross-origin responses unless the provider explicitly allows it.',
+  'edge-proxy':
+    'In short: A serverless edge proxy forwards browser requests through Cloudflare Workers to bypass CORS restrictions without local server setup.',
   'free-limits':
     'In short: Free endpoints enforce request ceilings over time windows, returning error 429 when usage limits are exceeded.',
   'who-is-it-for':
@@ -359,6 +361,7 @@ export const docSectionsList: DocSection[] = [
   { id: 'requests-and-responses', title: 'Requests & Responses' },
   { id: 'api-keys', title: 'API Keys & Authentication' },
   { id: 'cors-and-browsers', title: 'CORS & Browser Security' },
+  { id: 'edge-proxy', title: 'Edge Proxy & Cloudflare' },
   { id: 'free-limits', title: 'Free Limits & Quotas' },
   { id: 'who-is-it-for', title: 'Who is Fetchly For?' },
   { id: 'features', title: 'Features Overview' },
