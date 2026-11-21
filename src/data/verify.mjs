@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
 
 const DATA_PATH = "src/data/fetchly-apis.json";
 const REPORT_PATH = "verify-report.json";
@@ -7,6 +8,33 @@ const SAMPLE_MAX = 2000;
 const CONCURRENCY = 3;
 const ORIGIN = "https://fetchly.example";
 const USER_AGENT = "Fetchly-verify/1.0 (+https://github.com/KamalAboueidd/fetchly)";
+
+const SAVE_SAMPLES = process.argv.includes("--save-samples");
+const SAMPLE_MAX_ITEMS = 3;
+const SAMPLE_MAX_BYTES = 20000;
+const SAMPLES_DIR = "src/data/samples";
+
+function trimArrays(val) {
+  let wasCut = false;
+  function recurse(obj) {
+    if (Array.isArray(obj)) {
+      if (obj.length > SAMPLE_MAX_ITEMS) {
+        wasCut = true;
+      }
+      return obj.slice(0, SAMPLE_MAX_ITEMS).map(recurse);
+    }
+    if (obj !== null && typeof obj === "object") {
+      const copy = {};
+      for (const [k, v] of Object.entries(obj)) {
+        copy[k] = recurse(v);
+      }
+      return copy;
+    }
+    return obj;
+  }
+  const trimmedData = recurse(val);
+  return { trimmedData, trimmed: wasCut };
+}
 
 const raw = JSON.parse(await readFile(DATA_PATH, "utf8"));
 const apis = Array.isArray(raw) ? raw : raw.apis;
@@ -172,6 +200,33 @@ async function check(api) {
 
       result.sample = text.length > SAMPLE_MAX ? text.slice(0, SAMPLE_MAX) : text;
       result.error = null;
+
+      if (SAVE_SAMPLES && (api.auth === "none" || !api.auth) && result.pass) {
+        try {
+          const parsed = JSON.parse(text);
+          const { trimmedData, trimmed } = trimArrays(parsed);
+          const sampleObj = {
+            id: api.id,
+            source: process.env.GITHUB_ACTIONS === "true" ? "github-actions" : "local",
+            fetched_at: result.checked_at,
+            url,
+            http_status: result.http_status,
+            content_type: result.content_type,
+            trimmed,
+            original_bytes: Buffer.byteLength(text, "utf8"),
+            data: trimmedData,
+          };
+          const serialized = JSON.stringify(sampleObj, null, 2);
+          if (Buffer.byteLength(serialized, "utf8") > SAMPLE_MAX_BYTES) {
+            result.sample_skipped = "too_large";
+          } else {
+            await mkdir(SAMPLES_DIR, { recursive: true });
+            await writeFile(join(SAMPLES_DIR, `${api.id}.json`), serialized, "utf8");
+          }
+        } catch (sampleErr) {
+          result.sample_skipped = "parse_error";
+        }
+      }
       break; // Do not retry on HTTP status codes
     } catch (e) {
       result.latency_ms = Math.round(performance.now() - t0);

@@ -24,3 +24,8 @@ dist-ssr
 *.sln
 *.sw?
 _source-images/
+
+# Verification reports
+verify-report.json
+verify-report-*.json
+

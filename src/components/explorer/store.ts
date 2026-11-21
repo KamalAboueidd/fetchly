@@ -1,4 +1,6 @@
 import { proxy } from 'valtio';
+import type { ExplorerApiItem, ExplorerGroupItem } from './types';
+import { SIDEBAR_GROUP_MIN } from '../../config';
 
 export interface ExplorerStore {
   openTabs: string[];
@@ -8,6 +10,9 @@ export interface ExplorerStore {
   isSidebarCollapsed: boolean;
   theme: 'dark' | 'light';
   isRunning: boolean;
+  searchQuery: string;
+  authFilter: 'all' | 'none' | 'key' | 'service';
+  corsFilter: boolean;
 }
 
 export const explorerStore = proxy<ExplorerStore>({
@@ -21,6 +26,9 @@ export const explorerStore = proxy<ExplorerStore>({
   isSidebarCollapsed: false,
   theme: 'dark',
   isRunning: false,
+  searchQuery: '',
+  authFilter: 'all',
+  corsFilter: false,
 });
 
 function syncUrlToActiveApi(apiId: string | null) {
@@ -35,13 +43,73 @@ export const explorerActions = {
   setIsRunning(running: boolean) {
     explorerStore.isRunning = running;
   },
-  openApi(id: string, syncUrl = true) {
+  setSearchQuery(query: string) {
+    explorerStore.searchQuery = query;
+  },
+  setAuthFilter(filter: 'all' | 'none' | 'key' | 'service') {
+    explorerStore.authFilter = filter;
+  },
+  toggleAuthFilter(filter: 'none' | 'key' | 'service') {
+    explorerStore.authFilter = explorerStore.authFilter === filter ? 'all' : filter;
+  },
+  toggleCorsFilter() {
+    explorerStore.corsFilter = !explorerStore.corsFilter;
+  },
+  clearFilters() {
+    explorerStore.searchQuery = '';
+    explorerStore.authFilter = 'all';
+    explorerStore.corsFilter = false;
+  },
+  expandAncestorsForApi(
+    id: string,
+    apis: Record<string, ExplorerApiItem>,
+    collections?: ExplorerGroupItem[],
+    categories?: ExplorerGroupItem[]
+  ) {
+    const api = apis[id];
+    if (!api) return;
+
+    // Expand category ancestors
+    if (api.category) {
+      explorerStore.expandedGroups['root:categories'] = true;
+      const matchedCat = categories?.find(
+        (c) => c.name.toLowerCase() === api.category.toLowerCase() || c.id === api.category.toLowerCase()
+      );
+      const catKey = matchedCat ? `cat:${matchedCat.id}` : `cat:${api.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      explorerStore.expandedGroups[catKey] = true;
+    }
+
+    // Expand collection ancestors
+    if (api.collections && api.collections.length > 0) {
+      explorerStore.expandedGroups['root:collections'] = true;
+      for (const colId of api.collections) {
+        explorerStore.expandedGroups[`col:${colId}`] = true;
+        const colObj = collections?.find((c) => c.id === colId);
+        const colTotal = colObj ? colObj.apiIds.length : (colObj ? (colObj as any).count : 0);
+        if (colTotal >= SIDEBAR_GROUP_MIN && api.category) {
+          explorerStore.expandedGroups[`col:${colId}:cat:${api.category}`] = true;
+        }
+      }
+    }
+  },
+  openApi(
+    id: string,
+    syncUrl = true,
+    apis?: Record<string, ExplorerApiItem>,
+    collections?: ExplorerGroupItem[],
+    categories?: ExplorerGroupItem[]
+  ) {
     if (explorerStore.isRunning) return;
     if (!explorerStore.openTabs.includes(id)) {
       explorerStore.openTabs.push(id);
     }
     explorerStore.activeTab = id;
     explorerStore.isMobileSidebarOpen = false;
+
+    if (apis) {
+      explorerActions.expandAncestorsForApi(id, apis, collections, categories);
+    }
+
     if (syncUrl) {
       syncUrlToActiveApi(id);
     }
@@ -74,6 +142,9 @@ export const explorerActions = {
   },
   toggleGroup(groupId: string) {
     explorerStore.expandedGroups[groupId] = !explorerStore.expandedGroups[groupId];
+  },
+  setGroupExpanded(groupId: string, expanded: boolean) {
+    explorerStore.expandedGroups[groupId] = expanded;
   },
   setMobileSidebarOpen(open: boolean) {
     explorerStore.isMobileSidebarOpen = open;

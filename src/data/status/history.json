@@ -1,0 +1,241 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-20",
+      "at": "2026-11-20T22:56:56.334Z",
+      "results": {
+        "open-meteo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6495,
+          "c": "wildcard"
+        },
+        "github-rest": {
+          "p": 0,
+          "s": 200,
+          "e": null,
+          "l": 9624,
+          "c": "wildcard"
+        },
+        "nasa-apod": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5086,
+          "c": "reflects-any"
+        },
+        "wikipedia-rest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5446,
+          "c": "wildcard"
+        },
+        "frankfurter": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10204,
+          "c": "restricted-or-none"
+        },
+        "jsonplaceholder": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10185,
+          "c": "restricted-or-none"
+        },
+        "dummyjson": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1247,
+          "c": "reflects-any"
+        },
+        "fakestoreapi": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10186,
+          "c": "restricted-or-none"
+        },
+        "randomuser": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10257,
+          "c": "restricted-or-none"
+        },
+        "httpbin": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 936,
+          "c": "reflects-any"
+        },
+        "picsum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4494,
+          "c": "wildcard"
+        },
+        "pokeapi": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10226,
+          "c": "restricted-or-none"
+        },
+        "rickandmorty": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1388,
+          "c": "wildcard"
+        },
+        "jikan": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10194,
+          "c": "restricted-or-none"
+        },
+        "opentdb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 7708,
+          "c": "wildcard"
+        },
+        "dog-ceo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1133,
+          "c": "wildcard"
+        },
+        "catfact": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 9645,
+          "c": "wildcard"
+        },
+        "open-library": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1801,
+          "c": "wildcard"
+        },
+        "dictionaryapi": {
+          "p": 0,
+          "s": null,
+          "e": "UND_ERR_CONNECT_TIMEOUT",
+          "l": 10213,
+          "c": "restricted-or-none"
+        },
+        "agify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1825,
+          "c": "wildcard"
+        },
+        "ipify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1486,
+          "c": "wildcard"
+        },
+        "open-er-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1556,
+          "c": "wildcard"
+        },
+        "sunrise-sunset": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3719,
+          "c": "wildcard"
+        },
+        "nager-date": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4988,
+          "c": "wildcard"
+        },
+        "zippopotam": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1286,
+          "c": "wildcard"
+        },
+        "open-meteo-geocoding": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2831,
+          "c": "wildcard"
+        },
+        "open-meteo-air-quality": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4763,
+          "c": "wildcard"
+        },
+        "open-meteo-elevation": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 781,
+          "c": "wildcard"
+        },
+        "nominatim": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2079,
+          "c": "wildcard"
+        },
+        "bigdatacloud-reverse": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 720,
+          "c": "wildcard"
+        },
+        "overpass": {
+          "p": 0,
+          "s": 502,
+          "e": null,
+          "l": 545,
+          "c": "wildcard"
+        },
+        "osrm": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 732,
+          "c": "wildcard"
+        },
+        "wttr-in": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1843,
+          "c": "wildcard"
+        }
+      }
+    }
+  ]
+}

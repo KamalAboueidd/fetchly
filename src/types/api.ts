@@ -16,7 +16,7 @@ export const ApiEntrySchema = z.object({
   note: z.string().optional(),
   testable: z.boolean().optional(),
   method: z.string().optional(),
-  docs: z.string().optional(),
+  docs: z.string().nullable().optional(),
   confidence: z.string().optional(),
   body: z.any().optional(),
   status: z.string().optional(),

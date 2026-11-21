@@ -19,6 +19,7 @@ import {
   AlertTriangle,
   X,
   Zap,
+  Share2,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
@@ -204,6 +205,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
   const [codeLang, setCodeLang] = useState<'js' | 'curl' | 'python' | 'dart'>('js');
 
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
   // Playground Editable URL & Query Params State
@@ -234,11 +236,28 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
-      setEditableUrl(initialUrl);
       const parsed = parseParamsFromUrl(initialUrl);
-      setBaseUrlState(parsed.baseUrl);
-      setParamsList(parsed.params);
-      setIsParamsOpen(parsed.params.length > 0);
+
+      // On load, read location.search and apply to editable URL ONLY for parameter names already present in test_url (C1)
+      if (typeof window !== 'undefined' && window.location.search) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const updatedParams = parsed.params.map((p) => {
+          if (urlParams.has(p.key)) {
+            return { ...p, value: urlParams.get(p.key) || '', enabled: true };
+          }
+          return p;
+        });
+        const rebuilt = buildUrlFromParams(parsed.baseUrl, updatedParams);
+        setEditableUrl(rebuilt);
+        setBaseUrlState(parsed.baseUrl);
+        setParamsList(updatedParams);
+        setIsParamsOpen(updatedParams.length > 0);
+      } else {
+        setEditableUrl(initialUrl);
+        setBaseUrlState(parsed.baseUrl);
+        setParamsList(parsed.params);
+        setIsParamsOpen(parsed.params.length > 0);
+      }
     } else {
       setEditableUrl('');
       setBaseUrlState('');
@@ -358,6 +377,34 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     }
   };
 
+  // Copy shareable link to this API with current query parameters (C1)
+  const handleCopyShareLink = async () => {
+    if (typeof window === 'undefined') return;
+    const currentUrlObj = new URL(editableUrl || api.test_url || '', window.location.origin);
+    const shareParams = new URLSearchParams();
+
+    const keyName = (api.key_name || '').toLowerCase();
+    const typedKey = customKey.trim();
+
+    for (const [k, v] of currentUrlObj.searchParams.entries()) {
+      if (api.key_in === 'query' && k.toLowerCase() === keyName) continue;
+      if (typedKey && v === typedKey) continue;
+      if (v === '{KEY}' || v.includes('{KEY}')) continue;
+      shareParams.set(k, v);
+    }
+
+    const queryStr = shareParams.toString();
+    const shareUrl = `${window.location.origin}/explorer/${api.id}${queryStr ? `?${queryStr}` : ''}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // ignore
+    }
+  };
+
   // Copy code snippet
   const handleCopyCode = async () => {
     const snippet = generateCodeSnippet(codeLang, editableUrl || api.test_url || '', method);
@@ -449,7 +496,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       clearTimeout(timeoutId);
       setHadDirectFailure(true);
       const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
-      if (PROXY_READY && PROXY_URL && isAuthNone) {
+      const hasKeyInUrl = customKey.trim().length > 0 && targetUrl.includes(customKey.trim());
+      const hasKeyPlaceholder = targetUrl.includes('{KEY}');
+      // C3: Proxy button/modal must NEVER appear when final URL contains typed key or API auth is not none
+      if (PROXY_READY && PROXY_URL && isAuthNone && !hasKeyInUrl && !hasKeyPlaceholder && !customKey.trim()) {
         setShowProxyModal(true);
       }
       const timeMs = Math.round(performance.now() - startTime);
@@ -473,10 +523,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
     }
   };
 
-  // Send Live HTTP Request via Fetchly Proxy
+  // Send Live HTTP Request via Fetchly Proxy (C3: enforced key safety)
   const handleExecuteProxy = async () => {
-    if (!PROXY_READY || !PROXY_URL) return;
+    const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
     const requestUrl = editableUrl || api.test_url;
+    const hasKeyInUrl = customKey.trim().length > 0 && (requestUrl?.includes(customKey.trim()) || false);
+    if (!PROXY_READY || !PROXY_URL || !isAuthNone || hasKeyInUrl || Boolean(customKey.trim()) || !requestUrl) return;
     if (!requestUrl) return;
 
     setShowProxyModal(false);
@@ -986,9 +1038,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
                   <span className="text-[var(--exp-muted)] uppercase tracking-wider">CORS Support</span>
                   <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
-                    {api.cors_expected === 'yes'
+                    {api.cors_expected === true
                       ? 'Yes (Browser friendly)'
-                      : api.cors_expected === 'no'
+                      : api.cors_expected === false
                       ? 'No (Backend server required)'
                       : 'Unverified'}
                   </span>
@@ -1101,23 +1153,44 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                   )}
 
                   {hasTestUrl && (
-                    <button
-                      type="button"
-                      onClick={handleCopyUrl}
-                      className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
-                    >
-                      {copiedUrl ? (
-                        <>
-                          <Check size={13} className="text-[var(--exp-accent)]" />
-                          <span className="text-[var(--exp-accent)]">Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={13} aria-hidden="true" />
-                          <span>Copy URL</span>
-                        </>
-                      )}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleCopyShareLink}
+                        className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                        aria-label="Copy share link"
+                      >
+                        {copiedLink ? (
+                          <>
+                            <Check size={13} className="text-[var(--exp-accent)]" aria-hidden="true" />
+                            <span aria-live="polite" className="text-[var(--exp-accent)] font-medium">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Share2 size={13} aria-hidden="true" />
+                            <span aria-live="polite">Copy link</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleCopyUrl}
+                        className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                      >
+                        {copiedUrl ? (
+                          <>
+                            <Check size={13} className="text-[var(--exp-accent)]" />
+                            <span className="text-[var(--exp-accent)]">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} aria-hidden="true" />
+                            <span>Copy URL</span>
+                          </>
+                        )}
+                      </button>
+                    </>
                   )}
                 </div>
               </div>
@@ -1234,17 +1307,22 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     + Have your own API key? Click here to test with it
                   </button>
                 ) : (
-                  <div className="p-3 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs">
-                    <span className="text-[var(--exp-muted)] font-mono select-none flex-shrink-0">
-                      Your {api.key_name || 'API Key'}:
-                    </span>
-                    <input
-                      type="password"
-                      value={customKey}
-                      onChange={(e) => setCustomKey(e.target.value)}
-                      placeholder="Enter key to inject into request..."
-                      className="flex-1 px-2.5 py-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] font-mono focus:outline-none focus:border-[var(--exp-accent)] text-xs"
-                    />
+                  <div className="p-3 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col gap-2 text-xs">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                      <span className="text-[var(--exp-muted)] font-mono select-none flex-shrink-0">
+                        Your {api.key_name || 'API Key'}:
+                      </span>
+                      <input
+                        type="password"
+                        value={customKey}
+                        onChange={(e) => setCustomKey(e.target.value)}
+                        placeholder="Enter key to inject into request..."
+                        className="flex-1 px-2.5 py-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] font-mono focus:outline-none focus:border-[var(--exp-accent)] text-xs"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[var(--exp-muted)] font-sans">
+                      Your key stays in this tab. It is sent only to the API.
+                    </p>
                   </div>
                 )}
               </div>
@@ -1353,7 +1431,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
                   }}
-                  onSendViaProxy={() => setShowProxyModal(true)}
+                  onSendViaProxy={
+                    PROXY_READY && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim()
+                      ? () => setShowProxyModal(true)
+                      : undefined
+                  }
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-6 flex flex-col items-center justify-center text-center bg-transparent min-h-[200px]">
@@ -1395,23 +1477,44 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     )}
 
                     {hasTestUrl && (
-                      <button
-                        type="button"
-                        onClick={handleCopyUrl}
-                        className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
-                      >
-                        {copiedUrl ? (
-                          <>
-                            <Check size={13} className="text-[var(--exp-accent)]" aria-hidden="true" />
-                            <span className="text-[var(--exp-accent)]">Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy size={13} aria-hidden="true" />
-                            <span>Copy URL</span>
-                          </>
-                        )}
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleCopyShareLink}
+                          className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                          aria-label="Copy share link"
+                        >
+                          {copiedLink ? (
+                            <>
+                              <Check size={13} className="text-[var(--exp-accent)]" aria-hidden="true" />
+                              <span aria-live="polite" className="text-[var(--exp-accent)] font-medium">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Share2 size={13} aria-hidden="true" />
+                              <span aria-live="polite">Copy link</span>
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleCopyUrl}
+                          className="inline-flex items-center gap-1.5 text-xs text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                        >
+                          {copiedUrl ? (
+                            <>
+                              <Check size={13} className="text-[var(--exp-accent)]" aria-hidden="true" />
+                              <span className="text-[var(--exp-accent)]">Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy size={13} aria-hidden="true" />
+                              <span>Copy URL</span>
+                            </>
+                          )}
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>
@@ -1528,17 +1631,22 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                       + Have your own API key? Click here to test with it
                     </button>
                   ) : (
-                    <div className="p-3 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs">
-                      <span className="text-[var(--exp-muted)] font-mono select-none flex-shrink-0">
-                        Your {api.key_name || 'API Key'}:
-                      </span>
-                      <input
-                        type="password"
-                        value={customKey}
-                        onChange={(e) => setCustomKey(e.target.value)}
-                        placeholder="Enter key to inject into request..."
-                        className="flex-1 px-2.5 py-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] font-mono focus:outline-none focus:border-[var(--exp-accent)] text-xs"
-                      />
+                    <div className="p-3 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col gap-2 text-xs">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <span className="text-[var(--exp-muted)] font-mono select-none flex-shrink-0">
+                          Your {api.key_name || 'API Key'}:
+                        </span>
+                        <input
+                          type="password"
+                          value={customKey}
+                          onChange={(e) => setCustomKey(e.target.value)}
+                          placeholder="Enter key to inject into request..."
+                          className="flex-1 px-2.5 py-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-[var(--exp-text)] font-mono focus:outline-none focus:border-[var(--exp-accent)] text-xs"
+                        />
+                      </div>
+                      <p className="text-[11px] text-[var(--exp-muted)] font-sans">
+                        Your key stays in this tab. It is sent only to the API.
+                      </p>
                     </div>
                   )}
                 </div>
@@ -1649,7 +1757,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
                   }}
-                  onSendViaProxy={() => setShowProxyModal(true)}
+                  onSendViaProxy={
+                    PROXY_READY && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim()
+                      ? () => setShowProxyModal(true)
+                      : undefined
+                  }
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-8 sm:p-12 flex flex-col items-center justify-center text-center bg-transparent min-h-[380px]">
@@ -1670,11 +1782,33 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
             </div>
           </div>
         )}
+        {/* API Detail Footer (C2) */}
+        <div className="pt-6 pb-2 mt-8 border-t border-[var(--exp-border)] flex items-center justify-between text-xs text-[var(--exp-muted)] flex-wrap gap-4 font-sans">
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+            >
+              Suggest an API
+            </a>
+            <span aria-hidden="true" className="opacity-40">·</span>
+            <a
+              href={`https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml&api_id=${encodeURIComponent(api.id)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+            >
+              Report a problem with this API
+            </a>
+          </div>
+        </div>
       </div>
       )}
 
-      {/* Fetchly Proxy Opt-in Modal */}
-      {showProxyModal && (
+      {/* Fetchly Proxy Opt-in Modal (C3: never rendered when final URL contains typed key or API auth is not none) */}
+      {showProxyModal && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim() && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-150"
           role="dialog"

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
 import { X, Menu } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
@@ -6,6 +6,7 @@ import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
+import { ExplorerStatusBar } from './ExplorerStatusBar';
 import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
@@ -45,20 +46,68 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       }
     }
     if (targetId && apis[targetId]) {
-      explorerActions.openApi(targetId, false);
+      explorerActions.openApi(targetId, false, apis, collections, categories);
     }
 
     const handlePopState = () => {
       if (typeof window === 'undefined') return;
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       if (pathParts[0] === 'explorer' && pathParts[1] && apis[pathParts[1]]) {
-        explorerActions.openApi(pathParts[1], false);
+        explorerActions.openApi(pathParts[1], false, apis, collections, categories);
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [initialApiId, apis]);
+  }, [initialApiId, apis, collections, categories]);
+
+  const isFilterActive =
+    snap.searchQuery.trim().length > 0 || snap.authFilter !== 'all' || snap.corsFilter;
+
+  const matchingCount = useMemo(() => {
+    if (!isFilterActive) return totalApis;
+    const rawQ = snap.searchQuery.trim().toLowerCase();
+    const normQ = rawQ.replace(/[\s\-_./\\+]/g, '');
+    const words = rawQ.split(/\s+/).filter(Boolean);
+
+    let count = 0;
+    for (const api of Object.values(apis)) {
+      if (snap.authFilter === 'none' && api.auth !== 'none') continue;
+      if (snap.authFilter === 'key' && api.auth !== 'key') continue;
+      if (snap.authFilter === 'service' && api.auth !== 'service') continue;
+      if (snap.corsFilter && api.cors_expected !== true) continue;
+
+      if (normQ) {
+        const nameNorm = api.name.toLowerCase().replace(/[\s\-_./\\+]/g, '');
+        const idNorm = api.id.toLowerCase().replace(/[\s\-_./\\+]/g, '');
+        const catNorm = (api.category || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
+        const noteNorm = (api.note || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
+
+        const directMatch =
+          nameNorm.includes(normQ) ||
+          idNorm.includes(normQ) ||
+          catNorm.includes(normQ) ||
+          (api.collections &&
+            api.collections.some((col) => col.toLowerCase().replace(/[\s\-_./\\+]/g, '').includes(normQ))) ||
+          (normQ.length >= 3 && noteNorm.includes(normQ));
+
+        if (!directMatch) {
+          if (words.length > 1) {
+            const full = `${api.name} ${api.category} ${api.note || ''}`.toLowerCase();
+            const normFull = full.replace(/[\s\-_./\\+]/g, '');
+            const allWords = words.every(
+              (w) => full.includes(w) || normFull.includes(w.replace(/[\s\-_./\\+]/g, ''))
+            );
+            if (!allWords) continue;
+          } else {
+            continue;
+          }
+        }
+      }
+      count++;
+    }
+    return count;
+  }, [apis, snap.searchQuery, snap.authFilter, snap.corsFilter, isFilterActive, totalApis]);
 
   if (isWorkspaceLoading) {
     return <ExplorerWorkspaceSkeleton />;
@@ -143,8 +192,16 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </div>
       </div>
 
+      {/* Explorer Status Bar (B4) */}
+      <ExplorerStatusBar
+        totalApis={totalApis}
+        totalCollections={totalCollections}
+        totalCategories={totalCategories}
+        matchingCount={matchingCount}
+      />
+
       {/* Mobile Floating Action Capsule Pill (< 1024px) */}
-      <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 select-none">
+      <div className="lg:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-40 select-none">
         <button
           type="button"
           onClick={() => explorerActions.setMobileSidebarOpen(true)}

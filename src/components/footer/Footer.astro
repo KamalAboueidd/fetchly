@@ -6,9 +6,9 @@ import Button from '../ui/Button';
 
 const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
 const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : '';
-const suggestUrl = hasGithub ? `${cleanGithub}/issues/new/choose` : '';
-const deadReportUrl = hasGithub ? `${cleanGithub}/issues/new/choose` : '';
-const licenseUrl = hasGithub ? `${cleanGithub}/blob/main/LICENSE` : '';
+const suggestUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml';
+const deadReportUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml';
+const licenseUrl = 'https://github.com/KamalAboueidd/fetchly/blob/main/LICENSE';
 
 const currentYear = new Date().getFullYear();
 ---

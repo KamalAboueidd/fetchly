@@ -1,0 +1,49 @@
+name: Suggest an API
+description: Suggest a new free or public API for Fetchly
+title: "[API Suggestion]: "
+labels: ["api-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: Submit an API suggestion for the catalog.
+  - type: input
+    id: api_name
+    attributes:
+      label: API Name
+    validations:
+      required: true
+  - type: input
+    id: docs_url
+    attributes:
+      label: Documentation URL
+    validations:
+      required: true
+  - type: input
+    id: test_url
+    attributes:
+      label: Test Endpoint URL (GET)
+    validations:
+      required: true
+  - type: dropdown
+    id: key_requirement
+    attributes:
+      label: Key Requirement
+      options:
+        - none
+        - key
+        - service
+    validations:
+      required: true
+  - type: input
+    id: free_limit
+    attributes:
+      label: Free Limit
+    validations:
+      required: true
+  - type: textarea
+    id: usefulness
+    attributes:
+      label: Why it is useful
+    validations:
+      required: true
+

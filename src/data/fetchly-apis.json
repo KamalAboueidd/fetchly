@@ -6,7 +6,7 @@
     "description": "Free weather forecast API for non-commercial use with no API key required.",
     "host": "api.open-meteo.com",
     "test_url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true",
-    "auth": "None",
+    "auth": "none",
     "cors": true,
     "headers": {
       "Accept": "application/json"
@@ -16,8 +16,13 @@
       "flutter"
     ],
     "cors_expected": true,
-    "free_limit": "10,000 calls/day",
-    "note": "Non-commercial use only"
+    "free_limit": "unverified",
+    "note": "Non-commercial use only",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "github-rest",
@@ -26,17 +31,22 @@
     "description": "Public developer REST API for GitHub repositories and users.",
     "host": "api.github.com",
     "test_url": "https://api.github.com/users/octocat",
-    "auth": "None",
+    "auth": "none",
     "cors": true,
     "cors_expected": true,
-    "free_limit": "60 requests/hour (unauthenticated)",
+    "free_limit": "unverified",
     "note": "Non-commercial use only",
     "headers": {
       "User-Agent": "Fetchly"
     },
     "collections": [
       "flutter"
-    ]
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "nasa-apod",
@@ -45,13 +55,20 @@
     "description": "Astronomy Picture of the Day public API.",
     "host": "api.nasa.gov",
     "test_url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
-    "auth": "DEMO_KEY",
+    "auth": "key",
     "cors": true,
     "headers": {},
     "collections": [],
-    "free_limit": "30 requests/hour (DEMO_KEY)",
+    "free_limit": "unverified",
     "cors_expected": true,
-    "note": "Astronomy Picture of the Day public API."
+    "note": "Astronomy Picture of the Day public API.",
+    "key_in": "query",
+    "key_name": "api_key",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "wikipedia-rest",
@@ -60,15 +77,20 @@
     "description": "Structured Wikimedia content, article summaries and search.",
     "host": "en.wikipedia.org",
     "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
-    "auth": "None",
+    "auth": "none",
     "cors": true,
     "cors_expected": true,
-    "free_limit": "200 requests/sec",
+    "free_limit": "unverified",
     "note": "Non-commercial use only",
     "headers": {},
     "collections": [
       "booking"
-    ]
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "stripe-test",
@@ -84,10 +106,15 @@
       "booking",
       "ecommerce"
     ],
-    "free_limit": "Sandbox test mode only",
+    "free_limit": "unverified",
     "cors_expected": false,
     "note": "Requires a secret key sent as a Bearer token. Never use a secret key in browser code; call it from a server.",
-    "testable": false
+    "testable": false,
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "supabase",
@@ -103,10 +130,15 @@
       "booking",
       "flutter"
     ],
-    "free_limit": "500MB database, 2GB bandwidth",
+    "free_limit": "unverified",
     "cors_expected": true,
     "note": "Hosted Postgres, Auth and Storage backend. Every project has its own URL, so there is no shared public endpoint to test.",
-    "testable": false
+    "testable": false,
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "rest-countries",
@@ -128,7 +160,11 @@
     "key_name": "Authorization",
     "key_signup_url": "https://restcountries.com/sign-up",
     "key_card_required": null,
-    "confidence": "flagged"
+    "confidence": "flagged",
+    "method": "GET",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "frankfurter",
@@ -137,15 +173,20 @@
     "description": "Open-source currency exchange rate API with historical data.",
     "host": "api.frankfurter.app",
     "test_url": "https://api.frankfurter.app/latest",
-    "auth": "None",
+    "auth": "none",
     "cors": true,
     "cors_expected": true,
-    "free_limit": "Unlimited currency data",
+    "free_limit": "unverified",
     "note": "Non-commercial use only",
     "headers": {},
     "collections": [
       "booking"
-    ]
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": null
   },
   {
     "id": "jsonplaceholder",
@@ -1239,8 +1280,13 @@
     "cors_expected": true,
     "free_limit": "20 calls/10 seconds",
     "note": "Comprehensive television show schedules, episodes, cast lists, and poster images.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "thecocktaildb",
@@ -1253,8 +1299,13 @@
     "cors_expected": true,
     "free_limit": "Free tier (key '1')",
     "note": "Drink recipes, ingredients, alcoholic/non-alcoholic categories, and glass types.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "themealdb",
@@ -1267,8 +1318,13 @@
     "cors_expected": true,
     "free_limit": "Free tier (key '1')",
     "note": "Crowdsourced recipe database with meal photos, YouTube video tutorials, and ingredient measures.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "open-food-facts",
@@ -1281,8 +1337,13 @@
     "cors_expected": true,
     "free_limit": "100 req/min",
     "note": "Nutritional facts, barcodes, ingredients, and allergen data for grocery items worldwide.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "usgs-earthquakes",
@@ -1295,8 +1356,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Real-time global seismic feeds and earthquake tracking with Richter magnitudes and coordinates.",
-    "collections": ["flutter", "booking"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "spacex-api",
@@ -1309,8 +1375,13 @@
     "cors_expected": true,
     "free_limit": "50 req/sec",
     "note": "SpaceX rockets, capsules, launchpads, Starlink satellites, and historical orbital missions.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "wheretheiss",
@@ -1323,8 +1394,13 @@
     "cors_expected": true,
     "free_limit": "1 req/sec",
     "note": "Real-time International Space Station coordinates, velocity, altitude, and orbital visibility.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "launch-library",
@@ -1337,8 +1413,13 @@
     "cors_expected": true,
     "free_limit": "15 req/hour",
     "note": "Upcoming rocket launches, space agencies, payloads, and launch vehicle configurations.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "gutendex",
@@ -1351,8 +1432,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Web API for Project Gutenberg public domain ebook library catalogs and author biographies.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "poetrydb",
@@ -1365,8 +1451,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Structured database of public domain poetry by title, author, and line count.",
-    "collections": ["portfolio", "ai-chatbot"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "potter-db",
@@ -1379,8 +1470,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Harry Potter universe API for characters, magical spells, books, movies, and potions.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "studio-ghibli",
@@ -1393,8 +1489,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Studio Ghibli films, directors, release dates, character species, and vehicles.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "animechan",
@@ -1407,8 +1508,13 @@
     "cors_expected": true,
     "free_limit": "100 req/hour",
     "note": "Random and curated quotes from popular anime characters and series.",
-    "collections": ["portfolio", "ai-chatbot"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "ip-api",
@@ -1421,8 +1527,13 @@
     "cors_expected": true,
     "free_limit": "45 req/min",
     "note": "Geographic IP coordinates, country, ISP, autonomous system, and timezone resolution.",
-    "collections": ["booking", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "postman-echo",
@@ -1435,8 +1546,12 @@
     "cors_expected": true,
     "free_limit": "Free testing",
     "note": "HTTP reflection testing utility echoing request headers, IP address, and query parameters.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "qr-server",
@@ -1449,7 +1564,10 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "On-demand barcode & QR code image generation for links, WiFi credentials, and texts.",
-    "collections": ["ecommerce", "flutter"],
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
     "headers": {}
   },
   {
@@ -1463,8 +1581,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "National Grid electric grid carbon intensity index and generation fuel mix data.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "dns-google",
@@ -1477,8 +1599,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Public Google DNS query resolver endpoint returning DNS A, AAAA, MX, and CNAME records in JSON.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "coincap",
@@ -1491,8 +1617,13 @@
     "cors_expected": true,
     "free_limit": "200 req/min",
     "note": "Real-time cryptocurrency market prices, 24h trading volume, and market capitalization.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "blockchain-info",
@@ -1505,8 +1636,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Live Bitcoin exchange rates across global fiat currencies (USD, EUR, GBP, JPY, CNY).",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "mempool-space",
@@ -1519,8 +1655,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Recommended Bitcoin network fee rates in sat/vB for fastest, half-hour, and minimum priority.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "deck-of-cards",
@@ -1533,8 +1674,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Simulate card games, shuffle standard 52-card poker decks, draw hands, and manage discard piles.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "open-dota",
@@ -1547,8 +1693,13 @@
     "cors_expected": true,
     "free_limit": "50,000 req/month",
     "note": "Dota 2 competitive game statistics, hero abilities, primary attributes, and professional match data.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "chess-com",
@@ -1561,8 +1712,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Player profiles, FIDE Elo ratings, game archives, and leaderboards on Chess.com.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "bored-api",
@@ -1575,8 +1731,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Random activity and hobby recommendations based on accessibility, price, and number of participants.",
-    "collections": ["ai-chatbot", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "chucknorris",
@@ -1589,8 +1750,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Curated humorous facts, searchable by category (dev, music, science, food).",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "shibe-online",
@@ -1603,8 +1769,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "High-resolution curated Shiba Inu dog photography API.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "zenquotes",
@@ -1617,8 +1788,13 @@
     "cors_expected": true,
     "free_limit": "5 req/30 sec",
     "note": "Inspirational quotes from historical figures, philosophers, and thinkers with author attribution.",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "hadith-api",
@@ -1631,8 +1807,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Sahih al-Bukhari and major Hadith collections with Arabic text and English translations.",
-    "collections": ["flutter", "booking"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "quran-api",
@@ -1645,8 +1826,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Official Quran.com v4 REST API providing complete Surah chapters, Arabic Ayah script, and audio recitation manifests.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "huggingface-hub",
@@ -1659,8 +1845,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited public models",
     "note": "Public open-source AI models, architectures, download stats, and author tags.",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "datamuse",
@@ -1673,8 +1864,13 @@
     "cors_expected": true,
     "free_limit": "100,000 req/day",
     "note": "Semantic word-finding engine for synonyms, rhymes, and NLP word associations.",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "radio-browser",
@@ -1687,8 +1883,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Community-driven directory of 40,000+ live internet radio streaming stations worldwide.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "musicbrainz",
@@ -1701,8 +1902,14 @@
     "cors_expected": true,
     "free_limit": "1 req/sec",
     "note": "Open music encyclopedia providing comprehensive artist discographies, album tracks, and release credits.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json", "User-Agent": "Fetchly/1.0" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json",
+      "User-Agent": "Fetchly/1.0"
+    }
   },
   {
     "id": "lyrics-ovh",
@@ -1715,8 +1922,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Searchable song lyrics database by artist and song title with JSON responses.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "itunes-search",
@@ -1729,8 +1941,14 @@
     "cors_expected": true,
     "free_limit": "20 req/min",
     "note": "Apple iTunes and Apple Music searchable catalog for songs, podcasts, audiobooks, and artists.",
-    "collections": ["flutter", "portfolio", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "dev-to",
@@ -1743,8 +1961,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Trending developer articles, tech blog posts, and tag discussions on Forem.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "lobsters",
@@ -1757,8 +1980,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Technology-focused link aggregation community with peer discussion and voting feeds in JSON.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "reddit-public",
@@ -1771,8 +1999,13 @@
     "cors_expected": true,
     "free_limit": "60 req/min",
     "note": "Public JSON subreddit feeds, discussions, and upvoted community links without auth tokens.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "rss2json",
@@ -1785,8 +2018,13 @@
     "cors_expected": true,
     "free_limit": "10,000 req/day",
     "note": "Converts any public XML RSS / Atom feed into clean JSON for frontend rendering.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "pwned-passwords",
@@ -1799,8 +2037,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "K-anonymity SHA-1 hash prefix search checking compromised leaked password databases safely.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "cve-circl",
@@ -1813,8 +2055,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Common Vulnerabilities and Exposures (CVE) lookup and security CVSS severity scoring.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "sunrisesunset-io",
@@ -1827,8 +2073,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Golden hour, dusk, dawn, solar noon, and twilight angles for any geographic coordinate.",
-    "collections": ["booking", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "open-topo-data",
@@ -1841,8 +2092,13 @@
     "cors_expected": true,
     "free_limit": "1 req/sec",
     "note": "Elevation API serving global high-resolution digital elevation models (DEM).",
-    "collections": ["booking", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "open-aq",
@@ -1855,8 +2111,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Open access real-time and historical air quality and pollution monitoring worldwide.",
-    "collections": ["booking", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "le-systeme-solaire",
@@ -1869,8 +2130,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Planets, moons, asteroids, orbital speeds, mass, and perihelion of solar system bodies.",
-    "collections": ["portfolio", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "countries-now",
@@ -1883,8 +2149,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Countries, world capitals, states, ISO codes, population, and cities database.",
-    "collections": ["booking", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "world-bank",
@@ -1897,8 +2168,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Global economic development, GDP, demographics, and healthcare indicators per country.",
-    "collections": ["booking", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "open-brewery-db",
@@ -1911,8 +2187,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Public directory of breweries, cideries, brewpubs, and craft beer tasting rooms.",
-    "collections": ["booking", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "coffee-api",
@@ -1925,8 +2206,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Curated hot and iced coffee drinks, origins, brewing instructions, and ingredients.",
-    "collections": ["ecommerce", "flutter"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "bitfinex-ticker",
@@ -1939,8 +2225,13 @@
     "cors_expected": true,
     "free_limit": "90 req/min",
     "note": "High-frequency spot cryptocurrency ticker and bid/ask spread market data.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "kucoin-public",
@@ -1953,8 +2244,13 @@
     "cors_expected": true,
     "free_limit": "100 req/min",
     "note": "Level 1 best bid/ask market quote snapshot for top cryptocurrency trading pairs.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "shields-io",
@@ -1967,7 +2263,9 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Dynamic SVG badge generator for GitHub repositories, build statuses, and versions.",
-    "collections": ["portfolio"],
+    "collections": [
+      "portfolio"
+    ],
     "headers": {}
   },
   {
@@ -1981,8 +2279,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Calculates the minified and gzipped bundle size and tree-shaking overhead of npm packages.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "cdnjs-api",
@@ -1995,8 +2297,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Metadata, versions, and CDN file asset URLs for over 4,000 open-source web libraries.",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "httpstat-us",
@@ -2009,8 +2315,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Lightweight mock endpoint simulating all HTTP status codes (200, 404, 500, 301).",
-    "collections": ["portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "cloudflare-trace",
@@ -2023,7 +2333,9 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Diagnostic endpoint returning edge datacenter IATA code (e.g. CAI, FRA), client IP, and HTTP protocol.",
-    "collections": ["portfolio"],
+    "collections": [
+      "portfolio"
+    ],
     "headers": {}
   },
   {
@@ -2037,7 +2349,9 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Ultra-fast plaintext and raw IPv4/IPv6 client IP echo service powered by Cloudflare.",
-    "collections": ["portfolio"],
+    "collections": [
+      "portfolio"
+    ],
     "headers": {}
   },
   {
@@ -2051,8 +2365,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Largest audio Quran database with 200+ world-renowned reciters in high-bitrate MP3 format.",
-    "collections": ["flutter", "booking"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "quran-tafsir",
@@ -2065,8 +2384,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Detailed Tafsir (Ibn Kathir, Al-Jalalayn, Al-Saadi, Al-Muyassar) for any Surah and Ayah.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "aladhan-calendar",
@@ -2079,8 +2403,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Gregorian to Hijri calendar date conversion with lunar phase calculations.",
-    "collections": ["flutter", "booking"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "disney-api",
@@ -2093,8 +2422,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Characters, Disney animated films, television shows, video games, and theme park attractions.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "starwars-swapi",
@@ -2107,8 +2441,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "The Star Wars API for planets, spaceships, starfighters, vehicles, characters, and films.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "amiibo-api",
@@ -2121,8 +2460,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Nintendo Amiibo toy figurines, game series, release dates, and high-resolution packaging art.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "dnd5e-api",
@@ -2135,8 +2479,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Dungeons & Dragons 5th Edition System Reference Document: spells, monsters, classes, and feats.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "freetogame",
@@ -2149,8 +2498,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Free-to-play PC and browser games database, genre filtering, and system requirements.",
-    "collections": ["flutter", "ecommerce"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "icanhazdadjoke",
@@ -2163,8 +2517,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Family-friendly curated dad jokes with JSON and plaintext HTTP headers support.",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "kanye-rest",
@@ -2177,8 +2536,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Random inspirational, humorous, and iconic quotes from Kanye West.",
-    "collections": ["ai-chatbot", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "random-fox",
@@ -2191,8 +2555,13 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Curated wild fox photography API returning direct high-resolution image URLs.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   },
   {
     "id": "the-color-api",
@@ -2205,7 +2574,12 @@
     "cors_expected": true,
     "free_limit": "Unlimited",
     "note": "Converts color spaces (HEX, RGB, HSL, CMYK), names nearest named color, and generates palettes.",
-    "collections": ["flutter", "portfolio"],
-    "headers": { "Accept": "application/json" }
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "headers": {
+      "Accept": "application/json"
+    }
   }
 ]

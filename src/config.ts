@@ -45,3 +45,10 @@ export const FEATURES = {
   suggestApi: false,
 };
 
+export const VERIFIED_MIN_RUNS = 7;
+export const STATUS_HISTORY_MAX_RUNS = 90;
+export const SAMPLE_MAX_ITEMS = 3;
+export const SAMPLE_MAX_BYTES = 20000;
+export const SIDEBAR_GROUP_MIN = 9;
+
+

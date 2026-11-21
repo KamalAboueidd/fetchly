@@ -1,0 +1,33 @@
+name: Report a Dead API
+description: Report an API that is unreachable, CORS-blocked, or changed
+title: "[Dead API Report]: "
+labels: ["dead-api"]
+body:
+  - type: markdown
+    attributes:
+      value: Report a dead or failing API.
+  - type: input
+    id: api_id
+    attributes:
+      label: API ID
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When
+    validations:
+      required: true
+  - type: input
+    id: where_tested
+    attributes:
+      label: Where tested
+    validations:
+      required: true
+

@@ -1,14 +1,11 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useSnapshot } from 'valtio';
 import {
   ChevronRight,
-  ChevronDown,
-  Folder,
-  FolderOpen,
-  Code,
   Search,
   X,
-  Loader2,
+  Code,
+  Folder,
   CloudSun,
   Terminal,
   Atom,
@@ -40,7 +37,7 @@ import {
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
-import logo from '../../assets/logo.webp';
+import { SIDEBAR_GROUP_MIN } from '../../config';
 
 interface SidebarProps {
   collections: ExplorerGroupItem[];
@@ -88,472 +85,885 @@ function getCollectionIcon(id: string) {
   return Folder;
 }
 
-// Utility: Normalize search text by ignoring case, whitespace, hyphens, underscores, dots, etc.
+// Normalize search text by ignoring case, whitespace, hyphens, underscores, dots, etc.
 function normalizeSearchText(str: string): string {
   return (str || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
 }
 
+interface TreeItemDescriptor {
+  domId: string;
+  key: string;
+  level: number;
+  isExpandable: boolean;
+  isExpanded?: boolean;
+  parentId?: string;
+  apiId?: string;
+}
+
 export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categories, apis }) => {
   const snap = useSnapshot(explorerStore);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const treeContainerRef = useRef<HTMLDivElement>(null);
+  const [activeTreeId, setActiveTreeId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const t = setTimeout(() => setIsMounted(true), 120);
-    return () => clearTimeout(t);
-  }, []);
+  const isFilterActive =
+    snap.searchQuery.trim().length > 0 || snap.authFilter !== 'all' || snap.corsFilter;
 
-  // Logo source resolution (Astro image import compatibility)
-  const logoSrc =
-    typeof logo === 'object' && logo !== null && 'src' in logo
-      ? (logo as { src: string }).src
-      : (logo as unknown as string);
-
-  const isCollectionsOpen = !!snap.expandedGroups['root:collections'];
-  const isCategoriesOpen = !!snap.expandedGroups['root:categories'];
-
-  // Handle search typing with instant loader spinner feedback
-  const handleSearchChange = (value: string) => {
-    setSearchQuery(value);
-    setIsSearching(true);
-
-    if (searchTimeoutRef.current) {
-      clearTimeout(searchTimeoutRef.current);
-    }
-
-    searchTimeoutRef.current = setTimeout(() => {
-      setIsSearching(false);
-    }, 240);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (searchTimeoutRef.current) {
-        clearTimeout(searchTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  // Filtered APIs when search query is entered (supports normalization, word tokens, and case-insensitivity)
-  const filteredApis = useMemo(() => {
-    const rawQ = searchQuery.trim().toLowerCase();
-    if (!rawQ) return [];
-
+  // Filter APIs based on search query, auth filter, and cors filter (B4)
+  const matchingApiIds = useMemo(() => {
+    const rawQ = snap.searchQuery.trim().toLowerCase();
     const normQ = normalizeSearchText(rawQ);
     const words = rawQ.split(/\s+/).filter(Boolean);
 
-    return Object.values(apis).filter((a) => {
-      const nameNorm = normalizeSearchText(a.name);
-      const idNorm = normalizeSearchText(a.id);
-      const catNorm = normalizeSearchText(a.category);
-      const noteNorm = a.note ? normalizeSearchText(a.note) : '';
+    const matches = new Set<string>();
 
-      // Direct normalized match on name, id, category
-      if (
-        nameNorm.includes(normQ) ||
-        idNorm.includes(normQ) ||
-        catNorm.includes(normQ)
-      ) {
-        return true;
+    for (const api of Object.values(apis)) {
+      // Auth filter check
+      if (snap.authFilter === 'none' && api.auth !== 'none') continue;
+      if (snap.authFilter === 'key' && api.auth !== 'key') continue;
+      if (snap.authFilter === 'service' && api.auth !== 'service') continue;
+
+      // CORS filter check
+      if (snap.corsFilter && api.cors_expected !== true) continue;
+
+      // Search query check
+      if (normQ) {
+        const nameNorm = normalizeSearchText(api.name);
+        const idNorm = normalizeSearchText(api.id);
+        const catNorm = normalizeSearchText(api.category);
+        const noteNorm = api.note ? normalizeSearchText(api.note) : '';
+
+        const directMatch =
+          nameNorm.includes(normQ) ||
+          idNorm.includes(normQ) ||
+          catNorm.includes(normQ) ||
+          (api.collections && api.collections.some((col) => normalizeSearchText(col).includes(normQ))) ||
+          (normQ.length >= 3 && noteNorm.includes(normQ));
+
+        if (!directMatch) {
+          if (words.length > 1) {
+            const fullHaystack = `${api.name} ${api.category} ${api.note || ''}`.toLowerCase();
+            const normHaystack = normalizeSearchText(fullHaystack);
+            const allWords = words.every(
+              (w) => fullHaystack.includes(w) || normHaystack.includes(normalizeSearchText(w))
+            );
+            if (!allWords) continue;
+          } else {
+            continue;
+          }
+        }
       }
 
-      // Check collections
-      if (a.collections && a.collections.some((col) => normalizeSearchText(col).includes(normQ))) {
-        return true;
-      }
+      matches.add(api.id);
+    }
 
-      // Only search deep notes/descriptions for queries with >= 3 chars so single letters like 's' don't match everything
-      if (normQ.length >= 3 && noteNorm.includes(normQ)) {
-        return true;
-      }
+    return matches;
+  }, [apis, snap.searchQuery, snap.authFilter, snap.corsFilter]);
 
-      // Multi-word token match
-      if (words.length > 1) {
-        const fullHaystack = `${a.name.toLowerCase()} ${a.category.toLowerCase()} ${a.note || ''}`.toLowerCase();
-        return words.every((w) => fullHaystack.includes(w) || normalizeSearchText(fullHaystack).includes(normalizeSearchText(w)));
-      }
+  // Compute processed Collections with subgroups (B1)
+  const processedCollections = useMemo(() => {
+    return collections
+      .map((col) => {
+        const matchingIds = col.apiIds.filter((id) => matchingApiIds.has(id));
+        const totalInCol = col.apiIds.length;
+        const hasSubgroups = totalInCol >= SIDEBAR_GROUP_MIN;
 
-      return false;
-    });
-  }, [apis, searchQuery]);
+        if (!hasSubgroups) {
+          const flatApis = matchingIds
+            .map((id) => apis[id])
+            .filter(Boolean)
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+          return {
+            col,
+            matchingIds,
+            hasSubgroups: false as const,
+            flatApis,
+          };
+        }
+
+        // Subgroups by category inside collection
+        const groupMap: Record<string, ExplorerApiItem[]> = {};
+        for (const id of matchingIds) {
+          const api = apis[id];
+          if (!api) continue;
+          const cat = api.category || 'Other';
+          if (!groupMap[cat]) groupMap[cat] = [];
+          groupMap[cat].push(api);
+        }
+
+        const subgroups = Object.entries(groupMap)
+          .map(([categoryName, subApis]) => ({
+            categoryName,
+            count: subApis.length,
+            apis: subApis.sort((a, b) => a.name.localeCompare(b.name)),
+          }))
+          .sort((a, b) => {
+            if (b.count !== a.count) return b.count - a.count;
+            return a.categoryName.localeCompare(b.categoryName);
+          });
+
+        return {
+          col,
+          matchingIds,
+          hasSubgroups: true as const,
+          subgroups,
+        };
+      })
+      .filter((item) => (isFilterActive ? item.matchingIds.length > 0 : true));
+  }, [collections, matchingApiIds, apis, isFilterActive]);
+
+  // Compute processed Categories (B1)
+  const processedCategories = useMemo(() => {
+    return categories
+      .map((cat) => {
+        const matchingIds = cat.apiIds.filter((id) => matchingApiIds.has(id));
+        const catApis = matchingIds
+          .map((id) => apis[id])
+          .filter(Boolean)
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        return {
+          cat,
+          matchingIds,
+          apis: catApis,
+        };
+      })
+      .filter((item) => (isFilterActive ? item.matchingIds.length > 0 : true));
+  }, [categories, matchingApiIds, apis, isFilterActive]);
+
+  // Compute ordered visible tree items for roving tabIndex & WAI-ARIA keyboard navigation (B5)
+  const visibleTreeItems = useMemo(() => {
+    const items: TreeItemDescriptor[] = [];
+
+    const isCollectionsOpen = isFilterActive || !!snap.expandedGroups['root:collections'];
+    const isCategoriesOpen = isFilterActive || !!snap.expandedGroups['root:categories'];
+
+    // Collections Root
+    if (processedCollections.length > 0) {
+      const rootColId = 'tree:root:collections';
+      items.push({
+        domId: rootColId,
+        key: 'root:collections',
+        level: 0,
+        isExpandable: true,
+        isExpanded: isCollectionsOpen,
+      });
+
+      if (isCollectionsOpen) {
+        for (const c of processedCollections) {
+          const colKey = `col:${c.col.id}`;
+          const isColExpanded = isFilterActive || !!snap.expandedGroups[colKey];
+          const colDomId = `tree:${colKey}`;
+
+          items.push({
+            domId: colDomId,
+            key: colKey,
+            level: 1,
+            isExpandable: true,
+            isExpanded: isColExpanded,
+            parentId: rootColId,
+          });
+
+          if (isColExpanded) {
+            if (c.hasSubgroups) {
+              for (const sub of c.subgroups) {
+                const subKey = `col:${c.col.id}:cat:${sub.categoryName}`;
+                const isSubExpanded = isFilterActive || !!snap.expandedGroups[subKey];
+                const subDomId = `tree:${subKey}`;
+
+                items.push({
+                  domId: subDomId,
+                  key: subKey,
+                  level: 2,
+                  isExpandable: true,
+                  isExpanded: isSubExpanded,
+                  parentId: colDomId,
+                });
+
+                if (isSubExpanded) {
+                  for (const api of sub.apis) {
+                    const apiDomId = `tree:col:${c.col.id}:cat:${sub.categoryName}:api:${api.id}`;
+                    items.push({
+                      domId: apiDomId,
+                      key: api.id,
+                      level: 3,
+                      isExpandable: false,
+                      parentId: subDomId,
+                      apiId: api.id,
+                    });
+                  }
+                }
+              }
+            } else {
+              for (const api of c.flatApis) {
+                const apiDomId = `tree:col:${c.col.id}:api:${api.id}`;
+                items.push({
+                  domId: apiDomId,
+                  key: api.id,
+                  level: 2,
+                  isExpandable: false,
+                  parentId: colDomId,
+                  apiId: api.id,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Categories Root
+    if (processedCategories.length > 0) {
+      const rootCatId = 'tree:root:categories';
+      items.push({
+        domId: rootCatId,
+        key: 'root:categories',
+        level: 0,
+        isExpandable: true,
+        isExpanded: isCategoriesOpen,
+      });
+
+      if (isCategoriesOpen) {
+        for (const catItem of processedCategories) {
+          const catKey = `cat:${catItem.cat.id}`;
+          const isCatExpanded = isFilterActive || !!snap.expandedGroups[catKey];
+          const catDomId = `tree:${catKey}`;
+
+          items.push({
+            domId: catDomId,
+            key: catKey,
+            level: 1,
+            isExpandable: true,
+            isExpanded: isCatExpanded,
+            parentId: rootCatId,
+          });
+
+          if (isCatExpanded) {
+            for (const api of catItem.apis) {
+              const apiDomId = `tree:cat:${catItem.cat.id}:api:${api.id}`;
+              items.push({
+                domId: apiDomId,
+                key: api.id,
+                level: 2,
+                isExpandable: false,
+                parentId: catDomId,
+                apiId: api.id,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    return items;
+  }, [
+    processedCollections,
+    processedCategories,
+    isFilterActive,
+    snap.expandedGroups,
+  ]);
+
+  // Set initial activeTreeId to the activeTab API or first item (B5 roving tabIndex)
+  useEffect(() => {
+    if (visibleTreeItems.length === 0) {
+      setActiveTreeId(null);
+      return;
+    }
+
+    if (!activeTreeId || !visibleTreeItems.some((i) => i.domId === activeTreeId)) {
+      if (snap.activeTab) {
+        const found = visibleTreeItems.find((i) => i.apiId === snap.activeTab);
+        if (found) {
+          setActiveTreeId(found.domId);
+          return;
+        }
+      }
+      setActiveTreeId(visibleTreeItems[0].domId);
+    }
+  }, [visibleTreeItems, snap.activeTab, activeTreeId]);
+
+  // Scroll activeTab API into view respecting prefers-reduced-motion (B3)
+  useEffect(() => {
+    if (!snap.activeTab || !treeContainerRef.current) return;
+
+    const el = treeContainerRef.current.querySelector(
+      `[data-api-id="${CSS.escape(snap.activeTab)}"]`
+    ) as HTMLElement | null;
+
+    if (el) {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      el.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+  }, [snap.activeTab]);
+
+  // WAI-ARIA Tree Keyboard Handler (B5)
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (visibleTreeItems.length === 0) return;
+
+      const currentIndex = visibleTreeItems.findIndex((i) => i.domId === activeTreeId);
+      const safeIndex = currentIndex === -1 ? 0 : currentIndex;
+      const currentItem = visibleTreeItems[safeIndex];
+
+      switch (e.key) {
+        case 'ArrowDown': {
+          e.preventDefault();
+          const nextIndex = Math.min(safeIndex + 1, visibleTreeItems.length - 1);
+          const nextItem = visibleTreeItems[nextIndex];
+          setActiveTreeId(nextItem.domId);
+          const el = document.getElementById(nextItem.domId);
+          el?.focus();
+          break;
+        }
+        case 'ArrowUp': {
+          e.preventDefault();
+          const prevIndex = Math.max(safeIndex - 1, 0);
+          const prevItem = visibleTreeItems[prevIndex];
+          setActiveTreeId(prevItem.domId);
+          const el = document.getElementById(prevItem.domId);
+          el?.focus();
+          break;
+        }
+        case 'ArrowRight': {
+          e.preventDefault();
+          if (currentItem.isExpandable) {
+            if (!currentItem.isExpanded) {
+              explorerActions.setGroupExpanded(currentItem.key, true);
+            } else if (safeIndex + 1 < visibleTreeItems.length) {
+              const childItem = visibleTreeItems[safeIndex + 1];
+              setActiveTreeId(childItem.domId);
+              document.getElementById(childItem.domId)?.focus();
+            }
+          }
+          break;
+        }
+        case 'ArrowLeft': {
+          e.preventDefault();
+          if (currentItem.isExpandable && currentItem.isExpanded) {
+            explorerActions.setGroupExpanded(currentItem.key, false);
+          } else if (currentItem.parentId) {
+            const parentItem = visibleTreeItems.find((i) => i.domId === currentItem.parentId);
+            if (parentItem) {
+              setActiveTreeId(parentItem.domId);
+              document.getElementById(parentItem.domId)?.focus();
+            }
+          }
+          break;
+        }
+        case 'Home': {
+          e.preventDefault();
+          const firstItem = visibleTreeItems[0];
+          setActiveTreeId(firstItem.domId);
+          document.getElementById(firstItem.domId)?.focus();
+          break;
+        }
+        case 'End': {
+          e.preventDefault();
+          const lastItem = visibleTreeItems[visibleTreeItems.length - 1];
+          setActiveTreeId(lastItem.domId);
+          document.getElementById(lastItem.domId)?.focus();
+          break;
+        }
+        case 'Enter':
+        case ' ': {
+          e.preventDefault();
+          if (currentItem.isExpandable) {
+            explorerActions.toggleGroup(currentItem.key);
+          } else if (currentItem.apiId) {
+            explorerActions.openApi(currentItem.apiId, true, apis, collections, categories);
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    },
+    [visibleTreeItems, activeTreeId, apis, collections, categories]
+  );
 
   return (
-    <div
-      role="tree"
-      aria-label="API Explorer Navigation"
-      className="w-[280px] h-full flex flex-col bg-[var(--exp-surface)] text-[var(--exp-text)] select-none overflow-hidden"
-    >
-      {/* Sidebar Header */}
-      <div className="h-9 px-4 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
+    <div className="w-[280px] h-full flex flex-col bg-[var(--exp-surface)] text-[var(--exp-text)] select-none overflow-hidden font-sans">
+      {/* Sidebar Top Header */}
+      <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
         <span className="text-[11px] font-medium text-[var(--exp-muted)]">
-          Workspace Files
+          Workspace files
         </span>
       </div>
 
-      {/* Quick Search Input with Live Spinner on typing */}
-      <div className="p-2 border-b border-[var(--exp-border)] flex-shrink-0">
+      {/* Quick Search Input (B4) */}
+      <div className="p-2 border-b border-[var(--exp-border)] flex-shrink-0 space-y-2">
         <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-xs text-[var(--exp-text)]">
-          {/* Search icon turns into spinning loader while typing */}
-          {isSearching ? (
-            <Loader2 size={12} className="text-[var(--exp-accent)] animate-spin flex-shrink-0" />
-          ) : (
-            <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
-          )}
-
+          <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
           <input
             type="text"
-            value={searchQuery}
-            onChange={(e) => handleSearchChange(e.target.value)}
+            value={snap.searchQuery}
+            onChange={(e) => explorerActions.setSearchQuery(e.target.value)}
             placeholder="Search APIs by name, category..."
             className="w-full bg-transparent border-0 text-xs text-[var(--exp-text)] placeholder-[var(--exp-muted)]/60 focus:outline-none"
           />
-          {searchQuery && (
+          {snap.searchQuery && (
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setIsSearching(false);
-              }}
-              className="p-0.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)]"
+              onClick={() => explorerActions.setSearchQuery('')}
+              className="p-0.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150"
               aria-label="Clear search"
             >
               <X size={11} />
             </button>
           )}
         </div>
+
+        {/* Filter Toggle Chips (B4) */}
+        <div className="flex items-center gap-1 flex-wrap">
+          <button
+            type="button"
+            aria-pressed={snap.authFilter === 'none'}
+            onClick={() => explorerActions.toggleAuthFilter('none')}
+            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+              snap.authFilter === 'none'
+                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
+                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
+            }`}
+          >
+            No key
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={snap.authFilter === 'key'}
+            onClick={() => explorerActions.toggleAuthFilter('key')}
+            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+              snap.authFilter === 'key'
+                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
+                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
+            }`}
+          >
+            Needs key
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={snap.authFilter === 'service'}
+            onClick={() => explorerActions.toggleAuthFilter('service')}
+            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+              snap.authFilter === 'service'
+                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
+                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
+            }`}
+          >
+            Service
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={snap.corsFilter}
+            onClick={() => explorerActions.toggleCorsFilter()}
+            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+              snap.corsFilter
+                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
+                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
+            }`}
+          >
+            CORS expected
+          </button>
+        </div>
       </div>
 
-      {/* Tree Content */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden py-2 text-sm font-sans dark-scroll">
-        {searchQuery.trim() ? (
-          <div className="px-2 space-y-1">
-            <span className="block px-2 text-[10px] font-mono text-[var(--exp-muted)] mb-1">
-              Search Results ({filteredApis.length})
-            </span>
-            {filteredApis.length === 0 ? (
-              <div className="px-3 py-10 flex flex-col items-center justify-center text-center select-none space-y-2.5">
-                <img
-                  src={logoSrc}
-                  alt=""
-                  className="w-8 h-8 grayscale opacity-30 object-contain"
-                />
-                <div className="space-y-1">
-                  <p className="text-xs font-semibold text-[var(--exp-text)] opacity-80">
-                    No matching APIs found
-                  </p>
-                  <p className="text-[11px] text-[var(--exp-muted)] max-w-[190px] leading-relaxed">
-                    No results for &ldquo;{searchQuery}&rdquo;. Try another name or category.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              filteredApis.map((api) => {
-                const isSelected = snap.activeTab === api.id;
-                return (
-                  <button
-                    key={api.id}
-                    type="button"
-                    disabled={snap.isRunning}
-                    onClick={() => {
-                      explorerActions.openApi(api.id);
-                    }}
-                    className={`w-full flex items-center justify-between px-2 py-1.5 text-xs rounded transition-colors duration-150 ${
-                      snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
-                    } ${
-                      isSelected
-                        ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] font-medium'
-                        : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
+      {/* Tree Content Area (B1, B2, B3, B4, B5) */}
+      <div
+        ref={treeContainerRef}
+        role="tree"
+        aria-label="API Explorer Navigation"
+        onKeyDown={handleKeyDown}
+        className="flex-1 overflow-y-auto overflow-x-hidden py-1 text-xs dark-scroll focus:outline-none"
+      >
+        {/* Empty State when filters yield 0 results (B4) */}
+        {isFilterActive && matchingApiIds.size === 0 ? (
+          <div className="px-4 py-10 flex flex-col items-center justify-center text-center space-y-3">
+            <p className="text-xs text-[var(--exp-muted)] leading-relaxed">
+              No APIs match your current filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => explorerActions.clearFilters()}
+              className="text-xs text-[var(--exp-text)] border border-[var(--exp-border)] rounded px-3 py-1 hover:bg-[var(--exp-bg)] transition-colors duration-150 font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)]"
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-0.5">
+            {/* Collections Group */}
+            {processedCollections.length > 0 && (() => {
+              const rootKey = 'root:collections';
+              const isColRootOpen = isFilterActive || !!snap.expandedGroups[rootKey];
+              const rootDomId = 'tree:root:collections';
+              const isRootActive = activeTreeId === rootDomId;
+
+              return (
+                <div>
+                  {/* Root Collections Item */}
+                  <div
+                    id={rootDomId}
+                    role="treeitem"
+                    aria-expanded={isColRootOpen}
+                    tabIndex={isRootActive ? 0 : -1}
+                    onFocus={() => setActiveTreeId(rootDomId)}
+                    onClick={() => explorerActions.toggleGroup(rootKey)}
+                    className={`h-7 px-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                      isRootActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 truncate">
-                      <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" />
-                      <span className="truncate">{api.name}</span>
+                      <ChevronRight
+                        size={12}
+                        className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                          isColRootOpen ? 'rotate-90 text-[var(--exp-text)]' : ''
+                        }`}
+                      />
+                      <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
+                      <span className="font-medium text-[var(--exp-text)] truncate">
+                        Collections
+                      </span>
                     </div>
-                    <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
-                      {api.category}
+                    <span className="text-[11px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                      {processedCollections.length}
                     </span>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        ) : !isMounted ? (
-          /* Sidebar Tree Shimmer Skeleton */
-          <div className="p-3 space-y-3 animate-pulse select-none font-mono text-xs">
-            {/* Collections Skeleton */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between py-1 px-1">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-[var(--exp-border)]" />
-                  <div className="w-20 h-3 rounded bg-[var(--exp-border)]" />
-                </div>
-                <div className="w-5 h-2.5 rounded bg-[var(--exp-border)]/60" />
-              </div>
-              <div className="pl-5 space-y-2 border-l border-[var(--exp-border)]/40 ml-2">
-                <div className="flex items-center justify-between py-0.5">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
-                    <div className="w-24 h-2.5 rounded bg-[var(--exp-border)]/60" />
                   </div>
-                  <div className="w-6 h-2 rounded bg-[var(--exp-border)]/40" />
-                </div>
-                <div className="flex items-center justify-between py-0.5">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
-                    <div className="w-28 h-2.5 rounded bg-[var(--exp-border)]/60" />
-                  </div>
-                  <div className="w-5 h-2 rounded bg-[var(--exp-border)]/40" />
-                </div>
-              </div>
-            </div>
 
-            {/* Categories Skeleton */}
-            <div className="space-y-2 pt-2">
-              <div className="flex items-center justify-between py-1 px-1">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded bg-[var(--exp-border)]" />
-                  <div className="w-24 h-3 rounded bg-[var(--exp-border)]" />
-                </div>
-                <div className="w-5 h-2.5 rounded bg-[var(--exp-border)]/60" />
-              </div>
-              <div className="pl-5 space-y-2 border-l border-[var(--exp-border)]/40 ml-2">
-                <div className="flex items-center justify-between py-0.5">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
-                    <div className="w-26 h-2.5 rounded bg-[var(--exp-border)]/60" />
-                  </div>
-                  <div className="w-5 h-2 rounded bg-[var(--exp-border)]/40" />
-                </div>
-                <div className="flex items-center justify-between py-0.5">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded bg-[var(--exp-border)]/60" />
-                    <div className="w-18 h-2.5 rounded bg-[var(--exp-border)]/60" />
-                  </div>
-                  <div className="w-6 h-2 rounded bg-[var(--exp-border)]/40" />
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <>
-        {/* Group 1: Collections */}
-        <div>
-          <button
-            type="button"
-            role="treeitem"
-            aria-expanded={isCollectionsOpen}
-            onClick={() => explorerActions.toggleGroup('root:collections')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                explorerActions.toggleGroup('root:collections');
-              }
-            }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
-          >
-            <div className="flex items-center gap-1.5">
-              {isCollectionsOpen ? (
-                <ChevronDown size={14} aria-hidden="true" />
-              ) : (
-                <ChevronRight size={14} aria-hidden="true" />
-              )}
-              <span>Collections</span>
-            </div>
-            <span className="text-[11px] font-mono text-[var(--exp-muted)]">
-              {collections.length}
-            </span>
-          </button>
+                  {/* Collections List */}
+                  {isColRootOpen && (
+                    <div role="group">
+                      {processedCollections.map(({ col, matchingIds, hasSubgroups, flatApis, subgroups }) => {
+                        const colKey = `col:${col.id}`;
+                        const isColExpanded = isFilterActive || !!snap.expandedGroups[colKey];
+                        const colDomId = `tree:${colKey}`;
+                        const isColActive = activeTreeId === colDomId;
+                        const ColIcon = getCollectionIcon(col.id);
 
-          {isCollectionsOpen && (
-            <div role="group" className="pl-2">
-              {collections.map((col) => {
-                const groupKey = `col:${col.id}`;
-                const isGroupExpanded = !!snap.expandedGroups[groupKey];
-                const ColIcon = getCollectionIcon(col.id || col.name);
-
-                return (
-                  <div key={col.id} className="my-0.5">
-                    <button
-                      type="button"
-                      role="treeitem"
-                      aria-expanded={isGroupExpanded}
-                      onClick={() => explorerActions.toggleGroup(groupKey)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          explorerActions.toggleGroup(groupKey);
-                        }
-                      }}
-                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
-                    >
-                      <div className="flex items-center gap-1.5 truncate">
-                        <ChevronRight
-                          size={11}
-                          className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
-                            isGroupExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
-                          }`}
-                        />
-                        <ColIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        <span className="truncate">{col.name}</span>
-                      </div>
-                      <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
-                        {col.count}
-                      </span>
-                    </button>
-
-                    {isGroupExpanded && (
-                      <div role="group" className="pl-4 border-l border-[var(--exp-border)] ml-3 my-0.5 space-y-0.5">
-                        {col.apiIds.map((apiId) => {
-                          const api = apis[apiId];
-                          if (!api) return null;
-                          const isSelected = snap.activeTab === apiId;
-
-                          return (
-                            <button
-                              key={apiId}
-                              type="button"
+                        return (
+                          <div key={col.id}>
+                            {/* Collection Item (Level 1: pl-5) */}
+                            <div
+                              id={colDomId}
                               role="treeitem"
-                              disabled={snap.isRunning}
-                              aria-selected={isSelected}
-                              onClick={() => explorerActions.openApi(apiId)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  explorerActions.openApi(apiId);
-                                }
-                              }}
-                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
-                                snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
-                              } ${
-                                isSelected
-                                  ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
-                                  : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
+                              aria-expanded={isColExpanded}
+                              tabIndex={isColActive ? 0 : -1}
+                              onFocus={() => setActiveTreeId(colDomId)}
+                              onClick={() => explorerActions.toggleGroup(colKey)}
+                              className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                isColActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" aria-hidden="true" />
-                              <span className="truncate">{api.name}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                              <div className="flex items-center gap-1.5 truncate">
+                                <ChevronRight
+                                  size={12}
+                                  className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                                    isColExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                                  }`}
+                                />
+                                <ColIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                <span className="text-[var(--exp-text)] truncate">
+                                  {col.name}
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                {isFilterActive ? matchingIds.length : col.count}
+                              </span>
+                            </div>
 
-        {/* Group 2: Categories */}
-        <div className="mt-3">
-          <button
-            type="button"
-            role="treeitem"
-            aria-expanded={isCategoriesOpen}
-            onClick={() => explorerActions.toggleGroup('root:categories')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                explorerActions.toggleGroup('root:categories');
-              }
-            }}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
-          >
-            <div className="flex items-center gap-1.5">
-              {isCategoriesOpen ? (
-                <ChevronDown size={14} aria-hidden="true" />
-              ) : (
-                <ChevronRight size={14} aria-hidden="true" />
-              )}
-              <span>Categories</span>
-            </div>
-            <span className="text-[11px] font-mono text-[var(--exp-muted)]">
-              {categories.length}
-            </span>
-          </button>
+                            {/* Collection Contents */}
+                            {isColExpanded && (
+                              <div role="group">
+                                {hasSubgroups ? (
+                                  /* Subgroups by Category (Level 2: pl-8) */
+                                  subgroups.map((sub) => {
+                                    const subKey = `col:${col.id}:cat:${sub.categoryName}`;
+                                    const isSubExpanded = isFilterActive || !!snap.expandedGroups[subKey];
+                                    const subDomId = `tree:${subKey}`;
+                                    const isSubActive = activeTreeId === subDomId;
+                                    const SubCatIcon = getCategoryIcon(sub.categoryName);
 
-          {isCategoriesOpen && (
-            <div role="group" className="pl-2">
-              {categories.map((cat) => {
-                const groupKey = `cat:${cat.id}`;
-                const isGroupExpanded = !!snap.expandedGroups[groupKey];
-                const CatIcon = getCategoryIcon(cat.name || cat.id);
+                                    return (
+                                      <div key={sub.categoryName}>
+                                        <div
+                                          id={subDomId}
+                                          role="treeitem"
+                                          aria-expanded={isSubExpanded}
+                                          tabIndex={isSubActive ? 0 : -1}
+                                          onFocus={() => setActiveTreeId(subDomId)}
+                                          onClick={() => explorerActions.toggleGroup(subKey)}
+                                          className={`h-7 pl-8 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                            isSubActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
+                                          }`}
+                                        >
+                                          <div className="flex items-center gap-1.5 truncate">
+                                            <ChevronRight
+                                              size={12}
+                                              className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                                                isSubExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                                              }`}
+                                            />
+                                            <SubCatIcon size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                            <span className="text-[var(--exp-text)] truncate text-[11px]">
+                                              {sub.categoryName}
+                                            </span>
+                                          </div>
+                                          <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                            {sub.count}
+                                          </span>
+                                        </div>
 
-                return (
-                  <div key={cat.id} className="my-0.5">
-                    <button
-                      type="button"
-                      role="treeitem"
-                      aria-expanded={isGroupExpanded}
-                      onClick={() => explorerActions.toggleGroup(groupKey)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          explorerActions.toggleGroup(groupKey);
-                        }
-                      }}
-                      className="w-full flex items-center justify-between px-2 py-1 rounded text-xs text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
-                    >
-                      <div className="flex items-center gap-1.5 truncate">
-                        <ChevronRight
-                          size={11}
-                          className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
-                            isGroupExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
-                          }`}
-                        />
-                        <CatIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" aria-hidden="true" />
-                        <span className="truncate">{cat.name}</span>
-                      </div>
-                      <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-2">
-                        {cat.count}
+                                        {/* Subgroup APIs (Level 3: pl-11) */}
+                                        {isSubExpanded && (
+                                          <div role="group">
+                                            {sub.apis.map((api) => {
+                                              const apiDomId = `tree:col:${col.id}:cat:${sub.categoryName}:api:${api.id}`;
+                                              const isApiActive = activeTreeId === apiDomId;
+                                              const isSelected = snap.activeTab === api.id;
+
+                                              return (
+                                                <div
+                                                  key={api.id}
+                                                  id={apiDomId}
+                                                  role="treeitem"
+                                                  data-api-id={api.id}
+                                                  aria-selected={isSelected}
+                                                  tabIndex={isApiActive ? 0 : -1}
+                                                  onFocus={() => setActiveTreeId(apiDomId)}
+                                                  onClick={() =>
+                                                    explorerActions.openApi(
+                                                      api.id,
+                                                      true,
+                                                      apis,
+                                                      collections,
+                                                      categories
+                                                    )
+                                                  }
+                                                  className={`h-7 pl-11 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                                    isSelected
+                                                      ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[42px] font-medium'
+                                                      : isApiActive
+                                                      ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                                      : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
+                                                  }`}
+                                                >
+                                                  <div className="flex items-center gap-1.5 truncate">
+                                                    <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                                    <span className="truncate">{api.name}</span>
+                                                  </div>
+                                                  {api.auth && api.auth !== 'none' && (
+                                                    <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                                      {api.auth}
+                                                    </span>
+                                                  )}
+                                                </div>
+                                              );
+                                            })}
+                                          </div>
+                                        )}
+                                      </div>
+                                    );
+                                  })
+                                ) : (
+                                  /* Flat Collection APIs (Level 2: pl-8) */
+                                  flatApis.map((api) => {
+                                    const apiDomId = `tree:col:${col.id}:api:${api.id}`;
+                                    const isApiActive = activeTreeId === apiDomId;
+                                    const isSelected = snap.activeTab === api.id;
+
+                                    return (
+                                      <div
+                                        key={api.id}
+                                        id={apiDomId}
+                                        role="treeitem"
+                                        data-api-id={api.id}
+                                        aria-selected={isSelected}
+                                        tabIndex={isApiActive ? 0 : -1}
+                                        onFocus={() => setActiveTreeId(apiDomId)}
+                                        onClick={() =>
+                                          explorerActions.openApi(
+                                            api.id,
+                                            true,
+                                            apis,
+                                            collections,
+                                            categories
+                                          )
+                                        }
+                                        className={`h-7 pl-8 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                          isSelected
+                                            ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[30px] font-medium'
+                                            : isApiActive
+                                            ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                            : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
+                                        }`}
+                                      >
+                                        <div className="flex items-center gap-1.5 truncate">
+                                          <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                          <span className="truncate">{api.name}</span>
+                                        </div>
+                                        {api.auth && api.auth !== 'none' && (
+                                          <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                            {api.auth}
+                                          </span>
+                                        )}
+                                      </div>
+                                    );
+                                  })
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Categories Group (Top-level Categories keeps current structure) */}
+            {processedCategories.length > 0 && (() => {
+              const rootKey = 'root:categories';
+              const isCatRootOpen = isFilterActive || !!snap.expandedGroups[rootKey];
+              const rootDomId = 'tree:root:categories';
+              const isRootActive = activeTreeId === rootDomId;
+
+              return (
+                <div className="pt-1">
+                  {/* Root Categories Item */}
+                  <div
+                    id={rootDomId}
+                    role="treeitem"
+                    aria-expanded={isCatRootOpen}
+                    tabIndex={isRootActive ? 0 : -1}
+                    onFocus={() => setActiveTreeId(rootDomId)}
+                    onClick={() => explorerActions.toggleGroup(rootKey)}
+                    className={`h-7 px-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                      isRootActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 truncate">
+                      <ChevronRight
+                        size={12}
+                        className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                          isCatRootOpen ? 'rotate-90 text-[var(--exp-text)]' : ''
+                        }`}
+                      />
+                      <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
+                      <span className="font-medium text-[var(--exp-text)] truncate">
+                        Categories
                       </span>
-                    </button>
+                    </div>
+                    <span className="text-[11px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                      {processedCategories.length}
+                    </span>
+                  </div>
 
-                    {isGroupExpanded && (
-                      <div role="group" className="pl-4 border-l border-[var(--exp-border)] ml-3 my-0.5 space-y-0.5">
-                        {cat.apiIds.map((apiId) => {
-                          const api = apis[apiId];
-                          if (!api) return null;
-                          const isSelected = snap.activeTab === apiId;
+                  {/* Categories List */}
+                  {isCatRootOpen && (
+                    <div role="group">
+                      {processedCategories.map(({ cat, matchingIds, apis: catApis }) => {
+                        const catKey = `cat:${cat.id}`;
+                        const isCatExpanded = isFilterActive || !!snap.expandedGroups[catKey];
+                        const catDomId = `tree:${catKey}`;
+                        const isCatActive = activeTreeId === catDomId;
+                        const CatIcon = getCategoryIcon(cat.name || cat.id);
 
-                          return (
-                            <button
-                              key={apiId}
-                              type="button"
+                        return (
+                          <div key={cat.id}>
+                            {/* Category Item (Level 1: pl-5) */}
+                            <div
+                              id={catDomId}
                               role="treeitem"
-                              disabled={snap.isRunning}
-                              aria-selected={isSelected}
-                              onClick={() => explorerActions.openApi(apiId)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  explorerActions.openApi(apiId);
-                                }
-                              }}
-                              className={`w-full flex items-center gap-1.5 px-2 py-1 text-xs rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] ${
-                                snap.isRunning ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''
-                              } ${
-                                isSelected
-                                  ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-1.5 font-medium'
-                                  : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-bg)]'
+                              aria-expanded={isCatExpanded}
+                              tabIndex={isCatActive ? 0 : -1}
+                              onFocus={() => setActiveTreeId(catDomId)}
+                              onClick={() => explorerActions.toggleGroup(catKey)}
+                              className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                isCatActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <Code size={12} className="flex-shrink-0 text-[var(--exp-muted)]" aria-hidden="true" />
-                              <span className="truncate">{api.name}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        </>
+                              <div className="flex items-center gap-1.5 truncate">
+                                <ChevronRight
+                                  size={12}
+                                  className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
+                                    isCatExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                                  }`}
+                                />
+                                <CatIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                <span className="text-[var(--exp-text)] truncate">
+                                  {cat.name}
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                {isFilterActive ? matchingIds.length : cat.count}
+                              </span>
+                            </div>
+
+                            {/* Category APIs (Level 2: pl-8) */}
+                            {isCatExpanded && (
+                              <div role="group">
+                                {catApis.map((api) => {
+                                  const apiDomId = `tree:cat:${cat.id}:api:${api.id}`;
+                                  const isApiActive = activeTreeId === apiDomId;
+                                  const isSelected = snap.activeTab === api.id;
+
+                                  return (
+                                    <div
+                                      key={api.id}
+                                      id={apiDomId}
+                                      role="treeitem"
+                                      data-api-id={api.id}
+                                      aria-selected={isSelected}
+                                      tabIndex={isApiActive ? 0 : -1}
+                                      onFocus={() => setActiveTreeId(apiDomId)}
+                                      onClick={() =>
+                                        explorerActions.openApi(
+                                          api.id,
+                                          true,
+                                          apis,
+                                          collections,
+                                          categories
+                                        )
+                                      }
+                                      className={`h-7 pl-8 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
+                                        isSelected
+                                          ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-l-2 border-[var(--exp-accent)] pl-[30px] font-medium'
+                                          : isApiActive
+                                          ? 'bg-[var(--exp-bg)] text-[var(--exp-text)]'
+                                          : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)]'
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-1.5 truncate">
+                                        <Code size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
+                                        <span className="truncate">{api.name}</span>
+                                      </div>
+                                      {api.auth && api.auth !== 'none' && (
+                                        <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                                          {api.auth}
+                                        </span>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+          </div>
         )}
       </div>
     </div>
