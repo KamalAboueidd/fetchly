@@ -20,6 +20,7 @@ import {
   X,
   Zap,
   Share2,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
@@ -27,6 +28,7 @@ import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePane
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
+import { toTypeScript, toDart, toZod, toPascalCase } from '../../lib/models/index';
 import logo from '../../assets/logo.webp';
 
 interface DetailProps {
@@ -298,8 +300,11 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
               <span>Loading saved data…</span>
             </div>
           ) : !modelData ? (
-            <div className="py-8 text-center text-xs text-[var(--exp-muted)] font-sans">
-              No saved sample yet
+            <div className="py-8 text-center text-xs text-[var(--exp-muted)] font-sans space-y-1.5">
+              <p className="font-semibold text-[var(--exp-text)]">No saved sample yet</p>
+              <p className="max-w-xs mx-auto leading-relaxed opacity-75">
+                Click <strong className="text-[var(--exp-text)]">Send Live Request</strong> below to run this API and generate models in real time from the response.
+              </p>
             </div>
           ) : snippetTab === 'sample' ? (
             <pre className="text-[var(--exp-text)] leading-relaxed select-all">
@@ -742,6 +747,29 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       try {
         const parsed = JSON.parse(text);
         bodyFormatted = JSON.stringify(parsed, null, 2);
+        if (parsed && typeof parsed === 'object') {
+          try {
+            const rootName = toPascalCase(api.id) + 'Response';
+            const ts = toTypeScript(parsed, rootName);
+            const dart = toDart(parsed, rootName);
+            const zod = toZod(parsed, rootName);
+            setModelsCache((prev) => ({
+              ...prev,
+              [api.id]: {
+                id: api.id,
+                trimmed: false,
+                sample_source: 'live-response',
+                fetched_at: new Date().toISOString(),
+                sample: bodyFormatted,
+                ts,
+                dart,
+                zod,
+              },
+            }));
+          } catch {
+            // ignore model generation error on live response
+          }
+        }
       } catch {
         // preserve text
       }
@@ -843,6 +871,29 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
       try {
         const parsed = JSON.parse(text);
         bodyFormatted = JSON.stringify(parsed, null, 2);
+        if (parsed && typeof parsed === 'object') {
+          try {
+            const rootName = toPascalCase(api.id) + 'Response';
+            const ts = toTypeScript(parsed, rootName);
+            const dart = toDart(parsed, rootName);
+            const zod = toZod(parsed, rootName);
+            setModelsCache((prev) => ({
+              ...prev,
+              [api.id]: {
+                id: api.id,
+                trimmed: false,
+                sample_source: 'live-response',
+                fetched_at: new Date().toISOString(),
+                sample: bodyFormatted,
+                ts,
+                dart,
+                zod,
+              },
+            }));
+          } catch {
+            // ignore model generation error on live response
+          }
+        }
       } catch {
         // preserve text
       }
@@ -940,6 +991,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
 
             {/* Header Action Buttons */}
             <div className="flex items-center gap-3 flex-shrink-0">
+              <a
+                href={`/compare?ids=${encodeURIComponent(api.id)}`}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
+                title="Compare this API with others"
+              >
+                <ArrowLeftRight size={13} aria-hidden="true" />
+                <span>Compare</span>
+              </a>
+
               {api.docs && (
                 <a
                   href={api.docs}
@@ -1955,6 +2015,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({ apis }) => {
         {/* API Detail Footer (C2) */}
         <div className="pt-6 pb-2 mt-8 border-t border-[var(--exp-border)] flex items-center justify-between text-xs text-[var(--exp-muted)] flex-wrap gap-4 font-sans">
           <div className="flex items-center gap-3">
+            <a
+              href={`/compare?ids=${encodeURIComponent(api.id)}`}
+              className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
+            >
+              Compare
+            </a>
+            <span aria-hidden="true" className="opacity-40">·</span>
             <a
               href="https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml"
               target="_blank"

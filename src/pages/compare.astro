@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import Footer from '../components/footer/Footer.astro';
+import apisRaw from '../data/fetchly-apis.json';
+import { readHistory } from '../lib/status';
+import { CompareApp } from '../components/compare/CompareApp';
+import type { ApiEntry } from '../types/api';
+
+const history = readHistory();
+const apis = apisRaw as ApiEntry[];
+---
+
+<Layout
+  title="Compare APIs — Fetchly"
+  description="Side-by-side comparison of public APIs with honest data, CORS, limits, and automated health checks."
+  noindex={true}
+>
+  <Navbar client:load />
+  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <CompareApp client:visible apis={apis} statusHistory={history} />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
