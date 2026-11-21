@@ -2,13 +2,13 @@
 import { Image } from 'astro:assets';
 import logoImg from '../../assets/logo.webp';
 import { SITE, EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
-import Button from '../ui/Button';
 
 const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
-const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : '';
+const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : 'https://github.com/KamalAboueidd/fetchly';
 const suggestUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml';
 const deadReportUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml';
 const licenseUrl = 'https://github.com/KamalAboueidd/fetchly/blob/main/LICENSE';
+const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -37,21 +37,10 @@ const currentYear = new Date().getFullYear();
           </span>
         </div>
 
-        {/* Tagline */}
-        <p class="mt-[20px] text-[16px] leading-[1.5] text-[var(--footer-muted)] max-w-[28ch] font-normal tracking-normal m-0">
-          Free APIs for frontend and mobile developers.
+        {/* Description */}
+        <p class="mt-[18px] text-[14px] sm:text-[15px] leading-[1.65] text-[var(--footer-muted)] max-w-[34ch] font-normal tracking-normal m-0">
+          An open directory and developer reference for discovering, testing, and integrating free public APIs with clear key rules, CORS behavior, and ready code snippets.
         </p>
-
-        {/* Button "Open Explorer" */}
-        <div class="mt-[28px]">
-          <Button
-            href={EXPLORER_PAGE}
-            variant="white"
-            className="h-[40px] px-5 text-[15px] font-medium"
-          >
-            Open Explorer
-          </Button>
-        </div>
       </div>
 
       {/* Column 2: Explore */}
@@ -180,8 +169,21 @@ const currentYear = new Date().getFullYear();
       )
     }
 
-    {/* Bottom Bar: margin-top 72px, border-top 1px var(--footer-border), padding-top 24px, centered */}
-    <div class="mt-[72px] border-t border-[var(--footer-border)] pt-[24px] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-[14px] font-normal text-[var(--footer-muted)]">
+    {/* Links Bar: Terms, Privacy, Security, Status, Proxy, Docs, Support, Contact, GitHub (Above the line) */}
+    <div class="mt-[56px] flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-2.5 text-center text-[13px] sm:text-[14px] font-normal text-[var(--footer-muted)]">
+      <a href="/terms" class="hover:text-[var(--footer-text)] transition-colors duration-150">Terms</a>
+      <a href="/privacy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Privacy</a>
+      <a href="/security" class="hover:text-[var(--footer-text)] transition-colors duration-150">Security</a>
+      <a href="/status" class="hover:text-[var(--footer-text)] transition-colors duration-150">Status</a>
+      <a href="/proxy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Proxy</a>
+      <a href="/docs" class="hover:text-[var(--footer-text)] transition-colors duration-150">Docs</a>
+      <a href="/support/fetchly/donation" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
+      <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
+      <a href={cleanGithub || 'https://github.com/KamalAboueidd/fetchly'} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
+    </div>
+
+    {/* Bottom Bar: border line + copyright */}
+    <div class="mt-[24px] border-t border-[var(--footer-border)] pt-[24px] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-[13px] font-normal text-[var(--footer-muted)]/80">
       <div>
         &copy; {currentYear} Fetchly &middot; Powered by{' '}
         <a

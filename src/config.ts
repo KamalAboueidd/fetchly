@@ -55,8 +55,8 @@ export const SIDEBAR_GROUP_MIN = 9;
 // Assistant feature flags
 export const ASSISTANT_READY = true;
 export const ASSISTANT_URL = "http://localhost:8787";
-export const ASSISTANT_IMAGES_READY = true;
-export const ASSISTANT_VOICE_READY = true;
+export const ASSISTANT_IMAGES_READY = false;
+export const ASSISTANT_VOICE_READY = false;
 
 
 

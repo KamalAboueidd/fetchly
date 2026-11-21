@@ -6,8 +6,6 @@ export const navLinks: NavLink[] = [
   { label: 'Explorer', href: '/explorer' },
   { label: 'Compare', href: '/compare' },
   { label: 'Docs', href: '/docs' },
-  { label: 'Status', href: '/status' },
-  { label: 'Support', href: '/support/fetchly/donation', external: true },
   { label: 'GitHub', href: 'https://github.com/KamalAboueidd/fetchly', external: true },
 ];
 

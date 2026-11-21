@@ -1,31 +1,27 @@
-export interface Recommendation {
+export interface AssistantRecommendation {
   id: string;
   name: string;
   category: string;
-  auth: string;
-  cors_expected: string;
-  docs: string;
+  auth: 'none' | 'key' | 'service';
+  cors_expected: boolean;
+  docs: string | null;
+  free_limit: string;
+  note: string;
   reason: string;
-  start_steps: string[];
 }
 
 export interface AssistantMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  images?: string[];
-  recommendations?: Recommendation[];
-  follow_ups?: string[];
-  usage_note?: string;
+  recommendations?: AssistantRecommendation[];
+  isStreaming?: boolean;
   error?: string;
 }
 
-export interface AssistantApiResponse {
-  answer: string;
-  recommendations?: Recommendation[];
-  follow_ups?: string[];
-  usage_note?: string;
-  error?: string;
-  retryAfter?: number;
-}
-
+export type AssistantStreamEvent =
+  | { type: 'text'; delta: string }
+  | { type: 'recs_pending' }
+  | { type: 'recs'; items: AssistantRecommendation[] }
+  | { type: 'error'; code: string }
+  | { type: 'done' };

@@ -1,14 +1,9 @@
 import { LIMITS } from './config.js';
-import { buildSystemPrompt } from './prompt.js';
 import { checkRateLimit } from './limits.js';
-import { callProvider, callTranscribeProvider, mockComplete, mockTranscribe } from './provider.js';
-import catalog from '../catalog.json' with { type: 'json' };
-
-const catalogMap = new Map(catalog.map(a => [a.id, a]));
-const catalogJsonString = JSON.stringify(catalog);
+import { mockStreamGenerator, groqToolStreamGenerator } from './provider.js';
 
 function parseAllowedOrigins(env) {
-  const raw = (env && env.ALLOWED_ORIGINS) || 'http://localhost:4321';
+  const raw = (env && env.ALLOWED_ORIGINS) || 'http://localhost:4321,https://fetchly.kamaal.online';
   return raw.split(',').map(o => o.trim()).filter(Boolean);
 }
 
@@ -18,7 +13,7 @@ function getCorsHeaders(origin, allowedOrigins) {
     headers.set('Access-Control-Allow-Origin', origin);
     headers.set('Vary', 'Origin');
     headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type, Accept');
   }
   return headers;
 }
@@ -69,7 +64,6 @@ function validateChatInput(body) {
     if (!/^data:image\/(png|jpeg|webp);base64,/.test(img)) {
       return { valid: false, error: 'Images must be data URLs of type png, jpeg, or webp' };
     }
-    // Estimate bytes from base64 length: length * 3/4
     const approxBytes = Math.ceil((img.length - img.indexOf(',') - 1) * 0.75);
     if (approxBytes > LIMITS.MAX_IMAGE_BYTES) {
       return { valid: false, error: 'Image exceeds max size of 4 MB' };
@@ -77,63 +71,9 @@ function validateChatInput(body) {
   }
 
   const locale = (body.locale === 'ar') ? 'ar' : 'en';
+  const wantsStream = body.stream === true;
 
-  return { valid: true, messages, images, locale };
-}
-
-function sanitizeAssistantOutput(rawOutput, locale) {
-  let answer = typeof rawOutput.answer === 'string' ? rawOutput.answer : '';
-  // Strip code fences or html if inadvertently generated
-  answer = answer.replace(/<[^>]*>/g, '').trim();
-
-  let recs = [];
-  if (Array.isArray(rawOutput.recommendations)) {
-    for (const rec of rawOutput.recommendations) {
-      if (!rec || typeof rec.id !== 'string') continue;
-      const apiInfo = catalogMap.get(rec.id);
-      if (!apiInfo) {
-        // Drop unknown IDs that do not exist in the catalog
-        continue;
-      }
-
-      const reason = typeof rec.reason === 'string' ? rec.reason.slice(0, LIMITS.MAX_REASON_CHARS) : '';
-      const start_steps = Array.isArray(rec.start_steps)
-        ? rec.start_steps.filter(s => typeof s === 'string').map(s => s.slice(0, 150)).slice(0, LIMITS.MAX_START_STEPS)
-        : [];
-
-      recs.push({
-        id: apiInfo.id,
-        name: apiInfo.name,
-        category: apiInfo.category,
-        auth: apiInfo.auth,
-        cors_expected: apiInfo.cors_expected,
-        docs: `https://fetchly.kamaal.online/explorer?api=${apiInfo.id}`,
-        reason,
-        start_steps
-      });
-
-      if (recs.length >= LIMITS.MAX_RECOMMENDATIONS) break;
-    }
-  }
-
-  let follow_ups = [];
-  if (Array.isArray(rawOutput.follow_ups)) {
-    follow_ups = rawOutput.follow_ups
-      .filter(f => typeof f === 'string')
-      .map(f => f.slice(0, 80))
-      .slice(0, LIMITS.MAX_FOLLOW_UPS);
-  }
-
-  const usage_note = locale === 'ar'
-    ? 'ملاحظة: تأكد دائماً من مراجعة قيود الحصص المجانية ومستندات المزود الرسمية قبل الإطلاق في الإنتاج.'
-    : 'Note: Always verify current free tier limits and provider terms before production deployment.';
-
-  return {
-    answer,
-    recommendations: recs,
-    follow_ups,
-    usage_note
-  };
+  return { valid: true, messages, images, locale, wantsStream };
 }
 
 export default {
@@ -154,13 +94,13 @@ export default {
         return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
       }
 
-      // Check abuse limits
+      // Check abuse limits (visitor & daily)
       const rateCheck = await checkRateLimit(request, env);
       if (!rateCheck.allowed) {
         return jsonResponse({
           error: rateCheck.reason === 'daily_cap_exceeded' 
-            ? 'Assistant daily capacity reached. Please try again tomorrow.' 
-            : 'Too many requests. Please wait a few minutes before sending another message.',
+            ? 'Daily limit reached. Try again tomorrow.' 
+            : 'Too many messages. Wait a few minutes.',
           retryAfter: rateCheck.retryAfter
         }, 429, corsHeaders);
       }
@@ -168,7 +108,7 @@ export default {
       let reqBody;
       try {
         reqBody = await request.json();
-      } catch (err) {
+      } catch {
         return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
       }
 
@@ -177,24 +117,59 @@ export default {
         return jsonResponse({ error: validation.error }, 400, corsHeaders);
       }
 
-      const { messages, images, locale } = validation;
-      const systemPrompt = buildSystemPrompt(catalogJsonString, locale);
+      const { messages, locale, wantsStream } = validation;
+      const acceptHeader = request.headers.get('Accept') || '';
+      const isStream = wantsStream || acceptHeader.includes('text/event-stream');
 
-      let parsedResult;
-      try {
-        parsedResult = await callProvider(messages, images, systemPrompt, env, locale);
-      } catch (firstErr) {
-        // Retry ONCE on failure / invalid JSON
+      const isMock = !env.GROQ_API_KEY || env.MOCK === 'true' || env.NODE_ENV === 'test';
+
+      const generator = isMock
+        ? mockStreamGenerator(messages, locale)
+        : groqToolStreamGenerator(messages, env, request.signal);
+
+      if (isStream) {
+        const stream = new ReadableStream({
+          async start(controller) {
+            const encoder = new TextEncoder();
+            try {
+              for await (const event of generator) {
+                controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+              }
+            } catch (err) {
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', code: 'unavailable' })}\n\n`));
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'done' })}\n\n`));
+            } finally {
+              controller.close();
+            }
+          }
+        });
+
+        const sseHeaders = new Headers(corsHeaders);
+        sseHeaders.set('Content-Type', 'text/event-stream; charset=utf-8');
+        sseHeaders.set('Cache-Control', 'no-cache');
+        sseHeaders.set('Connection', 'keep-alive');
+        return new Response(stream, { status: 200, headers: sseHeaders });
+      } else {
+        // Collect stream items for JSON response compatibility
+        let answer = '';
+        let recommendations = [];
         try {
-          parsedResult = await callProvider(messages, images, systemPrompt, env, locale);
-        } catch (retryErr) {
-          // Deterministic fallback on provider failure
-          parsedResult = mockComplete(messages, images, locale);
+          for await (const event of generator) {
+            if (event.type === 'text') {
+              answer += event.delta;
+            } else if (event.type === 'recs') {
+              recommendations = event.items || [];
+            }
+          }
+        } catch {
+          return jsonResponse({ error: 'The assistant is unavailable right now.' }, 500, corsHeaders);
         }
-      }
 
-      const responsePayload = sanitizeAssistantOutput(parsedResult, locale);
-      return jsonResponse(responsePayload, 200, corsHeaders);
+        return jsonResponse({
+          answer,
+          recommendations
+        }, 200, corsHeaders);
+      }
     }
 
     // Route: POST /transcribe
@@ -207,28 +182,9 @@ export default {
         return jsonResponse({ error: 'Voice transcription is disabled' }, 403, corsHeaders);
       }
 
-      const rateCheck = await checkRateLimit(request, env);
-      if (!rateCheck.allowed) {
-        return jsonResponse({ error: 'Rate limit exceeded' }, 429, corsHeaders);
-      }
-
-      try {
-        const formData = await request.formData();
-        const file = formData.get('file');
-        const locale = formData.get('locale') === 'ar' ? 'ar' : 'en';
-
-        if (!file || !(file instanceof Blob)) {
-          return jsonResponse({ error: 'Missing audio file in form data' }, 400, corsHeaders);
-        }
-
-        const transcript = await callTranscribeProvider(file, env, locale);
-        return jsonResponse(transcript, 200, corsHeaders);
-      } catch (err) {
-        return jsonResponse({ error: 'Failed to transcribe audio' }, 500, corsHeaders);
-      }
+      return jsonResponse({ error: 'Voice transcription is not available yet' }, 403, corsHeaders);
     }
 
     return jsonResponse({ error: 'Not found' }, 404, corsHeaders);
   }
 };
-

@@ -1,166 +1,140 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Maximize2, Minimize2 } from 'lucide-react';
-import type { AssistantMessage } from './types.ts';
-import { AssistantMessageList } from './AssistantMessageList.tsx';
-import { AssistantComposer } from './AssistantComposer.tsx';
-import { AssistantEmptyState } from './AssistantEmptyState.tsx';
+import { X, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  messages: AssistantMessage[];
-  isLoading: boolean;
-  onSendMessage: (text: string, images: string[]) => void;
+  onNewChat: () => void;
+  children: React.ReactNode;
 }
 
-export const AssistantPanel: React.FC<Props> = ({
-  isOpen,
-  onClose,
-  messages,
-  isLoading,
-  onSendMessage
-}) => {
+export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, children }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Focus trap & Escape key listener
+  // Focus trap & Escape listener
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    panelRef.current?.focus();
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Visual viewport height observer for mobile virtual keyboards
+  // Mobile visualViewport handling for virtual keyboard
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!isOpen) return;
+    const vv = window.visualViewport;
+    if (!vv) return;
 
-    const updateHeight = () => {
-      if (window.visualViewport) {
-        setViewportHeight(window.visualViewport.height);
-      } else {
-        setViewportHeight(window.innerHeight);
+    const handleResize = () => {
+      if (panelRef.current && window.innerWidth < 640) {
+        panelRef.current.style.height = `${vv.height}px`;
       }
     };
 
-    window.visualViewport?.addEventListener('resize', updateHeight);
-    window.visualViewport?.addEventListener('scroll', updateHeight);
-    window.addEventListener('resize', updateHeight);
-    updateHeight();
-
-    return () => {
-      window.visualViewport?.removeEventListener('resize', updateHeight);
-      window.visualViewport?.removeEventListener('scroll', updateHeight);
-      window.removeEventListener('resize', updateHeight);
-    };
-  }, []);
+    vv.addEventListener('resize', handleResize);
+    return () => vv.removeEventListener('resize', handleResize);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const mobileHeight = viewportHeight ? `${viewportHeight}px` : '100dvh';
-
   return (
-    <div 
-      className="fixed inset-0 z-[100] flex items-end sm:items-end justify-center sm:justify-end sm:p-4 pointer-events-none"
+    <div
+      className="fixed inset-0 z-50 pointer-events-none flex sm:items-end sm:justify-end p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Ask Fetchly Assistant"
     >
-      {/* Backdrop */}
+      {/* Mobile backdrop */}
       <div
-        className="fixed inset-0 bg-black/70 pointer-events-auto backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[var(--text)]/20 sm:hidden pointer-events-auto"
         onClick={onClose}
+        aria-hidden="true"
       />
 
-      {/* Main Panel — Pure Obsidian Darkness */}
+      {/* Main Panel Box */}
       <div
         ref={panelRef}
-        tabIndex={-1}
-        className={`pointer-events-auto flex flex-col w-full sm:rounded-xl shadow-2xl border transition-all duration-200 outline-none overflow-hidden relative z-10 ${
+        className={`pointer-events-auto flex flex-col w-full h-[100dvh] sm:h-[640px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,height,transform] duration-200 ease-out sm:rounded-2xl overflow-hidden ${
           isExpanded
-            ? 'sm:w-[680px] sm:h-[75vh] sm:fixed sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
-            : 'sm:w-[390px] sm:h-[510px]'
+            ? 'sm:fixed sm:inset-y-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[720px] sm:h-[calc(100vh-48px)]'
+            : 'sm:w-[420px]'
         }`}
-        style={{
-          backgroundColor: 'var(--code-bg)',
-          borderColor: 'var(--code-border)',
-          color: 'var(--code-text)',
-          height: window.innerWidth < 640 ? mobileHeight : undefined,
-          maxHeight: window.innerWidth < 640 ? mobileHeight : undefined
-        }}
       >
         {/* Header */}
-        <div 
-          className="flex items-center justify-between px-4 py-3 border-b select-none shrink-0"
-          style={{ borderColor: 'var(--code-border)', backgroundColor: 'var(--code-surface)' }}
-        >
+        <div className="h-12 px-4 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between shrink-0 select-none">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--accent)' }} />
-            <span className="font-semibold text-xs tracking-tight" style={{ color: 'var(--code-text)' }}>
+            <h2 className="text-xs font-semibold text-[var(--text)] tracking-tight">
               Ask Fetchly
-            </span>
+            </h2>
           </div>
 
           <div className="flex items-center gap-1">
-            {/* Desktop Expand / Collapse */}
+            <button
+              type="button"
+              onClick={onNewChat}
+              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 p-0 bg-transparent border-0 cursor-pointer"
+              aria-label="New chat"
+              title="New chat"
+            >
+              <RotateCcw size={15} />
+            </button>
+
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="hidden sm:inline-flex p-1.5 rounded transition-colors duration-150 cursor-pointer"
-              style={{ color: 'var(--code-muted)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
-              title={isExpanded ? 'Restore size' : 'Expand panel'}
-              aria-label={isExpanded ? 'Restore size' : 'Expand panel'}
+              className="hidden sm:inline-flex p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 p-0 bg-transparent border-0 cursor-pointer"
+              aria-label={isExpanded ? 'Collapse' : 'Expand'}
+              title={isExpanded ? 'Collapse' : 'Expand'}
             >
-              {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              {isExpanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
 
-            {/* Close */}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded transition-colors duration-150 cursor-pointer"
-              style={{ color: 'var(--code-muted)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
-              title="Close assistant"
-              aria-label="Close assistant"
+              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 p-0 bg-transparent border-0 cursor-pointer"
+              aria-label="Close"
+              title="Close"
             >
-              <X className="w-3.5 h-3.5" />
+              <X size={16} />
             </button>
           </div>
         </div>
 
-        {/* Content Body */}
-        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-          {messages.length === 0 ? (
-            <AssistantEmptyState onSelectSuggestion={(text) => onSendMessage(text, [])} />
-          ) : (
-            <AssistantMessageList
-              messages={messages}
-              isLoading={isLoading}
-              onFollowUpClick={(text) => onSendMessage(text, [])}
-            />
-          )}
-        </div>
-
-        {/* Composer with safe-area bottom support */}
-        <div className="shrink-0">
-          <AssistantComposer onSendMessage={onSendMessage} isLoading={isLoading} />
+        {/* Panel Content */}
+        <div className="flex-1 min-h-0 flex flex-col bg-[var(--surface)] overflow-hidden">
+          {children}
         </div>
       </div>
     </div>
   );
 };
+
+export default AssistantPanel;

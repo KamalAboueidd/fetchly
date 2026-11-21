@@ -1,4 +1,9 @@
 import worker from '../workers/assistant/src/index.js';
+import { executeTool } from '../workers/assistant/src/tools.js';
+import { MarkerStreamProcessor, stripEmojiOutsideCodeFences } from '../workers/assistant/src/provider.js';
+import catalog from '../workers/assistant/catalog.json' with { type: 'json' };
+
+const catalogMap = new Map(catalog.map(a => [a.id, a]));
 
 let passed = 0;
 let failed = 0;
@@ -19,7 +24,8 @@ async function runTests() {
     ALLOWED_ORIGINS: 'http://localhost:4321,https://fetchly.kamaal.online',
     SALT: 'test-salt-secret',
     ASSISTANT_DAILY_CAP: '300',
-    VOICE_ENABLED: 'false'
+    VOICE_ENABLED: 'false',
+    MOCK: 'true'
   };
 
   // Test 1: OPTIONS Preflight
@@ -107,50 +113,55 @@ async function runTests() {
     assert(res.status === 400, 'Non-data-URL image returns 400');
   }
 
-  // Test 8: Valid chat query with MOCK provider (e-commerce query)
+  // Test 8: Unknown tool rejected
   {
-    const req = new Request('http://worker.local/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Origin': 'http://localhost:4321',
-        'cf-connecting-ip': '192.168.1.1'
-      },
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: 'I need an e-commerce store API for testing' }],
-        locale: 'en'
-      })
-    });
-    const res = await worker.fetch(req, env);
-    assert(res.status === 200, 'Valid chat request returns 200');
-    const json = await res.json();
-    assert(typeof json.answer === 'string' && json.answer.length > 0, 'Answer is a non-empty string');
-    assert(Array.isArray(json.recommendations) && json.recommendations.length > 0, 'Recommendations returned');
-    assert(json.recommendations[0].id === 'fakestoreapi' || json.recommendations[0].id === 'platzi-fake-store', 'Valid catalog API recommended');
-    assert(json.recommendations[0].category !== undefined, 'Recommendation enriched with catalog metadata');
-    assert(json.recommendations[0].start_steps.length <= 4, 'Start steps capped at 4');
-    assert(json.follow_ups.length <= 3, 'Follow-ups capped at 3');
+    const res = executeTool('non_existent_tool', { foo: 'bar' });
+    assert(Boolean(res.error) && res.error.includes('Unknown tool'), 'Unknown tool rejected with error object');
   }
 
-  // Test 9: Drop unknown API IDs
+  // Test 9: Tool loop / search scoring capped at limit <= 8
   {
-    // Simulate what sanitizeAssistantOutput does if model invents an id
-    const req = new Request('http://worker.local/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '192.168.1.2' },
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: 'tell me about recipes' }],
-        locale: 'en'
-      })
-    });
-    const res = await worker.fetch(req, env);
-    const json = await res.json();
-    // Recommendations must only contain IDs that exist in catalog
-    const hasInvalidId = json.recommendations.some(r => !r.name);
-    assert(!hasInvalidId, 'All recommendations have valid catalog metadata and no unknown IDs');
+    const res = executeTool('search_apis', { limit: 20 });
+    assert(res.results.length <= 8, 'search_apis results capped at maximum 8');
   }
 
-  // Test 10: Rate Limiting
+  // Test 10: Marker parser drops unknown IDs and reassembles split chunks
+  {
+    const events = [];
+    const processor = new MarkerStreamProcessor(catalogMap, (evt) => events.push(evt));
+
+    // Chunk 1: regular text + start of split marker
+    processor.feed('Here is an API for you:\n[[api:open-');
+    // Chunk 2: rest of marker + unknown marker
+    processor.feed('meteo]]\nAnd an invalid one: [[api:totally-fake-api-id-1234]]\nDone.');
+    processor.finish();
+
+    const recsPendingIdx = events.findIndex(e => e.type === 'recs_pending');
+    const recsIdx = events.findIndex(e => e.type === 'recs');
+    const allText = events.filter(e => e.type === 'text').map(e => e.delta).join('');
+
+    assert(recsPendingIdx !== -1, 'recs_pending event emitted when marker starts');
+    assert(recsIdx !== -1, 'recs event emitted');
+    assert(recsPendingIdx < recsIdx, 'recs_pending precedes recs event');
+
+    const recItems = events[recsIdx]?.items || [];
+    assert(recItems.some(r => r.id === 'open-meteo'), 'Valid split marker open-meteo parsed into recs');
+    assert(!recItems.some(r => r.id === 'totally-fake-api-id-1234'), 'Unknown marker ID totally dropped from recs');
+
+    assert(!allText.includes('[[api:open-meteo]]'), 'Marker stripped from streamed text');
+    assert(!allText.includes('[[api:totally-fake-api-id-1234]]'), 'Invalid marker stripped from streamed text');
+  }
+
+  // Test 11: Emoji stripped outside code fences but preserved inside code fences
+  {
+    const input = 'Hello 🚀 rocket! ```\nconst code = "🚀"; // rocket emoji inside code\n``` Done 🎉!';
+    const output = stripEmojiOutsideCodeFences(input);
+    assert(!output.includes('Hello 🚀'), 'Emoji stripped from plain prose outside code fences');
+    assert(!output.includes('🎉'), 'Emoji 🎉 stripped from prose');
+    assert(output.includes('const code = "🚀"'), 'Emoji inside code fence preserved intact');
+  }
+
+  // Test 12: Rate Limiting
   {
     let blocked = false;
     for (let i = 0; i < 15; i++) {
@@ -170,13 +181,44 @@ async function runTests() {
     assert(blocked, 'Visitor rate limiting triggers 429 when exceeding threshold');
   }
 
-  // Test 11: Voice route disabled when VOICE_ENABLED is false
+  // Test 13: Voice route disabled when VOICE_ENABLED is false
   {
     const req = new Request('http://worker.local/transcribe', {
       method: 'POST'
     });
     const res = await worker.fetch(req, env);
     assert(res.status === 403, 'POST /transcribe returns 403 when VOICE_ENABLED is false');
+  }
+
+  // Test 14: No message content in console logs
+  {
+    let loggedUserContent = false;
+    const secretSentence = 'SECRET_TEST_PROMPT_CONTENT_XYZ';
+    const originalLog = console.log;
+    const originalError = console.error;
+
+    console.log = (...args) => {
+      if (args.some(a => String(a).includes(secretSentence))) loggedUserContent = true;
+      originalLog(...args);
+    };
+    console.error = (...args) => {
+      if (args.some(a => String(a).includes(secretSentence))) loggedUserContent = true;
+      originalError(...args);
+    };
+
+    const req = new Request('http://worker.local/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '192.168.1.55' },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: secretSentence }]
+      })
+    });
+    await worker.fetch(req, env);
+
+    console.log = originalLog;
+    console.error = originalError;
+
+    assert(!loggedUserContent, 'No user message content in console logs');
   }
 
   console.log(`\nTest Results: ${passed} passed, ${failed} failed.`);

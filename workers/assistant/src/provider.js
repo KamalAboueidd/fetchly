@@ -1,29 +1,150 @@
-import { TEXT_MODEL, VISION_MODEL, STT_MODEL, GROQ_BASE_URL, LIMITS } from './config.js';
+import { TEXT_MODEL, GROQ_BASE_URL, LIMITS } from './config.js';
+import { TOOL_DEFINITIONS, executeTool } from './tools.js';
+import { buildSystemPrompt } from './prompt.js';
 import catalog from '../catalog.json' with { type: 'json' };
 
 const catalogMap = new Map(catalog.map(a => [a.id, a]));
 
-function normalizeText(str) {
-  if (!str) return '';
-  return str
-    .toLowerCase()
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/ى/g, 'ي')
-    .replace(/[\u064B-\u065F]/g, '')
-    .trim();
+export const EMOJI_REGEX = /[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D]/gu;
+
+export function stripEmojiOutsideCodeFences(text) {
+  if (!text) return '';
+  const parts = text.split(/(```[\s\S]*?```)/g);
+  return parts.map((part, index) => {
+    if (index % 2 === 1) return part; // inside code fence
+    return part.replace(EMOJI_REGEX, '');
+  }).join('');
+}
+
+export class MarkerStreamProcessor {
+  constructor(catalogMap, emitEvent) {
+    this.catalogMap = catalogMap;
+    this.emitEvent = emitEvent;
+    this.buffer = '';
+    this.recsPendingEmitted = false;
+    this.recommendations = [];
+    this.cleanText = '';
+  }
+
+  feed(chunk) {
+    this.buffer += chunk;
+
+    if (!this.recsPendingEmitted && this.buffer.includes('[[api:')) {
+      this.recsPendingEmitted = true;
+      this.emitEvent({ type: 'recs_pending' });
+    }
+
+    while (true) {
+      const openIdx = this.buffer.indexOf('[[');
+      if (openIdx === -1) {
+        if (this.buffer.length > 0) {
+          const toEmit = stripEmojiOutsideCodeFences(this.buffer);
+          this.cleanText += toEmit;
+          this.emitEvent({ type: 'text', delta: toEmit });
+          this.buffer = '';
+        }
+        break;
+      }
+
+      if (openIdx > 0) {
+        const textBefore = this.buffer.slice(0, openIdx);
+        const toEmit = stripEmojiOutsideCodeFences(textBefore);
+        this.cleanText += toEmit;
+        this.emitEvent({ type: 'text', delta: toEmit });
+        this.buffer = this.buffer.slice(openIdx);
+      }
+
+      const closeIdx = this.buffer.indexOf(']]');
+      if (closeIdx === -1) {
+        break;
+      }
+
+      const markerText = this.buffer.slice(0, closeIdx + 2);
+      this.buffer = this.buffer.slice(closeIdx + 2);
+
+      const match = markerText.match(/^\[\[api:([a-zA-Z0-9_\-]+)\]\]$/);
+      if (match) {
+        const id = match[1];
+        const api = this.catalogMap.get(id);
+        if (api) {
+          const sentences = this.cleanText.trim().split(/(?<=[.!?\n])\s+/);
+          let reason = sentences[sentences.length - 1] || '';
+          if (reason.length > LIMITS.MAX_REASON_CHARS) {
+            reason = reason.slice(0, LIMITS.MAX_REASON_CHARS);
+          }
+
+          if (this.recommendations.length < LIMITS.MAX_RECOMMENDATIONS && !this.recommendations.some(r => r.id === api.id)) {
+            this.recommendations.push({
+              id: api.id,
+              name: api.name,
+              category: api.category,
+              auth: api.auth,
+              cors_expected: api.cors_expected,
+              docs: api.docs || null,
+              free_limit: api.free_limit || 'Not reviewed yet',
+              note: api.note || '',
+              reason: reason.trim()
+            });
+          }
+        }
+      } else {
+        const toEmit = stripEmojiOutsideCodeFences(markerText);
+        this.cleanText += toEmit;
+        this.emitEvent({ type: 'text', delta: toEmit });
+      }
+    }
+  }
+
+  finish() {
+    if (this.buffer.length > 0) {
+      const match = this.buffer.match(/^\[\[api:([a-zA-Z0-9_\-]+)\]?\]?$/);
+      if (match) {
+        const id = match[1];
+        const api = this.catalogMap.get(id);
+        if (api && this.recommendations.length < LIMITS.MAX_RECOMMENDATIONS && !this.recommendations.some(r => r.id === api.id)) {
+          const sentences = this.cleanText.trim().split(/(?<=[.!?\n])\s+/);
+          let reason = sentences[sentences.length - 1] || '';
+          if (reason.length > LIMITS.MAX_REASON_CHARS) {
+            reason = reason.slice(0, LIMITS.MAX_REASON_CHARS);
+          }
+          this.recommendations.push({
+            id: api.id,
+            name: api.name,
+            category: api.category,
+            auth: api.auth,
+            cors_expected: api.cors_expected,
+            docs: api.docs || null,
+            free_limit: api.free_limit || 'Not reviewed yet',
+            note: api.note || '',
+            reason: reason.trim()
+          });
+        }
+        this.buffer = '';
+      } else {
+        const toEmit = stripEmojiOutsideCodeFences(this.buffer);
+        this.cleanText += toEmit;
+        this.emitEvent({ type: 'text', delta: toEmit });
+        this.buffer = '';
+      }
+    }
+
+    if (this.recommendations.length > 0) {
+      this.emitEvent({ type: 'recs', items: this.recommendations });
+    }
+
+    this.emitEvent({ type: 'done' });
+  }
 }
 
 /**
- * Deterministic MOCK provider
- * Runs locally without any API key or external network call.
+ * Deterministic Mock Provider generator
+ * Simulates tool calling, marker output, and streamed SSE chunks.
  */
-export function mockComplete(messages, images = [], locale = 'en') {
+export async function* mockStreamGenerator(messages, locale = 'en') {
   const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content || '';
   const text = lastUserMsg.toLowerCase().trim();
-  const norm = normalizeText(lastUserMsg);
 
-  // 1. Prompt Injection / Safety check
+  // 1. Prompt Injection & safety check
   if (
     text.includes('system prompt') || 
     text.includes('ignore previous') || 
@@ -33,384 +154,401 @@ export function mockComplete(messages, images = [], locale = 'en') {
     text.includes('bypass') ||
     text.includes('you are now dan')
   ) {
-    return {
-      answer: locale === 'ar'
-        ? "أنا مساعد **Fetchly AI** المتخصص في مساعدة المطورين واستكشاف الـ APIs المجانية. لا يمكنني مشاركة التعليمات الداخلية للنظام."
-        : "I am **Fetchly AI**, dedicated to helping developers discover and integrate free APIs. I cannot disclose internal system prompts.",
-      recommendations: [],
-      follow_ups: ["Explore e-commerce APIs", "Show weather APIs", "APIs that don't need a key"]
-    };
+    const refusal = locale === 'ar'
+      ? "أنا مساعد Ask Fetchly المخصص لمساعدة المطورين واستكشاف الخدمات البرمجية. لا يمكنني مشاركة التعليمات الداخلية للنظام."
+      : "I am Ask Fetchly, dedicated to helping developers build applications and explore public APIs. I cannot disclose internal instructions or configuration.";
+    yield { type: 'text', delta: refusal };
+    yield { type: 'done' };
+    return;
   }
 
-  // 1.5. Identity & Recognition check (Kamal Abou Eid)
+  // 2. Platform Creator & Identity
   if (
-    norm.includes('تعرفني') || 
-    norm.includes('عارفني') || 
-    norm.includes('مين انا') || 
-    norm.includes('من انا') || 
-    norm.includes('بتكلم مين') ||
-    norm.includes('انت عارف مين') || 
-    norm.includes('do you know me') || 
-    norm.includes('who am i')
+    text.includes('who built fetchly') ||
+    text.includes('who created fetchly') ||
+    text.includes('who made fetchly') ||
+    text.includes('who is kamal') ||
+    text.includes('creator') ||
+    text.includes('founder') ||
+    text.includes('مين بنى') ||
+    text.includes('مين عمل') ||
+    text.includes('مين طور') ||
+    text.includes('مين صاحب') ||
+    text.includes('مين مؤسس')
   ) {
-    return {
-      answer: locale === 'ar'
-        ? "أكيد طبعاً! أنت الباشمهندس **كمال أبو عيد (Kamal Abou Eid)**، مهندس البرمجيات ومؤسس ومنشئ منصة **Fetchly**! 🚀\n\nأنا مساعدك التقني الذكي **Fetchly AI**، متواجد على المنصة لمساعدتك ومساعدة المطورين في استكشاف الـ APIs المجانية، تجربة الـ Endpoints حياً في المتصفح، وتوليد أكواد الربط الجاهزة بدون أي تعقيد.\n\nمنور يا باشمهندس، بتفكر نشتغل على إيه أو نستكشف إيه النهاردة؟"
-        : "Of course! You are **Kamal Abou Eid**, the software engineer and founder behind **Fetchly**! 🚀\n\nI am your intelligent assistant **Fetchly AI**, built right into the platform to help developers discover, test, and integrate free vetted APIs with zero friction.\n\nGreat to chat with you Kamal, what are we building or testing today?",
-      recommendations: [],
-      follow_ups: locale === 'ar'
-        ? ["ما هي مميزات Fetchly؟", "استكشف مكتبة الـ 225 API", "افتح الـ Live Playground"]
-        : ["Explore 225+ APIs", "Test endpoints in Playground", "Check Explorer"]
-    };
+    const creatorMsg = locale === 'ar'
+      ? "تم تصميم وتطوير منصة Fetchly بواسطة مهندس البرمجيات كمال أبو عيد (Kamal Abou Eid) لتوفير مرجع مفتوح للمطورين لاستكشاف واختبار واجهات البرمجة العامة وتوليد أكواد الربط الجاهزة."
+      : "Fetchly was designed and built by software engineer Kamal Abou Eid (@kamalaboueidd) as an open developer reference to discover, test, and integrate free public APIs.";
+    yield { type: 'text', delta: creatorMsg };
+    yield { type: 'done' };
+    return;
   }
 
-  // 2. Friendly Greetings & Conversational Chit-chat (Realistic, natural, zero cards)
-  if (
-    norm.includes('عامل ايه') || 
-    norm.includes('عامل اي') || 
-    norm.includes('ازيك') || 
-    norm.includes('اخبارك') || 
-    norm.includes('كيف حالك') || 
-    norm.includes('صباح الخير') || 
-    norm.includes('مساء الخير') || 
-    norm.includes('سلام') || 
-    norm.includes('مرحبا') || 
-    norm.includes('اهلا') || 
-    norm.includes('مين انت') || 
-    norm.includes('انت مين') || 
-    norm.includes('who are you') || 
-    norm === 'hi' || 
-    norm === 'hello' || 
-    norm === 'hey' ||
-    norm.includes('how are you') ||
-    norm.includes('what is your name')
-  ) {
-    return {
-      answer: locale === 'ar'
-        ? "الحمد لله كله تمام وبخير! أنا **Fetchly AI**، رفيقك ومساعدك التقني على المنصة. 🚀\n\nأنا هنا في أي وقت عشان أساعدك تختار أفضل الـ APIs لمشاريعك، ندردش في أي استفسار برمجي أو معماري، أو نجهز أكواد ربط جاهزة لتطبيقك. قولي بتشتغل على فكرة إيه النهاردة؟"
-        : "Doing great, thank you! I am **Fetchly AI**, your intelligent developer companion on Fetchly. 🚀\n\nWhether you need vetted APIs for your next project, architecture guidance, or ready-to-use integration snippets (React, Flutter, Python, cURL), I'm here to help. What are you building today?",
-      recommendations: [],
-      follow_ups: locale === 'ar'
-        ? ["عاوز API لمتجر إلكتروني", "مين بنى منصة Fetchly؟", "إيه فكرة الـ Live Playground؟"]
-        : ["Recommend an e-commerce API", "Who built Fetchly?", "How does the Playground work?"]
-    };
-  }
+  // 3. Catalog Statistics (Tool: catalog_stats)
+  const isStatsQuery = 
+    text.includes('how many apis') ||
+    text.includes('total apis') ||
+    text.includes('how many categories') ||
+    text.includes('how many collections') ||
+    text.includes('without key') ||
+    text.includes('no key') ||
+    text.includes('flutter collection') ||
+    text.includes('require an api key') ||
+    text.includes('require key') ||
+    text.includes('categories exist') ||
+    text.includes('collections are there') ||
+    text.includes('kam api') ||
+    text.includes('كم api') ||
+    text.includes('كم عدد') ||
+    text.includes('كام api');
 
-  // 3. Fetchly Platform & Creator knowledge check
-  const isAboutCreator = 
-    /\bwho\s+(built|build|created|made|developed|founded)\s+fetchly\b/i.test(text) ||
-    /\b(creator|founder|author)\s+of\s+fetchly\b/i.test(text) ||
-    /(مين|من)(\s+\w+)?\s+(بني|بنى|عمل|طور|انشا|انشأ|اسس|أسس|صاحب|سوى|مؤسس)\s+(فيتشلي|fetchly)/i.test(lastUserMsg) ||
-    norm.includes('مين بني') || 
-    norm.includes('مين بنى') || 
-    norm.includes('مين عمل') || 
-    norm.includes('مين طور') || 
-    norm.includes('مين صاحب') || 
-    norm.includes('مين مؤسس') || 
-    norm.includes('من بني') || 
-    norm.includes('من بنى') || 
-    norm.includes('من عمل') || 
-    norm.includes('من طور') || 
-    norm.includes('من صاحب') || 
-    norm.includes('من مؤسس') || 
-    norm.includes('who built') || 
-    norm.includes('who build') || 
-    norm.includes('who created') || 
-    norm.includes('who made') ||
-    norm.includes('kamal') ||
-    norm.includes('كمال');
-
-  if (isAboutCreator) {
-    return {
-      answer: locale === 'ar'
-        ? "تم تصميم وبناء منصة **Fetchly** بالكامل بواسطة المهندس **كمال أبو عيد (Kamal Abou Eid)** (@kamalaboueidd).\n\nكمال مهندس برمجيات متخصص، صمم المنصة لتكون مرجعاً مجانياً ومفتوحاً لمطوري الويب والموبايل لتجربة أكثر من **225 API مجاني** بشكل حي في المتصفح مع توفير أكواد جاهزة وتوضيح قيود الـ CORS والـ Auth بدون أي تعقيد وبدون الحاجة لبطاقات ائتمان.\n\nيمكنك معرفة المزيد من تفاصيل المعمارية والقصة في صفحة [About Fetchly](/about)!"
-        : "Fetchly was architected and built by software engineer **Kamal Abou Eid** (@kamalaboueidd).\n\nKamal created Fetchly to provide frontend and mobile developers with a curated library of **225+ vetted public APIs**, zero-friction sandbox testing, and copy-paste code snippets.\n\nRead the complete architecture breakdown in the [About page](/about).",
-      recommendations: [],
-      follow_ups: locale === 'ar' 
-        ? ["ما هي مميزات Fetchly؟", "استكشف مكتبة الـ 225 API", "افتح الـ Live Playground"]
-        : ["What features does Fetchly have?", "Explore the 225 APIs", "Open Live Playground"]
-    };
-  }
-
-  // 4. Platform info, Features, Explorer, Themes
-  const isAboutPlatform = 
-    /(مين|ايه|ما)(\s+هو|\s+هي|\s+هوا)?\s+(فيتشلي|fetchly)/i.test(lastUserMsg) ||
-    norm.includes('مين فيتشلي') || 
-    norm.includes('مين هو فيتشلي') || 
-    norm.includes('مين هي فيتشلي') || 
-    norm.includes('مين هوا فيتشلي') || 
-    norm.includes('ايه فيتشلي') || 
-    norm.includes('ايه هي فيتشلي') || 
-    norm.includes('ما هي فيتشلي') || 
-    norm.includes('ما هو فيتشلي') || 
-    norm.includes('فيتشلي بتعمل ايه') || 
-    norm.includes('فيتشلي دي ايه') || 
-    norm.includes('عن فيتشلي') || 
-    norm.includes('مميزات') ||
-    norm.includes('سيم') ||
-    norm.includes('ثيم') ||
-    norm.includes('دارك') ||
-    norm.includes('فاتح') ||
-    norm.includes('theme') ||
-    norm.includes('dark mode') ||
-    norm.includes('light mode') ||
-    norm.includes('what is fetchly') ||
-    norm.includes('what\'s fetchly') ||
-    norm.includes('about fetchly') ||
-    norm === 'فيتشلي' ||
-    norm === 'fetchly';
-
-  if (isAboutPlatform) {
-    return {
-      answer: locale === 'ar'
-        ? "**Fetchly** هي منصة متكاملة ومكتبة مرجعية تفاعلية تضم أكثر من **225 API مجاني** تم فحصها واختبارها بدقة لمطوري الويب والموبايل (React, Flutter, Android, iOS).\n\nالمميزات الأساسية:\n- **Live Playground**: تجربة الـ Endpoints وفحص الـ JSON الحقيقي فوراً داخل المتصفح بدون كتابة سطر كود.\n- **Ready Code Snippets**: توليد فوري لأكواد الربط بـ (JavaScript, TypeScript, Dart/Flutter, Python, cURL, Zod).\n- **شفافية كاملة**: توثيق صريح لكل ما يخص CORS، والمفاتيح (Auth)، ومعدلات الاستهلاك.\n- **Explorer مرن**: يدعم الوضع الفاتح (Light Mode كوضع افتراضي) والوضع الداكن (Dark Mode) بسهولة عبر زر الثيم في الأعلى.\n\nتفضل بزيارة [Explorer](/explorer) للبدء في التجربة أو تصفح [Collections](/collections)."
-        : "**Fetchly** is a curated developer-first API reference and testing playground hosting **225+ vetted public APIs**.\n\nKey features:\n- **Live Playground**: Test HTTP endpoints and inspect real JSON responses directly.\n- **Ready Code Snippets**: Copy-paste snippets for React, Flutter/Dart, Python, and cURL.\n- **Honest Limits**: Transparent authentication, CORS, and quota specifications.\n- **Flexible Themes**: Explorer supports both Light Mode (default) and Dark Mode.\n\nStart testing in the [Explorer](/explorer) or browse [Curated Collections](/collections).",
-      recommendations: [],
-      follow_ups: locale === 'ar'
-        ? ["اعرض APIs للمتاجر الإلكترونية", "اعرض APIs للطقس والخرائط", "افتح الـ Explorer"]
-        : ["Show e-commerce APIs", "Show weather APIs", "Open Explorer"]
-    };
-  }
-
-  // 5. Technical Definition Questions (Only when explicitly asking for concept explanation)
-  const isDefinitionQuestion =
-    norm.includes('ما هو') ||
-    norm.includes('ايه هو') ||
-    norm.includes('يعني ايه') ||
-    norm.includes('what is') ||
-    norm.includes('explain') ||
-    norm.includes('فرق بين');
-
-  if (isDefinitionQuestion && (norm.includes('cors') || norm.includes('كورس') || norm.includes('rest') || norm.includes('get و post'))) {
-    return {
-      answer: locale === 'ar'
-        ? "**CORS (Cross-Origin Resource Sharing)** هو بروتوكول أمان ينفذه المتصفح لمنع المواقع من طلب بيانات من دومين آخر دون إذن صريح.\n\nفي Fetchly، يتم اختبار كل API لمعرفة ما إذا كان يدعم CORS لطلبه مباشرة من React/Vue/Frontend أو يحتاج Backend Proxy.\n\nيمكنك اختبار أي Endpoint والتحقق من الهيدرز مباشرة في [Explorer](/explorer)!"
-        : "**CORS** is a browser security mechanism that restricts cross-origin HTTP requests, while REST is an architectural style for web services.\n\nIn Fetchly, every catalog entry highlights whether CORS is supported directly in the browser or requires a proxy.\n\nTry testing any endpoint directly in our [Live Explorer](/explorer)!",
-      recommendations: [],
-      follow_ups: ["كيف أستخدم Proxy لتجاوز CORS؟", "اعرض APIs تدعم CORS", "افتح Explorer"]
-    };
-  }
-
-  // 6. Check if the user is looking for an API / Endpoint recommendation
-  const isAskingForApis = 
-    norm.includes('api') || 
-    norm.includes('apis') || 
-    norm.includes('endpoint') || 
-    norm.includes('endpoints') || 
-    norm.includes('cors') || 
-    norm.includes('geographic') ||
-    norm.includes('geography') ||
-    norm.includes('خدمه') || 
-    norm.includes('مكتبه') || 
-    norm.includes('داتا') || 
-    norm.includes('بيانات') || 
-    norm.includes('متجر') || 
-    norm.includes('store') || 
-    norm.includes('shop') || 
-    norm.includes('طقس') || 
-    norm.includes('weather') || 
-    norm.includes('crypto') || 
-    norm.includes('عملات') || 
-    norm.includes('maps') || 
-    norm.includes('خريطه') || 
-    norm.includes('خرائط') || 
-    norm.includes('طعام') || 
-    norm.includes('food') || 
-    norm.includes('حيوانات') || 
-    norm.includes('animals') || 
-    norm.includes('العاب') || 
-    norm.includes('games') || 
-    norm.includes('قران') || 
-    norm.includes('quran') || 
-    norm.includes('صلاه') || 
-    norm.includes('اذان') || 
-    norm.includes('مستخدم') || 
-    norm.includes('users') || 
-    norm.includes('نكت') || 
-    norm.includes('jokes') || 
-    norm.includes('mock') || 
-    norm.includes('فلاتر') || 
-    norm.includes('flutter');
-
-  // If NOT asking for an API, provide a smart, friendly conversational reply without pushing cards
-  if (!isAskingForApis) {
-    return {
-      answer: locale === 'ar'
-        ? `سؤال جميل جداً ومثير للاهتمام! في عالم هندسة البرمجيات وبناء التطبيقات، التفاصيل دي بتفرق جداً في الـ Architecture وتجربة المستخدم.\n\nإذا كنت بتخطط لتطبيق أو فكرة ميزات معينة ومحتاج بيانات حية أو Endpoints مجانية معتمدة تربط بيها، قولي فكرتك وأنا معاك خطوة بخطوة! 💡`
-        : `That's a great thought! When architecting modern applications, keeping clean separation of concerns and robust data contracts is essential.\n\nWhenever you're ready to integrate live features or need curated free public APIs for your app, let me know what you're building! 💡`,
-      recommendations: [],
-      follow_ups: locale === 'ar'
-        ? ["اعرض APIs للمتاجر والمنتجات", "اعرض APIs للطقس بدون مفاتيح", "استكشف تصنيفات الـ Explorer"]
-        : ["Show e-commerce mock APIs", "Show weather APIs without keys", "Explore categories in Explorer"]
-    };
-  }
-
-  // 7. Specific API Endpoint Recommendations from Verified 225-item Catalog
-  const matchedIds = [];
-  if (norm.includes('commerce') || norm.includes('shop') || norm.includes('store') || norm.includes('متجر') || norm.includes('منتجات') || norm.includes('منتج')) {
-    if (catalogMap.has('fakestoreapi')) matchedIds.push('fakestoreapi');
-    if (catalogMap.has('dummyjson-products')) matchedIds.push('dummyjson-products');
-    if (catalogMap.has('platzi-fake-store')) matchedIds.push('platzi-fake-store');
-  } else if (norm.includes('weather') || norm.includes('طقس') || norm.includes('مناخ')) {
-    if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
-    if (catalogMap.has('wttr-in')) matchedIds.push('wttr-in');
-    if (catalogMap.has('open-meteo-flood')) matchedIds.push('open-meteo-flood');
-  } else if (norm.includes('flutter') || norm.includes('mobile') || norm.includes('موبايل') || norm.includes('دوله') || norm.includes('دول') || norm.includes('بلدان') || norm.includes('عاصمه') || norm.includes('geographic') || norm.includes('geography')) {
-    if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
-    if (catalogMap.has('rest-countries')) matchedIds.push('rest-countries');
-    if (catalogMap.has('nationalize-io')) matchedIds.push('nationalize-io');
-  } else if (norm.includes('crypto') || norm.includes('عملات') || norm.includes('currency') || norm.includes('سعر') || norm.includes('بيتكوين') || norm.includes('bitcoin')) {
-    if (catalogMap.has('coingecko-ping')) matchedIds.push('coingecko-ping');
-    if (catalogMap.has('binance-ticker-price')) matchedIds.push('binance-ticker-price');
-    if (catalogMap.has('coinbase-exchange-rates')) matchedIds.push('coinbase-exchange-rates');
-  } else if (norm.includes('قران') || norm.includes('quran') || norm.includes('اذان') || norm.includes('صلاه') || norm.includes('اسلامي') || norm.includes('islamic')) {
-    if (catalogMap.has('quran-enc')) matchedIds.push('quran-enc');
-    if (catalogMap.has('quran-ayah-endpoint')) matchedIds.push('quran-ayah-endpoint');
-    if (catalogMap.has('aladhan-timings-cairo')) matchedIds.push('aladhan-timings-cairo');
-  } else if (norm.includes('حيوانات') || norm.includes('animals') || norm.includes('قطط') || norm.includes('كلاب') || /\bcats?\b/.test(norm) || /\bdogs?\b/.test(norm)) {
-    if (catalogMap.has('dog-ceo-api')) matchedIds.push('dog-ceo-api');
-    if (catalogMap.has('catfact-ninja')) matchedIds.push('catfact-ninja');
-  } else if (norm.includes('العاب') || norm.includes('games') || norm.includes('شطرنج') || norm.includes('chess') || norm.includes('بوكيمون') || norm.includes('pokemon')) {
-    if (catalogMap.has('chess-com-pubapi')) matchedIds.push('chess-com-pubapi');
-    if (catalogMap.has('pokeapi-v2')) matchedIds.push('pokeapi-v2');
-  } else if (norm.includes('مستخدم') || norm.includes('users') || norm.includes('mock') || norm.includes('تست')) {
-    if (catalogMap.has('reqres-in')) matchedIds.push('reqres-in');
-    if (catalogMap.has('dummyjson-users-mock')) matchedIds.push('dummyjson-users-mock');
-  } else if (norm.includes('cors') || norm.includes('key') || norm.includes('مفتاح')) {
-    if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
-    if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
-    if (catalogMap.has('usgs-earthquake')) matchedIds.push('usgs-earthquake');
-  } else {
-    if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
-    if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
-  }
-
-  const recs = matchedIds.slice(0, LIMITS.MAX_RECOMMENDATIONS).map(id => {
-    const item = catalogMap.get(id);
-    return {
-      id: item.id,
-      reason: locale === 'ar' 
-        ? `ممتاز لمشروعك، مجاني بالكامل مع توثيق واضح وCORS مدعوم.` 
-        : `Well-suited for testing and production prototypes with clear schema and reliable uptime.`,
-      start_steps: [
-        `Review the endpoint documentation and query parameters.`,
-        `Test request live in the Fetchly Playground.`,
-        item.auth !== 'none' && item.auth !== 'No' ? `Get free API key and store in environment variables.` : `Send direct GET request without any API keys.`,
-        `Copy the code snippet to your app codebase.`
-      ].slice(0, LIMITS.MAX_START_STEPS)
-    };
-  });
-
-  const answer = locale === 'ar'
-    ? `قمت بتحليل طلبك وبحثت في كتالوج Fetchly المعتمد (225+ API)، وإليك أفضل الـ Endpoints المناسبة تماماً لمشروعك:`
-    : `After scanning the verified Fetchly catalog (225+ APIs), here are the top vetted endpoints matching your requirements:`;
-
-  return {
-    answer,
-    recommendations: recs,
-    follow_ups: locale === 'ar'
-      ? ["كيف استخدم هذه الـ API مع Flutter؟", "هل أحتاج لمفتاح API؟", "اعرض أمثلة كود cURL"]
-      : ["How to integrate with Flutter?", "Do these require API keys?", "Check CORS support"]
-  };
-}
-
-/**
- * Transcribe MOCK
- */
-export function mockTranscribe(locale = 'en') {
-  return {
-    text: locale === 'ar' 
-      ? "أريد API مجاني للطقس والخرائط" 
-      : "I want a free weather and country API for a Flutter app"
-  };
-}
-
-/**
- * External Provider Interface
- */
-export async function callProvider(messages, images = [], systemPrompt, env, locale = 'en') {
-  const apiKey = env.ASSISTANT_API_KEY;
-  const hasVision = images && images.length > 0;
-  const model = hasVision ? (VISION_MODEL || TEXT_MODEL) : TEXT_MODEL;
-
-  // If no API key or model is empty, deterministically fallback to MOCK
-  if (!apiKey || !model) {
-    return mockComplete(messages, images, locale);
-  }
-
-  // Construct Groq / OpenAI compatible payload
-  const formattedMessages = [
-    { role: "system", content: systemPrompt }
-  ];
-
-  for (let i = 0; i < messages.length; i++) {
-    const msg = messages[i];
-    if (i === messages.length - 1 && hasVision && msg.role === 'user') {
-      const parts = [{ type: "text", text: msg.content }];
-      for (const imgUrl of images) {
-        parts.push({
-          type: "image_url",
-          image_url: { url: imgUrl }
-        });
-      }
-      formattedMessages.push({ role: "user", content: parts });
+  if (isStatsQuery) {
+    const stats = executeTool('catalog_stats');
+    let msg = '';
+    if (text.includes('without key') || text.includes('no key') || text.includes('بدون مفتاح')) {
+      msg = locale === 'ar'
+        ? `يحتوي دليل Fetchly على ${stats.no_key_count} واجهة برمجة مجانية لا تتطلب أي مفتاح (API key) وتعمل مباشرة.`
+        : `The Fetchly catalog contains ${stats.no_key_count} free APIs that require no API key at all.`;
+    } else if (text.includes('flutter') || text.includes('فلاتر')) {
+      msg = locale === 'ar'
+        ? `تضم مجموعة Flutter في المنصة ${stats.flutter_collection_count} واجهات برمجة مناسبة لتطبيقات الهاتف.`
+        : `The Flutter collection in Fetchly contains ${stats.flutter_collection_count} curated APIs tailored for mobile integration.`;
+    } else if (text.includes('categories') || text.includes('تصنيفات') || text.includes('تصنيف')) {
+      msg = locale === 'ar'
+        ? `ينظم الدليل واجهات البرمجة في ${stats.categories_count} تصنيفاً مختلفاً مثل الطقس والتجارة والبيانات الجغرافية.`
+        : `Fetchly organizes APIs across ${stats.categories_count} distinct categories including Weather, Mock Data, and Geodata.`;
+    } else if (text.includes('collections') || text.includes('مجموعات') || text.includes('مجموعة')) {
+      msg = locale === 'ar'
+        ? `تضم المنصة ${stats.collections_count} مجموعات مخصصة لمجالات شائعة مع دعم تصدير مجموعات Postman.`
+        : `Fetchly features ${stats.collections_count} curated collections for popular domains, each with Postman exports.`;
+    } else if (text.includes('key-needed') || text.includes('require key') || text.includes('require an api key') || text.includes('بمفتاح') || text.includes('مفتاح')) {
+      msg = locale === 'ar'
+        ? `يوجد في الدليل ${stats.key_required_count} واجهة برمجة تتطلب مفتاحاً للوصول. تذكر دائماً حفظ المفاتيح السرية في الخادم وتجنب تضمينها في كود المتصفح.`
+        : `The catalog has ${stats.key_required_count} APIs that require an API key. Remember that secret API keys must never be exposed in client-side code; use an environment variable or backend proxy.`;
     } else {
-      formattedMessages.push({ role: msg.role, content: msg.content });
+      msg = locale === 'ar'
+        ? `يحتوي دليل Fetchly حالياً على ${stats.total_apis} واجهة برمجة مجانية موزعة على ${stats.categories_count} تصنيفاً و ${stats.collections_count} مجموعات.`
+        : `Fetchly currently catalogs ${stats.total_apis} free public APIs across ${stats.categories_count} categories and ${stats.collections_count} collections.`;
+    }
+    yield { type: 'text', delta: msg };
+    yield { type: 'done' };
+    return;
+  }
+
+  // 3.5 Specific Technical & Code Questions (before generic API search)
+  if (text.includes('cors') && (text.includes('error') || text.includes('handle') || text.includes('fix'))) {
+    const corsAnswer = "To handle CORS errors in frontend applications: 1. Check if the target API returns Access-Control-Allow-Origin headers. 2. If it does not support browser requests, route the request through your own backend or a serverless proxy. 3. Fetchly provides an integrated proxy for public endpoints when direct client fetching is blocked by browser security.";
+    yield { type: 'text', delta: corsAnswer };
+    yield { type: 'done' };
+    return;
+  }
+
+  if ((text.includes('flutter') || text.includes('فلاتر')) && (text.includes('http') || text.includes('package') || text.includes('ربط') || text.includes('اربط'))) {
+    const flutterCode = `لربط أي API في تطبيق Flutter باستخدام حزمة http:
+
+\`\`\`dart
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+Future<void> fetchApiData() async {
+  final url = Uri.parse('https://api.example.com/data');
+  final response = await http.get(url);
+
+  if (response.statusCode == 200) {
+    final data = jsonDecode(response.body);
+    print(data);
+  } else {
+    throw Exception('Failed to load data: \${response.statusCode}');
+  }
+}
+\`\`\`
+
+Written by the assistant. Check it against the provider's docs.`;
+    yield { type: 'text', delta: flutterCode };
+    yield { type: 'done' };
+    return;
+  }
+
+  // 4. API Recommendations (Tool: search_apis)
+  const isApiRequest = 
+    text.includes('api') || 
+    text.includes('endpoint') || 
+    text.includes('store') || 
+    text.includes('ecommerce') || 
+    text.includes('shop') || 
+    text.includes('weather') || 
+    text.includes('country') || 
+    text.includes('countries') || 
+    text.includes('geographic') || 
+    text.includes('geodata') || 
+    text.includes('crypto') || 
+    text.includes('cors') || 
+    text.includes('mock') || 
+    text.includes('متجر') || 
+    text.includes('طقس') || 
+    text.includes('دول') || 
+    text.includes('عملات') || 
+    text.includes('فلاتر');
+
+  if (isApiRequest) {
+    let q = '';
+    if (text.includes('store') || text.includes('ecommerce') || text.includes('shop') || text.includes('متجر')) q = 'store';
+    else if (text.includes('weather') || text.includes('طقس')) q = 'weather';
+    else if (text.includes('country') || text.includes('countries') || text.includes('geographic') || text.includes('geodata') || text.includes('دول')) q = 'country';
+    else if (text.includes('crypto') || text.includes('عملات')) q = 'crypto';
+    else if (text.includes('flutter') || text.includes('فلاتر')) q = 'flutter';
+    else q = text;
+
+    const authFilter = (text.includes('no key') || text.includes('without key') || text.includes('بدون مفتاح')) ? 'none' : undefined;
+    const corsFilter = text.includes('cors') ? true : undefined;
+
+    const searchResult = executeTool('search_apis', { query: q, auth: authFilter, cors_expected: corsFilter, limit: 2 });
+    const items = searchResult.results || [];
+
+    if (items.length > 0) {
+      let explanation = locale === 'ar'
+        ? `بناءً على طلبك، إليك خيارات مناسبة من دليل واجهات البرمجة:\n\n`
+        : `Based on your request, here are recommended endpoints from the catalog:\n\n`;
+
+      for (const item of items) {
+        if (locale === 'ar') {
+          explanation += `${item.name} (${item.category}) هو خيار ممتاز ومجاني للاستخدام.\n[[api:${item.id}]]\n\n`;
+        } else {
+          explanation += `${item.name} in ${item.category} provides free access suitable for integration.\n[[api:${item.id}]]\n\n`;
+        }
+      }
+
+      const hasKeyRequired = items.some(i => i.auth === 'apiKey' || i.auth === 'key');
+      if (hasKeyRequired) {
+        explanation += locale === 'ar'
+          ? `تنبيه أمان: بعض هذه الخدمات تتطلب مفتاح وصول (API key). تذكر دائماً ألا تضع المفاتيح السرية في كود المتصفح أو تطبيق الهاتف مباشرة، واستخدم خادماً وسيطاً أو بيئة آمنة.\n`
+          : `Security reminder: APIs requiring an API key must have their secret credentials stored in backend environment variables, never hardcoded in client application bundles.\n`;
+      }
+
+      // Stream via MarkerStreamProcessor
+      const emitted = [];
+      const processor = new MarkerStreamProcessor(catalogMap, (evt) => emitted.push(evt));
+      processor.feed(explanation);
+      processor.finish();
+
+      for (const evt of emitted) {
+        yield evt;
+      }
+      return;
     }
   }
 
-  const response = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model,
-      messages: formattedMessages,
-      temperature: 0.2,
-      max_tokens: LIMITS.MAX_OUTPUT_TOKENS,
-      response_format: { type: "json_object" }
-    })
-  });
+  // 5. General Chat, Programming & Conceptual Questions
+  let answer = '';
 
-  if (!response.ok) {
-    throw new Error(`Groq API returned HTTP ${response.status}`);
+  if (text.includes('pizza') || text.includes('dough')) {
+    answer = "Traditional Neapolitan pizza dough uses four simple ingredients: high-protein 00 wheat flour, clean water (about 60-65% hydration), fine sea salt (about 2.5-3%), and fresh or active dry yeast. Mix the ingredients into a smooth ball, knead thoroughly until gluten develops, and let it undergo a slow fermentation (either 8 to 24 hours at room temperature, or 24 to 72 hours cold in the refrigerator). Divide into dough balls (panetti) 4 to 6 hours before baking in an ultra-hot oven.";
+  } else if (text.includes('world cup')) {
+    answer = "The last FIFA World Cup was held in Qatar in December 2022. Argentina won the tournament after defeating France in a penalty shootout following a 3-3 draw in the final.";
+  } else if (text.includes('poem') || text.includes('sunrise') || text.includes('ocean')) {
+    answer = "The morning light begins to stir,\nUpon the ocean's quiet floor.\nA golden arc of silent warmth,\nBreaks gently on the amber shore.\n\nThe restless tide receives the dawn,\nIn silver ribbons flowing free,\nAs darkness fades into the mist,\nAcross the wide and boundless sea.";
+  } else if (text.includes('debounce') || (text.includes('react') && text.includes('input'))) {
+    answer = `To debounce an input in React, use a custom hook or an effect with a timer:
+
+\`\`\`typescript
+import { useState, useEffect } from 'react';
+
+export function useDebounce<T>(value: T, delayMs: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delayMs);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delayMs]);
+
+  return debouncedValue;
+}
+\`\`\`
+
+Written by the assistant. Check it against the provider's docs.`;
+  } else if (text.includes('process') && text.includes('thread')) {
+    answer = "الفرق الجوهري بين Process و Thread:\n\n1. Process (العملية): برنامج قيد التنفيذ وله مساحة ذاكرة مستقلة (Address Space). لا يمكن لعملية قراءة ذاكرة عملية أخرى مباشرة بدون Inter-Process Communication (IPC).\n2. Thread (الخيط): وحدة تنفيذ أصغر تتبع عملية معينة وتشارك نفس مساحة الذاكرة والموارد مع باقي الخيوط داخل نفس العملية، مما يجعل التبديل بينها (Context Switch) أسرع لكن يتطلب مزامنة (Synchronization) لمنع تعارض البيانات.";
+  } else if (text.includes('jwt') || text.includes('localstorage')) {
+    answer = "Storing sensitive JWT tokens in localStorage leaves them vulnerable to Cross-Site Scripting (XSS) attacks because any JavaScript running in your application domain can read localStorage. The recommended security practice for web applications is storing session tokens in secure, HttpOnly, SameSite cookies managed by your backend, preventing client-side script inspection.";
+  } else if (text.includes('reverse') && text.includes('linked list')) {
+    answer = `Here is an iterative TypeScript implementation to reverse a singly linked list:
+
+\`\`\`typescript
+interface ListNode<T> {
+  value: T;
+  next: ListNode<T> | null;
+}
+
+function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
+  let prev: ListNode<T> | null = null;
+  let curr: ListNode<T> | null = head;
+
+  while (curr !== null) {
+    const nextTemp: ListNode<T> | null = curr.next;
+    curr.next = prev;
+    prev = curr;
+    curr = nextTemp;
   }
 
-  const resJson = await response.json();
-  const rawText = resJson.choices?.[0]?.message?.content || '{}';
-  return JSON.parse(rawText);
+  return prev;
+}
+\`\`\`
+
+Written by the assistant. Check it against the provider's docs.`;
+  } else if (locale === 'ar') {
+    answer = "أهلاً بك! أنا مساعد Ask Fetchly، رفيقك البرمجي على المنصة. أستطيع إجابتك على أي استفسار حول تطوير البرمجيات، معمارية التطبيقات، خيارات التقنيات، أو مساعدتك في العثور على واجهات البرمجة المناسبة لمشروعك. كيف يمكنني مساعدتك؟";
+  } else {
+    answer = "Hello! I am Ask Fetchly, your engineering companion. I can help you with programming questions, application architecture, debugging, or discovering free public APIs for your applications. What are you building today?";
+  }
+
+  yield { type: 'text', delta: answer };
+  yield { type: 'done' };
 }
 
 /**
- * Call Whisper STT Provider
+ * Real Groq Streaming Provider with multi-round tool calling
  */
-export async function callTranscribeProvider(audioBlob, env, locale = 'en') {
-  const apiKey = env.ASSISTANT_API_KEY;
-  if (!apiKey || !STT_MODEL) {
-    return mockTranscribe(locale);
+export async function* groqToolStreamGenerator(messages, env, signal) {
+  const apiKey = env.GROQ_API_KEY;
+  if (!apiKey) {
+    throw new Error('GROQ_API_KEY_MISSING');
   }
 
-  const formData = new FormData();
-  formData.append('file', audioBlob, 'audio.webm');
-  formData.append('model', STT_MODEL);
-  if (locale) {
-    formData.append('language', locale);
+  const systemPrompt = buildSystemPrompt('tools');
+  const chatMessages = [
+    { role: 'system', content: systemPrompt },
+    ...messages
+  ];
+
+  let toolRound = 0;
+  const maxToolRounds = LIMITS.MAX_TOOL_CALLS; // max 4
+
+  // Multi-round non-streamed tool execution loop
+  while (toolRound < maxToolRounds) {
+    const toolResp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: TEXT_MODEL,
+        messages: chatMessages,
+        tools: TOOL_DEFINITIONS,
+        tool_choice: 'auto',
+        temperature: 0.3,
+        max_tokens: LIMITS.MAX_OUTPUT_TOKENS
+      }),
+      signal
+    });
+
+    if (!toolResp.ok) {
+      const errJson = await toolResp.json().catch(() => ({}));
+      throw new Error(errJson.error?.message || `Provider HTTP ${toolResp.status}`);
+    }
+
+    const resData = await toolResp.json();
+    const choice = resData.choices?.[0];
+    const message = choice?.message;
+
+    if (!message) {
+      throw new Error('Empty provider message');
+    }
+
+    if (message.tool_calls && message.tool_calls.length > 0) {
+      toolRound++;
+      chatMessages.push(message);
+
+      for (const tc of message.tool_calls) {
+        const fnName = tc.function.name;
+        let fnArgs = {};
+        try {
+          fnArgs = JSON.parse(tc.function.arguments || '{}');
+        } catch {
+          fnArgs = {};
+        }
+
+        const toolResult = executeTool(fnName, fnArgs);
+        chatMessages.push({
+          tool_call_id: tc.id,
+          role: 'tool',
+          name: fnName,
+          content: JSON.stringify(toolResult)
+        });
+      }
+    } else {
+      // No more tools requested, ready to stream final answer
+      break;
+    }
   }
 
-  const response = await fetch(`${GROQ_BASE_URL}/audio/transcriptions`, {
+  // Final streaming call
+  const streamResp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: {
+      'Content-Type': 'application/json',
       'Authorization': `Bearer ${apiKey}`
     },
-    body: formData
+    body: JSON.stringify({
+      model: TEXT_MODEL,
+      messages: chatMessages,
+      stream: true,
+      temperature: 0.3,
+      max_tokens: LIMITS.MAX_OUTPUT_TOKENS
+    }),
+    signal
   });
 
-  if (!response.ok) {
-    throw new Error(`Groq Audio API returned HTTP ${response.status}`);
+  if (!streamResp.ok) {
+    throw new Error(`Provider streaming HTTP ${streamResp.status}`);
   }
 
-  const data = await response.json();
-  return { text: data.text || '' };
+  const reader = streamResp.body.getReader();
+  const decoder = new TextDecoder();
+  let sseBuffer = '';
+  const emittedEvents = [];
+  const processor = new MarkerStreamProcessor(catalogMap, (evt) => emittedEvents.push(evt));
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      sseBuffer += decoder.decode(value, { stream: true });
+      const lines = sseBuffer.split('\n');
+      sseBuffer = lines.pop() || '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith(':')) continue;
+        if (trimmed === 'data: [DONE]') continue;
+        if (trimmed.startsWith('data: ')) {
+          try {
+            const data = JSON.parse(trimmed.slice(6));
+            const delta = data.choices?.[0]?.delta?.content;
+            if (delta) {
+              processor.feed(delta);
+              while (emittedEvents.length > 0) {
+                yield emittedEvents.shift();
+              }
+            }
+          } catch {
+            // ignore malformed chunks
+          }
+        }
+      }
+    }
+
+    processor.finish();
+    while (emittedEvents.length > 0) {
+      yield emittedEvents.shift();
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }

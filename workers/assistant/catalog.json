@@ -9,6 +9,8 @@
       "booking",
       "flutter"
     ],
+    "docs": null,
+    "free_limit": "Not reviewed yet",
     "note": "Non-commercial use only"
   },
   {
@@ -20,6 +22,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://docs.github.com/en/rest",
+    "free_limit": "Not reviewed yet",
     "note": "Non-commercial use only"
   },
   {
@@ -29,6 +33,8 @@
     "auth": "key",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://api.nasa.gov/",
+    "free_limit": "Not reviewed yet",
     "note": "Astronomy Picture of the Day public API."
   },
   {
@@ -40,6 +46,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://en.wikipedia.org/api/rest_v1/",
+    "free_limit": "Not reviewed yet",
     "note": "Non-commercial use only"
   },
   {
@@ -52,6 +60,8 @@
       "booking",
       "ecommerce"
     ],
+    "docs": "https://docs.stripe.com/api",
+    "free_limit": "Not reviewed yet",
     "note": "Requires a secret key sent as a Bearer token. Never use a secret key in browser code; call it from a server."
   },
   {
@@ -64,6 +74,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://supabase.com/docs",
+    "free_limit": "Not reviewed yet",
     "note": "Hosted Postgres, Auth and Storage backend. Every project has its own URL, so there is no shared public endpoint to test."
   },
   {
@@ -75,6 +87,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://restcountries.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Legacy v1 to v4 were removed. v5 needs an account and a Bearer API key, and the response shape differs from v3.1."
   },
   {
@@ -86,6 +100,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://frankfurter.dev/",
+    "free_limit": "Not reviewed yet",
     "note": "Non-commercial use only"
   },
   {
@@ -98,6 +114,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://jsonplaceholder.typicode.com/guide/",
+    "free_limit": "Not reviewed yet",
     "note": "Fake REST API for testing and prototyping."
   },
   {
@@ -110,6 +128,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://dummyjson.com/docs",
+    "free_limit": "Not reviewed yet",
     "note": "Fake products, users, carts and posts for prototypes."
   },
   {
@@ -121,6 +141,8 @@
     "collections": [
       "ecommerce"
     ],
+    "docs": "https://fakestoreapi.com/docs",
+    "free_limit": "Not reviewed yet",
     "note": "Fake e-commerce data: products, carts, users."
   },
   {
@@ -132,6 +154,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://randomuser.me/documentation",
+    "free_limit": "Not reviewed yet",
     "note": "Random user profiles with photos for UI mockups."
   },
   {
@@ -141,6 +165,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://httpbin.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Echoes request data. Useful for testing HTTP clients."
   },
   {
@@ -153,6 +179,8 @@
       "portfolio",
       "ecommerce"
     ],
+    "docs": "https://picsum.photos/",
+    "free_limit": "Not reviewed yet",
     "note": "Placeholder photos by size. Replaces dead placeholder services."
   },
   {
@@ -164,6 +192,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://pokeapi.co/docs/v2",
+    "free_limit": "Not reviewed yet",
     "note": "Pokémon data. Good for learning pagination."
   },
   {
@@ -175,6 +205,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://rickandmortyapi.com/documentation",
+    "free_limit": "Not reviewed yet",
     "note": "Characters, episodes and locations."
   },
   {
@@ -184,6 +216,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://docs.api.jikan.moe/",
+    "free_limit": "Not reviewed yet",
     "note": "Unofficial MyAnimeList data."
   },
   {
@@ -195,6 +229,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://opentdb.com/api_config.php",
+    "free_limit": "Not reviewed yet",
     "note": "Trivia questions by category and difficulty."
   },
   {
@@ -206,6 +242,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://dog.ceo/dog-api/documentation",
+    "free_limit": "Not reviewed yet",
     "note": "Random dog images by breed."
   },
   {
@@ -215,6 +253,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://catfact.ninja/",
+    "free_limit": "Not reviewed yet",
     "note": "Random cat facts."
   },
   {
@@ -224,6 +264,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://openlibrary.org/developers/api",
+    "free_limit": "Not reviewed yet",
     "note": "Book search, covers and author data."
   },
   {
@@ -235,6 +277,8 @@
     "collections": [
       "ai-chatbot"
     ],
+    "docs": "https://dictionaryapi.dev/",
+    "free_limit": "Not reviewed yet",
     "note": "English definitions, phonetics and examples."
   },
   {
@@ -244,6 +288,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://agify.io/documentation",
+    "free_limit": "Not reviewed yet",
     "note": "Predicts age from a first name."
   },
   {
@@ -253,6 +299,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://www.ipify.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Returns the caller's public IP."
   },
   {
@@ -265,6 +313,8 @@
       "ecommerce",
       "booking"
     ],
+    "docs": "https://www.exchangerate-api.com/docs/free",
+    "free_limit": "Not reviewed yet",
     "note": "Daily currency rates. Check that EGP is included."
   },
   {
@@ -274,6 +324,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://sunrise-sunset.org/api",
+    "free_limit": "Not reviewed yet",
     "note": "Sunrise and sunset times by coordinates."
   },
   {
@@ -285,6 +337,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://date.nager.at/Api",
+    "free_limit": "Not reviewed yet",
     "note": "Public holidays by country and year."
   },
   {
@@ -297,6 +351,8 @@
       "ecommerce",
       "booking"
     ],
+    "docs": "https://zippopotam.us/",
+    "free_limit": "Not reviewed yet",
     "note": "Postal code lookup. Coverage varies by country."
   },
   {
@@ -309,6 +365,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://open-meteo.com/en/docs/geocoding-api",
+    "free_limit": "Not reviewed yet",
     "note": "Place name to coordinates. Pairs with Open-Meteo forecast."
   },
   {
@@ -320,6 +378,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://open-meteo.com/en/docs/air-quality-api",
+    "free_limit": "Not reviewed yet",
     "note": "Air quality and pollen forecasts by coordinates."
   },
   {
@@ -329,6 +389,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://open-meteo.com/en/docs/elevation-api",
+    "free_limit": "Not reviewed yet",
     "note": "Elevation in meters for given coordinates."
   },
   {
@@ -341,6 +403,8 @@
       "booking",
       "ecommerce"
     ],
+    "docs": "https://nominatim.org/release-docs/latest/api/Search/",
+    "free_limit": "Not reviewed yet",
     "note": "OSM geocoding. The public server has a strict usage policy and may reject requests without an identifying User-Agent or Referer. Read it before production use."
   },
   {
@@ -352,6 +416,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://www.bigdatacloud.com/free-api/free-reverse-geocode-to-city-api",
+    "free_limit": "Not reviewed yet",
     "note": "Coordinates to city and country, built for client-side use."
   },
   {
@@ -361,6 +427,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+    "free_limit": "Not reviewed yet",
     "note": "Query OpenStreetMap data (places, roads, POIs). Public instance has fair-use limits."
   },
   {
@@ -372,6 +440,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://project-osrm.org/docs/v5.24.0/api/",
+    "free_limit": "Not reviewed yet",
     "note": "Routing between coordinates. The public demo server is for light testing, not production."
   },
   {
@@ -381,6 +451,8 @@
     "auth": "none",
     "cors_expected": false,
     "collections": [],
+    "docs": "https://github.com/chubin/wttr.in",
+    "free_limit": "Not reviewed yet",
     "note": "Weather as JSON by city name. CORS support is unknown; verify before using from a browser."
   },
   {
@@ -393,6 +465,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://openweathermap.org/api",
+    "free_limit": "Not reviewed yet",
     "note": "Current weather, forecasts and geocoding. Free tier needs an API key."
   },
   {
@@ -404,6 +478,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://www.weatherapi.com/docs/",
+    "free_limit": "Not reviewed yet",
     "note": "Current weather, forecast and astronomy. Free plan needs an API key."
   },
   {
@@ -416,6 +492,8 @@
       "booking",
       "ecommerce"
     ],
+    "docs": "https://apidocs.geoapify.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Geocoding, routing, places and static maps on OSM data."
   },
   {
@@ -427,6 +505,8 @@
     "collections": [
       "ecommerce"
     ],
+    "docs": "https://docs.locationiq.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Geocoding and reverse geocoding. Free tier needs an API key."
   },
   {
@@ -438,6 +518,8 @@
     "collections": [
       "ecommerce"
     ],
+    "docs": "https://opencagedata.com/api",
+    "free_limit": "Not reviewed yet",
     "note": "Forward and reverse geocoding. Free trial plan needs an API key."
   },
   {
@@ -450,6 +532,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://docs.mapbox.com/api/search/geocoding/",
+    "free_limit": "Not reviewed yet",
     "note": "Forward and reverse geocoding. Endpoint version (v6) must be confirmed against the docs."
   },
   {
@@ -459,6 +543,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://docs.coingecko.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Crypto prices and market data. The keyless public tier is rate-limited, and the provider may now push a free demo key; confirm against the docs."
   },
   {
@@ -468,6 +554,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://docs.cdp.coinbase.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Public spot, buy and sell prices for crypto pairs."
   },
   {
@@ -477,6 +565,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://docs.kraken.com/api/",
+    "free_limit": "Not reviewed yet",
     "note": "Public market data endpoints: tickers, order book, OHLC."
   },
   {
@@ -486,6 +576,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/",
+    "free_limit": "Not reviewed yet",
     "note": "Market-data-only mirror of the Binance spot API. Binance blocks some regions on its main host, so availability depends on where the request comes from."
   },
   {
@@ -495,6 +587,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://api.coinpaprika.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Coin tickers, markets and historical data."
   },
   {
@@ -507,6 +601,8 @@
       "ecommerce",
       "booking"
     ],
+    "docs": "https://github.com/fawazahmed0/exchange-api",
+    "free_limit": "Not reviewed yet",
     "note": "Community-run currency rates served from a CDN. Check that EGP is present in the response."
   },
   {
@@ -516,6 +612,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://data.ecb.europa.eu/help/api/overview",
+    "free_limit": "Not reviewed yet",
     "note": "Official European Central Bank reference exchange rates."
   },
   {
@@ -525,6 +623,8 @@
     "auth": "key",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://www.alphavantage.co/documentation/",
+    "free_limit": "Not reviewed yet",
     "note": "Stock quotes, forex and crypto. Free key has a low daily request cap; confirm in the docs."
   },
   {
@@ -534,6 +634,8 @@
     "auth": "key",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://finnhub.io/docs/api",
+    "free_limit": "Not reviewed yet",
     "note": "Real-time stock quotes, company data and news. Free tier needs a key."
   },
   {
@@ -543,6 +645,8 @@
     "auth": "key",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://twelvedata.com/docs",
+    "free_limit": "Not reviewed yet",
     "note": "Stocks, forex and crypto prices. Free tier needs a key."
   },
   {
@@ -554,6 +658,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://github.com/HackerNews/API",
+    "free_limit": "Not reviewed yet",
     "note": "Official read-only API for stories, comments and users. Returns item ids, then one request per item."
   },
   {
@@ -565,6 +671,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md",
+    "free_limit": "Not reviewed yet",
     "note": "Package metadata for any npm package."
   },
   {
@@ -576,6 +684,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://github.com/npm/registry/blob/main/docs/download-counts.md",
+    "free_limit": "Not reviewed yet",
     "note": "Download counts per package and period."
   },
   {
@@ -585,6 +695,8 @@
     "auth": "none",
     "cors_expected": false,
     "collections": [],
+    "docs": "https://docs.pypi.org/api/json/",
+    "free_limit": "Not reviewed yet",
     "note": "Metadata for Python packages. CORS support is unconfirmed; check in a browser before relying on it."
   },
   {
@@ -594,6 +706,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://ipwhois.io/documentation",
+    "free_limit": "Not reviewed yet",
     "note": "IP geolocation for the caller's address. Free tier terms must be confirmed in the docs."
   },
   {
@@ -603,6 +717,8 @@
     "auth": "none",
     "cors_expected": true,
     "collections": [],
+    "docs": "https://ipapi.co/api/",
+    "free_limit": "Not reviewed yet",
     "note": "IP geolocation for the caller's address. The free tier is rate-limited."
   },
   {
@@ -614,6 +730,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://timeapi.io/swagger/index.html",
+    "free_limit": "Not reviewed yet",
     "note": "Current time by IANA time zone. The endpoint path must be confirmed against the docs."
   },
   {
@@ -623,6 +741,8 @@
     "auth": "none",
     "cors_expected": false,
     "collections": [],
+    "docs": "http://open-notify.org/Open-Notify-API/ISS-Location-Now/",
+    "free_limit": "Not reviewed yet",
     "note": "Current ISS position. Believed to be served over plain HTTP only, so browsers block it from HTTPS pages (mixed content). Confirm, and use a server-side proxy if"
   },
   {
@@ -634,6 +754,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://aladhan.com/prayer-times-api",
+    "free_limit": "Not reviewed yet",
     "note": "Prayer times by city or coordinates, plus Hijri calendar tools. The method parameter selects the calculation authority."
   },
   {
@@ -645,6 +767,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://alquran.cloud/api",
+    "free_limit": "Not reviewed yet",
     "note": "Quran text, translations and audio editions."
   },
   {
@@ -657,6 +781,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://www.tvmaze.com/api",
+    "free_limit": "20 calls/10 seconds",
     "note": "Comprehensive television show schedules, episodes, cast lists, and poster images."
   },
   {
@@ -669,6 +795,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://www.thecocktaildb.com/api.php",
+    "free_limit": "Free tier (key '1')",
     "note": "Drink recipes, ingredients, alcoholic/non-alcoholic categories, and glass types."
   },
   {
@@ -681,6 +809,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://www.themealdb.com/api.php",
+    "free_limit": "Free tier (key '1')",
     "note": "Crowdsourced recipe database with meal photos, YouTube video tutorials, and ingredient measures."
   },
   {
@@ -693,6 +823,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://wiki.openfoodfacts.org/API",
+    "free_limit": "100 req/min",
     "note": "Nutritional facts, barcodes, ingredients, and allergen data for grocery items worldwide."
   },
   {
@@ -705,6 +837,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "free_limit": "Unlimited",
     "note": "Real-time global seismic feeds and earthquake tracking with Richter magnitudes and coordinates."
   },
   {
@@ -717,6 +851,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://github.com/r-spacex/SpaceX-API",
+    "free_limit": "50 req/sec",
     "note": "SpaceX rockets, capsules, launchpads, Starlink satellites, and historical orbital missions."
   },
   {
@@ -729,6 +865,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://wheretheiss.at/w/developer",
+    "free_limit": "1 req/sec",
     "note": "Real-time International Space Station coordinates, velocity, altitude, and orbital visibility."
   },
   {
@@ -741,6 +879,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://thespacedevs.com/llapi",
+    "free_limit": "15 req/hour",
     "note": "Upcoming rocket launches, space agencies, payloads, and launch vehicle configurations."
   },
   {
@@ -753,6 +893,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://gutendex.com/",
+    "free_limit": "Unlimited",
     "note": "Web API for Project Gutenberg public domain ebook library catalogs and author biographies."
   },
   {
@@ -765,6 +907,8 @@
       "portfolio",
       "ai-chatbot"
     ],
+    "docs": "https://github.com/thundercomb/poetrydb",
+    "free_limit": "Unlimited",
     "note": "Structured database of public domain poetry by title, author, and line count."
   },
   {
@@ -777,6 +921,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://potterdb.com/",
+    "free_limit": "Unlimited",
     "note": "Harry Potter universe API for characters, magical spells, books, movies, and potions."
   },
   {
@@ -789,6 +935,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://ghibliapi.vercel.app/",
+    "free_limit": "Unlimited",
     "note": "Studio Ghibli films, directors, release dates, character species, and vehicles."
   },
   {
@@ -801,6 +949,8 @@
       "portfolio",
       "ai-chatbot"
     ],
+    "docs": "https://animechan.xyz/",
+    "free_limit": "100 req/hour",
     "note": "Random and curated quotes from popular anime characters and series."
   },
   {
@@ -813,6 +963,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://ip-api.com/docs",
+    "free_limit": "45 req/min",
     "note": "Geographic IP coordinates, country, ISP, autonomous system, and timezone resolution."
   },
   {
@@ -824,6 +976,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://www.postman.com/postman/workspace/published-postman-templates/documentation/631643-f695cab7-6878-eb55-7943-ad88e1ccfd65",
+    "free_limit": "Free testing",
     "note": "HTTP reflection testing utility echoing request headers, IP address, and query parameters."
   },
   {
@@ -836,6 +990,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://goqr.me/api/",
+    "free_limit": "Unlimited",
     "note": "On-demand barcode & QR code image generation for links, WiFi credentials, and texts."
   },
   {
@@ -847,6 +1003,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://carbon-intensity.github.io/api-definitions/",
+    "free_limit": "Unlimited",
     "note": "National Grid electric grid carbon intensity index and generation fuel mix data."
   },
   {
@@ -858,6 +1016,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://developers.google.com/speed/public-dns/docs/doh",
+    "free_limit": "Unlimited",
     "note": "Public Google DNS query resolver endpoint returning DNS A, AAAA, MX, and CNAME records in JSON."
   },
   {
@@ -870,6 +1030,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://docs.coincap.io/",
+    "free_limit": "200 req/min",
     "note": "Real-time cryptocurrency market prices, 24h trading volume, and market capitalization."
   },
   {
@@ -882,6 +1044,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://www.blockchain.com/explorer/api",
+    "free_limit": "Unlimited",
     "note": "Live Bitcoin exchange rates across global fiat currencies (USD, EUR, GBP, JPY, CNY)."
   },
   {
@@ -894,6 +1058,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://mempool.space/docs/api/rest",
+    "free_limit": "Unlimited",
     "note": "Recommended Bitcoin network fee rates in sat/vB for fastest, half-hour, and minimum priority."
   },
   {
@@ -906,6 +1072,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://deckofcardsapi.com/",
+    "free_limit": "Unlimited",
     "note": "Simulate card games, shuffle standard 52-card poker decks, draw hands, and manage discard piles."
   },
   {
@@ -918,6 +1086,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://docs.opendota.com/",
+    "free_limit": "50,000 req/month",
     "note": "Dota 2 competitive game statistics, hero abilities, primary attributes, and professional match data."
   },
   {
@@ -930,6 +1100,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://www.chess.com/news/view/published-data-api",
+    "free_limit": "Unlimited",
     "note": "Player profiles, FIDE Elo ratings, game archives, and leaderboards on Chess.com."
   },
   {
@@ -942,6 +1114,8 @@
       "ai-chatbot",
       "flutter"
     ],
+    "docs": "https://bored.api.lewagon.com/",
+    "free_limit": "Unlimited",
     "note": "Random activity and hobby recommendations based on accessibility, price, and number of participants."
   },
   {
@@ -954,6 +1128,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://api.chucknorris.io/",
+    "free_limit": "Unlimited",
     "note": "Curated humorous facts, searchable by category (dev, music, science, food)."
   },
   {
@@ -966,6 +1142,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://shibe.online/",
+    "free_limit": "Unlimited",
     "note": "High-resolution curated Shiba Inu dog photography API."
   },
   {
@@ -978,6 +1156,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://zenquotes.io/",
+    "free_limit": "5 req/30 sec",
     "note": "Inspirational quotes from historical figures, philosophers, and thinkers with author attribution."
   },
   {
@@ -990,6 +1170,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://github.com/gadingrst/hadith-api",
+    "free_limit": "Unlimited",
     "note": "Sahih al-Bukhari and major Hadith collections with Arabic text and English translations."
   },
   {
@@ -1002,6 +1184,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://quran.api-docs.io/v4",
+    "free_limit": "Unlimited",
     "note": "Official Quran.com v4 REST API providing complete Surah chapters, Arabic Ayah script, and audio recitation manifests."
   },
   {
@@ -1014,6 +1198,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://huggingface.co/docs/hub/api",
+    "free_limit": "Unlimited public models",
     "note": "Public open-source AI models, architectures, download stats, and author tags."
   },
   {
@@ -1026,6 +1212,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://www.datamuse.com/api/",
+    "free_limit": "100,000 req/day",
     "note": "Semantic word-finding engine for synonyms, rhymes, and NLP word associations."
   },
   {
@@ -1038,6 +1226,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://de1.api.radio-browser.info/",
+    "free_limit": "Unlimited",
     "note": "Community-driven directory of 40,000+ live internet radio streaming stations worldwide."
   },
   {
@@ -1050,6 +1240,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://musicbrainz.org/doc/MusicBrainz_API",
+    "free_limit": "1 req/sec",
     "note": "Open music encyclopedia providing comprehensive artist discographies, album tracks, and release credits."
   },
   {
@@ -1062,6 +1254,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://lyricsovh.docs.apiary.io/",
+    "free_limit": "Unlimited",
     "note": "Searchable song lyrics database by artist and song title with JSON responses."
   },
   {
@@ -1075,6 +1269,8 @@
       "portfolio",
       "ecommerce"
     ],
+    "docs": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html",
+    "free_limit": "20 req/min",
     "note": "Apple iTunes and Apple Music searchable catalog for songs, podcasts, audiobooks, and artists."
   },
   {
@@ -1087,6 +1283,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://developers.forem.com/api",
+    "free_limit": "Unlimited",
     "note": "Trending developer articles, tech blog posts, and tag discussions on Forem."
   },
   {
@@ -1099,6 +1297,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://github.com/lobsters/lobsters/wiki/API",
+    "free_limit": "Unlimited",
     "note": "Technology-focused link aggregation community with peer discussion and voting feeds in JSON."
   },
   {
@@ -1111,6 +1311,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://www.reddit.com/dev/api/",
+    "free_limit": "60 req/min",
     "note": "Public JSON subreddit feeds, discussions, and upvoted community links without auth tokens."
   },
   {
@@ -1123,6 +1325,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://rss2json.com/docs",
+    "free_limit": "10,000 req/day",
     "note": "Converts any public XML RSS / Atom feed into clean JSON for frontend rendering."
   },
   {
@@ -1134,6 +1338,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://haveibeenpwned.com/API/v3#PwnedPasswords",
+    "free_limit": "Unlimited",
     "note": "K-anonymity SHA-1 hash prefix search checking compromised leaked password databases safely."
   },
   {
@@ -1145,6 +1351,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://cve.circl.lu/api/",
+    "free_limit": "Unlimited",
     "note": "Common Vulnerabilities and Exposures (CVE) lookup and security CVSS severity scoring."
   },
   {
@@ -1157,6 +1365,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://sunrisesunset.io/api/",
+    "free_limit": "Unlimited",
     "note": "Golden hour, dusk, dawn, solar noon, and twilight angles for any geographic coordinate."
   },
   {
@@ -1169,6 +1379,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://www.opentopodata.org/",
+    "free_limit": "1 req/sec",
     "note": "Elevation API serving global high-resolution digital elevation models (DEM)."
   },
   {
@@ -1181,6 +1393,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://docs.openaq.org/",
+    "free_limit": "Unlimited",
     "note": "Open access real-time and historical air quality and pollution monitoring worldwide."
   },
   {
@@ -1193,6 +1407,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://api.le-systeme-solaire.net/en/",
+    "free_limit": "Unlimited",
     "note": "Planets, moons, asteroids, orbital speeds, mass, and perihelion of solar system bodies."
   },
   {
@@ -1205,6 +1421,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://documenter.getpostman.com/view/1134062/T1LJjU52",
+    "free_limit": "Unlimited",
     "note": "Countries, world capitals, states, ISO codes, population, and cities database."
   },
   {
@@ -1217,6 +1435,8 @@
       "booking",
       "portfolio"
     ],
+    "docs": "https://datahelpdesk.worldbank.org/",
+    "free_limit": "Unlimited",
     "note": "Global economic development, GDP, demographics, and healthcare indicators per country."
   },
   {
@@ -1229,6 +1449,8 @@
       "booking",
       "ecommerce"
     ],
+    "docs": "https://www.openbrewerydb.org/documentation",
+    "free_limit": "Unlimited",
     "note": "Public directory of breweries, cideries, brewpubs, and craft beer tasting rooms."
   },
   {
@@ -1241,6 +1463,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://sampleapis.com/api-list/coffee",
+    "free_limit": "Unlimited",
     "note": "Curated hot and iced coffee drinks, origins, brewing instructions, and ingredients."
   },
   {
@@ -1253,6 +1477,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://docs.bitfinex.com/reference/rest-public-ticker",
+    "free_limit": "90 req/min",
     "note": "High-frequency spot cryptocurrency ticker and bid/ask spread market data."
   },
   {
@@ -1265,6 +1491,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://www.kucoin.com/docs-new/api-3470147",
+    "free_limit": "100 req/min",
     "note": "Level 1 best bid/ask market quote snapshot for top cryptocurrency trading pairs."
   },
   {
@@ -1276,6 +1504,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://shields.io/",
+    "free_limit": "Unlimited",
     "note": "Dynamic SVG badge generator for GitHub repositories, build statuses, and versions."
   },
   {
@@ -1287,6 +1517,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://github.com/pastelsky/bundlephobia#api",
+    "free_limit": "Unlimited",
     "note": "Calculates the minified and gzipped bundle size and tree-shaking overhead of npm packages."
   },
   {
@@ -1298,6 +1530,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://cdnjs.com/api",
+    "free_limit": "Unlimited",
     "note": "Metadata, versions, and CDN file asset URLs for over 4,000 open-source web libraries."
   },
   {
@@ -1309,6 +1543,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://httpstat.us/",
+    "free_limit": "Unlimited",
     "note": "Lightweight mock endpoint simulating all HTTP status codes (200, 404, 500, 301)."
   },
   {
@@ -1320,6 +1556,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://developers.cloudflare.com/speed/speed-test/",
+    "free_limit": "Unlimited",
     "note": "Diagnostic endpoint returning edge datacenter IATA code (e.g. CAI, FRA), client IP, and HTTP protocol."
   },
   {
@@ -1331,6 +1569,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://major.io/icanhazip-faq/",
+    "free_limit": "Unlimited",
     "note": "Ultra-fast plaintext and raw IPv4/IPv6 client IP echo service powered by Cloudflare."
   },
   {
@@ -1343,6 +1583,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://mp3quran.net/api/v3",
+    "free_limit": "Unlimited",
     "note": "Largest audio Quran database with 200+ world-renowned reciters in high-bitrate MP3 format."
   },
   {
@@ -1355,6 +1597,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://quran.api-docs.io/v4/tafsirs",
+    "free_limit": "Unlimited",
     "note": "Detailed Tafsir (Ibn Kathir, Al-Jalalayn, Al-Saadi, Al-Muyassar) for any Surah and Ayah."
   },
   {
@@ -1367,6 +1611,8 @@
       "flutter",
       "booking"
     ],
+    "docs": "https://aladhan.com/islamic-calendar-api",
+    "free_limit": "Unlimited",
     "note": "Gregorian to Hijri calendar date conversion with lunar phase calculations."
   },
   {
@@ -1379,6 +1625,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://disneyapi.dev/",
+    "free_limit": "Unlimited",
     "note": "Characters, Disney animated films, television shows, video games, and theme park attractions."
   },
   {
@@ -1391,6 +1639,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://swapi.dev/",
+    "free_limit": "Unlimited",
     "note": "The Star Wars API for planets, spaceships, starfighters, vehicles, characters, and films."
   },
   {
@@ -1403,6 +1653,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://amiiboapi.com/",
+    "free_limit": "Unlimited",
     "note": "Nintendo Amiibo toy figurines, game series, release dates, and high-resolution packaging art."
   },
   {
@@ -1415,6 +1667,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://www.dnd5eapi.co/",
+    "free_limit": "Unlimited",
     "note": "Dungeons & Dragons 5th Edition System Reference Document: spells, monsters, classes, and feats."
   },
   {
@@ -1427,6 +1681,8 @@
       "flutter",
       "ecommerce"
     ],
+    "docs": "https://www.freetogame.com/api-doc",
+    "free_limit": "Unlimited",
     "note": "Free-to-play PC and browser games database, genre filtering, and system requirements."
   },
   {
@@ -1439,6 +1695,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://icanhazdadjoke.com/api",
+    "free_limit": "Unlimited",
     "note": "Family-friendly curated dad jokes with JSON and plaintext HTTP headers support."
   },
   {
@@ -1451,6 +1709,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://kanye.rest/",
+    "free_limit": "Unlimited",
     "note": "Random inspirational, humorous, and iconic quotes from Kanye West."
   },
   {
@@ -1463,6 +1723,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://randomfox.ca/",
+    "free_limit": "Unlimited",
     "note": "Curated wild fox photography API returning direct high-resolution image URLs."
   },
   {
@@ -1475,6 +1737,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://www.thecolorapi.com/",
+    "free_limit": "Unlimited",
     "note": "Converts color spaces (HEX, RGB, HSL, CMYK), names nearest named color, and generates palettes."
   },
   {
@@ -1487,6 +1751,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://docs.gitlab.com/ee/api/rest/",
+    "free_limit": "300 req/min",
     "note": "Public endpoints require no token. Key only required for authenticated user mutations."
   },
   {
@@ -1499,6 +1765,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/intro",
+    "free_limit": "1000 req/hour",
     "note": "Open access to public repository data without an API key."
   },
   {
@@ -1511,6 +1779,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://crates.io/data-access",
+    "free_limit": "Unlimited",
     "note": "Requires a custom descriptive User-Agent header according to Crates.io policy."
   },
   {
@@ -1523,6 +1793,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://docs.docker.com/docker-hub/api/latest/",
+    "free_limit": "180 req/min",
     "note": "Public repository inspection requires zero authentication."
   },
   {
@@ -1534,6 +1806,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://packagist.org/apidoc",
+    "free_limit": "Unlimited",
     "note": "Instant JSON metadata for any Composer package."
   },
   {
@@ -1545,6 +1819,8 @@
     "collections": [
       "flutter"
     ],
+    "docs": "https://guides.rubygems.org/rubygems-org-api/",
+    "free_limit": "10 req/sec",
     "note": "Direct JSON feeds for Ruby gems without authentication."
   },
   {
@@ -1557,6 +1833,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://formulae.brew.sh/docs/api/",
+    "free_limit": "Static CDN cache",
     "note": "Served directly from fast global CDN edge caches."
   },
   {
@@ -1568,6 +1846,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://badgen.net/",
+    "free_limit": "Unlimited",
     "note": "Lightweight and cache-friendly badge endpoint."
   },
   {
@@ -1580,6 +1860,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://www.jsdelivr.com/docs/data.jsdelivr.com",
+    "free_limit": "Unlimited",
     "note": "Global real-time package file listings and integrity hashes."
   },
   {
@@ -1592,6 +1874,8 @@
       "flutter",
       "portfolio"
     ],
+    "docs": "https://ungh.cc/",
+    "free_limit": "Generous CDN cache",
     "note": "Built by UnJS. Excellent for client-side web apps needing GitHub data without token limits."
   },
   {
@@ -1604,6 +1888,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://fakeapi.platzi.com/",
+    "free_limit": "Unlimited",
     "note": "Includes rich image galleries, pricing, and category IDs. Ideal for storefront prototypes."
   },
   {
@@ -1616,6 +1902,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://fakestoreapi.com/docs",
+    "free_limit": "Unlimited",
     "note": "Zero registration required. Perfect for testing authentication and user profiles in e-commerce apps."
   },
   {
@@ -1628,6 +1916,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://dummyjson.com/docs/carts",
+    "free_limit": "Unlimited",
     "note": "Supports client-side cart updates, item deletions, and recalculations."
   },
   {
@@ -1640,6 +1930,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://docs.cdp.coinbase.com/",
+    "free_limit": "10,000 req/hour",
     "note": "Public endpoint requiring no credentials. Returns ISO codes, minimum sizes, and names."
   },
   {
@@ -1652,6 +1944,8 @@
       "ecommerce",
       "portfolio"
     ],
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/",
+    "free_limit": "1200 req/min weight",
     "note": "High-frequency real-time pricing data with CORS enabled."
   },
   {
@@ -1664,6 +1958,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://mempool.space/docs/api/rest",
+    "free_limit": "Unlimited",
     "note": "Fastest fee estimator for Bitcoin wallets, checkout integrations, and apps."
   },
   {
@@ -1676,6 +1972,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://www.weather.gov/documentation/services-web-api",
+    "free_limit": "Unlimited",
     "note": "US public domain data. Requires User-Agent identifying your application."
   },
   {
@@ -1688,6 +1986,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://aqicn.org/api/",
+    "free_limit": "1000 req/min (demo token included)",
     "note": "Works out of the box with the public 'demo' token for instant testing."
   },
   {
@@ -1700,6 +2000,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "http://worldtimeapi.org/",
+    "free_limit": "Unlimited",
     "note": "Super simple zero-key endpoint for server clock synchronization."
   },
   {
@@ -1712,6 +2014,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://ipinfo.io/developers",
+    "free_limit": "50,000 req/month free",
     "note": "Returns caller IP metadata without requiring token for initial development."
   },
   {
@@ -1724,6 +2028,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://documenter.getpostman.com/view/1134062/T1LJjU52",
+    "free_limit": "Unlimited",
     "note": "Returns structured latitude and longitude coordinates for map plotting."
   },
   {
@@ -1736,6 +2042,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://open-meteo.com/en/docs/ensemble-api",
+    "free_limit": "10,000 req/day",
     "note": "Advanced multi-model forecasts for meteorology and flight planning apps."
   },
   {
@@ -1748,6 +2056,8 @@
       "ai-chatbot",
       "flutter"
     ],
+    "docs": "https://duckduckgo.com/api",
+    "free_limit": "Unlimited",
     "note": "Public instant answers without tracking or ads."
   },
   {
@@ -1760,6 +2070,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://en.wikipedia.org/api/rest_v1/",
+    "free_limit": "200 req/sec",
     "note": "High-quality rich summaries suitable for news readers and home dashboard widgets."
   },
   {
@@ -1772,6 +2084,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://archive.org/help/aboutsearch.htm",
+    "free_limit": "Unlimited",
     "note": "Free cultural heritage preservation API."
   },
   {
@@ -1784,6 +2098,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "free_limit": "50 req/sec",
     "note": "Over 150 million academic records. Ideal for research and student reference tools."
   },
   {
@@ -1796,6 +2112,8 @@
       "ai-chatbot",
       "portfolio"
     ],
+    "docs": "https://docs.openalex.org/",
+    "free_limit": "100,000 req/day",
     "note": "Next-generation open access knowledge graph for researchers and AI tools."
   },
   {
@@ -1808,6 +2126,8 @@
       "ai-chatbot",
       "flutter"
     ],
+    "docs": "https://opentdb.com/api_config.php",
+    "free_limit": "Unlimited",
     "note": "Fantastic for building quiz apps, chatbot games, and interview trainers."
   },
   {
@@ -1820,6 +2140,8 @@
       "ai-chatbot",
       "flutter"
     ],
+    "docs": "https://boardgamegeek.com/wiki/page/BGG_XML_API2",
+    "free_limit": "Generous rate limit",
     "note": "Classic gaming API powering mobile companion apps."
   },
   {
@@ -1832,6 +2154,8 @@
       "ai-chatbot",
       "ecommerce"
     ],
+    "docs": "https://www.abstractapi.com/api/email-verification-validation-api",
+    "free_limit": "100 req/month free",
     "note": "Requires free API key for production form validation."
   },
   {
@@ -1844,6 +2168,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://metmuseum.github.io/",
+    "free_limit": "80 req/sec",
     "note": "Public domain imagery with rich metadata (artist bio, dimensions, culture, era)."
   },
   {
@@ -1856,6 +2182,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://api.artic.edu/docs/",
+    "free_limit": "Unlimited",
     "note": "Includes IIIF manifest URLs for high-resolution deep-zoom image viewers."
   },
   {
@@ -1867,6 +2195,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://data.rijksmuseum.nl/object-metadata/api/",
+    "free_limit": "Unlimited",
     "note": "Public exhibition calendars and collection feeds."
   },
   {
@@ -1878,6 +2208,8 @@
     "collections": [
       "portfolio"
     ],
+    "docs": "https://github.com/harvardartmuseums/api-docs",
+    "free_limit": "Generous developer tier",
     "note": "Fast registration provides an instant API key for research and showcase portfolios."
   },
   {
@@ -1890,6 +2222,8 @@
       "portfolio",
       "flutter"
     ],
+    "docs": "https://docs.gemini.com/rest-api/#ticker",
+    "free_limit": "120 req/min",
     "note": "Immediate response with bid, ask, and last price without headers."
   },
   {
@@ -1902,6 +2236,8 @@
       "portfolio",
       "ecommerce"
     ],
+    "docs": "https://docs.deribit.com/",
+    "free_limit": "20 req/sec",
     "note": "No authentication required for public market structure endpoints."
   },
   {
@@ -1914,6 +2250,8 @@
       "ecommerce",
       "flutter"
     ],
+    "docs": "https://freecurrencyapi.com/docs",
+    "free_limit": "5,000 req/month free",
     "note": "Fast and reliable forex data updated hourly."
   },
   {
@@ -1926,6 +2264,8 @@
       "booking",
       "flutter"
     ],
+    "docs": "https://docs.pirateweather.net/",
+    "free_limit": "10,000 req/month free",
     "note": "Drop-in replacement for legacy DarkSky endpoints."
   },
   {
@@ -1937,6 +2277,8 @@
     "collections": [
       "booking"
     ],
+    "docs": "https://geocode.earth/docs/",
+    "free_limit": "Free trial / dev keys",
     "note": "High-accuracy street-level geocoding for travel apps."
   },
   {
@@ -1949,6 +2291,8 @@
       "booking",
       "portfolio"
     ],
+    "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+    "free_limit": "10,000 req/day",
     "note": "Direct Overpass QL query engine for geospatial data."
   },
   {
@@ -1961,6 +2305,8 @@
       "ai",
       "demographics"
     ],
+    "docs": "https://nationalize.io/our-data",
+    "free_limit": "1000 requests/day free without key",
     "note": "Free tier rate limited by IP"
   },
   {
@@ -1973,6 +2319,8 @@
       "ai",
       "demographics"
     ],
+    "docs": "https://genderize.io/our-data",
+    "free_limit": "1000 requests/day free without key",
     "note": "Free tier rate limited by IP"
   },
   {
@@ -1985,6 +2333,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://docs.coingecko.com/reference/ping-server",
+    "free_limit": "10-50 calls/minute public rate limit",
     "note": "Free public crypto rate endpoint"
   },
   {
@@ -1997,6 +2347,8 @@
       "fun",
       "quotes"
     ],
+    "docs": "https://api.adviceslip.com/",
+    "free_limit": "Not reviewed yet",
     "note": "Free advice generation endpoint"
   },
   {
@@ -2009,6 +2361,8 @@
       "media",
       "entertainment"
     ],
+    "docs": "https://www.tvmaze.com/api",
+    "free_limit": "20 calls / 10 seconds per IP",
     "note": "Public rate limits apply"
   },
   {
@@ -2021,6 +2375,8 @@
       "gaming",
       "chess"
     ],
+    "docs": "https://www.chess.com/news/view/published-data-api",
+    "free_limit": "Not reviewed yet",
     "note": "Requires standard User-Agent header in client apps"
   },
   {
@@ -2033,6 +2389,8 @@
       "science",
       "geology"
     ],
+    "docs": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "free_limit": "Public US federal data feed",
     "note": "Open public domain scientific data"
   },
   {
@@ -2045,6 +2403,8 @@
       "testing",
       "dev-tools"
     ],
+    "docs": "https://httpbin.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Standard Kenneth Reitz HTTP request & response service"
   },
   {
@@ -2057,6 +2417,8 @@
       "mock",
       "testing"
     ],
+    "docs": "https://reqres.in/",
+    "free_limit": "Not reviewed yet",
     "note": "Mock user response generator"
   },
   {
@@ -2069,6 +2431,8 @@
       "quotes",
       "mock-data"
     ],
+    "docs": "https://dummyjson.com/docs/quotes",
+    "free_limit": "Not reviewed yet",
     "note": "Fast mock quotation responses"
   },
   {
@@ -2081,6 +2445,8 @@
       "science",
       "healthcare"
     ],
+    "docs": "https://open.fda.gov/apis/drug/label/",
+    "free_limit": "240 requests/minute without key",
     "note": "Official US FDA open dataset"
   },
   {
@@ -2093,6 +2459,8 @@
       "science",
       "healthcare"
     ],
+    "docs": "https://open.fda.gov/apis/food/enforcement/",
+    "free_limit": "240 requests/minute without key",
     "note": "Official US FDA open dataset"
   },
   {
@@ -2105,6 +2473,8 @@
       "science",
       "history"
     ],
+    "docs": "https://www.nobelprize.org/about/developer-zone-2/",
+    "free_limit": "Not reviewed yet",
     "note": "Official Nobel Prize data"
   },
   {
@@ -2117,6 +2487,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/#symbol-price-ticker",
+    "free_limit": "1200 request weight per minute",
     "note": "Public market data endpoint, no key needed"
   },
   {
@@ -2129,6 +2501,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://docs.cdp.coinbase.com/sign-in-with-coinbase/docs/api-exchange-rates",
+    "free_limit": "10,000 requests per hour public tier",
     "note": "Official Coinbase public rates endpoint"
   },
   {
@@ -2141,6 +2515,8 @@
       "crypto",
       "blockchain"
     ],
+    "docs": "https://www.blockchain.com/explorer/api/charts_api",
+    "free_limit": "Not reviewed yet",
     "note": "Public blockchain analytics data"
   },
   {
@@ -2153,6 +2529,8 @@
       "crypto",
       "trading"
     ],
+    "docs": "https://bybit-exchange.github.io/docs/v5/market/tickers",
+    "free_limit": "Not reviewed yet",
     "note": "Public V5 market endpoint"
   },
   {
@@ -2165,6 +2543,8 @@
       "islamic",
       "arabic"
     ],
+    "docs": "https://quranenc.com/en/home",
+    "free_limit": "Not reviewed yet",
     "note": "Free encyclopedia for the Holy Quran translations"
   },
   {
@@ -2177,6 +2557,8 @@
       "education",
       "reference"
     ],
+    "docs": "https://github.com/Hipo/university-domains-list",
+    "free_limit": "Not reviewed yet",
     "note": "Open-source university domains list"
   },
   {
@@ -2189,6 +2571,8 @@
       "fitness",
       "health"
     ],
+    "docs": "https://wger.de/en/software/api",
+    "free_limit": "Not reviewed yet",
     "note": "Community-driven fitness database"
   },
   {
@@ -2201,6 +2585,8 @@
       "network",
       "ip"
     ],
+    "docs": "https://www.bigdatacloud.com/free-api/free-ip-geolocation-api",
+    "free_limit": "unlimited free requests",
     "note": "Public IP discovery service"
   },
   {
@@ -2213,6 +2599,8 @@
       "trivia",
       "fun"
     ],
+    "docs": "https://uselessfacts.jsph.pl/",
+    "free_limit": "Not reviewed yet",
     "note": "Public trivia fact generator"
   },
   {
@@ -2225,6 +2613,8 @@
       "science",
       "history"
     ],
+    "docs": "https://www.nobelprize.org/about/developer-zone-2/",
+    "free_limit": "Not reviewed yet",
     "note": "Official Nobel Laureates records"
   },
   {
@@ -2237,6 +2627,8 @@
       "islamic",
       "arabic"
     ],
+    "docs": "https://alquran.cloud/api",
+    "free_limit": "Not reviewed yet",
     "note": "Al-Quran Cloud public API"
   },
   {
@@ -2249,6 +2641,8 @@
       "islamic",
       "arabic"
     ],
+    "docs": "https://alquran.cloud/api",
+    "free_limit": "Not reviewed yet",
     "note": "Complete index of Quran chapters"
   },
   {
@@ -2261,6 +2655,8 @@
       "crypto",
       "bitcoin"
     ],
+    "docs": "https://mempool.space/docs/api/rest",
+    "free_limit": "Not reviewed yet",
     "note": "Real-time Bitcoin mempool statistics"
   },
   {
@@ -2273,6 +2669,8 @@
       "crypto",
       "blockchain"
     ],
+    "docs": "https://www.blockchain.com/explorer/api/charts_api",
+    "free_limit": "Not reviewed yet",
     "note": "Public Bitcoin supply metric"
   },
   {
@@ -2285,6 +2683,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://bybit-exchange.github.io/docs/v5/market/time",
+    "free_limit": "Not reviewed yet",
     "note": "Bybit time synchronization endpoint"
   },
   {
@@ -2297,6 +2697,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/#check-server-time",
+    "free_limit": "1200 request weight/min",
     "note": "Binance time sync endpoint"
   },
   {
@@ -2309,6 +2711,8 @@
       "finance",
       "crypto"
     ],
+    "docs": "https://docs.cdp.coinbase.com/sign-in-with-coinbase/docs/api-time",
+    "free_limit": "10,000 requests/hour",
     "note": "Coinbase time sync endpoint"
   },
   {
@@ -2321,6 +2725,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://docs.kraken.com/api/docs/rest-api/get-server-time/",
+    "free_limit": "Not reviewed yet",
     "note": "Official Kraken public endpoint"
   },
   {
@@ -2333,6 +2739,8 @@
       "crypto",
       "finance"
     ],
+    "docs": "https://docs.kraken.com/api/docs/rest-api/get-asset-info/",
+    "free_limit": "Not reviewed yet",
     "note": "Official Kraken public asset info"
   },
   {
@@ -2345,6 +2753,8 @@
       "crypto",
       "trading"
     ],
+    "docs": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-system-time",
+    "free_limit": "10 requests/2s",
     "note": "Public V5 REST API"
   },
   {
@@ -2357,6 +2767,8 @@
       "maps",
       "geocoding"
     ],
+    "docs": "https://photon.komoot.io/",
+    "free_limit": "Not reviewed yet",
     "note": "OpenStreetMap geocoding service"
   },
   {
@@ -2369,6 +2781,8 @@
       "testing",
       "dev-tools"
     ],
+    "docs": "https://httpbin.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Useful for checking header forwarding"
   },
   {
@@ -2381,6 +2795,8 @@
       "mock-data",
       "testing"
     ],
+    "docs": "https://dummyjson.com/docs/users",
+    "free_limit": "Not reviewed yet",
     "note": "Mock user details endpoint"
   },
   {
@@ -2393,6 +2809,8 @@
       "recipes",
       "food"
     ],
+    "docs": "https://dummyjson.com/docs/recipes",
+    "free_limit": "Not reviewed yet",
     "note": "Mock recipes API"
   },
   {
@@ -2405,6 +2823,8 @@
       "fitness",
       "health"
     ],
+    "docs": "https://wger.de/en/software/api",
+    "free_limit": "Not reviewed yet",
     "note": "Fitness exercise classifications"
   },
   {
@@ -2417,6 +2837,8 @@
       "fitness",
       "health"
     ],
+    "docs": "https://wger.de/en/software/api",
+    "free_limit": "Not reviewed yet",
     "note": "Gym equipment classifications"
   },
   {
@@ -2429,6 +2851,8 @@
       "weather",
       "science"
     ],
+    "docs": "https://open-meteo.com/en/docs/flood-api",
+    "free_limit": "10,000 daily requests non-commercial",
     "note": "Open-Meteo hydrology API"
   },
   {
@@ -2441,6 +2865,8 @@
       "entertainment",
       "media"
     ],
+    "docs": "https://www.tvmaze.com/api",
+    "free_limit": "20 calls/10s",
     "note": "Public rate limits apply"
   },
   {
@@ -2453,6 +2879,8 @@
       "entertainment",
       "media"
     ],
+    "docs": "https://www.tvmaze.com/api",
+    "free_limit": "20 calls/10s",
     "note": "TV show sync index"
   },
   {
@@ -2465,6 +2893,8 @@
       "books",
       "open-data"
     ],
+    "docs": "https://openlibrary.org/developers/api",
+    "free_limit": "Not reviewed yet",
     "note": "Internet Archive author record"
   },
   {
@@ -2477,6 +2907,8 @@
       "books",
       "open-data"
     ],
+    "docs": "https://openlibrary.org/developers/api",
+    "free_limit": "Not reviewed yet",
     "note": "Subject taxonomy endpoint"
   },
   {
@@ -2489,6 +2921,8 @@
       "geography",
       "finance"
     ],
+    "docs": "https://restcountries.com/",
+    "free_limit": "Not reviewed yet",
     "note": "REST Countries V3.1 currency endpoint"
   },
   {
@@ -2501,6 +2935,8 @@
       "geography",
       "maps"
     ],
+    "docs": "https://restcountries.com/",
+    "free_limit": "Not reviewed yet",
     "note": "REST Countries V3.1 region endpoint"
   },
   {
@@ -2513,6 +2949,8 @@
       "islamic",
       "arabic"
     ],
+    "docs": "https://alquran.cloud/api",
+    "free_limit": "Not reviewed yet",
     "note": "Available Quran translation editions"
   },
   {
@@ -2525,6 +2963,8 @@
       "finance",
       "forex"
     ],
+    "docs": "https://frankfurter.dev/",
+    "free_limit": "Not reviewed yet",
     "note": "Frankfurter historical rates"
   },
   {
@@ -2537,6 +2977,8 @@
       "testing",
       "dev-tools"
     ],
+    "docs": "https://httpbin.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Inspects HTTP User-Agent string"
   },
   {
@@ -2549,6 +2991,8 @@
       "testing",
       "dev-tools"
     ],
+    "docs": "https://httpbin.org/",
+    "free_limit": "Not reviewed yet",
     "note": "Public IP echo endpoint"
   },
   {
@@ -2561,6 +3005,8 @@
       "mock-data",
       "testing"
     ],
+    "docs": "https://dummyjson.com/docs/comments",
+    "free_limit": "Not reviewed yet",
     "note": "Mock comments API"
   },
   {
@@ -2573,6 +3019,8 @@
       "mock-data",
       "testing"
     ],
+    "docs": "https://dummyjson.com/docs/todos",
+    "free_limit": "Not reviewed yet",
     "note": "Mock todos API"
   },
   {
@@ -2585,6 +3033,8 @@
       "fitness",
       "health"
     ],
+    "docs": "https://wger.de/en/software/api",
+    "free_limit": "Not reviewed yet",
     "note": "Muscle taxonomy classifications"
   }
 ]

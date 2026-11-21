@@ -1,45 +1,35 @@
 import React from 'react';
-import { MessageSquareText } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 interface Props {
-  onClick: () => void;
   isOpen: boolean;
+  onToggle: () => void;
 }
 
-export const AssistantLauncher: React.FC<Props> = ({ onClick, isOpen }) => {
-  if (isOpen) return null;
-
-  const [isExplorer, setIsExplorer] = React.useState(false);
-
-  React.useEffect(() => {
-    const checkPath = () => {
-      if (typeof window !== 'undefined') {
-        setIsExplorer(window.location.pathname.startsWith('/explorer'));
-      }
-    };
-    checkPath();
-    window.addEventListener('popstate', checkPath);
-    return () => window.removeEventListener('popstate', checkPath);
-  }, []);
-
+export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
   return (
     <button
-      id="assistant-launcher-btn"
       type="button"
-      onClick={onClick}
-      className={`fixed bottom-4 right-4 z-40 items-center gap-2 px-3.5 py-2.5 rounded-full shadow-xl border text-xs font-semibold cursor-pointer select-none ${
-        isExplorer ? 'hidden md:inline-flex' : 'inline-flex'
+      onClick={onToggle}
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-[1.5px] overflow-hidden rounded-full shadow-md bg-[var(--hairline)] cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-opacity duration-150 ${
+        isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{
-        backgroundColor: '#FFFFFF',
-        borderColor: '#E5E4DF',
-        color: '#111111',
-        bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))'
-      }}
-      aria-label="Open Ask Fetchly assistant"
+      aria-label="Open Ask Fetchly"
+      title="Ask Fetchly"
     >
-      <MessageSquareText className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
-      <span>Ask Fetchly</span>
+      {/* Animated rotating border beam (small tracer spinning along the border) */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-[-150%] animate-[spin_3.5s_linear_infinite] motion-reduce:animate-none bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0%,transparent_75%,var(--accent)_100%)] pointer-events-none"
+      />
+
+      {/* Pill Content (Ask Fetchly in English, zero hover movement/action) */}
+      <div className="relative flex items-center gap-2 rounded-full bg-[var(--surface)] px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[var(--text)] transition-colors duration-150">
+        <MessageSquare size={15} className="text-[var(--accent)] shrink-0" />
+        <span className="font-semibold tracking-tight">Ask Fetchly</span>
+      </div>
     </button>
   );
 };
+
+export default AssistantLauncher;

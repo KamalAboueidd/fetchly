@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   image?: string;
+  hideAssistant?: boolean;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   description = 'A curated reference of free APIs with live examples, ready-to-copy code for React, Flutter and more, and honest notes on keys, CORS and limits.',
   noindex = false,
   image = 'https://fetchly.kamaal.online/favicon.png',
+  hideAssistant = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
@@ -72,6 +74,6 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-white w-full max-w-full">
     <SplashLoader />
     <slot />
-    {ASSISTANT_READY && <AssistantIsland client:idle />}
+    {ASSISTANT_READY && !hideAssistant && <AssistantIsland client:idle />}
   </body>
 </html>

@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "assistant:dev": "wrangler dev --config workers/assistant/wrangler.toml --port 8787",
     "build": "astro build",
     "preview": "astro preview",
     "gen:allowlist": "node scripts/gen-allowlist.mjs",
     "gen:assistant-catalog": "node scripts/gen-assistant-catalog.mjs",
+    "gen:assistant-knowledge": "node scripts/gen-assistant-knowledge.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "test:assistant": "node scripts/test-assistant.mjs",
+    "test:assistant-ui": "node scripts/test-assistant-ui.mjs",
     "eval:assistant": "node scripts/eval-assistant.mjs",
+    "check:assistant-ui": "node scripts/check-assistant-ui.mjs",
     "check:links": "node scripts/check-external-links.mjs",
     "check:docs": "node scripts/check-docs-links.mjs",
     "status:update": "node scripts/update-status.mjs"

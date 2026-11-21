@@ -1,232 +1,176 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import type { AssistantMessage } from './types.ts';
 import { AssistantRecommendationCard } from './AssistantRecommendationCard.tsx';
-import { Compass } from 'lucide-react';
+import { MarkdownRenderer } from './markdown.tsx';
+import { ArrowDown } from 'lucide-react';
 
 interface Props {
   messages: AssistantMessage[];
   isLoading: boolean;
-  onFollowUpClick: (text: string) => void;
+  recsPending: boolean;
 }
 
-const API_THINKING_STAGES = [
-  'Analyzing your prompt requirements...',
-  'Scanning 225+ APIs in Fetchly catalog...',
-  'Evaluating authentication & CORS compatibility...',
-  'Synthesizing vetted recommendation...'
-];
-
-const GENERAL_THINKING_STAGES = [
-  'Thinking...',
-  'Formulating response...'
-];
-
-export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, onFollowUpClick }) => {
+export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, recsPending }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const [thinkingStageIdx, setThinkingStageIdx] = useState(0);
+  const [userScrolledUp, setUserScrolledUp] = useState(false);
 
-  // Determine if the last user query was an API recommendation request or general conversation
-  const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content.toLowerCase() || '';
-  const isApiQuery = 
-    lastUserMsg.includes('api') || 
-    lastUserMsg.includes('endpoint') || 
-    lastUserMsg.includes('متجر') || 
-    lastUserMsg.includes('طقس') || 
-    lastUserMsg.includes('flutter') || 
-    lastUserMsg.includes('store') || 
-    lastUserMsg.includes('weather') || 
-    lastUserMsg.includes('crypto') || 
-    lastUserMsg.includes('مفتاح') || 
-    lastUserMsg.includes('cors');
+  const handleScroll = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const isAtBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    setUserScrolledUp(!isAtBottom);
+  }, []);
 
-  const activeStages = isApiQuery ? API_THINKING_STAGES : GENERAL_THINKING_STAGES;
-
-  // Cycle thinking stages to feel like an active autonomous agent
-  useEffect(() => {
-    if (!isLoading) {
-      setThinkingStageIdx(0);
-      return;
+  const scrollToBottom = useCallback((smooth = true) => {
+    if (bottomRef.current) {
+      bottomRef.current.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      setUserScrolledUp(false);
     }
-
-    const interval = setInterval(() => {
-      setThinkingStageIdx((prev) => (prev < activeStages.length - 1 ? prev + 1 : prev));
-    }, 700);
-
-    return () => clearInterval(interval);
-  }, [isLoading, activeStages.length]);
+  }, []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isLoading, thinkingStageIdx]);
+    if (!userScrolledUp) {
+      scrollToBottom(false);
+    }
+  }, [messages, isLoading, recsPending, userScrolledUp, scrollToBottom]);
 
   return (
-    <div 
-      className="flex-1 overflow-y-auto p-4 space-y-3.5 assistant-scroll"
-      role="log"
-      aria-live="polite"
-      style={{
-        paddingInline: '1rem',
-        marginBlock: 0,
-        scrollbarWidth: 'thin',
-        scrollbarColor: 'var(--code-border) transparent'
-      }}
-    >
-      <style>{`
-        .assistant-scroll::-webkit-scrollbar {
-          width: 5px;
-        }
-        .assistant-scroll::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .assistant-scroll::-webkit-scrollbar-thumb {
-          background: var(--code-border);
-          border-radius: 9999px;
-        }
-        .assistant-scroll::-webkit-scrollbar-thumb:hover {
-          background: var(--code-muted);
-        }
-        .assistant-scroll::-webkit-scrollbar-button {
-          display: none;
-        }
-      `}</style>
+    <div className="relative flex-1 min-h-0 flex flex-col">
+      <div
+        ref={containerRef}
+        onScroll={handleScroll}
+        className="flex-1 overflow-y-auto p-4 space-y-4"
+        role="log"
+        aria-live="polite"
+      >
+        <style>{`
+          @keyframes pulseOpacity {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.85; }
+          }
+          @keyframes dotPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .skeleton-pulse { animation: none !important; opacity: 0.6 !important; }
+            .three-dots span { animation: none !important; opacity: 0.6 !important; }
+          }
+        `}</style>
 
-      {messages.map((msg) => (
-        <div
-          key={msg.id}
-          dir="auto"
-          className={`flex flex-col gap-2 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
-        >
-          {/* User attached images preview */}
-          {msg.images && msg.images.length > 0 && (
-            <div className="flex gap-2 flex-wrap">
-              {msg.images.map((img, idx) => (
-                <img
-                  key={idx}
-                  src={img}
-                  alt="Attached upload"
-                  className="w-16 h-16 object-cover rounded border"
-                  style={{ borderColor: 'var(--code-border)' }}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Message bubble: user has subtle dark bubble, assistant has zero background (no box) */}
+        {messages.map((msg) => (
           <div
-            className={`text-xs leading-relaxed transition-colors duration-150 ${
-              msg.role === 'user'
-                ? 'rounded-lg p-3 max-w-[85%] border'
-                : 'bg-transparent border-0 px-0.5 py-1 w-full'
-            }`}
-            style={{
-              backgroundColor: msg.role === 'user' ? '#181A22' : 'transparent',
-              color: 'var(--code-text)',
-              borderColor: msg.role === 'user' ? 'var(--code-border)' : 'transparent'
-            }}
+            key={msg.id}
+            className={`w-full flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
           >
-            <div className="whitespace-pre-wrap">{msg.content}</div>
+            {msg.role === 'user' ? (
+              <div
+                dir="auto"
+                style={{
+                  fontFamily: 'var(--font-sans, "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif)',
+                  unicodeBidi: 'plaintext'
+                }}
+                className="max-w-[85%] rounded-lg px-3.5 py-2.5 text-xs text-[var(--text)] bg-[var(--surface-2)] leading-relaxed select-text"
+              >
+                {msg.content}
+              </div>
+            ) : (
+              <div className="w-full text-xs text-[var(--text)]">
+                {msg.content ? (
+                  <MarkdownRenderer content={msg.content} />
+                ) : null}
 
-            {msg.error && (
-              <div className="mt-2 text-[11px] font-medium" style={{ color: 'var(--accent)' }}>
-                {msg.error}
+                {/* Recommendations */}
+                {msg.recommendations && msg.recommendations.length > 0 && (
+                  <div className="w-full space-y-3 mt-3">
+                    {msg.recommendations.map((rec) => (
+                      <AssistantRecommendationCard key={rec.id} recommendation={rec} />
+                    ))}
+                  </div>
+                )}
+
+                {msg.error && (
+                  <div className="mt-2 text-xs text-[var(--text-muted)] italic">
+                    {msg.error}
+                  </div>
+                )}
               </div>
             )}
           </div>
+        ))}
 
-          {/* Recommendations rendered safely from catalog */}
-          {msg.recommendations && msg.recommendations.length > 0 && (
-            <div className="w-full space-y-2.5 mt-1" dir="ltr">
-              {msg.recommendations.map((rec) => (
-                <AssistantRecommendationCard key={rec.id} recommendation={rec} />
-              ))}
-            </div>
-          )}
-
-          {/* Usage / verification note */}
-          {msg.usage_note && (
-            <div className="text-[11px] italic px-1" style={{ color: 'var(--code-muted)' }}>
-              {msg.usage_note}
-            </div>
-          )}
-
-          {/* Follow up suggestions */}
-          {msg.follow_ups && msg.follow_ups.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-1">
-              {msg.follow_ups.map((fu, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onFollowUpClick(fu)}
-                  className="text-[11px] px-2.5 py-1 rounded-full border transition-all duration-150 text-left cursor-pointer"
-                  style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                    borderColor: 'var(--code-border)',
-                    color: 'var(--code-muted)'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = 'var(--code-text)';
-                    e.currentTarget.style.borderColor = 'var(--accent)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'var(--code-muted)';
-                    e.currentTarget.style.borderColor = 'var(--code-border)';
-                  }}
-                >
-                  {fu}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-
-      {/* Agent Thinking & Skeleton Card Generation */}
-      {isLoading && (
-        <div className="w-full space-y-2.5 pt-1">
-          {/* Thinking Status - Clean text without background pill */}
-          <div 
-            className="flex items-center gap-2 py-1 text-[11px] select-none"
-            style={{ color: 'var(--code-muted)' }}
-          >
-            <Compass className="w-3.5 h-3.5 animate-spin shrink-0" style={{ color: 'var(--accent)' }} />
-            <span className="font-normal">{activeStages[thinkingStageIdx]}</span>
+        {/* Three dots waiting state before first token */}
+        {isLoading && messages.length > 0 && messages[messages.length - 1].role === 'user' && (
+          <div className="three-dots flex items-center gap-1.5 py-2 px-1 text-[var(--text-muted)] select-none">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] inline-block"
+              style={{ animation: 'dotPulse 1.2s infinite ease-in-out' }}
+            />
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] inline-block"
+              style={{ animation: 'dotPulse 1.2s infinite ease-in-out 0.2s' }}
+            />
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)] inline-block"
+              style={{ animation: 'dotPulse 1.2s infinite ease-in-out 0.4s' }}
+            />
           </div>
+        )}
 
-          {/* Realistic Dark Skeleton Card only when requesting an API */}
-          {isApiQuery && (
-            <div 
-              dir="ltr"
-              className="rounded-lg p-3 text-xs flex flex-col gap-2.5 animate-pulse"
-              style={{
-                backgroundColor: 'var(--code-surface)',
-                border: '1px solid var(--code-border)'
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="h-4 w-28 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                  <div className="h-3 w-14 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                  <div className="h-3 w-16 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+        {/* Skeleton cards: rendered ONLY after recs_pending arrives */}
+        {isLoading && recsPending && (
+          <div className="w-full space-y-3 pt-2">
+            {[1, 2].map((idx) => (
+              <div
+                key={idx}
+                dir="ltr"
+                className="skeleton-pulse w-full p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex flex-col gap-2.5 select-none"
+                style={{ animation: 'pulseOpacity 1.2s infinite ease-in-out' }}
+              >
+                {/* Title line */}
+                <div className="flex items-center justify-between">
+                  <div className="h-4 w-32 rounded bg-[var(--border)]" />
+                  <div className="h-3 w-16 rounded bg-[var(--border)]" />
                 </div>
-                <div className="h-3 w-20 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                {/* Meta line */}
+                <div className="flex items-center gap-2">
+                  <div className="h-3 w-12 rounded bg-[var(--border)]" />
+                  <div className="h-3 w-20 rounded bg-[var(--border)]" />
+                  <div className="h-3 w-14 rounded bg-[var(--border)]" />
+                </div>
+                {/* Two text lines */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="h-2.5 w-full rounded bg-[var(--border)]" />
+                  <div className="h-2.5 w-4/5 rounded bg-[var(--border)]" />
+                </div>
+                {/* Link stubs */}
+                <div className="flex items-center gap-3 pt-2 border-t border-[var(--border)]">
+                  <div className="h-3 w-24 rounded bg-[var(--border)]" />
+                  <div className="h-3 w-12 rounded bg-[var(--border)]" />
+                </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              <div className="space-y-1.5 py-1">
-                <div className="h-2.5 w-full rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                <div className="h-2.5 w-3/4 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-              </div>
+        <div ref={bottomRef} />
+      </div>
 
-              <div className="space-y-1 pt-1">
-                <div className="h-2.5 w-1/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                <div className="h-2 w-4/5 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                <div className="h-2 w-2/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-              </div>
-            </div>
-          )}
-        </div>
+      {/* Jump to latest button when user scrolled up */}
+      {userScrolledUp && (
+        <button
+          type="button"
+          onClick={() => scrollToBottom(true)}
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs shadow-sm hover:border-[var(--text-muted)] transition-colors cursor-pointer select-none"
+          aria-label="Jump to latest messages"
+        >
+          <ArrowDown size={12} />
+          <span>Jump to latest</span>
+        </button>
       )}
-
-      <div ref={bottomRef} />
     </div>
   );
 };
+
+export default AssistantMessageList;
