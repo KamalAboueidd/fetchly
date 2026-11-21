@@ -144,18 +144,20 @@ export const AssistantPanel: React.FC<Props> = ({
         </div>
 
         {/* Content Body */}
-        {messages.length === 0 ? (
-          <AssistantEmptyState onSelectSuggestion={(text) => onSendMessage(text, [])} />
-        ) : (
-          <AssistantMessageList
-            messages={messages}
-            isLoading={isLoading}
-            onFollowUpClick={(text) => onSendMessage(text, [])}
-          />
-        )}
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          {messages.length === 0 ? (
+            <AssistantEmptyState onSelectSuggestion={(text) => onSendMessage(text, [])} />
+          ) : (
+            <AssistantMessageList
+              messages={messages}
+              isLoading={isLoading}
+              onFollowUpClick={(text) => onSendMessage(text, [])}
+            />
+          )}
+        </div>
 
-        {/* Composer with safe-area bottom compensation for iOS & Android browsers */}
-        <div className="shrink-0 pb-[max(env(safe-area-inset-bottom),8px)]">
+        {/* Composer with safe-area bottom support */}
+        <div className="shrink-0">
           <AssistantComposer onSendMessage={onSendMessage} isLoading={isLoading} />
         </div>
       </div>

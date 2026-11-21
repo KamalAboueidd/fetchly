@@ -18,6 +18,7 @@ export const AssistantLauncher: React.FC<Props> = ({ onClick, isOpen }) => {
         backgroundColor: '#FFFFFF',
         borderColor: '#E5E4DF',
         color: '#111111',
+        bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))'
       }}
       aria-label="Open Ask Fetchly assistant"
     >

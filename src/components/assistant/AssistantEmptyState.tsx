@@ -21,15 +21,15 @@ export const AssistantEmptyState: React.FC<Props> = ({ onSelectSuggestion }) => 
   const [showPrivacyNote, setShowPrivacyNote] = useState(true);
 
   return (
-    <div className="flex-1 flex flex-col justify-center items-center p-5 text-center space-y-3.5 select-none">
+    <div className="flex-1 min-h-0 overflow-y-auto flex flex-col justify-center items-center p-4 sm:p-5 text-center space-y-3 select-none">
       {/* Fetchly Transparent Logo from About Section */}
       <img
         src={logoSrc}
         alt="Fetchly Logo"
-        className="w-10 h-10 object-contain select-none pointer-events-none drop-shadow-[0_2px_8px_rgba(252,70,40,0.35)]"
+        className="w-9 h-9 object-contain select-none pointer-events-none drop-shadow-[0_2px_8px_rgba(252,70,40,0.35)] shrink-0"
       />
 
-      <div className="space-y-1">
+      <div className="space-y-0.5 shrink-0">
         <h3 className="text-sm font-semibold tracking-tight" style={{ color: 'var(--code-text)' }}>
           Ask Fetchly
         </h3>
@@ -40,14 +40,14 @@ export const AssistantEmptyState: React.FC<Props> = ({ onSelectSuggestion }) => 
 
       {showPrivacyNote && (
         <div 
-          className="flex items-start gap-2 p-2.5 rounded text-[11px] text-left max-w-sm"
+          className="flex items-start gap-2 p-2 rounded text-[11px] text-left max-w-sm shrink-0"
           style={{
             backgroundColor: 'var(--code-surface)',
             border: '1px solid var(--code-border)',
             color: 'var(--code-muted)'
           }}
         >
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--ok)' }} />
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--ok)' }} />
           <div className="flex-1 leading-snug">
             Fetchly never logs or retains your message contents, images, or audio. Recommendations are strictly validated against verified catalog entries.
           </div>
@@ -63,11 +63,11 @@ export const AssistantEmptyState: React.FC<Props> = ({ onSelectSuggestion }) => 
         </div>
       )}
 
-      <div className="w-full max-w-sm pt-1 space-y-1.5 text-left">
+      <div className="w-full max-w-sm pt-0.5 space-y-1 text-left shrink-0">
         <span className="text-[11px] font-medium block" style={{ color: 'var(--code-muted)' }}>
           Suggested starting prompts:
         </span>
-        <div className="grid grid-cols-1 gap-1.5">
+        <div className="grid grid-cols-1 gap-1">
           {SUGGESTIONS.map((item, idx) => (
             <button
               key={idx}

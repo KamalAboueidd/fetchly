@@ -23,9 +23,9 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
   // Auto-resize textarea without ugly scrollbars
   useEffect(() => {
     if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = '22px';
       const scrollH = textareaRef.current.scrollHeight;
-      textareaRef.current.style.height = `${Math.min(Math.max(scrollH, 34), 100)}px`;
+      textareaRef.current.style.height = `${Math.min(Math.max(scrollH, 22), 80)}px`;
     }
   }, [text]);
 
@@ -46,7 +46,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
     setText('');
     setImages([]);
     if (textareaRef.current) {
-      textareaRef.current.style.height = '34px';
+      textareaRef.current.style.height = '22px';
     }
   };
 
@@ -111,10 +111,11 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
 
   return (
     <div 
-      className="p-2.5 border-t flex flex-col gap-2"
+      className="p-2 sm:p-2.5 border-t flex flex-col gap-1.5"
       style={{
         backgroundColor: 'var(--code-surface)',
-        borderColor: 'var(--code-border)'
+        borderColor: 'var(--code-border)',
+        paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))'
       }}
     >
       {/* Attached image previews */}
@@ -150,7 +151,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
 
       {/* Input container in deep obsidian */}
       <div 
-        className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-all duration-150 border"
+        className="flex items-center gap-1 rounded-lg px-2 py-1 transition-all duration-150 border"
         style={{
           backgroundColor: '#07080A',
           borderColor: 'var(--code-border)'
@@ -170,7 +171,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
             type="button"
             disabled={images.length >= 2 || isLoading}
             onClick={() => fileInputRef.current?.click()}
-            className="p-1 rounded transition-colors duration-150 disabled:opacity-30 bg-transparent cursor-pointer"
+            className="p-1 rounded transition-colors duration-150 disabled:opacity-30 bg-transparent cursor-pointer shrink-0"
             style={{ color: 'var(--code-muted)' }}
             onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
@@ -186,7 +187,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           <button
             type="button"
             onClick={toggleRecording}
-            className={`p-1 rounded transition-colors duration-150 bg-transparent cursor-pointer ${isRecording ? 'animate-pulse' : ''}`}
+            className={`p-1 rounded transition-colors duration-150 bg-transparent cursor-pointer shrink-0 ${isRecording ? 'animate-pulse' : ''}`}
             style={{
               color: isRecording ? 'var(--accent)' : 'var(--code-muted)'
             }}
@@ -201,11 +202,11 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
 
         {/* Vertical divider line */}
         <div 
-          className="w-[1px] h-4 mx-0.5 select-none shrink-0" 
+          className="w-[1px] h-3.5 mx-1 select-none shrink-0" 
           style={{ backgroundColor: 'var(--code-border)' }} 
         />
 
-        {/* Textarea */}
+        {/* Textarea with centered placeholder and compact height */}
         <textarea
           ref={textareaRef}
           rows={1}
@@ -213,11 +214,21 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask for an API, or ask about Fetchly..."
-          className="flex-1 resize-none bg-transparent outline-none text-xs leading-relaxed font-sans placeholder:text-[var(--code-muted)]"
+          className="flex-1 resize-none bg-transparent outline-none text-xs font-sans placeholder:text-[var(--code-muted)]"
           style={{
             color: 'var(--code-text)',
             scrollbarWidth: 'none',
-            overflowY: 'hidden'
+            overflowY: 'hidden',
+            height: '22px',
+            minHeight: '22px',
+            maxHeight: '80px',
+            lineHeight: '22px',
+            paddingTop: '0px',
+            paddingBottom: '0px',
+            paddingLeft: '4px',
+            paddingRight: '4px',
+            margin: '0px',
+            boxSizing: 'border-box'
           }}
           disabled={isLoading}
         />

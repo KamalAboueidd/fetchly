@@ -20,6 +20,7 @@ export const SITE = {
   xUrl: "https://x.com/kamalaboueidd",
   authorName: "Kamal Abou Eid",
   authorUrl: "https://kamalaboueidd.site",
+  contactUrl: "https://www.kamalaboueidd.site/#contact",
   showLogoWatermark: false,
   showLocation: false,
 };

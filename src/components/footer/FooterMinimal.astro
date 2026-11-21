@@ -11,7 +11,7 @@ interface Props {
 const { className = '', dark = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 const githubUrl = SITE.githubUrl || 'https://github.com/KamalAboueidd/fetchly';
-const contactUrl = `${githubUrl}/issues`;
+const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
 ---
 
 <footer

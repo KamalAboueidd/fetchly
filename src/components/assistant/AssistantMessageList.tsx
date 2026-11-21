@@ -9,16 +9,37 @@ interface Props {
   onFollowUpClick: (text: string) => void;
 }
 
-const THINKING_STAGES = [
+const API_THINKING_STAGES = [
   'Analyzing your prompt requirements...',
-  'Scanning 172 APIs in Fetchly catalog...',
+  'Scanning 225+ APIs in Fetchly catalog...',
   'Evaluating authentication & CORS compatibility...',
   'Synthesizing vetted recommendation...'
+];
+
+const GENERAL_THINKING_STAGES = [
+  'Thinking...',
+  'Formulating response...'
 ];
 
 export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, onFollowUpClick }) => {
   const bottomRef = useRef<HTMLDivElement>(null);
   const [thinkingStageIdx, setThinkingStageIdx] = useState(0);
+
+  // Determine if the last user query was an API recommendation request or general conversation
+  const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content.toLowerCase() || '';
+  const isApiQuery = 
+    lastUserMsg.includes('api') || 
+    lastUserMsg.includes('endpoint') || 
+    lastUserMsg.includes('متجر') || 
+    lastUserMsg.includes('طقس') || 
+    lastUserMsg.includes('flutter') || 
+    lastUserMsg.includes('store') || 
+    lastUserMsg.includes('weather') || 
+    lastUserMsg.includes('crypto') || 
+    lastUserMsg.includes('مفتاح') || 
+    lastUserMsg.includes('cors');
+
+  const activeStages = isApiQuery ? API_THINKING_STAGES : GENERAL_THINKING_STAGES;
 
   // Cycle thinking stages to feel like an active autonomous agent
   useEffect(() => {
@@ -28,11 +49,11 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, onF
     }
 
     const interval = setInterval(() => {
-      setThinkingStageIdx((prev) => (prev < THINKING_STAGES.length - 1 ? prev + 1 : prev));
+      setThinkingStageIdx((prev) => (prev < activeStages.length - 1 ? prev + 1 : prev));
     }, 700);
 
     return () => clearInterval(interval);
-  }, [isLoading]);
+  }, [isLoading, activeStages.length]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -168,38 +189,40 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, onF
             style={{ color: 'var(--code-muted)' }}
           >
             <Compass className="w-3.5 h-3.5 animate-spin shrink-0" style={{ color: 'var(--accent)' }} />
-            <span className="font-normal">{THINKING_STAGES[thinkingStageIdx]}</span>
+            <span className="font-normal">{activeStages[thinkingStageIdx]}</span>
           </div>
 
-          {/* Realistic Dark Skeleton Card */}
-          <div 
-            dir="ltr"
-            className="rounded-lg p-3 text-xs flex flex-col gap-2.5 animate-pulse"
-            style={{
-              backgroundColor: 'var(--code-surface)',
-              border: '1px solid var(--code-border)'
-            }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="h-4 w-28 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                <div className="h-3 w-14 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-                <div className="h-3 w-16 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+          {/* Realistic Dark Skeleton Card only when requesting an API */}
+          {isApiQuery && (
+            <div 
+              dir="ltr"
+              className="rounded-lg p-3 text-xs flex flex-col gap-2.5 animate-pulse"
+              style={{
+                backgroundColor: 'var(--code-surface)',
+                border: '1px solid var(--code-border)'
+              }}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="h-4 w-28 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                  <div className="h-3 w-14 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                  <div className="h-3 w-16 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                </div>
+                <div className="h-3 w-20 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
               </div>
-              <div className="h-3 w-20 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-            </div>
 
-            <div className="space-y-1.5 py-1">
-              <div className="h-2.5 w-full rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-              <div className="h-2.5 w-3/4 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-            </div>
+              <div className="space-y-1.5 py-1">
+                <div className="h-2.5 w-full rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                <div className="h-2.5 w-3/4 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+              </div>
 
-            <div className="space-y-1 pt-1">
-              <div className="h-2.5 w-1/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-              <div className="h-2 w-4/5 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
-              <div className="h-2 w-2/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+              <div className="space-y-1 pt-1">
+                <div className="h-2.5 w-1/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                <div className="h-2 w-4/5 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+                <div className="h-2 w-2/3 rounded" style={{ backgroundColor: 'var(--code-border)' }} />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 

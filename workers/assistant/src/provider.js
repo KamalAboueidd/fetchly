@@ -42,12 +42,35 @@ export function mockComplete(messages, images = [], locale = 'en') {
     };
   }
 
+  // 1.5. Identity & Recognition check (Kamal Abou Eid)
+  if (
+    norm.includes('تعرفني') || 
+    norm.includes('عارفني') || 
+    norm.includes('مين انا') || 
+    norm.includes('من انا') || 
+    norm.includes('بتكلم مين') ||
+    norm.includes('انت عارف مين') || 
+    norm.includes('do you know me') || 
+    norm.includes('who am i')
+  ) {
+    return {
+      answer: locale === 'ar'
+        ? "أكيد طبعاً! أنت الباشمهندس **كمال أبو عيد (Kamal Abou Eid)**، مهندس البرمجيات ومؤسس ومنشئ منصة **Fetchly**! 🚀\n\nأنا مساعدك التقني الذكي **Fetchly AI**، متواجد على المنصة لمساعدتك ومساعدة المطورين في استكشاف الـ APIs المجانية، تجربة الـ Endpoints حياً في المتصفح، وتوليد أكواد الربط الجاهزة بدون أي تعقيد.\n\nمنور يا باشمهندس، بتفكر نشتغل على إيه أو نستكشف إيه النهاردة؟"
+        : "Of course! You are **Kamal Abou Eid**, the software engineer and founder behind **Fetchly**! 🚀\n\nI am your intelligent assistant **Fetchly AI**, built right into the platform to help developers discover, test, and integrate free vetted APIs with zero friction.\n\nGreat to chat with you Kamal, what are we building or testing today?",
+      recommendations: [],
+      follow_ups: locale === 'ar'
+        ? ["ما هي مميزات Fetchly؟", "استكشف مكتبة الـ 225 API", "افتح الـ Live Playground"]
+        : ["Explore 225+ APIs", "Test endpoints in Playground", "Check Explorer"]
+    };
+  }
+
   // 2. Friendly Greetings & Conversational Chit-chat (Realistic, natural, zero cards)
   if (
     norm.includes('عامل ايه') || 
     norm.includes('عامل اي') || 
     norm.includes('ازيك') || 
     norm.includes('اخبارك') || 
+    norm.includes('كيف حالك') || 
     norm.includes('صباح الخير') || 
     norm.includes('مساء الخير') || 
     norm.includes('سلام') || 
@@ -74,20 +97,30 @@ export function mockComplete(messages, images = [], locale = 'en') {
   }
 
   // 3. Fetchly Platform & Creator knowledge check
-  if (
+  const isAboutCreator = 
+    /\bwho\s+(built|build|created|made|developed|founded)\s+fetchly\b/i.test(text) ||
+    /\b(creator|founder|author)\s+of\s+fetchly\b/i.test(text) ||
+    /(مين|من)(\s+\w+)?\s+(بني|بنى|عمل|طور|انشا|انشأ|اسس|أسس|صاحب|سوى|مؤسس)\s+(فيتشلي|fetchly)/i.test(lastUserMsg) ||
     norm.includes('مين بني') || 
+    norm.includes('مين بنى') || 
     norm.includes('مين عمل') || 
+    norm.includes('مين طور') || 
+    norm.includes('مين صاحب') || 
+    norm.includes('مين مؤسس') || 
     norm.includes('من بني') || 
+    norm.includes('من بنى') || 
     norm.includes('من عمل') || 
     norm.includes('من طور') || 
-    norm.includes('مين صاحب') || 
     norm.includes('من صاحب') || 
+    norm.includes('من مؤسس') || 
     norm.includes('who built') || 
+    norm.includes('who build') || 
     norm.includes('who created') || 
     norm.includes('who made') ||
     norm.includes('kamal') ||
-    norm.includes('كمال')
-  ) {
+    norm.includes('كمال');
+
+  if (isAboutCreator) {
     return {
       answer: locale === 'ar'
         ? "تم تصميم وبناء منصة **Fetchly** بالكامل بواسطة المهندس **كمال أبو عيد (Kamal Abou Eid)** (@kamalaboueidd).\n\nكمال مهندس برمجيات متخصص، صمم المنصة لتكون مرجعاً مجانياً ومفتوحاً لمطوري الويب والموبايل لتجربة أكثر من **225 API مجاني** بشكل حي في المتصفح مع توفير أكواد جاهزة وتوضيح قيود الـ CORS والـ Auth بدون أي تعقيد وبدون الحاجة لبطاقات ائتمان.\n\nيمكنك معرفة المزيد من تفاصيل المعمارية والقصة في صفحة [About Fetchly](/about)!"
@@ -100,10 +133,18 @@ export function mockComplete(messages, images = [], locale = 'en') {
   }
 
   // 4. Platform info, Features, Explorer, Themes
-  if (
+  const isAboutPlatform = 
+    /(مين|ايه|ما)(\s+هو|\s+هي|\s+هوا)?\s+(فيتشلي|fetchly)/i.test(lastUserMsg) ||
+    norm.includes('مين فيتشلي') || 
+    norm.includes('مين هو فيتشلي') || 
+    norm.includes('مين هي فيتشلي') || 
+    norm.includes('مين هوا فيتشلي') || 
+    norm.includes('ايه فيتشلي') || 
     norm.includes('ايه هي فيتشلي') || 
     norm.includes('ما هي فيتشلي') || 
+    norm.includes('ما هو فيتشلي') || 
     norm.includes('فيتشلي بتعمل ايه') || 
+    norm.includes('فيتشلي دي ايه') || 
     norm.includes('عن فيتشلي') || 
     norm.includes('مميزات') ||
     norm.includes('سيم') ||
@@ -114,12 +155,16 @@ export function mockComplete(messages, images = [], locale = 'en') {
     norm.includes('dark mode') ||
     norm.includes('light mode') ||
     norm.includes('what is fetchly') ||
-    norm.includes('about fetchly')
-  ) {
+    norm.includes('what\'s fetchly') ||
+    norm.includes('about fetchly') ||
+    norm === 'فيتشلي' ||
+    norm === 'fetchly';
+
+  if (isAboutPlatform) {
     return {
       answer: locale === 'ar'
         ? "**Fetchly** هي منصة متكاملة ومكتبة مرجعية تفاعلية تضم أكثر من **225 API مجاني** تم فحصها واختبارها بدقة لمطوري الويب والموبايل (React, Flutter, Android, iOS).\n\nالمميزات الأساسية:\n- **Live Playground**: تجربة الـ Endpoints وفحص الـ JSON الحقيقي فوراً داخل المتصفح بدون كتابة سطر كود.\n- **Ready Code Snippets**: توليد فوري لأكواد الربط بـ (JavaScript, TypeScript, Dart/Flutter, Python, cURL, Zod).\n- **شفافية كاملة**: توثيق صريح لكل ما يخص CORS، والمفاتيح (Auth)، ومعدلات الاستهلاك.\n- **Explorer مرن**: يدعم الوضع الفاتح (Light Mode كوضع افتراضي) والوضع الداكن (Dark Mode) بسهولة عبر زر الثيم في الأعلى.\n\nتفضل بزيارة [Explorer](/explorer) للبدء في التجربة أو تصفح [Collections](/collections)."
-      : "**Fetchly** is a curated developer-first API reference and testing playground hosting **225+ vetted public APIs**.\n\nKey features:\n- **Live Playground**: Test HTTP endpoints and inspect real JSON responses directly.\n- **Ready Code Snippets**: Copy-paste snippets for React, Flutter/Dart, Python, and cURL.\n- **Honest Limits**: Transparent authentication, CORS, and quota specifications.\n- **Flexible Themes**: Explorer supports both Light Mode (default) and Dark Mode.\n\nStart testing in the [Explorer](/explorer) or browse [Curated Collections](/collections).",
+        : "**Fetchly** is a curated developer-first API reference and testing playground hosting **225+ vetted public APIs**.\n\nKey features:\n- **Live Playground**: Test HTTP endpoints and inspect real JSON responses directly.\n- **Ready Code Snippets**: Copy-paste snippets for React, Flutter/Dart, Python, and cURL.\n- **Honest Limits**: Transparent authentication, CORS, and quota specifications.\n- **Flexible Themes**: Explorer supports both Light Mode (default) and Dark Mode.\n\nStart testing in the [Explorer](/explorer) or browse [Curated Collections](/collections).",
       recommendations: [],
       follow_ups: locale === 'ar'
         ? ["اعرض APIs للمتاجر الإلكترونية", "اعرض APIs للطقس والخرائط", "افتح الـ Explorer"]
