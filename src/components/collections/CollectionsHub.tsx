@@ -235,37 +235,39 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
           </div>
 
           {/* Quick Actions & Export */}
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 flex-shrink-0 lg:w-64">
-            <button
-              type="button"
-              disabled={isExporting}
-              onClick={handleExportPostman}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-2)] text-[var(--text)] text-xs font-mono font-medium transition-colors duration-150 disabled:opacity-75 select-none"
-              title={`Download ${activeCollection.name} Postman v2.1 collection`}
-            >
-              {isExporting ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 text-[var(--accent)] spin-loader" />
-                  <span>Exporting v2.1...</span>
-                </>
-              ) : (
-                <>
-                  <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>Export Postman v2.1</span>
-                </>
-              )}
-            </button>
+          <div className="flex flex-col gap-2.5 flex-shrink-0 lg:w-64">
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:flex lg:flex-col">
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={handleExportPostman}
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-2 sm:px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-2)] text-[var(--text)] text-[11px] sm:text-xs font-mono font-medium transition-colors duration-150 disabled:opacity-75 select-none"
+                title={`Download ${activeCollection.name} Postman v2.1 collection`}
+              >
+                {isExporting ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 text-[var(--accent)] spin-loader shrink-0" />
+                    <span className="truncate">Exporting v2.1...</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <span className="truncate">Export Postman v2.1</span>
+                  </>
+                )}
+              </button>
 
-            <a
-              href={`/explorer/${firstApiId}`}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-xs font-mono font-semibold hover:opacity-90 transition-opacity"
-            >
-              <span>Inspect in Explorer</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+              <a
+                href={`/explorer/${firstApiId}`}
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-2 sm:px-4 rounded-xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-[11px] sm:text-xs font-mono font-semibold hover:opacity-90 transition-opacity"
+              >
+                <span className="truncate">Inspect in Explorer</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
 
             {/* Micro Stats */}
-            <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] px-1">
+            <div className="pt-1 flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)] px-1">
               <span>{stats.noKey} Zero-Key</span>
               <span>•</span>
               <span>{stats.keyReq} Key-Req</span>
