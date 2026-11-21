@@ -9,7 +9,11 @@ function parseAllowedOrigins(env) {
 
 function getCorsHeaders(origin, allowedOrigins) {
   const headers = new Headers();
-  if (origin && allowedOrigins.includes(origin)) {
+  const isLocal = origin && (
+    origin.startsWith('http://localhost') || 
+    origin.startsWith('http://127.0.0.1')
+  );
+  if (origin && (allowedOrigins.includes(origin) || isLocal)) {
     headers.set('Access-Control-Allow-Origin', origin);
     headers.set('Vary', 'Origin');
     headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -136,6 +140,7 @@ export default {
                 controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
               }
             } catch (err) {
+              console.error('Provider execution error:', err && err.message ? err.message : err);
               controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', code: 'unavailable' })}\n\n`));
               controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'done' })}\n\n`));
             } finally {
