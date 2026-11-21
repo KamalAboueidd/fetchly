@@ -1,0 +1,83 @@
+[
+  {
+    "id": "randomduck",
+    "name": "Random Duck API",
+    "category": "Animals",
+    "test_url": "https://random-d.uk/api/v2/random",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "spacex-dragons",
+    "name": "SpaceX Dragons API",
+    "category": "Space",
+    "test_url": "https://api.spacexdata.com/v4/dragons",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "seven-timer-weather",
+    "name": "7Timer! Weather API",
+    "category": "Weather",
+    "test_url": "https://www.7timer.info/bin/astro.php?lon=113.2&lat=23.1&ac=0&unit=metric&output=json",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "HTTP 200 (text/html; charset=UTF-8)"
+  },
+  {
+    "id": "numbersapi-math",
+    "name": "Numbers API",
+    "category": "Reference",
+    "test_url": "http://numbersapi.com/random/math?json",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "HTTP 404 (text/html)"
+  },
+  {
+    "id": "corporate-bs-generator",
+    "name": "Corporate Buzzword Generator",
+    "category": "Entertainment",
+    "test_url": "https://corporatebs-generator.sameerkumar.website/",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "spacex-capsules",
+    "name": "SpaceX Capsules API",
+    "category": "Space",
+    "test_url": "https://api.spacexdata.com/v4/capsules",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "spacex-company-info",
+    "name": "SpaceX Company Info API",
+    "category": "Space",
+    "test_url": "https://api.spacexdata.com/v4/company",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "freeipapi-lookup",
+    "name": "Free IP API Geolocation",
+    "category": "Network",
+    "test_url": "https://freeipapi.com/api/json",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  },
+  {
+    "id": "json-placeholder-todos-mock",
+    "name": "JSONPlaceholder Todos API",
+    "category": "Mock Data",
+    "test_url": "https://jsonplaceholder.typicode.com/todos/1",
+    "auth": "none",
+    "status": "unproven",
+    "reason": "Network error: The operation was aborted due to timeout"
+  }
+]

@@ -25,7 +25,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
       const scrollH = textareaRef.current.scrollHeight;
-      textareaRef.current.style.height = `${Math.min(Math.max(scrollH, 36), 110)}px`;
+      textareaRef.current.style.height = `${Math.min(Math.max(scrollH, 34), 100)}px`;
     }
   }, [text]);
 
@@ -46,7 +46,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
     setText('');
     setImages([]);
     if (textareaRef.current) {
-      textareaRef.current.style.height = '36px';
+      textareaRef.current.style.height = '34px';
     }
   };
 
@@ -111,10 +111,10 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
 
   return (
     <div 
-      className="p-3 border-t flex flex-col gap-2"
+      className="p-2.5 border-t flex flex-col gap-2"
       style={{
-        backgroundColor: 'var(--surface)',
-        borderColor: 'var(--border)'
+        backgroundColor: 'var(--code-surface)',
+        borderColor: 'var(--code-border)'
       }}
     >
       {/* Attached image previews */}
@@ -125,14 +125,14 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
               <img
                 src={img}
                 alt="Selected preview"
-                className="w-14 h-14 object-cover rounded border"
-                style={{ borderColor: 'var(--border)' }}
+                className="w-12 h-12 object-cover rounded border"
+                style={{ borderColor: 'var(--code-border)' }}
               />
               <button
                 type="button"
                 onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
-                className="absolute -top-1.5 -right-1.5 rounded-full p-0.5 shadow transition-colors duration-150"
-                style={{ backgroundColor: 'var(--text)', color: 'var(--surface)' }}
+                className="absolute -top-1.5 -right-1.5 rounded-full p-0.5 shadow transition-colors duration-150 cursor-pointer"
+                style={{ backgroundColor: 'var(--code-text)', color: 'var(--code-bg)' }}
                 aria-label="Remove image"
               >
                 <X className="w-3 h-3" />
@@ -148,12 +148,12 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
         </div>
       )}
 
-      {/* Input container with no bulky borders or backgrounds */}
+      {/* Input container in deep obsidian */}
       <div 
         className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-all duration-150 border"
         style={{
-          backgroundColor: 'var(--surface-2)',
-          borderColor: 'var(--border)'
+          backgroundColor: '#07080A',
+          borderColor: 'var(--code-border)'
         }}
       >
         <input
@@ -164,16 +164,16 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           onChange={handleFileChange}
         />
 
-        {/* Clean Image Button (no background box) */}
+        {/* Clean Image Button */}
         {ASSISTANT_IMAGES_READY && (
           <button
             type="button"
             disabled={images.length >= 2 || isLoading}
             onClick={() => fileInputRef.current?.click()}
-            className="p-1.5 rounded transition-colors duration-150 disabled:opacity-30 bg-transparent cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
+            className="p-1 rounded transition-colors duration-150 disabled:opacity-30 bg-transparent cursor-pointer"
+            style={{ color: 'var(--code-muted)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
             title="Attach screenshot or schema (max 2)"
             aria-label="Attach screenshot"
           >
@@ -181,17 +181,17 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           </button>
         )}
 
-        {/* Clean Voice Button (no background box) */}
+        {/* Clean Voice Button */}
         {ASSISTANT_VOICE_READY && (
           <button
             type="button"
             onClick={toggleRecording}
-            className={`p-1.5 rounded transition-colors duration-150 bg-transparent cursor-pointer ${isRecording ? 'animate-pulse' : ''}`}
+            className={`p-1 rounded transition-colors duration-150 bg-transparent cursor-pointer ${isRecording ? 'animate-pulse' : ''}`}
             style={{
-              color: isRecording ? 'var(--accent)' : 'var(--text-muted)'
+              color: isRecording ? 'var(--accent)' : 'var(--code-muted)'
             }}
-            onMouseEnter={(e) => { if (!isRecording) e.currentTarget.style.color = 'var(--text)'; }}
-            onMouseLeave={(e) => { if (!isRecording) e.currentTarget.style.color = 'var(--text-muted)'; }}
+            onMouseEnter={(e) => { if (!isRecording) e.currentTarget.style.color = 'var(--code-text)'; }}
+            onMouseLeave={(e) => { if (!isRecording) e.currentTarget.style.color = 'var(--code-muted)'; }}
             title={isRecording ? `Recording (${recordSec}s) - Click to finish` : 'Dictate question via voice'}
             aria-label="Voice input"
           >
@@ -199,7 +199,13 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           </button>
         )}
 
-        {/* Textarea without ugly grey scrollbars */}
+        {/* Vertical divider line */}
+        <div 
+          className="w-[1px] h-4 mx-0.5 select-none shrink-0" 
+          style={{ backgroundColor: 'var(--code-border)' }} 
+        />
+
+        {/* Textarea */}
         <textarea
           ref={textareaRef}
           rows={1}
@@ -207,21 +213,21 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading })
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask for an API, or ask about Fetchly..."
-          className="flex-1 resize-none bg-transparent outline-none text-xs leading-relaxed font-sans placeholder:text-[var(--text-muted)]"
+          className="flex-1 resize-none bg-transparent outline-none text-xs leading-relaxed font-sans placeholder:text-[var(--code-muted)]"
           style={{
-            color: 'var(--text)',
+            color: 'var(--code-text)',
             scrollbarWidth: 'none',
             overflowY: 'hidden'
           }}
           disabled={isLoading}
         />
 
-        {/* Clean Send Button (no background box) */}
+        {/* Clean Send Button */}
         <button
           type="button"
           onClick={handleSend}
           disabled={(!text.trim() && images.length === 0) || isLoading}
-          className="p-1.5 rounded transition-all duration-150 disabled:opacity-25 bg-transparent flex items-center justify-center cursor-pointer"
+          className="p-1 rounded transition-all duration-150 disabled:opacity-25 bg-transparent flex items-center justify-center cursor-pointer shrink-0"
           style={{
             color: 'var(--accent)'
           }}

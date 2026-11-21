@@ -26,7 +26,6 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
   const [codeLang, setCodeLang] = useState<'js' | 'curl' | 'python' | 'dart'>('js');
   const [copied, setCopied] = useState(false);
 
-  // Endpoint fallback for snippet generation
   const endpointUrl = rec.docs || `https://fetchly.kamaal.online/explorer?api=${rec.id}`;
   const snippet = generateSnippet(codeLang, endpointUrl);
 
@@ -38,27 +37,28 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
 
   return (
     <div 
-      className="rounded-lg p-3 text-xs flex flex-col gap-2 transition-colors duration-150"
+      dir="ltr"
+      className="rounded-lg p-3 text-xs flex flex-col gap-2 transition-colors duration-150 text-left"
       style={{
-        backgroundColor: 'var(--surface-2)',
-        border: '1px solid var(--border)',
-        color: 'var(--text)'
+        backgroundColor: 'var(--code-surface)',
+        border: '1px solid var(--code-border)',
+        color: 'var(--code-text)'
       }}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-semibold text-sm" style={{ color: 'var(--text)' }}>
+          <span className="font-semibold text-sm" style={{ color: 'var(--code-text)' }}>
             {rec.name}
           </span>
           <span 
             className="px-1.5 py-0.5 rounded text-[10px] uppercase font-mono tracking-wider"
-            style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+            style={{ backgroundColor: 'var(--code-bg)', border: '1px solid var(--code-border)', color: 'var(--code-muted)' }}
           >
             {rec.category}
           </span>
           <span 
             className="px-1.5 py-0.5 rounded text-[10px]"
-            style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+            style={{ backgroundColor: 'var(--code-bg)', border: '1px solid var(--code-border)', color: 'var(--code-muted)' }}
           >
             Auth: {rec.auth}
           </span>
@@ -68,7 +68,7 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
           href={`/explorer?api=${rec.id}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium transition-colors duration-150"
+          className="inline-flex items-center gap-1 font-medium transition-colors duration-150 text-[11px]"
           style={{ color: 'var(--accent)' }}
         >
           <span>Open in Explorer</span>
@@ -77,17 +77,17 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
       </div>
 
       {rec.reason && (
-        <p className="leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        <p className="leading-relaxed text-[11.5px]" style={{ color: 'var(--code-muted)' }}>
           {rec.reason}
         </p>
       )}
 
       {rec.start_steps && rec.start_steps.length > 0 && (
-        <div className="mt-1 flex flex-col gap-1">
-          <span className="font-medium text-[11px]" style={{ color: 'var(--text)' }}>
+        <div className="mt-1 flex flex-col gap-1 text-left">
+          <span className="font-medium text-[11px]" style={{ color: 'var(--code-text)' }}>
             Start steps:
           </span>
-          <ol className="list-decimal list-inside space-y-0.5" style={{ color: 'var(--text-muted)' }}>
+          <ol className="list-decimal list-inside space-y-0.5 text-left" style={{ color: 'var(--code-muted)' }}>
             {rec.start_steps.map((step, idx) => (
               <li key={idx} className="leading-tight">
                 {step}
@@ -97,12 +97,12 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
         </div>
       )}
 
-      <div className="pt-1 mt-1 border-t" style={{ borderColor: 'var(--border)' }}>
+      <div className="pt-1 mt-1 border-t" style={{ borderColor: 'var(--code-border)' }}>
         <button
           type="button"
           onClick={() => setShowCode(!showCode)}
-          className="inline-flex items-center gap-1.5 font-medium py-1 text-[11px] transition-colors duration-150"
-          style={{ color: 'var(--text)' }}
+          className="inline-flex items-center gap-1.5 font-medium py-1 text-[11px] transition-colors duration-150 cursor-pointer"
+          style={{ color: 'var(--code-text)' }}
         >
           <Code2 className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
           <span>{showCode ? 'Hide code snippet' : 'Show code snippet'}</span>
@@ -125,7 +125,7 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
                     key={lang}
                     type="button"
                     onClick={() => setCodeLang(lang)}
-                    className="px-1.5 py-0.5 rounded text-[10px] uppercase transition-colors duration-150"
+                    className="px-1.5 py-0.5 rounded text-[10px] uppercase transition-colors duration-150 cursor-pointer"
                     style={{
                       backgroundColor: codeLang === lang ? 'var(--code-surface)' : 'transparent',
                       color: codeLang === lang ? 'var(--code-text)' : 'var(--code-muted)',
@@ -140,7 +140,7 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded transition-colors duration-150"
+                className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded transition-colors duration-150 cursor-pointer"
                 style={{
                   backgroundColor: 'var(--code-surface)',
                   color: copied ? 'var(--ok)' : 'var(--code-text)',
@@ -161,4 +161,3 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation: r
     </div>
   );
 };
-

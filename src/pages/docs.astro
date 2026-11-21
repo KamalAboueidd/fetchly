@@ -5,6 +5,8 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import Button from '../components/ui/Button';
 import DocsBadge from '../components/docs/DocsBadge.astro';
 import DocsCodeBlock from '../components/docs/DocsCodeBlock.astro';
+import { Image } from 'astro:assets';
+import corsArchitectureImg from '../assets/cors-architecture.jpg';
 import {
   totalApisCount,
   noKeyApisCount,
@@ -546,6 +548,64 @@ console.log(data);`;
               <p>
                 When an endpoint lacks CORS headers for direct browser execution, Fetchly offers a sandboxed proxy fallback deployed on Cloudflare Workers (available when configured). The proxy acts as a remote server bridge to fetch the response on your behalf. This fallback applies solely to endpoints that require no private credentials.
               </p>
+
+              {/* Extended Deep-Dive: The CORS Error Is Not a Bug */}
+              <div class="mt-8 border border-[var(--border)] bg-[var(--surface-2)] rounded-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
+                  <div>
+                    <h3 class="text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight">
+                      The CORS Error Is Not a Bug
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                      By Kamal Abou Eid (@kamalaboueidd) · Demystifying Same-Origin Policy & browser request blocking
+                    </p>
+                  </div>
+                  <a
+                    href="https://kamalaboueid.hashnode.dev/the-cors-error-is-not-a-bug"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] text-white text-xs font-semibold hover:bg-[#2A2A2A] transition-colors duration-150 whitespace-nowrap self-start sm:self-auto"
+                  >
+                    <span>Read on Hashnode</span>
+                    <svg class="w-3.5 h-3.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex justify-center p-2 sm:p-4">
+                  <Image
+                    src={corsArchitectureImg}
+                    alt="The CORS Error Is Not a Bug - Same-Origin Policy vs Cross-Origin Blocking Diagram"
+                    width={1024}
+                    height={546}
+                    class="w-full h-auto object-contain max-h-[380px] rounded-lg"
+                  />
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-[var(--text)]">
+                  <p>
+                    Almost every web developer has stared at a bright red browser console error and wondered: <em>"My backend server is running and my endpoint URL is completely valid—why is my frontend fetch blocked? Is this a bug in my code?"</em>
+                  </p>
+                  <p>
+                    The short answer is: <strong>CORS errors are not bugs; they are browser security guards working exactly as intended.</strong>
+                  </p>
+                  <ul class="list-disc pl-5 space-y-2.5 text-[var(--text-muted)]">
+                    <li>
+                      <strong class="text-[var(--text)]">The Same-Origin Policy (SOP):</strong> Browsers enforce SOP to protect everyday users. Without it, any malicious website you visit could issue background requests to your bank or private accounts using your active browser session cookies.
+                    </li>
+                    <li>
+                      <strong class="text-[var(--text)]">The Server Actually Responded:</strong> When CORS fails, the remote server often completed the HTTP request successfully and returned status 200. However, because the server didn't explicitly include <code>Access-Control-Allow-Origin: *</code> (or your origin), the <em>browser</em> stepped in and refused to hand that response to your client-side JavaScript.
+                    </li>
+                    <li>
+                      <strong class="text-[var(--text)]">Why cURL and Mobile Never Fail:</strong> cURL, Postman, Python, backend servers, and Flutter on native iOS/Android operate outside the browser sandbox. They establish direct TCP socket connections without an origin policy, so they never experience CORS blocks.
+                    </li>
+                  </ul>
+                  <div class="pt-2">
+                    <p class="text-xs sm:text-sm text-[var(--text-muted)]">
+                      For a complete architectural breakdown of preflight <code>OPTIONS</code> handshakes, credentialed requests, and production proxy setups, read the full article: <a href="https://kamalaboueid.hashnode.dev/the-cors-error-is-not-a-bug" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] underline underline-offset-4 font-medium">The CORS Error Is Not a Bug on Hashnode &rarr;</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 

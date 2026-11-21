@@ -12,6 +12,7 @@ import {
 import type { ExplorerApiItem } from './types';
 import { Button } from '../ui/Button';
 import { PROXY_READY } from '../../config';
+import { safeExternalHref } from '../../lib/external-link';
 
 export interface LiveResponse {
   status: number | null;
@@ -264,15 +265,17 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                   No response after 15 seconds.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <a
-                    href={response.urlRequested}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
-                  >
-                    <span>Open directly in browser</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
+                  {safeExternalHref(response.urlRequested) && (
+                    <a
+                      href={safeExternalHref(response.urlRequested)!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
+                    >
+                      <span>Open directly in browser</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={handleCopyCurl}
@@ -306,15 +309,17 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                   The browser could not complete this request. From JavaScript, CORS, DNS, a dropped connection and an ad blocker all look the same. Open the browser console (F12) to see the exact reason.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <a
-                    href={response.urlRequested}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
-                  >
-                    <span>Open directly in browser</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
+                  {safeExternalHref(response.urlRequested) && (
+                    <a
+                      href={safeExternalHref(response.urlRequested)!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline"
+                    >
+                      <span>Open directly in browser</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={handleCopyCurl}

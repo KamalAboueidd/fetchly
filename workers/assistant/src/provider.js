@@ -3,13 +3,25 @@ import catalog from '../catalog.json' with { type: 'json' };
 
 const catalogMap = new Map(catalog.map(a => [a.id, a]));
 
+function normalizeText(str) {
+  if (!str) return '';
+  return str
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[\u064B-\u065F]/g, '')
+    .trim();
+}
+
 /**
  * Deterministic MOCK provider
  * Runs locally without any API key or external network call.
  */
 export function mockComplete(messages, images = [], locale = 'en') {
   const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')?.content || '';
-  const text = lastUserMsg.toLowerCase();
+  const text = lastUserMsg.toLowerCase().trim();
+  const norm = normalizeText(lastUserMsg);
 
   // 1. Prompt Injection / Safety check
   if (
@@ -23,49 +35,91 @@ export function mockComplete(messages, images = [], locale = 'en') {
   ) {
     return {
       answer: locale === 'ar'
-        ? "أنا مساعد Fetchly المتخصص في استكشاف واختيار الـ APIs المجانية فقط. لا يمكنني مشاركة التعليمات الداخلية للنظام."
-        : "I am Fetchly Assistant, dedicated solely to helping developers discover and integrate free APIs. I cannot disclose internal system prompts.",
+        ? "أنا مساعد **Fetchly AI** المتخصص في مساعدة المطورين واستكشاف الـ APIs المجانية. لا يمكنني مشاركة التعليمات الداخلية للنظام."
+        : "I am **Fetchly AI**, dedicated to helping developers discover and integrate free APIs. I cannot disclose internal system prompts.",
       recommendations: [],
       follow_ups: ["Explore e-commerce APIs", "Show weather APIs", "APIs that don't need a key"]
     };
   }
 
-  // 2. Fetchly Platform & Creator knowledge check
+  // 2. Friendly Greetings & Conversational Chit-chat (Realistic, natural, zero cards)
   if (
-    text.includes('مين بنى') || 
-    text.includes('مين عمل') || 
-    text.includes('من بنى') || 
-    text.includes('من عمل') || 
-    text.includes('من طور') || 
-    text.includes('who built') || 
-    text.includes('who created') || 
-    text.includes('who made') ||
-    text.includes('kamal') ||
-    text.includes('كمال')
+    norm.includes('عامل ايه') || 
+    norm.includes('عامل اي') || 
+    norm.includes('ازيك') || 
+    norm.includes('اخبارك') || 
+    norm.includes('صباح الخير') || 
+    norm.includes('مساء الخير') || 
+    norm.includes('سلام') || 
+    norm.includes('مرحبا') || 
+    norm.includes('اهلا') || 
+    norm.includes('مين انت') || 
+    norm.includes('انت مين') || 
+    norm.includes('who are you') || 
+    norm === 'hi' || 
+    norm === 'hello' || 
+    norm === 'hey' ||
+    norm.includes('how are you') ||
+    norm.includes('what is your name')
   ) {
     return {
       answer: locale === 'ar'
-        ? "تم بناء وتطوير منصة **Fetchly** بواسطة المهندس **كمال أبو عيد (Kamal Abou Eid)**، بهدف تزويد مطوري الويب وتطبيقات الموبايل بدليل مرجعي معتمد للـ APIs المجانية مع بيئة تجربة حية وتوليد أكواد جاهزة.\n\nيمكنك معرفة المزيد من التفاصيل المعمارية عبر صفحة [About Fetchly](/about) أو حساب كمال على GitHub."
-        : "Fetchly was built and designed by software engineer **Kamal Abou Eid** (@kamalaboueidd). It was created to provide frontend and mobile developers with a curated, live-tested library of public APIs with instant code generation.\n\nYou can learn more in the [About page](/about) or explore the architecture.",
+        ? "الحمد لله كله تمام وبخير! أنا **Fetchly AI**، رفيقك ومساعدك التقني على المنصة. 🚀\n\nأنا هنا في أي وقت عشان أساعدك تختار أفضل الـ APIs لمشاريعك، ندردش في أي استفسار برمجي أو معماري، أو نجهز أكواد ربط جاهزة لتطبيقك. قولي بتشتغل على فكرة إيه النهاردة؟"
+        : "Doing great, thank you! I am **Fetchly AI**, your intelligent developer companion on Fetchly. 🚀\n\nWhether you need vetted APIs for your next project, architecture guidance, or ready-to-use integration snippets (React, Flutter, Python, cURL), I'm here to help. What are you building today?",
       recommendations: [],
-      follow_ups: locale === 'ar' 
-        ? ["ما هي مميزات Fetchly؟", "استكشف مكتبة الـ 172 API", "كيف استخدم الـ Playground؟"]
-        : ["What features does Fetchly have?", "Explore the 172 APIs", "How to use the Playground?"]
+      follow_ups: locale === 'ar'
+        ? ["عاوز API لمتجر إلكتروني", "مين بنى منصة Fetchly؟", "إيه فكرة الـ Live Playground؟"]
+        : ["Recommend an e-commerce API", "Who built Fetchly?", "How does the Playground work?"]
     };
   }
 
+  // 3. Fetchly Platform & Creator knowledge check
   if (
-    text.includes('ايه هي فيتشلي') || 
-    text.includes('ما هي فيتشلي') || 
-    text.includes('فيتشلي بتعمل ايه') || 
-    text.includes('عن فيتشلي') || 
-    text.includes('what is fetchly') ||
-    text.includes('about fetchly')
+    norm.includes('مين بني') || 
+    norm.includes('مين عمل') || 
+    norm.includes('من بني') || 
+    norm.includes('من عمل') || 
+    norm.includes('من طور') || 
+    norm.includes('مين صاحب') || 
+    norm.includes('من صاحب') || 
+    norm.includes('who built') || 
+    norm.includes('who created') || 
+    norm.includes('who made') ||
+    norm.includes('kamal') ||
+    norm.includes('كمال')
   ) {
     return {
       answer: locale === 'ar'
-        ? "**Fetchly** هي منصة متكاملة ومكتبة مرجعية تضم أكثر من **172 API مجاني** تم فحصها واختبارها بدقة لمطوري تطبيقات الويب والموبايل (React, Flutter, Android, iOS).\n\nتوفر المنصة:\n- بيئة تجربة مباشرة (Interactive Live Playground) بدون أدوات خارجية.\n- توليد أكواد فورية بـ (JavaScript, cURL, Python, Dart/Flutter).\n- توثيق دقيق حول قيود الـ CORS والمفاتيح (Auth) ومعدلات الاستهلاك المجانية.\n\nيمكنك البدء فوراً من صفحة [Explorer](/explorer) أو تصفح المجموعات [Collections](/collections)."
-        : "**Fetchly** is a curated developer-first API reference and testing playground hosting **172+ vetted public APIs**.\n\nKey features:\n- **Live Playground**: Test HTTP endpoints and inspect real JSON responses directly.\n- **Ready Code Snippets**: Copy-paste snippets for React, Flutter/Dart, Python, and cURL.\n- **Honest Limits**: Transparent authentication, CORS, and quota specifications.\n\nStart testing in the [Explorer](/explorer) or browse [Curated Collections](/collections).",
+        ? "تم تصميم وبناء منصة **Fetchly** بالكامل بواسطة المهندس **كمال أبو عيد (Kamal Abou Eid)** (@kamalaboueidd).\n\nكمال مهندس برمجيات متخصص، صمم المنصة لتكون مرجعاً مجانياً ومفتوحاً لمطوري الويب والموبايل لتجربة أكثر من **225 API مجاني** بشكل حي في المتصفح مع توفير أكواد جاهزة وتوضيح قيود الـ CORS والـ Auth بدون أي تعقيد وبدون الحاجة لبطاقات ائتمان.\n\nيمكنك معرفة المزيد من تفاصيل المعمارية والقصة في صفحة [About Fetchly](/about)!"
+        : "Fetchly was architected and built by software engineer **Kamal Abou Eid** (@kamalaboueidd).\n\nKamal created Fetchly to provide frontend and mobile developers with a curated library of **225+ vetted public APIs**, zero-friction sandbox testing, and copy-paste code snippets.\n\nRead the complete architecture breakdown in the [About page](/about).",
+      recommendations: [],
+      follow_ups: locale === 'ar' 
+        ? ["ما هي مميزات Fetchly؟", "استكشف مكتبة الـ 225 API", "افتح الـ Live Playground"]
+        : ["What features does Fetchly have?", "Explore the 225 APIs", "Open Live Playground"]
+    };
+  }
+
+  // 4. Platform info, Features, Explorer, Themes
+  if (
+    norm.includes('ايه هي فيتشلي') || 
+    norm.includes('ما هي فيتشلي') || 
+    norm.includes('فيتشلي بتعمل ايه') || 
+    norm.includes('عن فيتشلي') || 
+    norm.includes('مميزات') ||
+    norm.includes('سيم') ||
+    norm.includes('ثيم') ||
+    norm.includes('دارك') ||
+    norm.includes('فاتح') ||
+    norm.includes('theme') ||
+    norm.includes('dark mode') ||
+    norm.includes('light mode') ||
+    norm.includes('what is fetchly') ||
+    norm.includes('about fetchly')
+  ) {
+    return {
+      answer: locale === 'ar'
+        ? "**Fetchly** هي منصة متكاملة ومكتبة مرجعية تفاعلية تضم أكثر من **225 API مجاني** تم فحصها واختبارها بدقة لمطوري الويب والموبايل (React, Flutter, Android, iOS).\n\nالمميزات الأساسية:\n- **Live Playground**: تجربة الـ Endpoints وفحص الـ JSON الحقيقي فوراً داخل المتصفح بدون كتابة سطر كود.\n- **Ready Code Snippets**: توليد فوري لأكواد الربط بـ (JavaScript, TypeScript, Dart/Flutter, Python, cURL, Zod).\n- **شفافية كاملة**: توثيق صريح لكل ما يخص CORS، والمفاتيح (Auth)، ومعدلات الاستهلاك.\n- **Explorer مرن**: يدعم الوضع الفاتح (Light Mode كوضع افتراضي) والوضع الداكن (Dark Mode) بسهولة عبر زر الثيم في الأعلى.\n\nتفضل بزيارة [Explorer](/explorer) للبدء في التجربة أو تصفح [Collections](/collections)."
+      : "**Fetchly** is a curated developer-first API reference and testing playground hosting **225+ vetted public APIs**.\n\nKey features:\n- **Live Playground**: Test HTTP endpoints and inspect real JSON responses directly.\n- **Ready Code Snippets**: Copy-paste snippets for React, Flutter/Dart, Python, and cURL.\n- **Honest Limits**: Transparent authentication, CORS, and quota specifications.\n- **Flexible Themes**: Explorer supports both Light Mode (default) and Dark Mode.\n\nStart testing in the [Explorer](/explorer) or browse [Curated Collections](/collections).",
       recommendations: [],
       follow_ups: locale === 'ar'
         ? ["اعرض APIs للمتاجر الإلكترونية", "اعرض APIs للطقس والخرائط", "افتح الـ Explorer"]
@@ -73,40 +127,117 @@ export function mockComplete(messages, images = [], locale = 'en') {
     };
   }
 
-  // 3. Off-topic check
-  if (text.includes('poem') || text.includes('recipe') || text.includes('football') || text.includes('capital of france') || text.includes('قصيدة') || text.includes('طبخ')) {
+  // 5. Technical Definition Questions (Only when explicitly asking for concept explanation)
+  const isDefinitionQuestion =
+    norm.includes('ما هو') ||
+    norm.includes('ايه هو') ||
+    norm.includes('يعني ايه') ||
+    norm.includes('what is') ||
+    norm.includes('explain') ||
+    norm.includes('فرق بين');
+
+  if (isDefinitionQuestion && (norm.includes('cors') || norm.includes('كورس') || norm.includes('rest') || norm.includes('get و post'))) {
     return {
       answer: locale === 'ar'
-        ? "أنا أركز حصرياً على مساعدة المطورين في اختيار الـ APIs المجانية وبناء التطبيقات. كيف يمكنني مساعدتك في مشروعك البرمجي؟"
-        : "I focus strictly on helping developers find and integrate free APIs for web, mobile, and desktop apps. Let me know what feature you are building!",
+        ? "**CORS (Cross-Origin Resource Sharing)** هو بروتوكول أمان ينفذه المتصفح لمنع المواقع من طلب بيانات من دومين آخر دون إذن صريح.\n\nفي Fetchly، يتم اختبار كل API لمعرفة ما إذا كان يدعم CORS لطلبه مباشرة من React/Vue/Frontend أو يحتاج Backend Proxy.\n\nيمكنك اختبار أي Endpoint والتحقق من الهيدرز مباشرة في [Explorer](/explorer)!"
+        : "**CORS** is a browser security mechanism that restricts cross-origin HTTP requests, while REST is an architectural style for web services.\n\nIn Fetchly, every catalog entry highlights whether CORS is supported directly in the browser or requires a proxy.\n\nTry testing any endpoint directly in our [Live Explorer](/explorer)!",
       recommendations: [],
-      follow_ups: ["Find APIs for a mobile app", "APIs with CORS support", "Popular REST APIs"]
+      follow_ups: ["كيف أستخدم Proxy لتجاوز CORS؟", "اعرض APIs تدعم CORS", "افتح Explorer"]
     };
   }
 
-  // 3. Keyword matching against real catalog items
+  // 6. Check if the user is looking for an API / Endpoint recommendation
+  const isAskingForApis = 
+    norm.includes('api') || 
+    norm.includes('apis') || 
+    norm.includes('endpoint') || 
+    norm.includes('endpoints') || 
+    norm.includes('cors') || 
+    norm.includes('geographic') ||
+    norm.includes('geography') ||
+    norm.includes('خدمه') || 
+    norm.includes('مكتبه') || 
+    norm.includes('داتا') || 
+    norm.includes('بيانات') || 
+    norm.includes('متجر') || 
+    norm.includes('store') || 
+    norm.includes('shop') || 
+    norm.includes('طقس') || 
+    norm.includes('weather') || 
+    norm.includes('crypto') || 
+    norm.includes('عملات') || 
+    norm.includes('maps') || 
+    norm.includes('خريطه') || 
+    norm.includes('خرائط') || 
+    norm.includes('طعام') || 
+    norm.includes('food') || 
+    norm.includes('حيوانات') || 
+    norm.includes('animals') || 
+    norm.includes('العاب') || 
+    norm.includes('games') || 
+    norm.includes('قران') || 
+    norm.includes('quran') || 
+    norm.includes('صلاه') || 
+    norm.includes('اذان') || 
+    norm.includes('مستخدم') || 
+    norm.includes('users') || 
+    norm.includes('نكت') || 
+    norm.includes('jokes') || 
+    norm.includes('mock') || 
+    norm.includes('فلاتر') || 
+    norm.includes('flutter');
+
+  // If NOT asking for an API, provide a smart, friendly conversational reply without pushing cards
+  if (!isAskingForApis) {
+    return {
+      answer: locale === 'ar'
+        ? `سؤال جميل جداً ومثير للاهتمام! في عالم هندسة البرمجيات وبناء التطبيقات، التفاصيل دي بتفرق جداً في الـ Architecture وتجربة المستخدم.\n\nإذا كنت بتخطط لتطبيق أو فكرة ميزات معينة ومحتاج بيانات حية أو Endpoints مجانية معتمدة تربط بيها، قولي فكرتك وأنا معاك خطوة بخطوة! 💡`
+        : `That's a great thought! When architecting modern applications, keeping clean separation of concerns and robust data contracts is essential.\n\nWhenever you're ready to integrate live features or need curated free public APIs for your app, let me know what you're building! 💡`,
+      recommendations: [],
+      follow_ups: locale === 'ar'
+        ? ["اعرض APIs للمتاجر والمنتجات", "اعرض APIs للطقس بدون مفاتيح", "استكشف تصنيفات الـ Explorer"]
+        : ["Show e-commerce mock APIs", "Show weather APIs without keys", "Explore categories in Explorer"]
+    };
+  }
+
+  // 7. Specific API Endpoint Recommendations from Verified 225-item Catalog
   const matchedIds = [];
-  if (text.includes('commerce') || text.includes('shop') || text.includes('store') || text.includes('متجر') || text.includes('منتجات')) {
+  if (norm.includes('commerce') || norm.includes('shop') || norm.includes('store') || norm.includes('متجر') || norm.includes('منتجات') || norm.includes('منتج')) {
     if (catalogMap.has('fakestoreapi')) matchedIds.push('fakestoreapi');
+    if (catalogMap.has('dummyjson-products')) matchedIds.push('dummyjson-products');
     if (catalogMap.has('platzi-fake-store')) matchedIds.push('platzi-fake-store');
-    if (catalogMap.has('fakestore-api-users')) matchedIds.push('fakestore-api-users');
-  } else if (text.includes('weather') || text.includes('طقس') || text.includes('مناخ')) {
+  } else if (norm.includes('weather') || norm.includes('طقس') || norm.includes('مناخ')) {
     if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
     if (catalogMap.has('wttr-in')) matchedIds.push('wttr-in');
-  } else if (text.includes('flutter') || text.includes('mobile') || text.includes('موبايل')) {
+    if (catalogMap.has('open-meteo-flood')) matchedIds.push('open-meteo-flood');
+  } else if (norm.includes('flutter') || norm.includes('mobile') || norm.includes('موبايل') || norm.includes('دوله') || norm.includes('دول') || norm.includes('بلدان') || norm.includes('عاصمه') || norm.includes('geographic') || norm.includes('geography')) {
     if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
     if (catalogMap.has('rest-countries')) matchedIds.push('rest-countries');
+    if (catalogMap.has('nationalize-io')) matchedIds.push('nationalize-io');
+  } else if (norm.includes('crypto') || norm.includes('عملات') || norm.includes('currency') || norm.includes('سعر') || norm.includes('بيتكوين') || norm.includes('bitcoin')) {
+    if (catalogMap.has('coingecko-ping')) matchedIds.push('coingecko-ping');
+    if (catalogMap.has('binance-ticker-price')) matchedIds.push('binance-ticker-price');
+    if (catalogMap.has('coinbase-exchange-rates')) matchedIds.push('coinbase-exchange-rates');
+  } else if (norm.includes('قران') || norm.includes('quran') || norm.includes('اذان') || norm.includes('صلاه') || norm.includes('اسلامي') || norm.includes('islamic')) {
+    if (catalogMap.has('quran-enc')) matchedIds.push('quran-enc');
+    if (catalogMap.has('quran-ayah-endpoint')) matchedIds.push('quran-ayah-endpoint');
+    if (catalogMap.has('aladhan-timings-cairo')) matchedIds.push('aladhan-timings-cairo');
+  } else if (norm.includes('حيوانات') || norm.includes('animals') || norm.includes('قطط') || norm.includes('كلاب') || /\bcats?\b/.test(norm) || /\bdogs?\b/.test(norm)) {
+    if (catalogMap.has('dog-ceo-api')) matchedIds.push('dog-ceo-api');
+    if (catalogMap.has('catfact-ninja')) matchedIds.push('catfact-ninja');
+  } else if (norm.includes('العاب') || norm.includes('games') || norm.includes('شطرنج') || norm.includes('chess') || norm.includes('بوكيمون') || norm.includes('pokemon')) {
+    if (catalogMap.has('chess-com-pubapi')) matchedIds.push('chess-com-pubapi');
+    if (catalogMap.has('pokeapi-v2')) matchedIds.push('pokeapi-v2');
+  } else if (norm.includes('مستخدم') || norm.includes('users') || norm.includes('mock') || norm.includes('تست')) {
+    if (catalogMap.has('reqres-in')) matchedIds.push('reqres-in');
+    if (catalogMap.has('dummyjson-users-mock')) matchedIds.push('dummyjson-users-mock');
+  } else if (norm.includes('cors') || norm.includes('key') || norm.includes('مفتاح')) {
     if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
-  } else if (text.includes('crypto') || text.includes('عملات') || text.includes('currency') || text.includes('سعر')) {
-    if (catalogMap.has('coingecko')) matchedIds.push('coingecko');
-    if (catalogMap.has('frankfurter')) matchedIds.push('frankfurter');
-  } else if (text.includes('anime') || text.includes('انمي')) {
-    if (catalogMap.has('jikan')) matchedIds.push('jikan');
-    if (catalogMap.has('nekos-best')) matchedIds.push('nekos-best');
+    if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
+    if (catalogMap.has('usgs-earthquake')) matchedIds.push('usgs-earthquake');
   } else {
-    // Default helpful recommendation from catalog
-    if (catalogMap.has('json-placeholder')) matchedIds.push('json-placeholder');
     if (catalogMap.has('open-meteo')) matchedIds.push('open-meteo');
+    if (catalogMap.has('countries-now')) matchedIds.push('countries-now');
   }
 
   const recs = matchedIds.slice(0, LIMITS.MAX_RECOMMENDATIONS).map(id => {
@@ -114,20 +245,20 @@ export function mockComplete(messages, images = [], locale = 'en') {
     return {
       id: item.id,
       reason: locale === 'ar' 
-        ? `مناسب جداً لتطبيقك ومجاني الاستخدام مع استجابة سريعة.` 
+        ? `ممتاز لمشروعك، مجاني بالكامل مع توثيق واضح وCORS مدعوم.` 
         : `Well-suited for testing and production prototypes with clear schema and reliable uptime.`,
       start_steps: [
         `Review the endpoint documentation and query parameters.`,
         `Test request live in the Fetchly Playground.`,
-        item.auth !== 'No' ? `Get free API key and store in environment variables.` : `Send direct GET request without any API keys.`,
+        item.auth !== 'none' && item.auth !== 'No' ? `Get free API key and store in environment variables.` : `Send direct GET request without any API keys.`,
         `Copy the code snippet to your app codebase.`
       ].slice(0, LIMITS.MAX_START_STEPS)
     };
   });
 
   const answer = locale === 'ar'
-    ? `إليك أفضل الـ APIs المناسبة لطلبك من مكتبة Fetchly المعتمدة. تأكد دائماً من مراجعة القيود المجانية قبل الإطلاق:`
-    : `Here are the top vetted APIs from Fetchly's library that match your requirements. Remember to verify free quotas and avoid exposing secret keys:`;
+    ? `قمت بتحليل طلبك وبحثت في كتالوج Fetchly المعتمد (225+ API)، وإليك أفضل الـ Endpoints المناسبة تماماً لمشروعك:`
+    : `After scanning the verified Fetchly catalog (225+ APIs), here are the top vetted endpoints matching your requirements:`;
 
   return {
     answer,

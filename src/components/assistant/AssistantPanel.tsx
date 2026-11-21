@@ -44,21 +44,25 @@ export const AssistantPanel: React.FC<Props> = ({
 
   // Visual viewport height observer for mobile virtual keyboards
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.visualViewport) return;
+    if (typeof window === 'undefined') return;
 
     const updateHeight = () => {
       if (window.visualViewport) {
         setViewportHeight(window.visualViewport.height);
+      } else {
+        setViewportHeight(window.innerHeight);
       }
     };
 
-    window.visualViewport.addEventListener('resize', updateHeight);
-    window.visualViewport.addEventListener('scroll', updateHeight);
+    window.visualViewport?.addEventListener('resize', updateHeight);
+    window.visualViewport?.addEventListener('scroll', updateHeight);
+    window.addEventListener('resize', updateHeight);
     updateHeight();
 
     return () => {
       window.visualViewport?.removeEventListener('resize', updateHeight);
       window.visualViewport?.removeEventListener('scroll', updateHeight);
+      window.removeEventListener('resize', updateHeight);
     };
   }, []);
 
@@ -68,44 +72,42 @@ export const AssistantPanel: React.FC<Props> = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-end sm:items-end justify-center sm:justify-end sm:p-4 pointer-events-none"
+      className="fixed inset-0 z-[100] flex items-end sm:items-end justify-center sm:justify-end sm:p-4 pointer-events-none"
       role="dialog"
       aria-modal="true"
       aria-label="Ask Fetchly Assistant"
     >
-      {/* Backdrop for mobile or expanded view */}
-      {(isExpanded || window.innerWidth < 640) && (
-        <div
-          className="fixed inset-0 bg-black/40 pointer-events-auto backdrop-blur-sm transition-opacity"
-          onClick={onClose}
-        />
-      )}
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-black/70 pointer-events-auto backdrop-blur-xs transition-opacity"
+        onClick={onClose}
+      />
 
-      {/* Main Panel */}
+      {/* Main Panel — Pure Obsidian Darkness */}
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`pointer-events-auto flex flex-col w-full sm:rounded-xl shadow-2xl border transition-all duration-200 outline-none overflow-hidden ${
+        className={`pointer-events-auto flex flex-col w-full sm:rounded-xl shadow-2xl border transition-all duration-200 outline-none overflow-hidden relative z-10 ${
           isExpanded
-            ? 'sm:w-[720px] sm:h-[80vh] sm:fixed sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
-            : 'sm:w-[420px] sm:h-[640px]'
+            ? 'sm:w-[680px] sm:h-[75vh] sm:fixed sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2'
+            : 'sm:w-[390px] sm:h-[510px]'
         }`}
         style={{
-          backgroundColor: 'var(--surface)',
-          borderColor: 'var(--border)',
-          color: 'var(--text)',
+          backgroundColor: 'var(--code-bg)',
+          borderColor: 'var(--code-border)',
+          color: 'var(--code-text)',
           height: window.innerWidth < 640 ? mobileHeight : undefined,
           maxHeight: window.innerWidth < 640 ? mobileHeight : undefined
         }}
       >
         {/* Header */}
         <div 
-          className="flex items-center justify-between px-4 py-3 border-b select-none"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          className="flex items-center justify-between px-4 py-3 border-b select-none shrink-0"
+          style={{ borderColor: 'var(--code-border)', backgroundColor: 'var(--code-surface)' }}
         >
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
-            <span className="font-semibold text-xs tracking-tight" style={{ color: 'var(--text)' }}>
+            <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: 'var(--accent)' }} />
+            <span className="font-semibold text-xs tracking-tight" style={{ color: 'var(--code-text)' }}>
               Ask Fetchly
             </span>
           </div>
@@ -115,24 +117,28 @@ export const AssistantPanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="hidden sm:inline-flex p-1.5 rounded transition-colors duration-150"
-              style={{ color: 'var(--text-muted)' }}
+              className="hidden sm:inline-flex p-1.5 rounded transition-colors duration-150 cursor-pointer"
+              style={{ color: 'var(--code-muted)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
               title={isExpanded ? 'Restore size' : 'Expand panel'}
               aria-label={isExpanded ? 'Restore size' : 'Expand panel'}
             >
-              {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             </button>
 
             {/* Close */}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded transition-colors duration-150"
-              style={{ color: 'var(--text-muted)' }}
+              className="p-1.5 rounded transition-colors duration-150 cursor-pointer"
+              style={{ color: 'var(--code-muted)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--code-text)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--code-muted)'; }}
               title="Close assistant"
               aria-label="Close assistant"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -148,10 +154,11 @@ export const AssistantPanel: React.FC<Props> = ({
           />
         )}
 
-        {/* Composer */}
-        <AssistantComposer onSendMessage={onSendMessage} isLoading={isLoading} />
+        {/* Composer with safe-area bottom compensation for iOS & Android browsers */}
+        <div className="shrink-0 pb-[max(env(safe-area-inset-bottom),8px)]">
+          <AssistantComposer onSendMessage={onSendMessage} isLoading={isLoading} />
+        </div>
       </div>
     </div>
   );
 };
-

@@ -46,7 +46,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://docs.github.com/en/rest"
   },
   {
     "id": "nasa-apod",
@@ -68,7 +68,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://api.nasa.gov/"
   },
   {
     "id": "wikipedia-rest",
@@ -90,7 +90,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
   },
   {
     "id": "stripe-test",
@@ -114,7 +114,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://docs.stripe.com/api"
   },
   {
     "id": "supabase",
@@ -138,7 +138,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://supabase.com/docs"
   },
   {
     "id": "rest-countries",
@@ -164,7 +164,7 @@
     "method": "GET",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://restcountries.com/"
   },
   {
     "id": "frankfurter",
@@ -186,7 +186,7 @@
     "confidence": "known",
     "status": "unverified",
     "last_checked": null,
-    "docs": null
+    "docs": "https://frankfurter.dev/"
   },
   {
     "id": "jsonplaceholder",
@@ -3583,5 +3583,1330 @@
     "status": "unverified",
     "last_checked": null,
     "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API"
+  },
+  {
+    "id": "nationalize-io",
+    "name": "Nationalize.io",
+    "category": "Reference",
+    "description": "Predict the nationality of a person based on their name with probability scores.",
+    "host": "api.nationalize.io",
+    "test_url": "https://api.nationalize.io/?name=michael",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "demographics"
+    ],
+    "cors_expected": true,
+    "free_limit": "1000 requests/day free without key",
+    "note": "Free tier rate limited by IP",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://nationalize.io/our-data"
+  },
+  {
+    "id": "genderize-io",
+    "name": "Genderize.io",
+    "category": "Reference",
+    "description": "Predict the gender of a person based on their first name with probability scores.",
+    "host": "api.genderize.io",
+    "test_url": "https://api.genderize.io/?name=luc",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "demographics"
+    ],
+    "cors_expected": true,
+    "free_limit": "1000 requests/day free without key",
+    "note": "Free tier rate limited by IP",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://genderize.io/our-data"
+  },
+  {
+    "id": "coingecko-ping",
+    "name": "CoinGecko Ping",
+    "category": "Crypto",
+    "description": "CoinGecko public server status and heartbeat ping endpoint.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/ping",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "10-50 calls/minute public rate limit",
+    "note": "Free public crypto rate endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.coingecko.com/reference/ping-server"
+  },
+  {
+    "id": "adviceslip",
+    "name": "Advice Slip API",
+    "category": "Entertainment",
+    "description": "Free public JSON API providing random slips of advice.",
+    "host": "api.adviceslip.com",
+    "test_url": "https://api.adviceslip.com/advice",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fun",
+      "quotes"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Free advice generation endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://api.adviceslip.com/"
+  },
+  {
+    "id": "tvmaze-shows",
+    "name": "TVmaze API",
+    "category": "Entertainment",
+    "description": "Free REST API for television show schedules, cast data, episodes, and crew information.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/shows/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "entertainment"
+    ],
+    "cors_expected": true,
+    "free_limit": "20 calls / 10 seconds per IP",
+    "note": "Public rate limits apply",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "chess-com-pubapi",
+    "name": "Chess.com Public Data API",
+    "category": "Games",
+    "description": "Official Chess.com REST API for player profiles, ratings, game archives, leaderboards, and clubs.",
+    "host": "api.chess.com",
+    "test_url": "https://api.chess.com/pub/player/hikaru",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "chess"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Requires standard User-Agent header in client apps",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.chess.com/news/view/published-data-api"
+  },
+  {
+    "id": "usgs-earthquake",
+    "name": "USGS Earthquake Hazards API",
+    "category": "Science",
+    "description": "Real-time global seismic and earthquake data feeds provided in GeoJSON by the US Geological Survey.",
+    "host": "earthquake.usgs.gov",
+    "test_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "geology"
+    ],
+    "cors_expected": true,
+    "free_limit": "Public US federal data feed",
+    "note": "Open public domain scientific data",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+  },
+  {
+    "id": "httpbin-uuid",
+    "name": "HTTPBin UUID",
+    "category": "Dev Tools",
+    "description": "HTTP testing endpoint generating a cryptographically secure random UUID v4.",
+    "host": "httpbin.org",
+    "test_url": "https://httpbin.org/uuid",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Standard Kenneth Reitz HTTP request & response service",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://httpbin.org/"
+  },
+  {
+    "id": "reqres-in",
+    "name": "ReqRes Test API",
+    "category": "Mock Data",
+    "description": "Hosted REST-API ready to respond to AJAX requests for testing fake users and authentication flows.",
+    "host": "reqres.in",
+    "test_url": "https://reqres.in/api/users/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Mock user response generator",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://reqres.in/"
+  },
+  {
+    "id": "dummyjson-quotes",
+    "name": "DummyJSON Quotes API",
+    "category": "Reference",
+    "description": "Mock quotes API providing inspirational and famous quotations with authors.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/quotes/random",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "quotes",
+      "mock-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Fast mock quotation responses",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/quotes"
+  },
+  {
+    "id": "open-fda-drug",
+    "name": "openFDA Drug Product Labeling API",
+    "category": "Science",
+    "description": "US Food and Drug Administration public REST API for drug package inserts and clinical pharmacology.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/drug/label.json?limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "healthcare"
+    ],
+    "cors_expected": true,
+    "free_limit": "240 requests/minute without key",
+    "note": "Official US FDA open dataset",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://open.fda.gov/apis/drug/label/"
+  },
+  {
+    "id": "open-fda-food",
+    "name": "openFDA Food Enforcement API",
+    "category": "Science",
+    "description": "US FDA food recall enforcement reports, classifications, and distribution patterns.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/food/enforcement.json?limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "healthcare"
+    ],
+    "cors_expected": true,
+    "free_limit": "240 requests/minute without key",
+    "note": "Official US FDA open dataset",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://open.fda.gov/apis/food/enforcement/"
+  },
+  {
+    "id": "nobel-prize-api",
+    "name": "Nobel Prize API",
+    "category": "Science",
+    "description": "Official Nobel Foundation Linked Data API for Nobel Prizes, laureates, citations, and biographies.",
+    "host": "api.nobelprize.org",
+    "test_url": "https://api.nobelprize.org/2.1/nobelPrizes?limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "history"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Official Nobel Prize data",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.nobelprize.org/about/developer-zone-2/"
+  },
+  {
+    "id": "binance-ticker-price",
+    "name": "Binance Spot Ticker Price",
+    "category": "Crypto",
+    "description": "Real-time cryptocurrency ticker spot price from Binance public market data.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "1200 request weight per minute",
+    "note": "Public market data endpoint, no key needed",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/#symbol-price-ticker"
+  },
+  {
+    "id": "coinbase-exchange-rates",
+    "name": "Coinbase Exchange Rates API",
+    "category": "Finance",
+    "description": "Coinbase currency exchange rates for fiat currencies and major digital cryptocurrencies.",
+    "host": "api.coinbase.com",
+    "test_url": "https://api.coinbase.com/v2/exchange-rates?currency=USD",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "10,000 requests per hour public tier",
+    "note": "Official Coinbase public rates endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.cdp.coinbase.com/sign-in-with-coinbase/docs/api-exchange-rates"
+  },
+  {
+    "id": "blockchain-info-stats",
+    "name": "Blockchain.com Charts & Stats API",
+    "category": "Crypto",
+    "description": "Bitcoin network summary statistics including market price, hash rate, block count, and mining fee trends.",
+    "host": "api.blockchain.info",
+    "test_url": "https://api.blockchain.info/stats",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "blockchain"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Public blockchain analytics data",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.blockchain.com/explorer/api/charts_api"
+  },
+  {
+    "id": "bybit-tickers",
+    "name": "Bybit Spot Tickers API",
+    "category": "Crypto",
+    "description": "Official Bybit V5 market public ticker for spot pairs and trading volume statistics.",
+    "host": "api.bybit.com",
+    "test_url": "https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "trading"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Public V5 market endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://bybit-exchange.github.io/docs/v5/market/tickers"
+  },
+  {
+    "id": "quran-enc",
+    "name": "QuranEnc API",
+    "category": "Arabic & Islamic",
+    "description": "Reliable translations of the Noble Quran meanings into multiple languages including English, French, and Urdu.",
+    "host": "quranenc.com",
+    "test_url": "https://quranenc.com/api/v1/translation/sura/english_saheeh/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Free encyclopedia for the Holy Quran translations",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://quranenc.com/en/home"
+  },
+  {
+    "id": "universities-hipolabs",
+    "name": "World Universities API",
+    "category": "Reference",
+    "description": "Searchable database of over 10,000 higher education universities, colleges, and academic domains worldwide.",
+    "host": "universities.hipolabs.com",
+    "test_url": "http://universities.hipolabs.com/search?name=middle",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Open-source university domains list",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://github.com/Hipo/university-domains-list"
+  },
+  {
+    "id": "wger-workout-api",
+    "name": "wger Workout & Exercise API",
+    "category": "Reference",
+    "description": "Free, open source REST API for fitness exercises, workouts, and nutrition logs.",
+    "host": "wger.de",
+    "test_url": "https://wger.de/api/v2/exercise/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Community-driven fitness database",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://wger.de/en/software/api"
+  },
+  {
+    "id": "big-data-cloud-client-ip",
+    "name": "BigDataCloud Client IP API",
+    "category": "Network",
+    "description": "Free client IP geolocation API providing client IP, country code, and confidence level.",
+    "host": "api.bigdatacloud.net",
+    "test_url": "https://api.bigdatacloud.net/data/client-ip",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip"
+    ],
+    "cors_expected": true,
+    "free_limit": "unlimited free requests",
+    "note": "Public IP discovery service",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.bigdatacloud.com/free-api/free-ip-geolocation-api"
+  },
+  {
+    "id": "uselessfacts",
+    "name": "Useless Facts API",
+    "category": "Reference",
+    "description": "Delivers truly useless, random trivia facts in JSON format.",
+    "host": "uselessfacts.jsph.pl",
+    "test_url": "https://uselessfacts.jsph.pl/api/v2/facts/random",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "trivia",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Public trivia fact generator",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://uselessfacts.jsph.pl/"
+  },
+  {
+    "id": "nobel-laureates-api",
+    "name": "Nobel Prize Laureates API",
+    "category": "Science",
+    "description": "Official Nobel Prize API endpoint for biographies and award citations of all Nobel laureates.",
+    "host": "api.nobelprize.org",
+    "test_url": "https://api.nobelprize.org/2.1/laureates?limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "history"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Official Nobel Laureates records",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.nobelprize.org/about/developer-zone-2/"
+  },
+  {
+    "id": "quran-ayah-endpoint",
+    "name": "Al-Quran Cloud Ayah API",
+    "category": "Arabic & Islamic",
+    "description": "Retrieve individual Quran verses (ayahs) with Arabic text, transliteration, and audio recital.",
+    "host": "api.alquran.cloud",
+    "test_url": "https://api.alquran.cloud/v1/ayah/262",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Al-Quran Cloud public API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://alquran.cloud/api"
+  },
+  {
+    "id": "quran-surahs-list",
+    "name": "Al-Quran Cloud Surahs API",
+    "category": "Arabic & Islamic",
+    "description": "Full metadata catalog of all 114 Surahs of the Holy Quran including revelation type and verse counts.",
+    "host": "api.alquran.cloud",
+    "test_url": "https://api.alquran.cloud/v1/surah",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Complete index of Quran chapters",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://alquran.cloud/api"
+  },
+  {
+    "id": "mempool-difficulty-adjustment",
+    "name": "Mempool.space Difficulty Adjustment",
+    "category": "Crypto",
+    "description": "Live Bitcoin mining difficulty adjustment estimates, remaining blocks, and hash rate trends.",
+    "host": "mempool.space",
+    "test_url": "https://mempool.space/api/v1/difficulty-adjustment",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "bitcoin"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Real-time Bitcoin mempool statistics",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://mempool.space/docs/api/rest"
+  },
+  {
+    "id": "blockchain-total-bitcoins",
+    "name": "Blockchain.com Total Bitcoins Mined",
+    "category": "Crypto",
+    "description": "Historical and current chart statistics of total bitcoins circulating in the network.",
+    "host": "api.blockchain.info",
+    "test_url": "https://api.blockchain.info/charts/total-bitcoins?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "blockchain"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Public Bitcoin supply metric",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.blockchain.com/explorer/api/charts_api"
+  },
+  {
+    "id": "bybit-server-time",
+    "name": "Bybit Server Time API",
+    "category": "Crypto",
+    "description": "Official Bybit exchange server current Unix timestamp in seconds and milliseconds.",
+    "host": "api.bybit.com",
+    "test_url": "https://api.bybit.com/v5/market/time",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Bybit time synchronization endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://bybit-exchange.github.io/docs/v5/market/time"
+  },
+  {
+    "id": "binance-server-time",
+    "name": "Binance Server Time API",
+    "category": "Crypto",
+    "description": "Binance spot exchange official server time check endpoint.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/time",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "1200 request weight/min",
+    "note": "Binance time sync endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/#check-server-time"
+  },
+  {
+    "id": "coinbase-server-time",
+    "name": "Coinbase Server Time API",
+    "category": "Finance",
+    "description": "Official Coinbase API server timestamp for authentication signature clock synchronization.",
+    "host": "api.coinbase.com",
+    "test_url": "https://api.coinbase.com/v2/time",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "crypto"
+    ],
+    "cors_expected": true,
+    "free_limit": "10,000 requests/hour",
+    "note": "Coinbase time sync endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.cdp.coinbase.com/sign-in-with-coinbase/docs/api-time"
+  },
+  {
+    "id": "kraken-server-time",
+    "name": "Kraken Exchange Server Time",
+    "category": "Crypto",
+    "description": "Get server time from Kraken cryptocurrency exchange for request signing verification.",
+    "host": "api.kraken.com",
+    "test_url": "https://api.kraken.com/0/public/Time",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Official Kraken public endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.kraken.com/api/docs/rest-api/get-server-time/"
+  },
+  {
+    "id": "kraken-tradable-assets",
+    "name": "Kraken Tradable Asset Pairs",
+    "category": "Crypto",
+    "description": "Get list of all tradable asset pairs and symbols on Kraken exchange.",
+    "host": "api.kraken.com",
+    "test_url": "https://api.kraken.com/0/public/Assets",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Official Kraken public asset info",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.kraken.com/api/docs/rest-api/get-asset-info/"
+  },
+  {
+    "id": "okx-server-time",
+    "name": "OKX Public Server Time API",
+    "category": "Crypto",
+    "description": "Official OKX cryptocurrency exchange system time in milliseconds.",
+    "host": "www.okx.com",
+    "test_url": "https://www.okx.com/api/v5/public/time",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "trading"
+    ],
+    "cors_expected": true,
+    "free_limit": "10 requests/2s",
+    "note": "Public V5 REST API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-system-time"
+  },
+  {
+    "id": "photon-komoot-search",
+    "name": "Photon Komoot Geocoder",
+    "category": "Maps & Geo",
+    "description": "OpenStreetMap-based search and geocoding API powered by Elasticsearch.",
+    "host": "photon.komoot.io",
+    "test_url": "https://photon.komoot.io/api/?q=berlin&limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "maps",
+      "geocoding"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "OpenStreetMap geocoding service",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://photon.komoot.io/"
+  },
+  {
+    "id": "httpbin-headers-check",
+    "name": "HTTPBin Request Headers",
+    "category": "Dev Tools",
+    "description": "Returns the HTTP request headers parsed by the server as a JSON object.",
+    "host": "httpbin.org",
+    "test_url": "https://httpbin.org/headers",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Useful for checking header forwarding",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://httpbin.org/"
+  },
+  {
+    "id": "dummyjson-users-mock",
+    "name": "DummyJSON Users API",
+    "category": "Mock Data",
+    "description": "Mock user profiles with personal details, addresses, company data, and cryptographic credentials.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/users/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Mock user details endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/users"
+  },
+  {
+    "id": "dummyjson-recipes-mock",
+    "name": "DummyJSON Recipes API",
+    "category": "Food & Drink",
+    "description": "Detailed food recipes with cooking instructions, calorie counts, prep times, and dietary tags.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/recipes/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "recipes",
+      "food"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Mock recipes API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/recipes"
+  },
+  {
+    "id": "wger-exercise-categories",
+    "name": "wger Exercise Categories",
+    "category": "Reference",
+    "description": "Taxonomy of physical workout muscle categories including Arms, Legs, Chest, and Abs.",
+    "host": "wger.de",
+    "test_url": "https://wger.de/api/v2/exercisecategory/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Fitness exercise classifications",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://wger.de/en/software/api"
+  },
+  {
+    "id": "wger-gym-equipment",
+    "name": "wger Fitness Equipment",
+    "category": "Reference",
+    "description": "List of gym equipment types: Barbell, Dumbbell, Swiss Ball, Pull-up Bar, and Bodyweight.",
+    "host": "wger.de",
+    "test_url": "https://wger.de/api/v2/equipment/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Gym equipment classifications",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://wger.de/en/software/api"
+  },
+  {
+    "id": "open-meteo-flood",
+    "name": "Open-Meteo Flood & River Discharge API",
+    "category": "Science",
+    "description": "Global river discharge forecasts and flood warnings provided by Open-Meteo.",
+    "host": "flood-api.open-meteo.com",
+    "test_url": "https://flood-api.open-meteo.com/v1/flood?latitude=52.52&longitude=13.41&daily=river_discharge",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "weather",
+      "science"
+    ],
+    "cors_expected": true,
+    "free_limit": "10,000 daily requests non-commercial",
+    "note": "Open-Meteo hydrology API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://open-meteo.com/en/docs/flood-api"
+  },
+  {
+    "id": "tvmaze-people",
+    "name": "TVmaze Cast & Crew API",
+    "category": "Entertainment",
+    "description": "Search actors, directors, screenwriters, and crew members with biographies and cast credits.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/people/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "20 calls/10s",
+    "note": "Public rate limits apply",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "tvmaze-updates",
+    "name": "TVmaze Show Updates Feed",
+    "category": "Entertainment",
+    "description": "Timestamp index of all recently updated TV show records on TVmaze for synchronization.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/updates/shows",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "20 calls/10s",
+    "note": "TV show sync index",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "openlibrary-author",
+    "name": "Open Library Authors API",
+    "category": "Reference",
+    "description": "Official Open Library REST endpoint for author biographies, birth dates, and bibliography works.",
+    "host": "openlibrary.org",
+    "test_url": "https://openlibrary.org/authors/OL23919A.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "books",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Internet Archive author record",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://openlibrary.org/developers/api"
+  },
+  {
+    "id": "openlibrary-subjects",
+    "name": "Open Library Subjects API",
+    "category": "Reference",
+    "description": "Explore books by genres, subject headings, and Dewey/LCC classifications.",
+    "host": "openlibrary.org",
+    "test_url": "https://openlibrary.org/subjects/love.json?limit=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "books",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Subject taxonomy endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://openlibrary.org/developers/api"
+  },
+  {
+    "id": "restcountries-currency",
+    "name": "REST Countries Currency Filter",
+    "category": "Reference",
+    "description": "Query countries by sovereign official currency code (e.g. EUR, USD, GBP, JPY).",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/currency/eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "finance"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "REST Countries V3.1 currency endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-region",
+    "name": "REST Countries Region Filter",
+    "category": "Reference",
+    "description": "Search all sovereign nations in a specific continental continent or geographical region.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/region/europe",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "REST Countries V3.1 region endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "quran-editions-catalog",
+    "name": "Al-Quran Editions Catalog",
+    "category": "Arabic & Islamic",
+    "description": "Catalog of all available Quran translations, recitations, tafsirs, and script styles.",
+    "host": "api.alquran.cloud",
+    "test_url": "https://api.alquran.cloud/v1/edition",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Available Quran translation editions",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://alquran.cloud/api"
+  },
+  {
+    "id": "frankfurter-historical-rates",
+    "name": "Frankfurter Historical Currency Rates",
+    "category": "Finance",
+    "description": "European Central Bank official historical exchange rates for reference dates.",
+    "host": "api.frankfurter.dev",
+    "test_url": "https://api.frankfurter.dev/v1/2020-01-01",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Frankfurter historical rates",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://frankfurter.dev/"
+  },
+  {
+    "id": "httpbin-user-agent-check",
+    "name": "HTTPBin User-Agent Inspector",
+    "category": "Dev Tools",
+    "description": "Echoes back the client User-Agent header parsed by the HTTPBin service.",
+    "host": "httpbin.org",
+    "test_url": "https://httpbin.org/user-agent",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Inspects HTTP User-Agent string",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://httpbin.org/"
+  },
+  {
+    "id": "httpbin-client-ip",
+    "name": "HTTPBin Origin IP Echo",
+    "category": "Dev Tools",
+    "description": "Returns the origin IP address that connected to the HTTP server.",
+    "host": "httpbin.org",
+    "test_url": "https://httpbin.org/ip",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Public IP echo endpoint",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://httpbin.org/"
+  },
+  {
+    "id": "dummyjson-comments-mock",
+    "name": "DummyJSON Comments API",
+    "category": "Mock Data",
+    "description": "Mock user comment threads with comment body, user details, and post associations.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/comments/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Mock comments API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/comments"
+  },
+  {
+    "id": "dummyjson-todos-mock",
+    "name": "DummyJSON Todos API",
+    "category": "Mock Data",
+    "description": "Mock task list to-dos with completion statuses and user assignments.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/todos/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Mock todos API",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/todos"
+  },
+  {
+    "id": "wger-muscles-taxonomy",
+    "name": "wger Muscle Groups Anatomy",
+    "category": "Reference",
+    "description": "Anatomical muscle taxonomy classifying human body muscles with Latin names and front/back positioning.",
+    "host": "wger.de",
+    "test_url": "https://wger.de/api/v2/muscle/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "cors_expected": true,
+    "free_limit": "unverified",
+    "note": "Muscle taxonomy classifications",
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://wger.de/en/software/api"
   }
 ]

@@ -15,6 +15,16 @@ export interface ExplorerStore {
   corsFilter: boolean;
 }
 
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = localStorage.getItem('fetchly_explorer_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {}
+  }
+  return 'light';
+}
+
 export const explorerStore = proxy<ExplorerStore>({
   openTabs: [],
   activeTab: null,
@@ -24,7 +34,7 @@ export const explorerStore = proxy<ExplorerStore>({
   },
   isMobileSidebarOpen: false,
   isSidebarCollapsed: false,
-  theme: 'dark',
+  theme: getInitialTheme(),
   isRunning: false,
   searchQuery: '',
   authFilter: 'all',
@@ -156,6 +166,12 @@ export const explorerActions = {
     explorerStore.isSidebarCollapsed = collapsed;
   },
   toggleTheme() {
-    explorerStore.theme = explorerStore.theme === 'dark' ? 'light' : 'dark';
+    const nextTheme = explorerStore.theme === 'dark' ? 'light' : 'dark';
+    explorerStore.theme = nextTheme;
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('fetchly_explorer_theme', nextTheme);
+      } catch {}
+    }
   },
 };

@@ -29,6 +29,7 @@ import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
 import { toTypeScript, toDart, toZod, toPascalCase } from '../../lib/models/index';
+import { safeExternalHref } from '../../lib/external-link';
 import { ExplorerStatusBar } from './ExplorerStatusBar';
 import logo from '../../assets/logo.webp';
 
@@ -1100,9 +1101,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 <span>Compare</span>
               </a>
 
-              {api.docs && (
+              {safeExternalHref(api.docs) && (
                 <a
-                  href={api.docs}
+                  href={safeExternalHref(api.docs)!}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
@@ -1456,10 +1457,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                     </div>
                   )}
 
-                  {api.key_signup_url && (
+                  {safeExternalHref(api.key_signup_url) && (
                     <div className="py-2.5">
                       <a
-                        href={api.key_signup_url}
+                        href={safeExternalHref(api.key_signup_url)!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-accent)] hover:underline font-medium"

@@ -1950,5 +1950,641 @@
       "portfolio"
     ],
     "note": "Direct Overpass QL query engine for geospatial data."
+  },
+  {
+    "id": "nationalize-io",
+    "name": "Nationalize.io",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai",
+      "demographics"
+    ],
+    "note": "Free tier rate limited by IP"
+  },
+  {
+    "id": "genderize-io",
+    "name": "Genderize.io",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai",
+      "demographics"
+    ],
+    "note": "Free tier rate limited by IP"
+  },
+  {
+    "id": "coingecko-ping",
+    "name": "CoinGecko Ping",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Free public crypto rate endpoint"
+  },
+  {
+    "id": "adviceslip",
+    "name": "Advice Slip API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "fun",
+      "quotes"
+    ],
+    "note": "Free advice generation endpoint"
+  },
+  {
+    "id": "tvmaze-shows",
+    "name": "TVmaze API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "media",
+      "entertainment"
+    ],
+    "note": "Public rate limits apply"
+  },
+  {
+    "id": "chess-com-pubapi",
+    "name": "Chess.com Public Data API",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "gaming",
+      "chess"
+    ],
+    "note": "Requires standard User-Agent header in client apps"
+  },
+  {
+    "id": "usgs-earthquake",
+    "name": "USGS Earthquake Hazards API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "science",
+      "geology"
+    ],
+    "note": "Open public domain scientific data"
+  },
+  {
+    "id": "httpbin-uuid",
+    "name": "HTTPBin UUID",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "note": "Standard Kenneth Reitz HTTP request & response service"
+  },
+  {
+    "id": "reqres-in",
+    "name": "ReqRes Test API",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "mock",
+      "testing"
+    ],
+    "note": "Mock user response generator"
+  },
+  {
+    "id": "dummyjson-quotes",
+    "name": "DummyJSON Quotes API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "quotes",
+      "mock-data"
+    ],
+    "note": "Fast mock quotation responses"
+  },
+  {
+    "id": "open-fda-drug",
+    "name": "openFDA Drug Product Labeling API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "science",
+      "healthcare"
+    ],
+    "note": "Official US FDA open dataset"
+  },
+  {
+    "id": "open-fda-food",
+    "name": "openFDA Food Enforcement API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "science",
+      "healthcare"
+    ],
+    "note": "Official US FDA open dataset"
+  },
+  {
+    "id": "nobel-prize-api",
+    "name": "Nobel Prize API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "science",
+      "history"
+    ],
+    "note": "Official Nobel Prize data"
+  },
+  {
+    "id": "binance-ticker-price",
+    "name": "Binance Spot Ticker Price",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Public market data endpoint, no key needed"
+  },
+  {
+    "id": "coinbase-exchange-rates",
+    "name": "Coinbase Exchange Rates API",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Official Coinbase public rates endpoint"
+  },
+  {
+    "id": "blockchain-info-stats",
+    "name": "Blockchain.com Charts & Stats API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "blockchain"
+    ],
+    "note": "Public blockchain analytics data"
+  },
+  {
+    "id": "bybit-tickers",
+    "name": "Bybit Spot Tickers API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "trading"
+    ],
+    "note": "Public V5 market endpoint"
+  },
+  {
+    "id": "quran-enc",
+    "name": "QuranEnc API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "note": "Free encyclopedia for the Holy Quran translations"
+  },
+  {
+    "id": "universities-hipolabs",
+    "name": "World Universities API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "education",
+      "reference"
+    ],
+    "note": "Open-source university domains list"
+  },
+  {
+    "id": "wger-workout-api",
+    "name": "wger Workout & Exercise API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "note": "Community-driven fitness database"
+  },
+  {
+    "id": "big-data-cloud-client-ip",
+    "name": "BigDataCloud Client IP API",
+    "category": "Network",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "network",
+      "ip"
+    ],
+    "note": "Public IP discovery service"
+  },
+  {
+    "id": "uselessfacts",
+    "name": "Useless Facts API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "trivia",
+      "fun"
+    ],
+    "note": "Public trivia fact generator"
+  },
+  {
+    "id": "nobel-laureates-api",
+    "name": "Nobel Prize Laureates API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "science",
+      "history"
+    ],
+    "note": "Official Nobel Laureates records"
+  },
+  {
+    "id": "quran-ayah-endpoint",
+    "name": "Al-Quran Cloud Ayah API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "note": "Al-Quran Cloud public API"
+  },
+  {
+    "id": "quran-surahs-list",
+    "name": "Al-Quran Cloud Surahs API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "note": "Complete index of Quran chapters"
+  },
+  {
+    "id": "mempool-difficulty-adjustment",
+    "name": "Mempool.space Difficulty Adjustment",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "bitcoin"
+    ],
+    "note": "Real-time Bitcoin mempool statistics"
+  },
+  {
+    "id": "blockchain-total-bitcoins",
+    "name": "Blockchain.com Total Bitcoins Mined",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "blockchain"
+    ],
+    "note": "Public Bitcoin supply metric"
+  },
+  {
+    "id": "bybit-server-time",
+    "name": "Bybit Server Time API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Bybit time synchronization endpoint"
+  },
+  {
+    "id": "binance-server-time",
+    "name": "Binance Server Time API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Binance time sync endpoint"
+  },
+  {
+    "id": "coinbase-server-time",
+    "name": "Coinbase Server Time API",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "finance",
+      "crypto"
+    ],
+    "note": "Coinbase time sync endpoint"
+  },
+  {
+    "id": "kraken-server-time",
+    "name": "Kraken Exchange Server Time",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Official Kraken public endpoint"
+  },
+  {
+    "id": "kraken-tradable-assets",
+    "name": "Kraken Tradable Asset Pairs",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "finance"
+    ],
+    "note": "Official Kraken public asset info"
+  },
+  {
+    "id": "okx-server-time",
+    "name": "OKX Public Server Time API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "crypto",
+      "trading"
+    ],
+    "note": "Public V5 REST API"
+  },
+  {
+    "id": "photon-komoot-search",
+    "name": "Photon Komoot Geocoder",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "maps",
+      "geocoding"
+    ],
+    "note": "OpenStreetMap geocoding service"
+  },
+  {
+    "id": "httpbin-headers-check",
+    "name": "HTTPBin Request Headers",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "note": "Useful for checking header forwarding"
+  },
+  {
+    "id": "dummyjson-users-mock",
+    "name": "DummyJSON Users API",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "note": "Mock user details endpoint"
+  },
+  {
+    "id": "dummyjson-recipes-mock",
+    "name": "DummyJSON Recipes API",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "recipes",
+      "food"
+    ],
+    "note": "Mock recipes API"
+  },
+  {
+    "id": "wger-exercise-categories",
+    "name": "wger Exercise Categories",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "note": "Fitness exercise classifications"
+  },
+  {
+    "id": "wger-gym-equipment",
+    "name": "wger Fitness Equipment",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "note": "Gym equipment classifications"
+  },
+  {
+    "id": "open-meteo-flood",
+    "name": "Open-Meteo Flood & River Discharge API",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "weather",
+      "science"
+    ],
+    "note": "Open-Meteo hydrology API"
+  },
+  {
+    "id": "tvmaze-people",
+    "name": "TVmaze Cast & Crew API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "entertainment",
+      "media"
+    ],
+    "note": "Public rate limits apply"
+  },
+  {
+    "id": "tvmaze-updates",
+    "name": "TVmaze Show Updates Feed",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "entertainment",
+      "media"
+    ],
+    "note": "TV show sync index"
+  },
+  {
+    "id": "openlibrary-author",
+    "name": "Open Library Authors API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "books",
+      "open-data"
+    ],
+    "note": "Internet Archive author record"
+  },
+  {
+    "id": "openlibrary-subjects",
+    "name": "Open Library Subjects API",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "books",
+      "open-data"
+    ],
+    "note": "Subject taxonomy endpoint"
+  },
+  {
+    "id": "restcountries-currency",
+    "name": "REST Countries Currency Filter",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "geography",
+      "finance"
+    ],
+    "note": "REST Countries V3.1 currency endpoint"
+  },
+  {
+    "id": "restcountries-region",
+    "name": "REST Countries Region Filter",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "geography",
+      "maps"
+    ],
+    "note": "REST Countries V3.1 region endpoint"
+  },
+  {
+    "id": "quran-editions-catalog",
+    "name": "Al-Quran Editions Catalog",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "islamic",
+      "arabic"
+    ],
+    "note": "Available Quran translation editions"
+  },
+  {
+    "id": "frankfurter-historical-rates",
+    "name": "Frankfurter Historical Currency Rates",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "finance",
+      "forex"
+    ],
+    "note": "Frankfurter historical rates"
+  },
+  {
+    "id": "httpbin-user-agent-check",
+    "name": "HTTPBin User-Agent Inspector",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "note": "Inspects HTTP User-Agent string"
+  },
+  {
+    "id": "httpbin-client-ip",
+    "name": "HTTPBin Origin IP Echo",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "testing",
+      "dev-tools"
+    ],
+    "note": "Public IP echo endpoint"
+  },
+  {
+    "id": "dummyjson-comments-mock",
+    "name": "DummyJSON Comments API",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "note": "Mock comments API"
+  },
+  {
+    "id": "dummyjson-todos-mock",
+    "name": "DummyJSON Todos API",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "mock-data",
+      "testing"
+    ],
+    "note": "Mock todos API"
+  },
+  {
+    "id": "wger-muscles-taxonomy",
+    "name": "wger Muscle Groups Anatomy",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "fitness",
+      "health"
+    ],
+    "note": "Muscle taxonomy classifications"
   }
 ]

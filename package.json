@@ -12,6 +12,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "test:assistant": "node scripts/test-assistant.mjs",
     "eval:assistant": "node scripts/eval-assistant.mjs",
+    "check:links": "node scripts/check-external-links.mjs",
+    "check:docs": "node scripts/check-docs-links.mjs",
     "status:update": "node scripts/update-status.mjs"
   },
   "dependencies": {
