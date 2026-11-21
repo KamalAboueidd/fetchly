@@ -2581,5 +2581,1007 @@
     "headers": {
       "Accept": "application/json"
     }
+  },
+  {
+    "id": "gitlab-rest",
+    "name": "GitLab REST",
+    "category": "Dev Tools",
+    "description": "Public developer REST API for open source GitLab projects, repositories, and releases.",
+    "host": "gitlab.com",
+    "test_url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "300 req/min",
+    "note": "Public endpoints require no token. Key only required for authenticated user mutations.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.gitlab.com/ee/api/rest/"
+  },
+  {
+    "id": "bitbucket-cloud",
+    "name": "Bitbucket Cloud",
+    "category": "Dev Tools",
+    "description": "Public REST API for Bitbucket Cloud repositories, commit activity, and workspace metadata.",
+    "host": "api.bitbucket.org",
+    "test_url": "https://api.bitbucket.org/2.0/repositories/atlassian",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "1000 req/hour",
+    "note": "Open access to public repository data without an API key.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/intro"
+  },
+  {
+    "id": "crates-io",
+    "name": "Crates.io Registry",
+    "category": "Dev Tools",
+    "description": "Official package registry API for Rust crates, dependencies, and download statistics.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/serde",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Requires a custom descriptive User-Agent header according to Crates.io policy.",
+    "headers": {
+      "User-Agent": "Fetchly (https://fetchly.kamaal.online)"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "docker-hub-public",
+    "name": "Docker Hub Registry",
+    "category": "Dev Tools",
+    "description": "Public Docker container image tags, digest hashes, and layer size statistics.",
+    "host": "hub.docker.com",
+    "test_url": "https://hub.docker.com/v2/repositories/library/ubuntu/tags?page_size=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "180 req/min",
+    "note": "Public repository inspection requires zero authentication.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.docker.com/docker-hub/api/latest/"
+  },
+  {
+    "id": "packagist",
+    "name": "Packagist PHP",
+    "category": "Dev Tools",
+    "description": "Primary Composer package repository metadata and dependency information for PHP.",
+    "host": "packagist.org",
+    "test_url": "https://packagist.org/packages/monolog/monolog.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Instant JSON metadata for any Composer package.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://packagist.org/apidoc"
+  },
+  {
+    "id": "rubygems",
+    "name": "RubyGems",
+    "category": "Dev Tools",
+    "description": "Official gem registry API for the Ruby community with version and author metadata.",
+    "host": "rubygems.org",
+    "test_url": "https://rubygems.org/api/v1/gems/rails.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "10 req/sec",
+    "note": "Direct JSON feeds for Ruby gems without authentication.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://guides.rubygems.org/rubygems-org-api/"
+  },
+  {
+    "id": "homebrew-formulae",
+    "name": "Homebrew Formulae",
+    "category": "Dev Tools",
+    "description": "Package definitions, install counts, and dependencies for the Homebrew package manager.",
+    "host": "formulae.brew.sh",
+    "test_url": "https://formulae.brew.sh/api/formula/wget.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Static CDN cache",
+    "note": "Served directly from fast global CDN edge caches.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://formulae.brew.sh/docs/api/"
+  },
+  {
+    "id": "shields-badges",
+    "name": "Badgen SVG Badges",
+    "category": "Dev Tools",
+    "description": "Ultra-fast SVG badge generator service for GitHub READMEs, build status, and metrics.",
+    "host": "badgen.net",
+    "test_url": "https://badgen.net/badge/status/active/green",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Lightweight and cache-friendly badge endpoint.",
+    "headers": {},
+    "collections": [
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://badgen.net/"
+  },
+  {
+    "id": "js-delivr",
+    "name": "jsDelivr API",
+    "category": "Dev Tools",
+    "description": "Open source CDN query API for package resolution, version listings, and file trees.",
+    "host": "data.jsdelivr.com",
+    "test_url": "https://data.jsdelivr.com/v1/package/npm/lodash",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Global real-time package file listings and integrity hashes.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.jsdelivr.com/docs/data.jsdelivr.com"
+  },
+  {
+    "id": "ungh-github",
+    "name": "UNGH GitHub Wrapper",
+    "category": "Dev Tools",
+    "description": "CORS-friendly, rate-limit-cached proxy for open source GitHub repositories and files.",
+    "host": "ungh.cc",
+    "test_url": "https://ungh.cc/repos/vuejs/core",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Generous CDN cache",
+    "note": "Built by UnJS. Excellent for client-side web apps needing GitHub data without token limits.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://ungh.cc/"
+  },
+  {
+    "id": "platzi-fake-store",
+    "name": "Platzi Fake Store",
+    "category": "E-Commerce",
+    "description": "Production-ready mock REST API with realistic products, categories, users, and carts.",
+    "host": "api.escuelajs.co",
+    "test_url": "https://api.escuelajs.co/api/v1/products?limit=10",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Includes rich image galleries, pricing, and category IDs. Ideal for storefront prototypes.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://fakeapi.platzi.com/"
+  },
+  {
+    "id": "fakestore-api-users",
+    "name": "FakeStore Users & Addresses",
+    "category": "E-Commerce",
+    "description": "Mock users endpoint with full geolocation, billing addresses, and realistic credentials.",
+    "host": "fakestoreapi.com",
+    "test_url": "https://fakestoreapi.com/users?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Zero registration required. Perfect for testing authentication and user profiles in e-commerce apps.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://fakestoreapi.com/docs"
+  },
+  {
+    "id": "dummyjson-carts",
+    "name": "DummyJSON Carts & Checkout",
+    "category": "E-Commerce",
+    "description": "Full cart state and calculation mockups with item quantities, discounts, and totals.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/carts?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Supports client-side cart updates, item deletions, and recalculations.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://dummyjson.com/docs/carts"
+  },
+  {
+    "id": "coinbase-currencies",
+    "name": "Coinbase Currencies",
+    "category": "Finance",
+    "description": "Complete directory of fiat currencies and cryptocurrencies supported on Coinbase.",
+    "host": "api.coinbase.com",
+    "test_url": "https://api.coinbase.com/v2/currencies",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 req/hour",
+    "note": "Public endpoint requiring no credentials. Returns ISO codes, minimum sizes, and names.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.cdp.coinbase.com/"
+  },
+  {
+    "id": "binance-ticker-24hr",
+    "name": "Binance 24hr Ticker",
+    "category": "Finance",
+    "description": "Rolling 24-hour price change statistics, high/low, and trading volumes for crypto pairs.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "1200 req/min weight",
+    "note": "High-frequency real-time pricing data with CORS enabled.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://binance-docs.github.io/apidocs/spot/en/"
+  },
+  {
+    "id": "mempool-fees",
+    "name": "Mempool Recommended Fees",
+    "category": "Finance",
+    "description": "Real-time recommended transaction fee rates (sat/vB) for the Bitcoin network.",
+    "host": "mempool.space",
+    "test_url": "https://mempool.space/api/v1/fees/recommended",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Fastest fee estimator for Bitcoin wallets, checkout integrations, and apps.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://mempool.space/docs/api/rest"
+  },
+  {
+    "id": "weather-gov",
+    "name": "National Weather Service",
+    "category": "Weather",
+    "description": "Official United States National Weather Service public API with forecasts and radar points.",
+    "host": "api.weather.gov",
+    "test_url": "https://api.weather.gov/points/39.7456,-97.0892",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "US public domain data. Requires User-Agent identifying your application.",
+    "headers": {
+      "User-Agent": "FetchlyApp (https://fetchly.kamaal.online)"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.weather.gov/documentation/services-web-api"
+  },
+  {
+    "id": "waqi-air-quality",
+    "name": "WAQI Air Quality",
+    "category": "Weather",
+    "description": "World Air Quality Index project feed with real-time PM2.5, PM10, and ozone monitoring.",
+    "host": "api.waqi.info",
+    "test_url": "https://api.waqi.info/feed/here/?token=demo",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "1000 req/min (demo token included)",
+    "note": "Works out of the box with the public 'demo' token for instant testing.",
+    "key_in": "query",
+    "key_name": "token",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://aqicn.org/api/"
+  },
+  {
+    "id": "world-time-api",
+    "name": "WorldTimeAPI",
+    "category": "Productivity",
+    "description": "Accurate microsecond atomic time, timezone offset calculations, and daylight savings flags.",
+    "host": "worldtimeapi.org",
+    "test_url": "https://worldtimeapi.org/api/timezone/Etc/UTC",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Super simple zero-key endpoint for server clock synchronization.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "http://worldtimeapi.org/"
+  },
+  {
+    "id": "ipinfo-lite",
+    "name": "IPinfo Geolocation",
+    "category": "Geography",
+    "description": "Fast IP address to city, region, country code, coordinates, and network ASN lookup.",
+    "host": "ipinfo.io",
+    "test_url": "https://ipinfo.io/json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "50,000 req/month free",
+    "note": "Returns caller IP metadata without requiring token for initial development.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://ipinfo.io/developers"
+  },
+  {
+    "id": "countries-now-positions",
+    "name": "CountriesNow Coordinates",
+    "category": "Geography",
+    "description": "Global country latitudes, longitudes, and ISO2/ISO3 country code datasets.",
+    "host": "countriesnow.space",
+    "test_url": "https://countriesnow.space/api/v0.1/countries/positions",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Returns structured latitude and longitude coordinates for map plotting.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://documenter.getpostman.com/view/1134062/T1LJjU52"
+  },
+  {
+    "id": "open-meteo-ensemble",
+    "name": "Open-Meteo Ensemble",
+    "category": "Weather",
+    "description": "Multi-model weather ensemble predictions from GFS, ECMWF, ICON, and GEM.",
+    "host": "ensemble-api.open-meteo.com",
+    "test_url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=52.52&longitude=13.41&hourly=temperature_2m",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 req/day",
+    "note": "Advanced multi-model forecasts for meteorology and flight planning apps.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://open-meteo.com/en/docs/ensemble-api"
+  },
+  {
+    "id": "duckduckgo-instant",
+    "name": "DuckDuckGo Instant Answers",
+    "category": "Search & AI",
+    "description": "Zero-click instant answers, Wikipedia definitions, topic summaries, and disambiguations.",
+    "host": "api.duckduckgo.com",
+    "test_url": "https://api.duckduckgo.com/?q=DuckDuckGo&format=json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Public instant answers without tracking or ads.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://duckduckgo.com/api"
+  },
+  {
+    "id": "wikimedia-featured",
+    "name": "Wikimedia Featured Feed",
+    "category": "Knowledge",
+    "description": "Curated article of the day, trending stories, and featured high-res photo from Wikipedia.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/feed/featured/2026/01/01",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "200 req/sec",
+    "note": "High-quality rich summaries suitable for news readers and home dashboard widgets.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "archive-org-metadata",
+    "name": "Internet Archive Metadata",
+    "category": "Knowledge",
+    "description": "Search and retrieve metadata for public domain books, movies, music, and web captures.",
+    "host": "archive.org",
+    "test_url": "https://archive.org/metadata/princeton",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Free cultural heritage preservation API.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://archive.org/help/aboutsearch.htm"
+  },
+  {
+    "id": "crossref-works",
+    "name": "CrossRef Academic DOI",
+    "category": "Science",
+    "description": "Global digital object identifier (DOI) search and scholarly citation metadata.",
+    "host": "api.crossref.org",
+    "test_url": "https://api.crossref.org/works/10.1037/0003-066X.59.1.29",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "50 req/sec",
+    "note": "Over 150 million academic records. Ideal for research and student reference tools.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+  },
+  {
+    "id": "open-alex-works",
+    "name": "OpenAlex Scholarly Graph",
+    "category": "Science",
+    "description": "Open catalog of 250M+ scientific papers, citations, authors, and institutional affiliations.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works/W2741809807",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "100,000 req/day",
+    "note": "Next-generation open access knowledge graph for researchers and AI tools.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "open-trivia-db-categories",
+    "name": "Open Trivia Database",
+    "category": "Games & Fun",
+    "description": "Verified trivia question bank with categories, multiple-choice options, and difficulty levels.",
+    "host": "opentdb.com",
+    "test_url": "https://opentdb.com/api_category.php",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Fantastic for building quiz apps, chatbot games, and interview trainers.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://opentdb.com/api_config.php"
+  },
+  {
+    "id": "boardgamegeek-xml",
+    "name": "BoardGameGeek API",
+    "category": "Games & Fun",
+    "description": "World's largest board game database with rank, designer notes, and play statistics.",
+    "host": "boardgamegeek.com",
+    "test_url": "https://boardgamegeek.com/xmlapi2/thing?id=13",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Generous rate limit",
+    "note": "Classic gaming API powering mobile companion apps.",
+    "headers": {},
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://boardgamegeek.com/wiki/page/BGG_XML_API2"
+  },
+  {
+    "id": "abstract-email-validation",
+    "name": "Abstract Email Validator",
+    "category": "Dev Tools",
+    "description": "Live syntax validation, MX record lookup, and disposable email detection.",
+    "host": "emailvalidation.abstractapi.com",
+    "test_url": "https://emailvalidation.abstractapi.com/v1/?api_key={KEY}&email=john@example.com",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "100 req/month free",
+    "note": "Requires free API key for production form validation.",
+    "key_in": "query",
+    "key_name": "api_key",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "ecommerce"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://www.abstractapi.com/api/email-verification-validation-api"
+  },
+  {
+    "id": "met-museum",
+    "name": "The Met Collection",
+    "category": "Art & Culture",
+    "description": "High-resolution imagery and records for over 470,000 artworks in The Metropolitan Museum of Art.",
+    "host": "collectionapi.metmuseum.org",
+    "test_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "80 req/sec",
+    "note": "Public domain imagery with rich metadata (artist bio, dimensions, culture, era).",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://metmuseum.github.io/"
+  },
+  {
+    "id": "artic-edu",
+    "name": "Art Institute of Chicago",
+    "category": "Art & Culture",
+    "description": "Artworks, exhibitions, and publications from the Art Institute of Chicago collection.",
+    "host": "api.artic.edu",
+    "test_url": "https://api.artic.edu/api/v1/artworks/129884",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Includes IIIF manifest URLs for high-resolution deep-zoom image viewers.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://api.artic.edu/docs/"
+  },
+  {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum Amsterdam",
+    "category": "Art & Culture",
+    "description": "Historical masterworks by Rembrandt, Vermeer, and Dutch masters with detailed provenance.",
+    "host": "www.rijksmuseum.nl",
+    "test_url": "https://www.rijksmuseum.nl/api/pages/en/whats-on",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Unlimited",
+    "note": "Public exhibition calendars and collection feeds.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://data.rijksmuseum.nl/object-metadata/api/"
+  },
+  {
+    "id": "harvard-art",
+    "name": "Harvard Art Museums",
+    "category": "Art & Culture",
+    "description": "Catalog of objects, galleries, and exhibitions spanning Harvard's historic art collections.",
+    "host": "api.harvardartmuseums.org",
+    "test_url": "https://api.harvardartmuseums.org/object?apikey={KEY}&size=5",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Generous developer tier",
+    "note": "Fast registration provides an instant API key for research and showcase portfolios.",
+    "key_in": "query",
+    "key_name": "apikey",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://github.com/harvardartmuseums/api-docs"
+  },
+  {
+    "id": "gemini-market",
+    "name": "Gemini Public Ticker",
+    "category": "Finance",
+    "description": "Public real-time price feeds and 24-hour volume data from the Gemini exchange.",
+    "host": "api.gemini.com",
+    "test_url": "https://api.gemini.com/v1/pubticker/btcusd",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "120 req/min",
+    "note": "Immediate response with bid, ask, and last price without headers.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.gemini.com/rest-api/#ticker"
+  },
+  {
+    "id": "deribit-public",
+    "name": "Deribit Derivatives",
+    "category": "Finance",
+    "description": "Public cryptocurrency futures, options orderbooks, and index pricing data.",
+    "host": "www.deribit.com",
+    "test_url": "https://www.deribit.com/api/v2/public/get_currencies",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "20 req/sec",
+    "note": "No authentication required for public market structure endpoints.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ecommerce"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.deribit.com/"
+  },
+  {
+    "id": "free-currency-api",
+    "name": "FreeCurrencyAPI",
+    "category": "Finance",
+    "description": "Real-time foreign exchange rates for modern fintech apps and currency converters.",
+    "host": "api.freecurrencyapi.com",
+    "test_url": "https://api.freecurrencyapi.com/v1/latest?apikey={KEY}",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "5,000 req/month free",
+    "note": "Fast and reliable forex data updated hourly.",
+    "key_in": "query",
+    "key_name": "apikey",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://freecurrencyapi.com/docs"
+  },
+  {
+    "id": "pirate-weather",
+    "name": "Pirate Weather",
+    "category": "Weather",
+    "description": "Open-source DarkSky API compatible weather forecast endpoint with precipitation and alerts.",
+    "host": "api.pirateweather.net",
+    "test_url": "https://api.pirateweather.net/forecast/{KEY}/37.8267,-122.4233",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 req/month free",
+    "note": "Drop-in replacement for legacy DarkSky endpoints.",
+    "key_in": "path",
+    "key_name": "KEY",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://docs.pirateweather.net/"
+  },
+  {
+    "id": "geocode-earth",
+    "name": "Geocode.earth Reverse",
+    "category": "Geography",
+    "description": "Global open address geocoding built on Who's On First and OpenStreetMap.",
+    "host": "api.geocode.earth",
+    "test_url": "https://api.geocode.earth/v1/reverse?api_key={KEY}&point.lat=40.7128&point.lon=-74.0060",
+    "auth": "key",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "Free trial / dev keys",
+    "note": "High-accuracy street-level geocoding for travel apps.",
+    "key_in": "query",
+    "key_name": "api_key",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://geocode.earth/docs/"
+  },
+  {
+    "id": "overpass-quick",
+    "name": "OpenStreetMap Overpass",
+    "category": "Geography",
+    "description": "Query OpenStreetMap features, building outlines, and points of interest globally.",
+    "host": "overpass-api.de",
+    "test_url": "https://overpass-api.de/api/interpreter?data=[out:json];node(51.5,-0.1,51.51,-0.09)[amenity=cafe];out;limit%205;",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "free_limit": "10,000 req/day",
+    "note": "Direct Overpass QL query engine for geospatial data.",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "method": "GET",
+    "confidence": "known",
+    "status": "unverified",
+    "last_checked": null,
+    "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API"
   }
 ]
