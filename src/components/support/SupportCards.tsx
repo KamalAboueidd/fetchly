@@ -7,6 +7,7 @@ import etisalatLogo from '../../assets/etisalat-cash.png';
 export const SupportCards: React.FC = () => {
   const [copiedIPA, setCopiedIPA] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [revealName, setRevealName] = useState(false);
 
   const ipaAddress = 'kamelelmorsy2004@instapay';
   const instapayLink = 'https://ipn.eg/S/kamelelmorsy2004/instapay/05NrxU';
@@ -180,7 +181,13 @@ export const SupportCards: React.FC = () => {
                 {cashNumber}
               </span>
 
-              <span className="text-[10px] sm:text-xs text-[var(--text-muted)] mb-0.5 sm:mb-1">
+              <span
+                onClick={() => setRevealName(!revealName)}
+                className={`text-[10px] sm:text-xs text-[var(--text-muted)] mb-0.5 sm:mb-1 transition-all duration-200 select-none cursor-pointer ${
+                  revealName ? 'blur-none' : 'blur-[5px] hover:blur-none'
+                }`}
+                title="Click or hover to reveal"
+              >
                 Kamal El Morsy
               </span>
 
