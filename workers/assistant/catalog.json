@@ -1,0 +1,1954 @@
+[
+  {
+    "id": "open-meteo",
+    "name": "Open-Meteo",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Non-commercial use only"
+  },
+  {
+    "id": "github-rest",
+    "name": "GitHub REST",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Non-commercial use only"
+  },
+  {
+    "id": "nasa-apod",
+    "name": "NASA APOD",
+    "category": "Science",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Astronomy Picture of the Day public API."
+  },
+  {
+    "id": "wikipedia-rest",
+    "name": "Wikipedia REST",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Non-commercial use only"
+  },
+  {
+    "id": "stripe-test",
+    "name": "Stripe Test",
+    "category": "Finance",
+    "auth": "service",
+    "cors_expected": false,
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "note": "Requires a secret key sent as a Bearer token. Never use a secret key in browser code; call it from a server."
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "category": "Database",
+    "auth": "service",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Hosted Postgres, Auth and Storage backend. Every project has its own URL, so there is no shared public endpoint to test."
+  },
+  {
+    "id": "rest-countries",
+    "name": "REST Countries",
+    "category": "Reference",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Legacy v1 to v4 were removed. v5 needs an account and a Bearer API key, and the response shape differs from v3.1."
+  },
+  {
+    "id": "frankfurter",
+    "name": "Frankfurter",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Non-commercial use only"
+  },
+  {
+    "id": "jsonplaceholder",
+    "name": "JSONPlaceholder",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Fake REST API for testing and prototyping."
+  },
+  {
+    "id": "dummyjson",
+    "name": "DummyJSON",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Fake products, users, carts and posts for prototypes."
+  },
+  {
+    "id": "fakestoreapi",
+    "name": "Fake Store API",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce"
+    ],
+    "note": "Fake e-commerce data: products, carts, users."
+  },
+  {
+    "id": "randomuser",
+    "name": "Random User",
+    "category": "Mock Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Random user profiles with photos for UI mockups."
+  },
+  {
+    "id": "httpbin",
+    "name": "httpbin",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Echoes request data. Useful for testing HTTP clients."
+  },
+  {
+    "id": "picsum",
+    "name": "Lorem Picsum",
+    "category": "Images & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ecommerce"
+    ],
+    "note": "Placeholder photos by size. Replaces dead placeholder services."
+  },
+  {
+    "id": "pokeapi",
+    "name": "PokéAPI",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Pokémon data. Good for learning pagination."
+  },
+  {
+    "id": "rickandmorty",
+    "name": "Rick and Morty API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Characters, episodes and locations."
+  },
+  {
+    "id": "jikan",
+    "name": "Jikan (MyAnimeList)",
+    "category": "Anime",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Unofficial MyAnimeList data."
+  },
+  {
+    "id": "opentdb",
+    "name": "Open Trivia DB",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Trivia questions by category and difficulty."
+  },
+  {
+    "id": "dog-ceo",
+    "name": "Dog CEO",
+    "category": "Animals",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Random dog images by breed."
+  },
+  {
+    "id": "catfact",
+    "name": "Cat Facts",
+    "category": "Animals",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Random cat facts."
+  },
+  {
+    "id": "open-library",
+    "name": "Open Library",
+    "category": "Books",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Book search, covers and author data."
+  },
+  {
+    "id": "dictionaryapi",
+    "name": "Free Dictionary API",
+    "category": "Language",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot"
+    ],
+    "note": "English definitions, phonetics and examples."
+  },
+  {
+    "id": "agify",
+    "name": "Agify.io",
+    "category": "Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Predicts age from a first name."
+  },
+  {
+    "id": "ipify",
+    "name": "ipify",
+    "category": "Network",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Returns the caller's public IP."
+  },
+  {
+    "id": "open-er-api",
+    "name": "ExchangeRate-API (open access)",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "note": "Daily currency rates. Check that EGP is included."
+  },
+  {
+    "id": "sunrise-sunset",
+    "name": "Sunrise-Sunset",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Sunrise and sunset times by coordinates."
+  },
+  {
+    "id": "nager-date",
+    "name": "Nager.Date",
+    "category": "Calendar",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Public holidays by country and year."
+  },
+  {
+    "id": "zippopotam",
+    "name": "Zippopotam.us",
+    "category": "Location",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "note": "Postal code lookup. Coverage varies by country."
+  },
+  {
+    "id": "open-meteo-geocoding",
+    "name": "Open-Meteo Geocoding",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Place name to coordinates. Pairs with Open-Meteo forecast."
+  },
+  {
+    "id": "open-meteo-air-quality",
+    "name": "Open-Meteo Air Quality",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Air quality and pollen forecasts by coordinates."
+  },
+  {
+    "id": "open-meteo-elevation",
+    "name": "Open-Meteo Elevation",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Elevation in meters for given coordinates."
+  },
+  {
+    "id": "nominatim",
+    "name": "Nominatim (OpenStreetMap)",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "note": "OSM geocoding. The public server has a strict usage policy and may reject requests without an identifying User-Agent or Referer. Read it before production use."
+  },
+  {
+    "id": "bigdatacloud-reverse",
+    "name": "BigDataCloud Reverse Geocoding (client)",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Coordinates to city and country, built for client-side use."
+  },
+  {
+    "id": "overpass",
+    "name": "Overpass API (OSM)",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Query OpenStreetMap data (places, roads, POIs). Public instance has fair-use limits."
+  },
+  {
+    "id": "osrm",
+    "name": "OSRM Demo Server",
+    "category": "Maps & Geo",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Routing between coordinates. The public demo server is for light testing, not production."
+  },
+  {
+    "id": "wttr-in",
+    "name": "wttr.in",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [],
+    "note": "Weather as JSON by city name. CORS support is unknown; verify before using from a browser."
+  },
+  {
+    "id": "openweathermap",
+    "name": "OpenWeatherMap",
+    "category": "Weather",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Current weather, forecasts and geocoding. Free tier needs an API key."
+  },
+  {
+    "id": "weatherapi",
+    "name": "WeatherAPI.com",
+    "category": "Weather",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Current weather, forecast and astronomy. Free plan needs an API key."
+  },
+  {
+    "id": "geoapify",
+    "name": "Geoapify",
+    "category": "Maps & Geo",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "note": "Geocoding, routing, places and static maps on OSM data."
+  },
+  {
+    "id": "locationiq",
+    "name": "LocationIQ",
+    "category": "Maps & Geo",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce"
+    ],
+    "note": "Geocoding and reverse geocoding. Free tier needs an API key."
+  },
+  {
+    "id": "opencage",
+    "name": "OpenCage Geocoding",
+    "category": "Maps & Geo",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce"
+    ],
+    "note": "Forward and reverse geocoding. Free trial plan needs an API key."
+  },
+  {
+    "id": "mapbox-geocoding",
+    "name": "Mapbox Geocoding",
+    "category": "Maps & Geo",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Forward and reverse geocoding. Endpoint version (v6) must be confirmed against the docs."
+  },
+  {
+    "id": "coingecko",
+    "name": "CoinGecko",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Crypto prices and market data. The keyless public tier is rate-limited, and the provider may now push a free demo key; confirm against the docs."
+  },
+  {
+    "id": "coinbase-spot",
+    "name": "Coinbase Spot Price",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Public spot, buy and sell prices for crypto pairs."
+  },
+  {
+    "id": "kraken-public",
+    "name": "Kraken Public API",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Public market data endpoints: tickers, order book, OHLC."
+  },
+  {
+    "id": "binance-market-data",
+    "name": "Binance Market Data",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Market-data-only mirror of the Binance spot API. Binance blocks some regions on its main host, so availability depends on where the request comes from."
+  },
+  {
+    "id": "coinpaprika",
+    "name": "Coinpaprika",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Coin tickers, markets and historical data."
+  },
+  {
+    "id": "fawaz-currency-api",
+    "name": "Currency API (fawazahmed0)",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "note": "Community-run currency rates served from a CDN. Check that EGP is present in the response."
+  },
+  {
+    "id": "ecb-data",
+    "name": "ECB Data Portal",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Official European Central Bank reference exchange rates."
+  },
+  {
+    "id": "alphavantage",
+    "name": "Alpha Vantage",
+    "category": "Finance",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Stock quotes, forex and crypto. Free key has a low daily request cap; confirm in the docs."
+  },
+  {
+    "id": "finnhub",
+    "name": "Finnhub",
+    "category": "Finance",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Real-time stock quotes, company data and news. Free tier needs a key."
+  },
+  {
+    "id": "twelvedata",
+    "name": "Twelve Data",
+    "category": "Finance",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [],
+    "note": "Stocks, forex and crypto prices. Free tier needs a key."
+  },
+  {
+    "id": "hacker-news",
+    "name": "Hacker News API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Official read-only API for stories, comments and users. Returns item ids, then one request per item."
+  },
+  {
+    "id": "npm-registry",
+    "name": "npm Registry",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Package metadata for any npm package."
+  },
+  {
+    "id": "npm-downloads",
+    "name": "npm Download Counts",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Download counts per package and period."
+  },
+  {
+    "id": "pypi-json",
+    "name": "PyPI JSON API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [],
+    "note": "Metadata for Python packages. CORS support is unconfirmed; check in a browser before relying on it."
+  },
+  {
+    "id": "ipwho-is",
+    "name": "ipwho.is",
+    "category": "Network",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "IP geolocation for the caller's address. Free tier terms must be confirmed in the docs."
+  },
+  {
+    "id": "ipapi-co",
+    "name": "ipapi.co",
+    "category": "Network",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [],
+    "note": "IP geolocation for the caller's address. The free tier is rate-limited."
+  },
+  {
+    "id": "timeapi-io",
+    "name": "TimeAPI.io",
+    "category": "Time",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "Current time by IANA time zone. The endpoint path must be confirmed against the docs."
+  },
+  {
+    "id": "open-notify-iss",
+    "name": "Open Notify (ISS location)",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [],
+    "note": "Current ISS position. Believed to be served over plain HTTP only, so browsers block it from HTTPS pages (mixed content). Confirm, and use a server-side proxy if"
+  },
+  {
+    "id": "aladhan",
+    "name": "Aladhan Prayer Times",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Prayer times by city or coordinates, plus Hijri calendar tools. The method parameter selects the calculation authority."
+  },
+  {
+    "id": "alquran-cloud",
+    "name": "Al Quran Cloud",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Quran text, translations and audio editions."
+  },
+  {
+    "id": "tvmaze",
+    "name": "TVMaze",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Comprehensive television show schedules, episodes, cast lists, and poster images."
+  },
+  {
+    "id": "thecocktaildb",
+    "name": "TheCocktailDB",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Drink recipes, ingredients, alcoholic/non-alcoholic categories, and glass types."
+  },
+  {
+    "id": "themealdb",
+    "name": "TheMealDB",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Crowdsourced recipe database with meal photos, YouTube video tutorials, and ingredient measures."
+  },
+  {
+    "id": "open-food-facts",
+    "name": "Open Food Facts",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Nutritional facts, barcodes, ingredients, and allergen data for grocery items worldwide."
+  },
+  {
+    "id": "usgs-earthquakes",
+    "name": "USGS Earthquakes",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Real-time global seismic feeds and earthquake tracking with Richter magnitudes and coordinates."
+  },
+  {
+    "id": "spacex-api",
+    "name": "SpaceX REST",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "SpaceX rockets, capsules, launchpads, Starlink satellites, and historical orbital missions."
+  },
+  {
+    "id": "wheretheiss",
+    "name": "Where The ISS At",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Real-time International Space Station coordinates, velocity, altitude, and orbital visibility."
+  },
+  {
+    "id": "launch-library",
+    "name": "Launch Library 2",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Upcoming rocket launches, space agencies, payloads, and launch vehicle configurations."
+  },
+  {
+    "id": "gutendex",
+    "name": "Gutendex",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Web API for Project Gutenberg public domain ebook library catalogs and author biographies."
+  },
+  {
+    "id": "poetrydb",
+    "name": "PoetryDB",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "note": "Structured database of public domain poetry by title, author, and line count."
+  },
+  {
+    "id": "potter-db",
+    "name": "Potter DB",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Harry Potter universe API for characters, magical spells, books, movies, and potions."
+  },
+  {
+    "id": "studio-ghibli",
+    "name": "Studio Ghibli",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Studio Ghibli films, directors, release dates, character species, and vehicles."
+  },
+  {
+    "id": "animechan",
+    "name": "Animechan",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "note": "Random and curated quotes from popular anime characters and series."
+  },
+  {
+    "id": "ip-api",
+    "name": "IP-API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Geographic IP coordinates, country, ISP, autonomous system, and timezone resolution."
+  },
+  {
+    "id": "postman-echo",
+    "name": "Postman Echo",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "HTTP reflection testing utility echoing request headers, IP address, and query parameters."
+  },
+  {
+    "id": "qr-server",
+    "name": "QR Code Server",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "On-demand barcode & QR code image generation for links, WiFi credentials, and texts."
+  },
+  {
+    "id": "carbon-intensity",
+    "name": "Carbon Intensity",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "National Grid electric grid carbon intensity index and generation fuel mix data."
+  },
+  {
+    "id": "dns-google",
+    "name": "Google DNS over HTTPS",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Public Google DNS query resolver endpoint returning DNS A, AAAA, MX, and CNAME records in JSON."
+  },
+  {
+    "id": "coincap",
+    "name": "CoinCap",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Real-time cryptocurrency market prices, 24h trading volume, and market capitalization."
+  },
+  {
+    "id": "blockchain-info",
+    "name": "Blockchain.com Ticker",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Live Bitcoin exchange rates across global fiat currencies (USD, EUR, GBP, JPY, CNY)."
+  },
+  {
+    "id": "mempool-space",
+    "name": "Mempool.space",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Recommended Bitcoin network fee rates in sat/vB for fastest, half-hour, and minimum priority."
+  },
+  {
+    "id": "deck-of-cards",
+    "name": "Deck of Cards",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Simulate card games, shuffle standard 52-card poker decks, draw hands, and manage discard piles."
+  },
+  {
+    "id": "open-dota",
+    "name": "OpenDota",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Dota 2 competitive game statistics, hero abilities, primary attributes, and professional match data."
+  },
+  {
+    "id": "chess-com",
+    "name": "Chess.com Public API",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Player profiles, FIDE Elo ratings, game archives, and leaderboards on Chess.com."
+  },
+  {
+    "id": "bored-api",
+    "name": "Bored Activity API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "note": "Random activity and hobby recommendations based on accessibility, price, and number of participants."
+  },
+  {
+    "id": "chucknorris",
+    "name": "Chuck Norris Facts",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Curated humorous facts, searchable by category (dev, music, science, food)."
+  },
+  {
+    "id": "shibe-online",
+    "name": "Shibe Online",
+    "category": "Animals",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "High-resolution curated Shiba Inu dog photography API."
+  },
+  {
+    "id": "zenquotes",
+    "name": "ZenQuotes",
+    "category": "Reference",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Inspirational quotes from historical figures, philosophers, and thinkers with author attribution."
+  },
+  {
+    "id": "hadith-api",
+    "name": "Hadith API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Sahih al-Bukhari and major Hadith collections with Arabic text and English translations."
+  },
+  {
+    "id": "quran-api",
+    "name": "Quran.com API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Official Quran.com v4 REST API providing complete Surah chapters, Arabic Ayah script, and audio recitation manifests."
+  },
+  {
+    "id": "huggingface-hub",
+    "name": "Hugging Face Hub",
+    "category": "AI & ML",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Public open-source AI models, architectures, download stats, and author tags."
+  },
+  {
+    "id": "datamuse",
+    "name": "Datamuse Words",
+    "category": "AI & ML",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Semantic word-finding engine for synonyms, rhymes, and NLP word associations."
+  },
+  {
+    "id": "radio-browser",
+    "name": "Radio Browser",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Community-driven directory of 40,000+ live internet radio streaming stations worldwide."
+  },
+  {
+    "id": "musicbrainz",
+    "name": "MusicBrainz",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Open music encyclopedia providing comprehensive artist discographies, album tracks, and release credits."
+  },
+  {
+    "id": "lyrics-ovh",
+    "name": "Lyrics.ovh",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Searchable song lyrics database by artist and song title with JSON responses."
+  },
+  {
+    "id": "itunes-search",
+    "name": "iTunes Search",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio",
+      "ecommerce"
+    ],
+    "note": "Apple iTunes and Apple Music searchable catalog for songs, podcasts, audiobooks, and artists."
+  },
+  {
+    "id": "dev-to",
+    "name": "DEV Community",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Trending developer articles, tech blog posts, and tag discussions on Forem."
+  },
+  {
+    "id": "lobsters",
+    "name": "Lobste.rs",
+    "category": "News & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Technology-focused link aggregation community with peer discussion and voting feeds in JSON."
+  },
+  {
+    "id": "reddit-public",
+    "name": "Reddit JSON Feeds",
+    "category": "News & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Public JSON subreddit feeds, discussions, and upvoted community links without auth tokens."
+  },
+  {
+    "id": "rss2json",
+    "name": "Feed2JSON",
+    "category": "News & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Converts any public XML RSS / Atom feed into clean JSON for frontend rendering."
+  },
+  {
+    "id": "pwned-passwords",
+    "name": "Have I Been Pwned",
+    "category": "Security",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "K-anonymity SHA-1 hash prefix search checking compromised leaked password databases safely."
+  },
+  {
+    "id": "cve-circl",
+    "name": "CIRCL CVE Search",
+    "category": "Security",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Common Vulnerabilities and Exposures (CVE) lookup and security CVSS severity scoring."
+  },
+  {
+    "id": "sunrisesunset-io",
+    "name": "SunriseSunset.io",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Golden hour, dusk, dawn, solar noon, and twilight angles for any geographic coordinate."
+  },
+  {
+    "id": "open-topo-data",
+    "name": "Open Topo Data",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Elevation API serving global high-resolution digital elevation models (DEM)."
+  },
+  {
+    "id": "open-aq",
+    "name": "OpenAQ",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Open access real-time and historical air quality and pollution monitoring worldwide."
+  },
+  {
+    "id": "le-systeme-solaire",
+    "name": "Solar System OpenData",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Planets, moons, asteroids, orbital speeds, mass, and perihelion of solar system bodies."
+  },
+  {
+    "id": "countries-now",
+    "name": "CountriesNow",
+    "category": "Geography",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Countries, world capitals, states, ISO codes, population, and cities database."
+  },
+  {
+    "id": "world-bank",
+    "name": "World Bank Indicators",
+    "category": "Geography",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "note": "Global economic development, GDP, demographics, and healthcare indicators per country."
+  },
+  {
+    "id": "open-brewery-db",
+    "name": "Open Brewery DB",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "note": "Public directory of breweries, cideries, brewpubs, and craft beer tasting rooms."
+  },
+  {
+    "id": "coffee-api",
+    "name": "Sample Coffee API",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Curated hot and iced coffee drinks, origins, brewing instructions, and ingredients."
+  },
+  {
+    "id": "bitfinex-ticker",
+    "name": "Bitfinex Ticker",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "High-frequency spot cryptocurrency ticker and bid/ask spread market data."
+  },
+  {
+    "id": "kucoin-public",
+    "name": "KuCoin Market",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Level 1 best bid/ask market quote snapshot for top cryptocurrency trading pairs."
+  },
+  {
+    "id": "shields-io",
+    "name": "Shields.io Badges",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Dynamic SVG badge generator for GitHub repositories, build statuses, and versions."
+  },
+  {
+    "id": "bundlephobia",
+    "name": "Bundlephobia",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Calculates the minified and gzipped bundle size and tree-shaking overhead of npm packages."
+  },
+  {
+    "id": "cdnjs-api",
+    "name": "cdnjs API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Metadata, versions, and CDN file asset URLs for over 4,000 open-source web libraries."
+  },
+  {
+    "id": "httpstat-us",
+    "name": "httpstat.us",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Lightweight mock endpoint simulating all HTTP status codes (200, 404, 500, 301)."
+  },
+  {
+    "id": "cloudflare-trace",
+    "name": "Cloudflare Trace",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Diagnostic endpoint returning edge datacenter IATA code (e.g. CAI, FRA), client IP, and HTTP protocol."
+  },
+  {
+    "id": "icanhazip",
+    "name": "icanhazip",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Ultra-fast plaintext and raw IPv4/IPv6 client IP echo service powered by Cloudflare."
+  },
+  {
+    "id": "mp3quran-api",
+    "name": "MP3Quran",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Largest audio Quran database with 200+ world-renowned reciters in high-bitrate MP3 format."
+  },
+  {
+    "id": "quran-tafsir",
+    "name": "Quran Tafsir API",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Detailed Tafsir (Ibn Kathir, Al-Jalalayn, Al-Saadi, Al-Muyassar) for any Surah and Ayah."
+  },
+  {
+    "id": "aladhan-calendar",
+    "name": "Aladhan Hijri Calendar",
+    "category": "Arabic & Islamic",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "note": "Gregorian to Hijri calendar date conversion with lunar phase calculations."
+  },
+  {
+    "id": "disney-api",
+    "name": "Disney API",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Characters, Disney animated films, television shows, video games, and theme park attractions."
+  },
+  {
+    "id": "starwars-swapi",
+    "name": "SWAPI (Star Wars)",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "The Star Wars API for planets, spaceships, starfighters, vehicles, characters, and films."
+  },
+  {
+    "id": "amiibo-api",
+    "name": "AmiiboAPI",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Nintendo Amiibo toy figurines, game series, release dates, and high-resolution packaging art."
+  },
+  {
+    "id": "dnd5e-api",
+    "name": "D&D 5e SRD",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Dungeons & Dragons 5th Edition System Reference Document: spells, monsters, classes, and feats."
+  },
+  {
+    "id": "freetogame",
+    "name": "FreeToGame",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "note": "Free-to-play PC and browser games database, genre filtering, and system requirements."
+  },
+  {
+    "id": "icanhazdadjoke",
+    "name": "icanhazdadjoke",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Family-friendly curated dad jokes with JSON and plaintext HTTP headers support."
+  },
+  {
+    "id": "kanye-rest",
+    "name": "Kanye.rest",
+    "category": "Entertainment",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Random inspirational, humorous, and iconic quotes from Kanye West."
+  },
+  {
+    "id": "random-fox",
+    "name": "RandomFox",
+    "category": "Animals",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Curated wild fox photography API returning direct high-resolution image URLs."
+  },
+  {
+    "id": "the-color-api",
+    "name": "The Color API",
+    "category": "Design",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Converts color spaces (HEX, RGB, HSL, CMYK), names nearest named color, and generates palettes."
+  },
+  {
+    "id": "gitlab-rest",
+    "name": "GitLab REST",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Public endpoints require no token. Key only required for authenticated user mutations."
+  },
+  {
+    "id": "bitbucket-cloud",
+    "name": "Bitbucket Cloud",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Open access to public repository data without an API key."
+  },
+  {
+    "id": "crates-io",
+    "name": "Crates.io Registry",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Requires a custom descriptive User-Agent header according to Crates.io policy."
+  },
+  {
+    "id": "docker-hub-public",
+    "name": "Docker Hub Registry",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Public repository inspection requires zero authentication."
+  },
+  {
+    "id": "packagist",
+    "name": "Packagist PHP",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Instant JSON metadata for any Composer package."
+  },
+  {
+    "id": "rubygems",
+    "name": "RubyGems",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter"
+    ],
+    "note": "Direct JSON feeds for Ruby gems without authentication."
+  },
+  {
+    "id": "homebrew-formulae",
+    "name": "Homebrew Formulae",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Served directly from fast global CDN edge caches."
+  },
+  {
+    "id": "shields-badges",
+    "name": "Badgen SVG Badges",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Lightweight and cache-friendly badge endpoint."
+  },
+  {
+    "id": "js-delivr",
+    "name": "jsDelivr API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Global real-time package file listings and integrity hashes."
+  },
+  {
+    "id": "ungh-github",
+    "name": "UNGH GitHub Wrapper",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "note": "Built by UnJS. Excellent for client-side web apps needing GitHub data without token limits."
+  },
+  {
+    "id": "platzi-fake-store",
+    "name": "Platzi Fake Store",
+    "category": "E-Commerce",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Includes rich image galleries, pricing, and category IDs. Ideal for storefront prototypes."
+  },
+  {
+    "id": "fakestore-api-users",
+    "name": "FakeStore Users & Addresses",
+    "category": "E-Commerce",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Zero registration required. Perfect for testing authentication and user profiles in e-commerce apps."
+  },
+  {
+    "id": "dummyjson-carts",
+    "name": "DummyJSON Carts & Checkout",
+    "category": "E-Commerce",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Supports client-side cart updates, item deletions, and recalculations."
+  },
+  {
+    "id": "coinbase-currencies",
+    "name": "Coinbase Currencies",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Public endpoint requiring no credentials. Returns ISO codes, minimum sizes, and names."
+  },
+  {
+    "id": "binance-ticker-24hr",
+    "name": "Binance 24hr Ticker",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "note": "High-frequency real-time pricing data with CORS enabled."
+  },
+  {
+    "id": "mempool-fees",
+    "name": "Mempool Recommended Fees",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Fastest fee estimator for Bitcoin wallets, checkout integrations, and apps."
+  },
+  {
+    "id": "weather-gov",
+    "name": "National Weather Service",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "US public domain data. Requires User-Agent identifying your application."
+  },
+  {
+    "id": "waqi-air-quality",
+    "name": "WAQI Air Quality",
+    "category": "Weather",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Works out of the box with the public 'demo' token for instant testing."
+  },
+  {
+    "id": "world-time-api",
+    "name": "WorldTimeAPI",
+    "category": "Productivity",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Super simple zero-key endpoint for server clock synchronization."
+  },
+  {
+    "id": "ipinfo-lite",
+    "name": "IPinfo Geolocation",
+    "category": "Geography",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Returns caller IP metadata without requiring token for initial development."
+  },
+  {
+    "id": "countries-now-positions",
+    "name": "CountriesNow Coordinates",
+    "category": "Geography",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Returns structured latitude and longitude coordinates for map plotting."
+  },
+  {
+    "id": "open-meteo-ensemble",
+    "name": "Open-Meteo Ensemble",
+    "category": "Weather",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Advanced multi-model forecasts for meteorology and flight planning apps."
+  },
+  {
+    "id": "duckduckgo-instant",
+    "name": "DuckDuckGo Instant Answers",
+    "category": "Search & AI",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "note": "Public instant answers without tracking or ads."
+  },
+  {
+    "id": "wikimedia-featured",
+    "name": "Wikimedia Featured Feed",
+    "category": "Knowledge",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "High-quality rich summaries suitable for news readers and home dashboard widgets."
+  },
+  {
+    "id": "archive-org-metadata",
+    "name": "Internet Archive Metadata",
+    "category": "Knowledge",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Free cultural heritage preservation API."
+  },
+  {
+    "id": "crossref-works",
+    "name": "CrossRef Academic DOI",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Over 150 million academic records. Ideal for research and student reference tools."
+  },
+  {
+    "id": "open-alex-works",
+    "name": "OpenAlex Scholarly Graph",
+    "category": "Science",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "note": "Next-generation open access knowledge graph for researchers and AI tools."
+  },
+  {
+    "id": "open-trivia-db-categories",
+    "name": "Open Trivia Database",
+    "category": "Games & Fun",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "note": "Fantastic for building quiz apps, chatbot games, and interview trainers."
+  },
+  {
+    "id": "boardgamegeek-xml",
+    "name": "BoardGameGeek API",
+    "category": "Games & Fun",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "note": "Classic gaming API powering mobile companion apps."
+  },
+  {
+    "id": "abstract-email-validation",
+    "name": "Abstract Email Validator",
+    "category": "Dev Tools",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "ecommerce"
+    ],
+    "note": "Requires free API key for production form validation."
+  },
+  {
+    "id": "met-museum",
+    "name": "The Met Collection",
+    "category": "Art & Culture",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Public domain imagery with rich metadata (artist bio, dimensions, culture, era)."
+  },
+  {
+    "id": "artic-edu",
+    "name": "Art Institute of Chicago",
+    "category": "Art & Culture",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Includes IIIF manifest URLs for high-resolution deep-zoom image viewers."
+  },
+  {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum Amsterdam",
+    "category": "Art & Culture",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Public exhibition calendars and collection feeds."
+  },
+  {
+    "id": "harvard-art",
+    "name": "Harvard Art Museums",
+    "category": "Art & Culture",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "note": "Fast registration provides an instant API key for research and showcase portfolios."
+  },
+  {
+    "id": "gemini-market",
+    "name": "Gemini Public Ticker",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "note": "Immediate response with bid, ask, and last price without headers."
+  },
+  {
+    "id": "deribit-public",
+    "name": "Deribit Derivatives",
+    "category": "Finance",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ecommerce"
+    ],
+    "note": "No authentication required for public market structure endpoints."
+  },
+  {
+    "id": "free-currency-api",
+    "name": "FreeCurrencyAPI",
+    "category": "Finance",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "note": "Fast and reliable forex data updated hourly."
+  },
+  {
+    "id": "pirate-weather",
+    "name": "Pirate Weather",
+    "category": "Weather",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "note": "Drop-in replacement for legacy DarkSky endpoints."
+  },
+  {
+    "id": "geocode-earth",
+    "name": "Geocode.earth Reverse",
+    "category": "Geography",
+    "auth": "key",
+    "cors_expected": true,
+    "collections": [
+      "booking"
+    ],
+    "note": "High-accuracy street-level geocoding for travel apps."
+  },
+  {
+    "id": "overpass-quick",
+    "name": "OpenStreetMap Overpass",
+    "category": "Geography",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "note": "Direct Overpass QL query engine for geospatial data."
+  }
+]

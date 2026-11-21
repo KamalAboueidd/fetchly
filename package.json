@@ -8,6 +8,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "gen:allowlist": "node scripts/gen-allowlist.mjs",
+    "gen:assistant-catalog": "node scripts/gen-assistant-catalog.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test:assistant": "node scripts/test-assistant.mjs",
+    "eval:assistant": "node scripts/eval-assistant.mjs",
     "status:update": "node scripts/update-status.mjs"
   },
   "dependencies": {

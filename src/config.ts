@@ -51,4 +51,11 @@ export const SAMPLE_MAX_ITEMS = 3;
 export const SAMPLE_MAX_BYTES = 20000;
 export const SIDEBAR_GROUP_MIN = 9;
 
+// Assistant feature flags
+export const ASSISTANT_READY = true;
+export const ASSISTANT_URL = "http://localhost:8787";
+export const ASSISTANT_IMAGES_READY = true;
+export const ASSISTANT_VOICE_READY = true;
+
+
 

@@ -1,0 +1,22 @@
+name = "fetchly-assistant"
+main = "src/index.js"
+compatibility_date = "2024-04-03"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:4321,https://fetchly.kamaal.online"
+ASSISTANT_DAILY_CAP = "300"
+SALT = "fetchly-default-salt-value"
+VOICE_ENABLED = "false"
+TURNSTILE_ENABLED = "false"
+
+# Rate Limiting configuration example (optional, supported on Workers free tier):
+# [[ratelimits]]
+# binding = "RATE_LIMITER"
+# namespace_id = "2001"
+# simple = { limit = 12, period = 600 }
+
+# KV Namespace binding for rate limiting / daily counters (optional):
+# [[kv_namespaces]]
+# binding = "ASSISTANT_KV"
+# id = "your-kv-namespace-id"
+

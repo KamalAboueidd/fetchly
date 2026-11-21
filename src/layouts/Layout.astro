@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import SplashLoader from '../components/SplashLoader.astro';
+import { ASSISTANT_READY } from '../config.ts';
+import { AssistantIsland } from '../components/assistant/AssistantIsland.tsx';
 
 interface Props {
   title?: string;
@@ -70,5 +72,6 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-clip selection:bg-[var(--accent)] selection:text-white">
     <SplashLoader />
     <slot />
+    {ASSISTANT_READY && <AssistantIsland client:idle />}
   </body>
 </html>

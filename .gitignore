@@ -29,3 +29,8 @@ _source-images/
 verify-report.json
 verify-report-*.json
 
+# Assistant
+workers/assistant/.dev.vars
+workers/assistant/.env*
+
+
