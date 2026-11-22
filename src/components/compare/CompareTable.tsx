@@ -66,6 +66,9 @@ export const CompareTable: React.FC<CompareTableProps> = ({
   // Mobile Bottom Sheet Picker state
   const [mobilePickerSlot, setMobilePickerSlot] = useState<number | null>(null);
 
+  // Desktop Add Slot 3 interactive state (prevents adding random APIs)
+  const [isAddingSlot3, setIsAddingSlot3] = useState(false);
+
   // Collapsible section open/closed state
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     access: true,
@@ -463,12 +466,12 @@ export const CompareTable: React.FC<CompareTableProps> = ({
   return (
     <div className="w-full space-y-6">
       {/* ─── DESKTOP VIEW (Hidden on Mobile < 768px) ─── */}
-      <div className="hidden md:block rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-xs">
+      <div className="hidden md:block rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
         <div
           role="region"
           aria-label="API Comparison Table"
           tabIndex={0}
-          className="overflow-x-auto dark-scroll focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="overflow-x-auto min-h-[460px] pb-44 dark-scroll focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <table className="w-full border-collapse text-left text-sm table-fixed min-w-[720px]">
             <caption className="sr-only">
@@ -479,7 +482,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               {selectedApis.map((api) => (
                 <col key={api.id} className="min-w-[240px]" />
               ))}
-              {selectedApis.length < 3 && <col className="w-[180px]" />}
+              {selectedApis.length < 3 && <col className="w-[240px]" />}
             </colgroup>
 
             {/* STICKY HEADER */}
@@ -531,9 +534,9 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                             <X size={15} />
                           </button>
                           {selectedApis.length <= 1 && (
-                            <div className="absolute right-0 bottom-full mb-1.5 hidden group-hover/x:block z-30 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono whitespace-nowrap shadow-md pointer-events-none">
+                            <div className="absolute right-0 bottom-full mb-2 hidden group-hover/x:block z-30 px-3 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs font-medium whitespace-nowrap shadow-lg pointer-events-none">
                               Keep at least one API
-                              <div className="absolute top-full right-2 border-4 border-transparent border-t-slate-900" />
+                              <div className="absolute top-full right-2 border-4 border-transparent border-t-[var(--border)]" />
                             </div>
                           )}
                         </div>
@@ -564,29 +567,67 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                   </th>
                 ))}
 
-                {/* Slot C Invitation Header (NO dashes in body rows!) */}
+                {/* Slot C: Interactive Picker or Add Button (NO random APIs added!) */}
                 {selectedApis.length < 3 && (
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 align-middle text-center bg-[var(--surface-2)]/30 border-r border-[var(--border)] last:border-r-0"
+                    className="p-4 sm:p-5 align-top bg-[var(--surface)] border-r border-[var(--border)] last:border-r-0"
                   >
-                    <button
-                      type="button"
-                      onClick={() => onAddSlot()}
-                      className="inline-flex flex-col items-center justify-center gap-2 p-5 w-full rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-muted)] hover:text-[var(--accent)] bg-[var(--surface)] hover:bg-[var(--surface-2)]/50 transition-all cursor-pointer group shadow-xs"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-colors">
-                        <Plus size={16} />
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
-                          Add API #3
+                    {isAddingSlot3 ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="w-5 h-5 rounded-md bg-[var(--accent)] text-white text-[11px] font-mono font-bold flex items-center justify-center">
+                              C
+                            </span>
+                            <span className="text-[11px] font-mono text-[var(--accent)] font-semibold uppercase">
+                              API #3
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setIsAddingSlot3(false)}
+                            className="p-1 rounded-md text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                            title="Cancel adding API #3"
+                          >
+                            <X size={15} />
+                          </button>
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
-                          Compare 3 side by side
-                        </div>
+
+                        <ApiPicker
+                          currentApi={null}
+                          slotIndex={selectedApis.length}
+                          allApis={allApis}
+                          selectedIds={selectedIds}
+                          statusHistory={statusHistory}
+                          defaultOpen={true}
+                          placeholder="Select API to add..."
+                          onSelect={(slotIdx, newId) => {
+                            onSelectApi(slotIdx, newId);
+                            setIsAddingSlot3(false);
+                          }}
+                          onOpenChange={onDropdownOpenChange}
+                        />
                       </div>
-                    </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setIsAddingSlot3(true)}
+                        className="inline-flex flex-col items-center justify-center gap-2 p-5 w-full rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-muted)] hover:text-[var(--accent)] bg-[var(--surface)] hover:bg-[var(--surface-2)]/50 transition-all cursor-pointer group shadow-xs"
+                      >
+                        <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-colors">
+                          <Plus size={16} />
+                        </div>
+                        <div className="text-center">
+                          <div className="text-xs font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                            Add API #3
+                          </div>
+                          <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
+                            Compare 3 side by side
+                          </div>
+                        </div>
+                      </button>
+                    )}
                   </th>
                 )}
               </tr>
@@ -722,7 +763,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
       {/* ─── MOBILE VIEW (Block / Stacked Layout below 768px) ─── */}
       <div className="block md:hidden space-y-4">
         {/* Sticky Mobile Chips Bar */}
-        <div className="sticky top-14 z-20 -mx-4 px-4 py-2.5 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)] flex items-center gap-2 overflow-x-auto">
+        <div className="sticky top-0 z-30 -mx-4 px-4 py-3 bg-[var(--bg)] border-b border-[var(--border)] flex items-center gap-2 overflow-x-auto shadow-xs">
           {selectedApis.map((api, idx) => (
             <button
               key={api.id}
@@ -737,12 +778,12 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             </button>
           ))}
 
-          {/* Slot C on mobile (hidden if screen width < 360px via hidden [@media(max-width:359px)]:hidden) */}
+          {/* Slot C on mobile (hidden if screen width < 360px) */}
           {selectedApis.length < 3 && (
             <button
               type="button"
-              onClick={() => onAddSlot()}
-              className="hidden min-[360px]:flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-xs font-semibold text-[var(--accent)] shadow-xs flex-shrink-0"
+              onClick={() => setMobilePickerSlot(selectedApis.length)}
+              className="hidden min-[360px]:flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-xs font-semibold text-[var(--accent)] shadow-xs flex-shrink-0 cursor-pointer"
             >
               <Plus size={13} />
               <span>+ C</span>
@@ -816,10 +857,13 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                             {selectedApis.map((api, idx) => (
                               <div
                                 key={api.id}
-                                className={`flex items-start gap-2.5 p-2 rounded-xl bg-[var(--surface-2)]/30 ${
-                                  isDiff ? 'border-l-2 border-l-amber-400 pl-2.5' : ''
+                                className={`flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--surface-2)]/30 ${
+                                  isDiff ? 'bg-amber-500/[0.03] border border-amber-400/20' : ''
                                 }`}
                               >
+                                {isDiff && (
+                                  <span className="w-1 self-stretch my-0.5 rounded-full bg-amber-400 flex-shrink-0" />
+                                )}
                                 <span className="w-4 h-4 rounded-md bg-[var(--accent)] text-white text-[10px] font-mono font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
                                   {slotLetters[idx]}
                                 </span>

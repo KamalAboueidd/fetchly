@@ -4,6 +4,7 @@ import {
   Plus,
   ArrowLeftRight,
   RotateCcw,
+  Monitor,
 } from 'lucide-react';
 import type { ApiEntry } from '../../types/api';
 import type { StatusHistory } from '../../lib/status';
@@ -150,6 +151,18 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Show desktop recommendation dialog on mobile once per session (like Explorer)
+  const [showDesktopRecommendation, setShowDesktopRecommendation] = useState(false);
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const isMobile = window.innerWidth < 1024;
+      const dismissed = sessionStorage.getItem('fetchly_compare_desktop_hint_dismissed');
+      if (isMobile && !dismissed) {
+        setShowDesktopRecommendation(true);
+      }
+    }
+  }, []);
+
   const showToast = useCallback(
     (message: string, undoAction?: () => void, durationMs = 3500) => {
       if (toastTimeoutRef.current) {
@@ -240,25 +253,11 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   };
 
   const handleAddSlot = (suggestedId?: string) => {
-    if (selectedIds.length >= 3) return;
-    let targetId = suggestedId;
-
-    if (!targetId) {
-      const firstApi = selectedApis[0];
-      if (firstApi) {
-        targetId = findBestSibling(firstApi, selectedIds) || undefined;
-      }
-      if (!targetId) {
-        targetId = apis.find((a) => !selectedIds.includes(a.id))?.id;
-      }
-    }
-
-    if (targetId) {
-      const next = [...selectedIds, targetId];
-      setSelectedIds(next);
-      setActivePreset('Custom');
-      syncUrl(next);
-    }
+    if (selectedIds.length >= 3 || !suggestedId) return;
+    const next = [...selectedIds, suggestedId];
+    setSelectedIds(next);
+    setActivePreset('Custom');
+    syncUrl(next);
   };
 
   // Rule A4: Preset click replaces selection with Undo toast (8 seconds)
@@ -489,9 +488,9 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 p-3.5 px-4 rounded-xl border border-[var(--border)] bg-slate-900 text-white text-xs font-sans shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="fixed bottom-6 right-6 z-50 p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-sans shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
-          <span>{toast.message}</span>
+          <span className="font-medium">{toast.message}</span>
           {toast.undoAction && (
             <button
               type="button"
@@ -499,12 +498,56 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                 toast.undoAction?.();
                 setToast(null);
               }}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer ml-1"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer ml-1 shadow-xs"
             >
               <RotateCcw size={12} />
               <span>Undo</span>
             </button>
           )}
+        </div>
+      )}
+
+      {/* ─── MOBILE DESKTOP RECOMMENDATION DIALOG (Identical to Explorer) ─── */}
+      {showDesktopRecommendation && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="compare-desktop-rec-title"
+        >
+          <div
+            className="fixed inset-0"
+            onClick={() => {
+              sessionStorage.setItem('fetchly_compare_desktop_hint_dismissed', '1');
+              setShowDesktopRecommendation(false);
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
+            {/* Monitor icon without any background box */}
+            <div className="text-[var(--accent)] mb-3 flex items-center justify-center">
+              <Monitor size={30} />
+            </div>
+            <h3
+              id="compare-desktop-rec-title"
+              className="text-base font-bold text-[var(--text)] mb-2 font-sans tracking-tight"
+            >
+              Best Experienced on Desktop
+            </h3>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-5 font-sans">
+              Comparing API features, live latencies, and code snippets side-by-side is best experienced on desktop screens.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.setItem('fetchly_compare_desktop_hint_dismissed', '1');
+                setShowDesktopRecommendation(false);
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer outline-none"
+            >
+              Got it, continue on mobile
+            </button>
+          </div>
         </div>
       )}
     </div>

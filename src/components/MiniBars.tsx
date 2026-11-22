@@ -71,7 +71,7 @@ export const MiniBars: React.FC<MiniBarsProps> = ({ days = [], openDown = false 
             {/* Absolutely Positioned Tooltip */}
             <div
               role="tooltip"
-              className={`absolute ${tooltipPosition} left-1/2 -translate-x-1/2 hidden group-hover/bar:block z-30 pointer-events-none whitespace-nowrap rounded bg-slate-900 px-2 py-1 text-[11px] font-mono text-white shadow-lg motion-reduce:transition-none`}
+              className={`absolute ${tooltipPosition} left-1/2 -translate-x-1/2 hidden group-hover/bar:block z-40 pointer-events-none whitespace-nowrap rounded-xl bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] px-2.5 py-1 text-xs font-mono shadow-xl motion-reduce:transition-none`}
             >
               {tooltipText}
             </div>

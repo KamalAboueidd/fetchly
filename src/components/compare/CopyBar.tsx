@@ -170,10 +170,12 @@ compareApis();`;
           disabled={!canAct}
           aria-disabled={!canAct}
           aria-label={!canAct ? disabledTooltip : 'Copy parallel JavaScript snippet'}
-          className={`inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-xl text-xs font-semibold tracking-tight transition-all duration-150 select-none min-h-[44px] sm:min-h-[36px] ${
+          className={`inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-xl text-xs font-semibold tracking-tight transition-all duration-150 select-none min-h-[44px] sm:min-h-[36px] border ${
             canAct
-              ? 'bg-[#111111] dark:bg-[#FFFFFF] text-white dark:text-[#111111] hover:bg-[#2A2A2A] dark:hover:bg-zinc-200 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]'
-              : 'bg-[var(--surface-2)]/60 text-[var(--text-muted)] opacity-50 cursor-not-allowed border border-[var(--border)]'
+              ? copiedSnippet
+                ? 'border-emerald-500/60 text-emerald-600 bg-transparent'
+                : 'border-[var(--border)] text-[var(--text)] bg-transparent hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer'
+              : 'border-[var(--border)] text-[var(--text-muted)] bg-transparent opacity-50 cursor-not-allowed'
           } ${justEnabled ? 'animate-[pulse_1s_ease-in-out_1]' : ''}`}
         >
           {copiedSnippet ? (
@@ -191,9 +193,9 @@ compareApis();`;
 
         {/* Tooltip on disabled hover */}
         {!canAct && (
-          <div className="absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 hidden group-hover/copy:block z-30 px-2.5 py-1 rounded bg-slate-900 text-white text-[11px] font-mono whitespace-nowrap shadow-md pointer-events-none">
+          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover/copy:block z-30 px-3 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs font-medium whitespace-nowrap shadow-lg pointer-events-none">
             {disabledTooltip}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
+            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--border)]" />
           </div>
         )}
       </div>
@@ -208,8 +210,10 @@ compareApis();`;
           aria-label={!canAct ? disabledTooltip : 'Share comparison link'}
           className={`inline-flex items-center justify-center gap-2 h-9 px-3 rounded-xl border text-xs font-medium transition-all duration-150 select-none min-h-[44px] sm:min-h-[36px] ${
             canAct
-              ? 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]'
-              : 'border-[var(--border)] bg-[var(--surface-2)]/40 text-[var(--text-muted)] opacity-50 cursor-not-allowed'
+              ? copiedShare
+                ? 'border-[var(--accent)] text-[var(--accent)] bg-transparent'
+                : 'border-[var(--border)] bg-transparent text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer'
+              : 'border-[var(--border)] bg-transparent text-[var(--text-muted)] opacity-50 cursor-not-allowed'
           }`}
         >
           {copiedShare ? (
@@ -226,9 +230,9 @@ compareApis();`;
         </button>
 
         {!canAct && (
-          <div className="absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 hidden group-hover/share:block z-30 px-2.5 py-1 rounded bg-slate-900 text-white text-[11px] font-mono whitespace-nowrap shadow-md pointer-events-none">
+          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover/share:block z-30 px-3 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs font-medium whitespace-nowrap shadow-lg pointer-events-none">
             {disabledTooltip}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
+            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--border)]" />
           </div>
         )}
       </div>

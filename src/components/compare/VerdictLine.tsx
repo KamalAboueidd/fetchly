@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ApiEntry } from '../../types/api';
 import type { StatusHistory } from '../../lib/status';
-import { Sparkles } from 'lucide-react';
+import { Scale } from 'lucide-react';
 
 interface VerdictLineProps {
   selectedApis: ApiEntry[];
@@ -59,7 +59,7 @@ export const VerdictLine: React.FC<VerdictLineProps> = ({
       aria-label="Comparison factual verdict"
       className="p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 flex items-center gap-3 text-xs text-[var(--text)] font-mono leading-relaxed"
     >
-      <Sparkles
+      <Scale
         size={14}
         className="text-[var(--accent)] flex-shrink-0"
         aria-hidden="true"

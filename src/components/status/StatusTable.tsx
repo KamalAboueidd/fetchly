@@ -14,7 +14,6 @@ import {
   X,
   ChevronDown,
   Check,
-  Loader2,
 } from 'lucide-react';
 import { toneOf, TONE_TEXT_COLORS, type HealthTone } from '../health';
 import { MiniBars, type DayProbe } from '../MiniBars';
@@ -156,20 +155,10 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'latency-asc' | 'latency-desc'>('name');
   const [currentPage, setCurrentPage] = useState(1);
-  const [isTyping, setIsTyping] = useState(false);
-  const typingTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleSearchChange = (val: string) => {
     setSearchQuery(val);
     setCurrentPage(1);
-
-    setIsTyping(true);
-    if (typingTimerRef.current) {
-      clearTimeout(typingTimerRef.current);
-    }
-    typingTimerRef.current = setTimeout(() => {
-      setIsTyping(false);
-    }, 350);
   };
 
   // Extract unique categories
@@ -250,13 +239,9 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
     <div id="status-table-container" className="space-y-4">
       {/* Search & Filter Toolbar (Sitting directly on page, no outer card border) */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-1 bg-transparent">
-        {/* Search Input with Typing Loader */}
+        {/* Search Input */}
         <div className="relative flex-1 min-w-[220px]">
-          {isTyping ? (
-            <Loader2 size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--accent)] animate-spin pointer-events-none" />
-          ) : (
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
-          )}
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -269,7 +254,6 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               type="button"
               onClick={() => {
                 setSearchQuery('');
-                setIsTyping(false);
                 setCurrentPage(1);
               }}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors rounded cursor-pointer border-0 bg-transparent"
@@ -393,12 +377,12 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
                     dotColor = 'bg-slate-300 dark:bg-slate-600';
                   }
 
-                  const openDown = rowIndex < 3;
+                  const openDown = rowIndex < 2;
 
                   return (
                     <tr
                       key={item.id}
-                      className="hover:bg-[var(--surface-2)]/40 transition-colors duration-150 group"
+                      className="hover:bg-[var(--surface-2)]/40 transition-colors duration-150 group hover:relative hover:z-20"
                     >
                       {/* Name & ID */}
                       <td className="py-3 px-4">

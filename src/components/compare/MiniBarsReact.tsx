@@ -79,18 +79,18 @@ export const MiniBarsReact: React.FC<MiniBarsReactProps> = ({
 
             {/* Hover tooltip */}
             <div
-              className={`absolute z-30 pointer-events-none hidden group-hover:flex items-center justify-center px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[11px] whitespace-nowrap shadow-lg transition-opacity duration-150 ${
+              className={`absolute z-30 pointer-events-none hidden group-hover:flex items-center justify-center px-2.5 py-1 rounded-xl bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] font-mono text-xs whitespace-nowrap shadow-xl transition-opacity duration-150 ${
                 openDown
-                  ? 'top-full mt-1.5 left-1/2 -translate-x-1/2'
-                  : 'bottom-full mb-1.5 left-1/2 -translate-x-1/2'
+                  ? 'top-full mt-2 left-1/2 -translate-x-1/2'
+                  : 'bottom-full mb-2 left-1/2 -translate-x-1/2'
               }`}
             >
               <span>{tooltipText}</span>
               <div
                 className={`absolute left-1/2 -translate-x-1/2 border-4 border-transparent ${
                   openDown
-                    ? 'bottom-full border-b-slate-900'
-                    : 'top-full border-t-slate-900'
+                    ? 'bottom-full border-b-[var(--border)]'
+                    : 'top-full border-t-[var(--border)]'
                 }`}
               />
             </div>

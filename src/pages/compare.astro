@@ -18,7 +18,7 @@ const apis = apisRaw as ApiEntry[];
   noindex={false}
 >
   <Navbar client:load />
-  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
+  <main data-page="compare" class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-28 md:pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <CompareApp client:load apis={apis} statusHistory={history} />
     </div>

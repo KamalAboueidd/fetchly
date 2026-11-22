@@ -12,23 +12,33 @@ const clsx = (...classes: (string | boolean | undefined | null)[]) => classes.fi
 
 interface NavbarProps {
   border?: boolean;
+  isHomepage?: boolean;
+  hasHero?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  border = false,
+  isHomepage: propIsHomepage,
+  hasHero: propHasHero,
+}) => {
   const snap = useSnapshot(uiState);
   const navRef = useRef<HTMLElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Check if we are on the homepage (where the dark hero lives)
   const isHomepage =
-    typeof window !== 'undefined'
+    propIsHomepage !== undefined
+      ? propIsHomepage
+      : typeof window !== 'undefined'
       ? window.location.pathname === '/' || window.location.pathname === ''
-      : true;
+      : false;
+
+  const initialHasHero = propHasHero !== undefined ? propHasHero : isHomepage;
 
   // Reliable local state for instant hover reaction
   const [isMegaOpen, setIsMegaOpen] = useState(false);
-  const [isHeroExpanded, setIsHeroExpanded] = useState(!isHomepage);
-  const [hasHeroOnPage, setHasHeroOnPage] = useState(isHomepage);
+  const [isHeroExpanded, setIsHeroExpanded] = useState(!initialHasHero);
+  const [hasHeroOnPage, setHasHeroOnPage] = useState(initialHasHero);
 
   // Logo source resolution
   const logoSrc =
@@ -38,13 +48,20 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
 
   // Smooth expanding frame trigger (only on pages with a hero)
   useEffect(() => {
-    const heroExists = Boolean(document.getElementById('hero') || document.getElementById('hero-wrapper'));
-    setHasHeroOnPage(heroExists);
+    const checkHero = () => {
+      const heroExists = Boolean(document.getElementById('hero') || document.getElementById('hero-wrapper'));
+      setHasHeroOnPage(heroExists);
 
-    if (!heroExists) {
-      setIsHeroExpanded(true);
-      return;
-    }
+      if (!heroExists) {
+        setIsHeroExpanded(true);
+      }
+    };
+
+    checkHero();
+    document.addEventListener('astro:page-load', checkHero);
+    document.addEventListener('astro:after-swap', checkHero);
+    window.addEventListener('popstate', checkHero);
+    window.addEventListener('hashchange', checkHero);
 
     const triggerExpansion = () => {
       setIsHeroExpanded(true);
@@ -57,7 +74,12 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       triggerExpansion();
-      return;
+      return () => {
+        document.removeEventListener('astro:page-load', checkHero);
+        document.removeEventListener('astro:after-swap', checkHero);
+        window.removeEventListener('popstate', checkHero);
+        window.removeEventListener('hashchange', checkHero);
+      };
     }
 
     // Auto expand smoothly after 1.5 seconds (exact Engine behavior)
@@ -77,6 +99,10 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
     return () => {
       clearTimeout(timer);
       window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('astro:page-load', checkHero);
+      document.removeEventListener('astro:after-swap', checkHero);
+      window.removeEventListener('popstate', checkHero);
+      window.removeEventListener('hashchange', checkHero);
     };
   }, []);
 
@@ -119,6 +145,11 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
     const handleRouteChange = () => {
       setIsMegaOpen(false);
       uiActions.closeAll();
+      const heroExists = Boolean(document.getElementById('hero') || document.getElementById('hero-wrapper'));
+      setHasHeroOnPage(heroExists);
+      if (!heroExists) {
+        setIsHeroExpanded(true);
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);

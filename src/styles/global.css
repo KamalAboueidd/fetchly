@@ -27,10 +27,12 @@ body {
   max-width: 100vw;
 }
 
-/* Hide Ask Fetchly floating button on mobile in Explorer */
+/* Hide Ask Fetchly floating button on mobile in Explorer and Compare */
 @media (max-width: 768px) {
   body:has([data-page="explorer"]) #assistant-launcher-btn,
-  [data-page="explorer"] #assistant-launcher-btn {
+  [data-page="explorer"] #assistant-launcher-btn,
+  body:has([data-page="compare"]) #assistant-launcher-btn,
+  [data-page="compare"] #assistant-launcher-btn {
     display: none !important;
   }
 }

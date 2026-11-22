@@ -15,6 +15,7 @@ interface ApiPickerProps {
   isMobileModal?: boolean;
   onCloseMobileModal?: () => void;
   placeholder?: string;
+  defaultOpen?: boolean;
 }
 
 export const ApiPicker: React.FC<ApiPickerProps> = ({
@@ -28,8 +29,9 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
   isMobileModal = false,
   onCloseMobileModal,
   placeholder = 'Select an API...',
+  defaultOpen = false,
 }) => {
-  const [isOpen, setIsOpen] = useState(isMobileModal);
+  const [isOpen, setIsOpen] = useState(isMobileModal || defaultOpen);
   const [searchQuery, setSearchQuery] = useState('');
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
