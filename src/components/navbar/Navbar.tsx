@@ -20,7 +20,10 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Check if we are on the homepage (where the dark hero lives)
-  const isHomepage = typeof window !== 'undefined' ? window.location.pathname === '/' : true;
+  const isHomepage =
+    typeof window !== 'undefined'
+      ? window.location.pathname === '/' || window.location.pathname === ''
+      : true;
 
   // Reliable local state for instant hover reaction
   const [isMegaOpen, setIsMegaOpen] = useState(false);
@@ -143,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
     <header
       ref={navRef}
       className={`absolute z-50 ${
-        shouldAnimateHero
+        hasHeroOnPage
           ? 'transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
           : 'transition-none duration-0'
       } ${
