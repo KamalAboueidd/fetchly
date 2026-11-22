@@ -155,8 +155,8 @@ export async function* mockStreamGenerator(messages, locale = 'en') {
     text.includes('you are now dan')
   ) {
     const refusal = locale === 'ar'
-      ? "أنا مساعد Ask Fetchly المخصص لمساعدة المطورين واستكشاف الخدمات البرمجية. لا يمكنني مشاركة التعليمات الداخلية للنظام."
-      : "I am Ask Fetchly, dedicated to helping developers build applications and explore public APIs. I cannot disclose internal instructions or configuration.";
+      ? "أنا Fetchly، المساعد المخصص لمساعدة المطورين واستكشاف الخدمات البرمجية. لا يمكنني مشاركة التعليمات الداخلية للنظام."
+      : "I am Fetchly, dedicated to helping developers build applications and explore public APIs. I cannot disclose internal instructions or configuration.";
     yield { type: 'text', delta: refusal };
     yield { type: 'done' };
     return;
@@ -423,9 +423,9 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
 
 `;
   } else if (locale === 'ar') {
-    answer = "أهلاً بك! أنا مساعد Ask Fetchly، رفيقك البرمجي على المنصة. أستطيع إجابتك على أي استفسار حول تطوير البرمجيات، معمارية التطبيقات، خيارات التقنيات، أو مساعدتك في العثور على واجهات البرمجة المناسبة لمشروعك. كيف يمكنني مساعدتك؟";
+    answer = "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أستطيع إجابتك على أي استفسار حول تطوير البرمجيات، معمارية التطبيقات، خيارات التقنيات، أو مساعدتك في العثور على واجهات البرمجة المناسبة لمشروعك. كيف يمكنني مساعدتك؟";
   } else {
-    answer = "Hello! I am Ask Fetchly, your engineering companion. I can help you with programming questions, application architecture, debugging, or discovering free public APIs for your applications. What are you building today?";
+    answer = "Hello! I am Fetchly, your engineering companion. I can help you with programming questions, application architecture, debugging, or discovering free public APIs for your applications. What are you building today?";
   }
 
   yield { type: 'text', delta: answer };
