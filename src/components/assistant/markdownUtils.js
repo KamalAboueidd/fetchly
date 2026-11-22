@@ -62,11 +62,12 @@ export function renderMarkdownToHtml(rawText) {
   };
 
   const closeTable = () => {
-    if (inTable) {
-      let tHtml = '<div class="overflow-x-auto my-2"><table class="w-full text-xs text-left border-collapse">';
+    if (inTable && tableRows.length > 0) {
+      let tHtml = '<div class="overflow-x-auto my-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/30 shadow-sm dark-scroll"><table class="w-full text-xs text-left border-collapse">';
       tableRows.forEach((row, idx) => {
         const isHeader = idx === 0;
-        tHtml += '<tr>';
+        const rowBg = isHeader ? 'bg-[var(--surface-2)] font-semibold' : (idx % 2 === 0 ? 'bg-[var(--surface-2)]/20' : 'bg-transparent');
+        tHtml += `<tr class="${rowBg}">`;
         row.forEach(cell => {
           const tag = isHeader ? 'th' : 'td';
           tHtml += `<${tag} class="border border-[var(--border)] p-1.5">${renderInlineMarkdown(cell.trim())}</${tag}>`;
@@ -111,11 +112,16 @@ export function renderMarkdownToHtml(rawText) {
       continue;
     }
 
-    // Table row detection
-    if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+    // Table row detection (supports standard | a | b | as well as wrapped rows with internal pipes)
+    const trimmed = line.trim();
+    const isTableLine = (trimmed.startsWith('|') && trimmed.includes('|', 1)) || (inTable && trimmed.includes('|'));
+
+    if (isTableLine) {
       closeList();
-      const cells = line.trim().slice(1, -1).split('|');
+      const cleanLine = trimmed.replace(/^\|/, '').replace(/\|$/, '');
+      const cells = cleanLine.split('|');
       if (cells.every(c => /^[\s\-:]+$/.test(c))) {
+        inTable = true;
         continue;
       }
       inTable = true;

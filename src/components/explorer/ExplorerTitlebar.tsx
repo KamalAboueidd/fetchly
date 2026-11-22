@@ -91,7 +91,12 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis, onOpenHelp }) 
         {onOpenHelp && (
           <button
             type="button"
-            onClick={onOpenHelp}
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('fetchly:close-assistant'));
+              }
+              onOpenHelp();
+            }}
             data-help-trigger="true"
             aria-label="Explorer Guide & Help"
             className="p-1.5 sm:p-2 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] cursor-pointer bg-transparent border-0"

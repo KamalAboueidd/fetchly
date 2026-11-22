@@ -46,7 +46,7 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto p-4 space-y-4"
+        className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth"
         role="log"
         aria-live="polite"
       >

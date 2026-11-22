@@ -335,6 +335,40 @@ body {
   will-change: transform;
 }
 
+/* Assistant Chat Panel Smooth Spring Entrance */
+@keyframes assistantPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assistantPanelEnterMobile {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.assistant-panel-enter {
+  animation: assistantPanelEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 639px) {
+  .assistant-panel-enter {
+    animation: assistantPanelEnterMobile 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  }
+}
+
 /* Accessibility: respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *:not(.spin-loader):not([class*="spin"]),

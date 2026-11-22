@@ -7,12 +7,19 @@ interface Props {
 }
 
 export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
+  const handleClick = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('fetchly:close-help'));
+    }
+    onToggle();
+  };
+
   return (
     <button
       type="button"
-      onClick={onToggle}
-      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-[1.5px] overflow-hidden rounded-full shadow-md bg-[var(--hairline)] cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-opacity duration-150 ${
-        isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      onClick={handleClick}
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-[1.5px] overflow-hidden rounded-full shadow-md bg-[var(--hairline)] cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] active:scale-95 transition-all duration-200 ${
+        isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100 scale-100'
       }`}
       aria-label="Open Fetchly"
       title="Fetchly"

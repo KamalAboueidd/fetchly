@@ -130,8 +130,7 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
       {/* Main Panel Box with Apple-style smooth spring-like entrance animation */}
       <div
         ref={panelRef}
-        style={{ animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-        className={`pointer-events-auto flex flex-col w-full h-[100dvh] sm:h-[640px] border-0 sm:border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,transform] duration-300 ease-out sm:rounded-2xl overflow-hidden relative shadow-2xl animate-in fade-in duration-300 slide-in-from-bottom-8 sm:slide-in-from-bottom-5 sm:zoom-in-[0.97] ${
+        className={`pointer-events-auto assistant-panel-enter flex flex-col w-full h-[100dvh] sm:h-[640px] border-0 sm:border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,transform] duration-300 ease-out sm:rounded-2xl overflow-hidden relative shadow-2xl ${
           isExpanded
             ? 'sm:fixed sm:inset-y-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[720px] sm:h-[calc(100vh-48px)]'
             : 'sm:w-[420px]'
