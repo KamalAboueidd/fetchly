@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoImg from '../../assets/logo.webp';
-import { SITE, EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
+import { SITE, EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../../config';
 
 const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
 const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : 'https://github.com/KamalAboueidd/fetchly';
@@ -64,6 +64,14 @@ const currentYear = new Date().getFullYear();
                 class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
               >
                 Collections
+              </a>
+            </li>
+            <li>
+              <a
+                href={COMPARE_PAGE}
+                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+              >
+                Compare
               </a>
             </li>
           </ul>
