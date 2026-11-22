@@ -186,10 +186,6 @@ export const ReviewsIsland: React.FC = () => {
       {/* Action Bar Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-mono font-medium text-[var(--accent)] mb-2 select-none">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-            COMMUNITY VOICES
-          </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
             Built for builders, proven in practice
           </h2>
@@ -199,25 +195,25 @@ export const ReviewsIsland: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">
-          {/* Sideways Navigation Controls */}
-          <div className="flex items-center gap-1.5">
+          {/* Sideways Navigation Controls (Borderless, Zero background on hover) */}
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              className="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
+              className="p-1.5 border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer active:scale-90 outline-none select-none"
               aria-label="Previous review"
               title="Previous"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={18} />
             </button>
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              className="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
+              className="p-1.5 border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer active:scale-90 outline-none select-none"
               aria-label="Next review"
               title="Next"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={18} />
             </button>
           </div>
 
