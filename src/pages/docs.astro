@@ -802,9 +802,9 @@ console.log(data);`;
             <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
               {inShortSummaries['features']}
             </p>
-            <div class="space-y-6">
+            <div class="space-y-4">
               {docsFeaturesList.map((f) => (
-                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-2">
+                <div class="py-4 border-b border-[var(--border)] last:border-b-0 space-y-2 bg-transparent">
                   <div class="flex items-center justify-between">
                     <h3 class="text-base font-semibold text-[var(--text)] font-sans">{f.name}</h3>
                     <DocsBadge ready={f.ready} />

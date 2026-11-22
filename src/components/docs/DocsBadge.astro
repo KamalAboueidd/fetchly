@@ -8,11 +8,16 @@ const { ready } = Astro.props;
 
 <span
   class:list={[
-    "inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium border select-none transition-colors duration-150",
-    ready
-      ? "text-[var(--ok)] border-[var(--border)] bg-[var(--surface-2)]"
-      : "text-[var(--text-muted)] border-[var(--border)] bg-[var(--surface-2)]",
+    "inline-flex items-center gap-1.5 text-xs font-mono font-medium select-none bg-transparent",
+    ready ? "text-emerald-500 dark:text-emerald-400" : "text-[var(--text-muted)]",
   ]}
 >
+  <span
+    class:list={[
+      "w-1.5 h-1.5 rounded-full",
+      ready ? "bg-emerald-500 dark:bg-emerald-400" : "bg-[var(--text-muted)] opacity-60",
+    ]}
+    aria-hidden="true"
+  />
   {ready ? "Ready" : "Soon"}
 </span>
