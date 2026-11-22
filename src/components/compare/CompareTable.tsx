@@ -1,0 +1,863 @@
+import React, { useState, useMemo } from 'react';
+import {
+  ChevronDown,
+  ChevronRight,
+  ExternalLink,
+  ShieldCheck,
+  Key,
+  Check,
+  X,
+  Copy,
+  Plus,
+  ArrowRight,
+  Info,
+} from 'lucide-react';
+import type { ApiEntry } from '../../types/api';
+import type { StatusHistory } from '../../lib/status';
+import { toneOf, TONE_TEXT_COLORS, TONE_STATUS_LABELS } from '../health';
+import { MiniBarsReact, type DayProbe } from './MiniBarsReact';
+import { ApiPicker } from './ApiPicker';
+
+interface CompareTableProps {
+  selectedApis: ApiEntry[];
+  selectedIds: string[];
+  allApis: ApiEntry[];
+  statusHistory: StatusHistory;
+  onSelectApi: (slotIndex: number, newId: string) => void;
+  onRemoveSlot: (slotIndex: number) => void;
+  onAddSlot: (suggestedId?: string) => void;
+  onDropdownOpenChange: (isOpen: boolean) => void;
+  showDiffOnly: boolean;
+  onShowToast: (message: string) => void;
+}
+
+interface TableSection {
+  id: string;
+  title: string;
+  defaultOpen: boolean;
+  rows: TableRowDef[];
+}
+
+interface TableRowDef {
+  id: string;
+  label: string;
+  sublabel?: string;
+  getValueKey: (api: ApiEntry, history: StatusHistory) => string;
+  renderCell: (
+    api: ApiEntry,
+    history: StatusHistory,
+    isDifferent: boolean,
+    onShowToast: (msg: string) => void
+  ) => React.ReactNode;
+}
+
+export const CompareTable: React.FC<CompareTableProps> = ({
+  selectedApis,
+  selectedIds,
+  allApis,
+  statusHistory,
+  onSelectApi,
+  onRemoveSlot,
+  onAddSlot,
+  onDropdownOpenChange,
+  showDiffOnly,
+  onShowToast,
+}) => {
+  // Mobile Bottom Sheet Picker state
+  const [mobilePickerSlot, setMobilePickerSlot] = useState<number | null>(null);
+
+  // Collapsible section open/closed state
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    access: true,
+    limits: true,
+    health: true,
+    code: true,
+  });
+
+  const toggleSection = (sectionId: string) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [sectionId]: !prev[sectionId],
+    }));
+  };
+
+  // Helper to extract probe history for an API
+  const getApiProbeData = (apiId: string) => {
+    const runs = statusHistory?.runs || [];
+    const N = Math.min(7, runs.length);
+    const slice = runs.slice(-N);
+
+    const days: DayProbe[] = slice.map((r) => {
+      const res = r.results?.[apiId];
+      return {
+        date: r.date,
+        latency: res?.l ?? null,
+        ok: res ? res.p === 1 : false,
+      };
+    });
+
+    const latestRun = runs[runs.length - 1];
+    const latestRes = latestRun?.results?.[apiId] || null;
+
+    let medianLatency: number | null = null;
+    const latencies = days
+      .map((d) => d.latency)
+      .filter((l): l is number => typeof l === 'number')
+      .sort((a, b) => a - b);
+
+    if (latencies.length > 0) {
+      const mid = Math.floor(latencies.length / 2);
+      medianLatency =
+        latencies.length % 2 !== 0
+          ? latencies[mid]
+          : Math.round((latencies[mid - 1] + latencies[mid]) / 2);
+    }
+
+    return {
+      days,
+      latestRes,
+      medianLatency,
+    };
+  };
+
+  // Sections and Row Definitions
+  const sections: TableSection[] = useMemo(
+    () => [
+      {
+        id: 'access',
+        title: 'Access & Authentication',
+        defaultOpen: true,
+        rows: [
+          {
+            id: 'category',
+            label: 'Category',
+            getValueKey: (api) => api.category || '',
+            renderCell: (api) => (
+              <span className="font-medium text-xs text-[var(--text)]">
+                {api.category}
+              </span>
+            ),
+          },
+          {
+            id: 'key_requirement',
+            label: 'Key requirement',
+            getValueKey: (api) => api.auth,
+            renderCell: (api) => {
+              if (api.auth === 'none') {
+                return (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <ShieldCheck size={14} className="flex-shrink-0" />
+                    <span>No key required</span>
+                  </span>
+                );
+              }
+              if (api.auth === 'key') {
+                return (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                    <Key size={14} className="flex-shrink-0" />
+                    <span>API key required</span>
+                  </span>
+                );
+              }
+              return (
+                <span className="text-xs font-medium text-[var(--text)]">
+                  {api.auth}
+                </span>
+              );
+            },
+          },
+          {
+            id: 'where_key_goes',
+            label: 'Where the key goes',
+            getValueKey: (api) =>
+              api.auth === 'none'
+                ? 'none'
+                : `${api.key_in || 'unknown'}-${api.key_name || 'unknown'}`,
+            renderCell: (api) => {
+              if (api.auth === 'none') {
+                return (
+                  <span
+                    title="No authentication required for this endpoint"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  >
+                    <span>Unknown</span>
+                    <Info size={11} className="opacity-60" />
+                  </span>
+                );
+              }
+              if (api.key_in && api.key_name) {
+                return (
+                  <span className="font-mono text-xs text-[var(--text)] font-semibold">
+                    {api.key_in} ({api.key_name})
+                  </span>
+                );
+              }
+              if (api.key_in) {
+                return (
+                  <span className="font-mono text-xs text-[var(--text)] font-semibold">
+                    {api.key_in}
+                  </span>
+                );
+              }
+              return (
+                <span
+                  title="Specific key parameter name not published in documentation"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                >
+                  <span>Unknown</span>
+                  <Info size={11} className="opacity-60" />
+                </span>
+              );
+            },
+          },
+          {
+            id: 'get_key',
+            label: 'Get a key',
+            getValueKey: (api) => api.key_signup_url || 'none',
+            renderCell: (api) => {
+              if (api.key_signup_url) {
+                return (
+                  <a
+                    href={api.key_signup_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline font-semibold text-xs"
+                  >
+                    <span>Developer Portal</span>
+                    <ExternalLink size={12} />
+                  </a>
+                );
+              }
+              return (
+                <span
+                  title="No direct key sign-up link required or published"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                >
+                  <span>Unknown</span>
+                  <Info size={11} className="opacity-60" />
+                </span>
+              );
+            },
+          },
+          {
+            id: 'cors',
+            label: 'CORS support',
+            getValueKey: (api) => String(api.cors_expected),
+            renderCell: (api) => {
+              if (api.cors_expected === true) {
+                return (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <Check size={14} className="text-emerald-600" />
+                    <span>Browser ready (CORS OK)</span>
+                  </span>
+                );
+              }
+              if (api.cors_expected === false) {
+                return (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-500">
+                    <X size={14} className="text-rose-500" />
+                    <span>No CORS (Server-side only)</span>
+                  </span>
+                );
+              }
+              return (
+                <span
+                  title="CORS headers have not been probed yet"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                >
+                  <span>Unknown</span>
+                  <Info size={11} className="opacity-60" />
+                </span>
+              );
+            },
+          },
+        ],
+      },
+      {
+        id: 'limits',
+        title: 'Rate Limits & Quota',
+        defaultOpen: true,
+        rows: [
+          {
+            id: 'free_limit',
+            label: 'Free tier limits',
+            getValueKey: (api) => api.free_limit || 'unknown',
+            renderCell: (api) => {
+              if (!api.free_limit || api.free_limit === 'unverified') {
+                return (
+                  <span
+                    title="Rate limit unverified or undocumented by provider"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  >
+                    <span>Unknown</span>
+                    <Info size={11} className="opacity-60" />
+                  </span>
+                );
+              }
+              return (
+                <span className="text-xs text-[var(--text)] font-mono leading-relaxed">
+                  {api.free_limit}
+                </span>
+              );
+            },
+          },
+        ],
+      },
+      {
+        id: 'health',
+        title: 'Live Health & Benchmarks',
+        defaultOpen: true,
+        rows: [
+          {
+            id: 'latest_status',
+            label: 'Latest status',
+            getValueKey: (api) => {
+              const { latestRes } = getApiProbeData(api.id);
+              if (!latestRes) return 'none';
+              return toneOf(latestRes.l, latestRes.p === 1);
+            },
+            renderCell: (api) => {
+              const { latestRes } = getApiProbeData(api.id);
+              if (!latestRes) {
+                return (
+                  <span
+                    title="No live probe recorded"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  >
+                    <span>Unknown</span>
+                    <Info size={11} className="opacity-60" />
+                  </span>
+                );
+              }
+
+              // Status consistency: toneOf
+              const tone = toneOf(latestRes.l, latestRes.p === 1);
+              const label = TONE_STATUS_LABELS[tone];
+              const textColor = TONE_TEXT_COLORS[tone];
+
+              return (
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold font-mono ${textColor}`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      tone === 'good'
+                        ? 'bg-emerald-500'
+                        : tone === 'slow'
+                        ? 'bg-amber-400'
+                        : 'bg-red-500'
+                    }`}
+                  />
+                  <span>{label}</span>
+                </span>
+              );
+            },
+          },
+          {
+            id: 'latency',
+            label: 'Median latency',
+            sublabel: 'from edge probes',
+            getValueKey: (api) => {
+              const { medianLatency, latestRes } = getApiProbeData(api.id);
+              return String(medianLatency ?? latestRes?.l ?? 'none');
+            },
+            renderCell: (api) => {
+              const { medianLatency, latestRes } = getApiProbeData(api.id);
+              const latency = medianLatency ?? latestRes?.l ?? null;
+              if (latency === null) {
+                return (
+                  <span
+                    title="No latency metric recorded"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  >
+                    <span>Unknown</span>
+                    <Info size={11} className="opacity-60" />
+                  </span>
+                );
+              }
+
+              const tone = toneOf(latency, true);
+              const textColor = TONE_TEXT_COLORS[tone];
+
+              return (
+                <span
+                  className={`font-mono text-xs font-bold ${textColor}`}
+                >
+                  {latency} ms
+                </span>
+              );
+            },
+          },
+          {
+            id: 'trend_bars',
+            label: '7-day health trend',
+            sublabel: 'daily probe availability',
+            getValueKey: (api) => {
+              const { days } = getApiProbeData(api.id);
+              return days.map((d) => `${d.ok ? 1 : 0}-${d.latency}`).join(',');
+            },
+            renderCell: (api) => {
+              const { days } = getApiProbeData(api.id);
+              return <MiniBarsReact days={days} />;
+            },
+          },
+        ],
+      },
+      {
+        id: 'code',
+        title: 'Integration Code',
+        defaultOpen: true,
+        rows: [
+          {
+            id: 'snippet',
+            label: 'Ready JS Snippet',
+            getValueKey: () => 'snippet',
+            renderCell: (api, _hist, _isDiff, onToast) => {
+              const endpoint =
+                api.test_url ||
+                (api.host ? `https://${api.host}/` : `https://api.${api.id}.org/data`);
+
+              const handleCopyPerApi = async () => {
+                const code = `const res = await fetch(${JSON.stringify(endpoint)});\nconst data = await res.json();\nconsole.log(data);`;
+                try {
+                  await navigator.clipboard.writeText(code);
+                  onToast(`Copied snippet for ${api.name}`);
+                } catch {
+                  onToast('Failed to copy');
+                }
+              };
+
+              return (
+                <div className="space-y-1.5">
+                  <div className="p-2 rounded-lg bg-[var(--surface-2)]/80 font-mono text-[11px] text-[var(--text)] overflow-x-auto whitespace-pre leading-relaxed select-all">
+                    {`fetch("${endpoint.length > 36 ? endpoint.slice(0, 36) + '...' : endpoint}")`}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyPerApi}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                  >
+                    <Copy size={11} />
+                    <span>Copy snippet</span>
+                  </button>
+                </div>
+              );
+            },
+          },
+        ],
+      },
+    ],
+    []
+  );
+
+  // Check if a row differs across selected APIs
+  const checkRowDifferences = (row: TableRowDef) => {
+    if (selectedApis.length < 2) return false;
+    const values = selectedApis.map((api) => row.getValueKey(api, statusHistory));
+    const firstVal = values[0];
+    return values.some((v) => v !== firstVal);
+  };
+
+  const slotLetters = ['A', 'B', 'C'];
+
+  return (
+    <div className="w-full space-y-6">
+      {/* ─── DESKTOP VIEW (Hidden on Mobile < 768px) ─── */}
+      <div className="hidden md:block rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-xs">
+        <div
+          role="region"
+          aria-label="API Comparison Table"
+          tabIndex={0}
+          className="overflow-x-auto dark-scroll focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        >
+          <table className="w-full border-collapse text-left text-sm table-fixed min-w-[720px]">
+            <caption className="sr-only">
+              Detailed side-by-side benchmark comparison of selected public APIs.
+            </caption>
+            <colgroup>
+              <col className="w-[220px]" />
+              {selectedApis.map((api) => (
+                <col key={api.id} className="min-w-[240px]" />
+              ))}
+              {selectedApis.length < 3 && <col className="w-[180px]" />}
+            </colgroup>
+
+            {/* STICKY HEADER */}
+            <thead className="sticky top-0 z-30 bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)]">
+              <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]/60">
+                <th
+                  scope="col"
+                  className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] border-r border-[var(--border)] align-top"
+                >
+                  <div className="space-y-1">
+                    <span>Feature / Property</span>
+                    <div className="text-[11px] font-normal normal-case text-[var(--text-muted)]">
+                      {selectedApis.length} of 3 slots used
+                    </div>
+                  </div>
+                </th>
+
+                {selectedApis.map((api, idx) => (
+                  <th
+                    key={api.id}
+                    scope="col"
+                    className="p-4 sm:p-5 align-top border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)]"
+                  >
+                    <div className="space-y-3">
+                      {/* Slot Header & Remove */}
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="w-5 h-5 rounded-md bg-[var(--accent)] text-white text-[11px] font-mono font-bold flex items-center justify-center">
+                            {slotLetters[idx]}
+                          </span>
+                          <span className="text-[11px] font-mono text-[var(--accent)] font-semibold uppercase">
+                            API #{idx + 1}
+                          </span>
+                        </div>
+
+                        {/* Remove X Button (Disabled if only 1 API remaining) */}
+                        <div className="relative group/x">
+                          <button
+                            type="button"
+                            onClick={() => onRemoveSlot(idx)}
+                            disabled={selectedApis.length <= 1}
+                            aria-label={`Remove ${api.name} from comparison`}
+                            className={`p-1 rounded-md transition-colors ${
+                              selectedApis.length <= 1
+                                ? 'text-[var(--text-muted)] opacity-30 cursor-not-allowed'
+                                : 'text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer'
+                            }`}
+                          >
+                            <X size={15} />
+                          </button>
+                          {selectedApis.length <= 1 && (
+                            <div className="absolute right-0 bottom-full mb-1.5 hidden group-hover/x:block z-30 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-mono whitespace-nowrap shadow-md pointer-events-none">
+                              Keep at least one API
+                              <div className="absolute top-full right-2 border-4 border-transparent border-t-slate-900" />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Dropdown Selector */}
+                      <ApiPicker
+                        currentApi={api}
+                        slotIndex={idx}
+                        allApis={allApis}
+                        selectedIds={selectedIds}
+                        statusHistory={statusHistory}
+                        onSelect={onSelectApi}
+                        onOpenChange={onDropdownOpenChange}
+                      />
+
+                      {/* Explorer Link */}
+                      <div className="pt-0.5">
+                        <a
+                          href={`/explorer/${api.id}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+                        >
+                          <span>Try in Explorer</span>
+                          <ArrowRight size={12} />
+                        </a>
+                      </div>
+                    </div>
+                  </th>
+                ))}
+
+                {/* Slot C Invitation Header (NO dashes in body rows!) */}
+                {selectedApis.length < 3 && (
+                  <th
+                    scope="col"
+                    className="p-4 sm:p-5 align-middle text-center bg-[var(--surface-2)]/30 border-r border-[var(--border)] last:border-r-0"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onAddSlot()}
+                      className="inline-flex flex-col items-center justify-center gap-2 p-5 w-full rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-muted)] hover:text-[var(--accent)] bg-[var(--surface)] hover:bg-[var(--surface-2)]/50 transition-all cursor-pointer group shadow-xs"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-colors">
+                        <Plus size={16} />
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xs font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                          Add API #3
+                        </div>
+                        <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
+                          Compare 3 side by side
+                        </div>
+                      </div>
+                    </button>
+                  </th>
+                )}
+              </tr>
+            </thead>
+
+            {/* TABLE BODY SECTIONS */}
+            <tbody className="divide-y divide-[var(--border)]">
+              {sections.map((section) => {
+                const isOpen = openSections[section.id];
+                // Filter rows if showDiffOnly is active
+                const visibleRows = section.rows.filter((row) => {
+                  if (!showDiffOnly) return true;
+                  return checkRowDifferences(row);
+                });
+
+                if (showDiffOnly && visibleRows.length === 0) {
+                  return null;
+                }
+
+                return (
+                  <React.Fragment key={section.id}>
+                    {/* Collapsible Section Header Row */}
+                    <tr className="bg-[var(--surface-2)]/40 hover:bg-[var(--surface-2)]/70 transition-colors">
+                      <td
+                        colSpan={selectedApis.length + 1 + (selectedApis.length < 3 ? 1 : 0)}
+                        className="px-4 py-2.5 text-xs font-semibold text-[var(--text)] cursor-pointer select-none"
+                        onClick={() => toggleSection(section.id)}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="flex items-center gap-2 uppercase tracking-wider text-[11px] font-mono text-[var(--accent)]">
+                            <ChevronDown
+                              size={14}
+                              className={`transition-transform duration-250 ease-in-out ${
+                                isOpen ? '' : '-rotate-90'
+                              }`}
+                            />
+                            <span>{section.title}</span>
+                          </span>
+                          <span className="text-[10px] text-[var(--text-muted)] font-normal">
+                            {isOpen ? 'Click to collapse' : 'Click to expand'}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+
+                    {/* Smooth Collapsible Section Data Rows */}
+                    {visibleRows.map((row) => {
+                      const isDiff = checkRowDifferences(row);
+                      return (
+                        <tr
+                          key={row.id}
+                          className="hover:bg-[var(--surface-2)]/25"
+                        >
+                          <th
+                            scope="row"
+                            className="p-0 border-r border-[var(--border)] bg-[var(--surface)] align-middle"
+                          >
+                            <div
+                              className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out overflow-hidden ${
+                                isOpen
+                                  ? 'grid-rows-[1fr] opacity-100 p-4 sm:p-5'
+                                  : 'grid-rows-[0fr] opacity-0 p-0'
+                              }`}
+                            >
+                              <div className="overflow-hidden space-y-0.5">
+                                <div className="font-semibold text-[var(--text)]">
+                                  {row.label}
+                                </div>
+                                {row.sublabel && (
+                                  <div className="text-[11px] text-[var(--text-muted)] font-normal leading-tight">
+                                    {row.sublabel}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </th>
+
+                          {selectedApis.map((api) => (
+                            <td
+                              key={api.id}
+                              className={`p-0 align-middle border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)] ${
+                                isDiff
+                                  ? 'border-l-2 border-l-amber-400 dark:border-l-amber-500'
+                                  : ''
+                              }`}
+                            >
+                              <div
+                                className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out overflow-hidden text-xs sm:text-sm text-[var(--text)] ${
+                                  isOpen
+                                    ? `grid-rows-[1fr] opacity-100 p-4 sm:p-5 ${
+                                        isDiff ? 'pl-3' : ''
+                                      }`
+                                    : 'grid-rows-[0fr] opacity-0 p-0'
+                                }`}
+                              >
+                                <div className="overflow-hidden">
+                                  {row.renderCell(
+                                    api,
+                                    statusHistory,
+                                    isDiff,
+                                    onShowToast
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                          ))}
+
+                          {/* Blank filler for column C without dashes */}
+                          {selectedApis.length < 3 && (
+                            <td className="p-0 bg-[var(--surface-2)]/10 border-r border-[var(--border)] last:border-r-0">
+                              <div
+                                className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out overflow-hidden ${
+                                  isOpen
+                                    ? 'grid-rows-[1fr] p-4 sm:p-5'
+                                    : 'grid-rows-[0fr] p-0'
+                                }`}
+                              >
+                                <div className="overflow-hidden" />
+                              </div>
+                            </td>
+                          )}
+                        </tr>
+                      );
+                    })}
+                  </React.Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* ─── MOBILE VIEW (Block / Stacked Layout below 768px) ─── */}
+      <div className="block md:hidden space-y-4">
+        {/* Sticky Mobile Chips Bar */}
+        <div className="sticky top-14 z-20 -mx-4 px-4 py-2.5 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)] flex items-center gap-2 overflow-x-auto">
+          {selectedApis.map((api, idx) => (
+            <button
+              key={api.id}
+              type="button"
+              onClick={() => setMobilePickerSlot(idx)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)] shadow-xs flex-shrink-0"
+            >
+              <span className="w-4 h-4 rounded-full bg-[var(--accent)] text-white text-[10px] font-mono flex items-center justify-center">
+                {slotLetters[idx]}
+              </span>
+              <span className="truncate max-w-[110px]">{api.name}</span>
+            </button>
+          ))}
+
+          {/* Slot C on mobile (hidden if screen width < 360px via hidden [@media(max-width:359px)]:hidden) */}
+          {selectedApis.length < 3 && (
+            <button
+              type="button"
+              onClick={() => onAddSlot()}
+              className="hidden min-[360px]:flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-xs font-semibold text-[var(--accent)] shadow-xs flex-shrink-0"
+            >
+              <Plus size={13} />
+              <span>+ C</span>
+            </button>
+          )}
+        </div>
+
+        {/* Mobile Property Blocks Grouped by Section */}
+        <div className="space-y-4">
+          {sections.map((section) => {
+            const isOpen = openSections[section.id];
+            const visibleRows = section.rows.filter((row) => {
+              if (!showDiffOnly) return true;
+              return checkRowDifferences(row);
+            });
+
+            if (showDiffOnly && visibleRows.length === 0) return null;
+
+            return (
+              <div
+                key={section.id}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-xs"
+              >
+                {/* Collapsible Mobile Section Title */}
+                <button
+                  type="button"
+                  onClick={() => toggleSection(section.id)}
+                  className="w-full px-4 py-3 bg-[var(--surface-2)]/50 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--accent)] font-mono select-none"
+                >
+                  <span className="flex items-center gap-2">
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-250 ease-in-out ${
+                        isOpen ? '' : '-rotate-90'
+                      }`}
+                    />
+                    <span>{section.title}</span>
+                  </span>
+                  <span className="text-[10px] text-[var(--text-muted)] normal-case font-sans">
+                    {isOpen ? 'Collapse' : 'Expand'}
+                  </span>
+                </button>
+
+                {/* Smooth Collapsible Mobile Body */}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out overflow-hidden ${
+                    isOpen
+                      ? 'grid-rows-[1fr] opacity-100'
+                      : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden divide-y divide-[var(--border)]">
+                    {visibleRows.map((row) => {
+                      const isDiff = checkRowDifferences(row);
+                      return (
+                        <div key={row.id} className="p-4 space-y-2.5">
+                          {/* Property Name */}
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold text-[var(--text)]">
+                              {row.label}
+                            </span>
+                            {isDiff && (
+                              <span className="text-[10px] font-mono font-medium text-amber-600 dark:text-amber-400">
+                                Differs
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Stacked Values for A, B (and C) */}
+                          <div className="space-y-2">
+                            {selectedApis.map((api, idx) => (
+                              <div
+                                key={api.id}
+                                className={`flex items-start gap-2.5 p-2 rounded-xl bg-[var(--surface-2)]/30 ${
+                                  isDiff ? 'border-l-2 border-l-amber-400 pl-2.5' : ''
+                                }`}
+                              >
+                                <span className="w-4 h-4 rounded-md bg-[var(--accent)] text-white text-[10px] font-mono font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                                  {slotLetters[idx]}
+                                </span>
+                                <div className="flex-1 min-w-0">
+                                  <div className="text-[11px] font-semibold text-[var(--text-muted)] truncate mb-0.5">
+                                    {api.name}
+                                  </div>
+                                  <div className="text-xs">
+                                    {row.renderCell(api, statusHistory, isDiff, onShowToast)}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Mobile Bottom Sheet Modal */}
+      {mobilePickerSlot !== null && (
+        <ApiPicker
+          isMobileModal={true}
+          currentApi={selectedApis[mobilePickerSlot]}
+          slotIndex={mobilePickerSlot}
+          allApis={allApis}
+          selectedIds={selectedIds}
+          statusHistory={statusHistory}
+          onSelect={onSelectApi}
+          onCloseMobileModal={() => setMobilePickerSlot(null)}
+        />
+      )}
+    </div>
+  );
+};
