@@ -115,11 +115,10 @@ export const SupportCards: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyIPA}
-              className={`w-full py-2 sm:py-2.5 px-2 sm:px-6 rounded-full text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-150 cursor-pointer ${
-                copiedIPA
-                  ? 'bg-emerald-500/20 text-emerald-400'
-                  : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
-              }`}
+              className={`w-full py-2 sm:py-2.5 px-2 sm:px-6 rounded-full text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-150 cursor-pointer ${copiedIPA
+                ? 'bg-emerald-500/20 text-emerald-400'
+                : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
+                }`}
             >
               {copiedIPA ? (
                 <>
@@ -196,11 +195,10 @@ export const SupportCards: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyPhone}
-              className={`w-full py-2 sm:py-2.5 px-2 sm:px-6 rounded-full text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-150 cursor-pointer ${
-                copiedPhone
-                  ? 'bg-emerald-500/20 text-emerald-400'
-                  : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
-              }`}
+              className={`w-full py-2 sm:py-2.5 px-2 sm:px-6 rounded-full text-[11px] sm:text-sm font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-150 cursor-pointer ${copiedPhone
+                ? 'bg-emerald-500/20 text-emerald-400'
+                : 'bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200'
+                }`}
             >
               {copiedPhone ? (
                 <>
