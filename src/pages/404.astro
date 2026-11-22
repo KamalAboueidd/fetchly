@@ -1,43 +1,107 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Footer from '../components/footer/Footer.astro';
-import { Image } from 'astro:assets';
-import logoImg from '../assets/logo.webp';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Sync the 3D character with orange pants from user upload to project assets
+const userImagePath =
+  'C:/Users/Lenovo/.gemini/antigravity/brain/4731e7b2-eeba-437d-a316-df8e709a95ec/.user_uploaded/media_1795389600937_4302aada.webp';
+const publicDest = path.resolve(process.cwd(), 'public/images/404-character.webp');
+const assetDest = path.resolve(process.cwd(), 'src/assets/404-character.webp');
+
+try {
+  if (fs.existsSync(userImagePath)) {
+    fs.mkdirSync(path.dirname(publicDest), { recursive: true });
+    fs.mkdirSync(path.dirname(assetDest), { recursive: true });
+    fs.copyFileSync(userImagePath, publicDest);
+    fs.copyFileSync(userImagePath, assetDest);
+  }
+} catch (e) {
+  // Silent fallback
+}
 ---
 
 <Layout
-  title="Page Not Found — Fetchly"
-  description="The route you navigated to doesn't exist on Fetchly."
+  title="404: Page Not Found — Fetchly | صفحة غير موجودة"
+  description="The endpoint, collection, or route you navigated to doesn't exist on Fetchly."
   noindex={true}
 >
-  <div class="min-h-screen flex flex-col justify-between">
-    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 py-20 sm:py-28 select-none">
-      <div class="max-w-[480px] mx-auto flex flex-col items-center">
-        {/* Pure Borderless Grayscale Fetchly Logo */}
-        <Image
-          src={logoImg}
-          alt=""
-          width={72}
-          height={72}
-          class="w-16 h-16 sm:w-18 sm:h-18 grayscale opacity-35 object-contain pointer-events-none mb-6"
+  <Navbar client:load />
+
+  {/* Main 404 Section fills the initial viewport (100vh) */}
+  <main class="min-h-screen flex flex-col items-center justify-center px-4 pt-24 sm:pt-28 pb-12 text-center bg-[var(--bg)] select-none">
+    <div class="max-w-2xl mx-auto flex flex-col items-center">
+      {/* 3D Developer Character at Desk with Orange Pants */}
+      <div class="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[480px] mb-6 sm:mb-8 transition-transform duration-300 ease-out hover:scale-[1.02]">
+        <img
+          src="/images/404-character.webp"
+          alt="404 Page Not Found — Developer at desk"
+          width={520}
+          height={400}
+          loading="eager"
+          decoding="async"
+          class="w-full h-auto object-contain select-none pointer-events-none drop-shadow-sm"
         />
+      </div>
 
-        {/* Clean Single Headline */}
-        <h1 class="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[var(--text)]">
-          Page not found
-        </h1>
+      {/* Eyebrow badge in Fetchly brand orange */}
+      <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#F2481B]">
+        404 Not Found
+      </span>
 
-        {/* Borderless Minimal Arrow Link with Brand Accent on Hover */}
+      {/* Main Headline matching reference */}
+      <h1 class="mt-2 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[var(--text)] leading-tight">
+        Whoops! That page doesn't exist.
+      </h1>
+
+      {/* Subtitle explanation */}
+      <p class="mt-3.5 text-base sm:text-lg text-[var(--text-muted)] max-w-lg leading-relaxed font-normal">
+        The endpoint, collection, or route you navigated to was moved, renamed, or never existed in the Fetchly directory.
+      </p>
+
+      {/* Primary Action Buttons */}
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
         <a
           href="/"
-          class="mt-6 inline-flex items-center gap-2 text-[15px] font-normal text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-150 group"
+          class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#F2481B] text-white text-sm font-semibold tracking-[-0.01em] hover:bg-[#d63b12] transition-colors shadow-sm"
         >
-          <span class="transition-transform duration-150 group-hover:-translate-x-0.5">&larr;</span>
-          <span>Back to home</span>
+          <span>&larr;</span>
+          <span>Back to Home</span>
+        </a>
+
+        <a
+          href="/explorer"
+          class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-sm font-medium hover:bg-[var(--surface-2)] transition-colors"
+        >
+          <span>Open API Explorer</span>
+          <span>&rarr;</span>
         </a>
       </div>
-    </main>
 
-    <Footer />
-  </div>
+      {/* Useful Directory Quick Links */}
+      <div class="mt-8 pt-6 border-t border-[var(--border)]/60 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-mono text-[var(--text-muted)]">
+        <span class="opacity-75">Quick jump:</span>
+        <a href="/collections" class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:text-[#F2481B] transition-colors">
+          Collections
+        </a>
+        <span class="opacity-30">•</span>
+        <a href="/compare" class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:text-[#F2481B] transition-colors">
+          Compare
+        </a>
+        <span class="opacity-30">•</span>
+        <a href="/guide" class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:text-[#F2481B] transition-colors">
+          Guide
+        </a>
+        <span class="opacity-30">•</span>
+        <a href="/status" class="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:text-[#F2481B] transition-colors">
+          Status
+        </a>
+      </div>
+    </div>
+  </main>
+
+  {/* Footer is revealed smoothly upon scrolling down */}
+  <FooterMinimal />
 </Layout>
