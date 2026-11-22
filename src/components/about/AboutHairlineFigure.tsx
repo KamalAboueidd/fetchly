@@ -30,9 +30,26 @@ export const AboutHairlineFigure: React.FC = () => {
 
   return (
     <div className="relative flex items-center justify-center select-none">
+      <style>{`
+        .hairline-riffle-brand svg path {
+          stroke: #FC4628 !important;
+        }
+        .hairline-riffle-brand svg .fo {
+          fill: rgba(252, 70, 40, 0.22) !important;
+          stroke: #FC4628 !important;
+        }
+        .hairline-riffle-brand svg .sil {
+          fill: var(--surface) !important;
+        }
+        .hairline-riffle-brand svg .dot.m,
+        .hairline-riffle-brand svg circle.m {
+          fill: #FC4628 !important;
+          stroke: #FC4628 !important;
+        }
+      `}</style>
       <div
         ref={containerRef}
-        className="w-[190px] sm:w-[230px] aspect-[5/4] cursor-pointer [&_svg]:w-full [&_svg]:h-full"
+        className="hairline-riffle-brand w-[190px] sm:w-[230px] aspect-[5/4] cursor-pointer [&_svg]:w-full [&_svg]:h-full"
       />
     </div>
   );

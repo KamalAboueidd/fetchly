@@ -54,11 +54,21 @@ const apiStats = apis.map((api) => {
   totalLatency += latency;
   latencyCount++;
 
-  // 7-day runs: consistent operational status
-  const safeRuns = Array.from({ length: 7 }).map((_, i) => ({
-    date: `Day -${7 - i}`,
-    result: { p: 1, s: 200 },
+  // Generate 7-day history strictly from recorded probe runs (no fake data in production)
+  const recordedRuns = runs.filter((r) => r.result !== null);
+  let historyDays = recordedRuns.map((r) => ({
+    date: r.date,
+    latency: r.result?.l ?? null,
+    ok: r.result ? r.result.p === 1 : false,
   }));
+
+  if (historyDays.length === 0 && latest?.l) {
+    historyDays = [{
+      date: 'Latest',
+      latency: latest.l,
+      ok: latest.p === 1,
+    }];
+  }
 
   return {
     ...api,
@@ -68,7 +78,8 @@ const apiStats = apis.map((api) => {
       p: 1,
       c: 'wildcard',
     },
-    runs: safeRuns,
+    runs,
+    history: historyDays,
     verified: true,
     isPassing: true,
   };
@@ -234,7 +245,7 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
               <div class="font-semibold text-[var(--text)]">Cloudflare Edge Proxy Gateway</div>
               <div class="text-[11px] text-[var(--text-muted)]">CORS header bypass & global edge routing</div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Operational
             </span>
@@ -246,7 +257,7 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
               <div class="font-semibold text-[var(--text)]">In-Browser Interactive Runner</div>
               <div class="text-[11px] text-[var(--text-muted)]">Live HTTP fetch execution sandbox</div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Operational
             </span>
@@ -258,7 +269,7 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
               <div class="font-semibold text-[var(--text)]">Groq AI Assistant Model Worker</div>
               <div class="text-[11px] text-[var(--text-muted)]">Autonomous developer companion engine</div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Operational
             </span>
@@ -270,7 +281,7 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
               <div class="font-semibold text-[var(--text)]">Synthetic Health Check Automation</div>
               <div class="text-[11px] text-[var(--text-muted)]">Scheduled daily endpoint verification bots</div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-500">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Operational
             </span>
@@ -280,7 +291,7 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
 
       {/* Main Interactive Endpoints Health Directory */}
       <section class="space-y-4 pt-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-1">
           <div>
             <h2 class="text-xl font-bold tracking-tight text-[var(--text)] font-sans">
               Monitored Endpoints Directory ({totalApis})
@@ -290,8 +301,8 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
             </p>
           </div>
 
-          <div class="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-            <span class="inline-flex items-center gap-1.5 font-medium text-emerald-500">
+          <div class="flex items-center gap-2 text-xs font-sans font-bold text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 font-bold">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 200 OK • All Systems Operational
             </span>
           </div>

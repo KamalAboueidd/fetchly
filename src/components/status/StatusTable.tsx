@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Search,
   CheckCircle2,
@@ -12,7 +12,100 @@ import {
   ArrowUpDown,
   Sparkles,
   X,
+  ChevronDown,
+  Check,
+  Loader2,
 } from 'lucide-react';
+import { toneOf, TONE_TEXT_COLORS, type HealthTone } from '../health';
+import { MiniBars, type DayProbe } from '../MiniBars';
+
+interface CustomDropdownProps {
+  value: string;
+  onChange: (val: string) => void;
+  options: { label: string; value: string }[];
+  placeholder?: string;
+  width?: string;
+}
+
+const CustomDropdown: React.FC<CustomDropdownProps> = ({
+  value,
+  onChange,
+  options,
+  placeholder,
+  width = 'w-48',
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const selectedOption = options.find((o) => o.value === value);
+  const displayLabel = selectedOption ? selectedOption.label : placeholder || value;
+
+  return (
+    <div ref={dropdownRef} className="relative inline-block text-left">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] transition-colors cursor-pointer select-none"
+      >
+        <span className="truncate max-w-[130px]">{displayLabel}</span>
+        <ChevronDown
+          size={12}
+          className={`text-[var(--text-muted)] transition-transform duration-200 shrink-0 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          className={`absolute right-0 mt-1.5 ${width} max-h-64 overflow-y-auto rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-2xl p-1.5 z-50 backdrop-blur-xl dark-scroll`}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setIsOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-left transition-colors cursor-pointer border-0 ${
+                  isSelected
+                    ? 'bg-[var(--accent)] text-white font-bold'
+                    : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && <Check size={12} className="shrink-0 ml-2" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export interface ApiStatItem {
   id: string;
@@ -31,6 +124,7 @@ export interface ApiStatItem {
     date: string;
     result: { p: number; s: number | null } | null;
   }>;
+  history?: DayProbe[];
   verified: boolean;
   isPassing: boolean;
 }
@@ -62,6 +156,21 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'latency-asc' | 'latency-desc'>('name');
   const [currentPage, setCurrentPage] = useState(1);
+  const [isTyping, setIsTyping] = useState(false);
+  const typingTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    setCurrentPage(1);
+
+    setIsTyping(true);
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+    }
+    typingTimerRef.current = setTimeout(() => {
+      setIsTyping(false);
+    }, 350);
+  };
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -71,6 +180,20 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
     });
     return Array.from(set).sort();
   }, [items]);
+
+  const categoryOptions = useMemo(
+    () => [
+      { label: 'All Categories', value: 'all' },
+      ...categories.map((c) => ({ label: c, value: c })),
+    ],
+    [categories]
+  );
+
+  const sortOptions = [
+    { label: 'Name (A-Z)', value: 'name' },
+    { label: 'Fastest (Latency ↑)', value: 'latency-asc' },
+    { label: 'Slowest (Latency ↓)', value: 'latency-desc' },
+  ];
 
   // Filter and sort items
   const filteredItems = useMemo(() => {
@@ -125,26 +248,28 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
 
   return (
     <div id="status-table-container" className="space-y-4">
-      {/* Search & Filter Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md shadow-xs">
-        {/* Search Input */}
+      {/* Search & Filter Toolbar (Sitting directly on page, no outer card border) */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-1 bg-transparent">
+        {/* Search Input with Typing Loader */}
         <div className="relative flex-1 min-w-[220px]">
-          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
+          {isTyping ? (
+            <Loader2 size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--accent)] animate-spin pointer-events-none" />
+          ) : (
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
+          )}
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Filter by API name, ID, category..."
-            className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[var(--surface-2)]/60 border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:border-[var(--accent)] transition-colors"
+            className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:border-[var(--accent)] transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => {
                 setSearchQuery('');
+                setIsTyping(false);
                 setCurrentPage(1);
               }}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors rounded cursor-pointer border-0 bg-transparent"
@@ -163,10 +288,10 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               setFilterType('all');
               setCurrentPage(1);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-colors border whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border whitespace-nowrap ${
               filterType === 'all'
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-xs'
-                : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
+                : 'bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
             }`}
           >
             All Endpoints ({items.length})
@@ -177,10 +302,10 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               setFilterType('noauth');
               setCurrentPage(1);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-colors border whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border whitespace-nowrap ${
               filterType === 'noauth'
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-xs'
-                : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
+                : 'bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
             }`}
           >
             No Key
@@ -191,51 +316,41 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               setFilterType('cors');
               setCurrentPage(1);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-colors border whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors border whitespace-nowrap ${
               filterType === 'cors'
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-xs'
-                : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
+                : 'bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]'
             }`}
           >
             CORS Ready
           </button>
         </div>
 
-        {/* Category & Sort Dropdowns */}
+        {/* Category & Sort Custom Dropdowns */}
         <div className="flex items-center gap-2 shrink-0">
-          <select
+          <CustomDropdown
             value={selectedCategory}
-            onChange={(e) => {
-              setSelectedCategory(e.target.value);
+            onChange={(val) => {
+              setSelectedCategory(val);
               setCurrentPage(1);
             }}
-            className="px-2.5 py-1.5 rounded-xl text-xs bg-[var(--surface-2)]/60 border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent)] cursor-pointer"
-            aria-label="Filter by category"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+            options={categoryOptions}
+            width="w-56"
+          />
 
-          <select
+          <CustomDropdown
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-2.5 py-1.5 rounded-xl text-xs bg-[var(--surface-2)]/60 border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent)] cursor-pointer"
-            aria-label="Sort endpoints"
-          >
-            <option value="name">Name (A-Z)</option>
-            <option value="latency-asc">Fastest (Latency ↑)</option>
-            <option value="latency-desc">Slowest (Latency ↓)</option>
-          </select>
+            onChange={(val) => setSortBy(val as any)}
+            options={sortOptions}
+            width="w-52"
+          />
         </div>
       </div>
 
-      {/* Main Table Card */}
+      {/* Main Table Presentation (Desktop Table + Mobile Cards) */}
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-xs">
-        <div className="overflow-x-auto dark-scroll">
+        {/* Desktop Table View (hidden on mobile, visible md and up) */}
+        <div className="hidden md:block overflow-x-auto dark-scroll">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="border-b border-[var(--border)] bg-[var(--surface-2)]/40 text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider select-none">
               <tr>
@@ -243,7 +358,7 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
                 <th className="py-3 px-3 font-semibold">Category</th>
                 <th className="py-3 px-3 font-semibold">Method</th>
                 <th className="py-3 px-3 font-semibold">Latest Status</th>
-                <th className="py-3 px-3 font-semibold">Latency</th>
+                <th className="py-3 px-3 font-semibold text-right">Latency</th>
                 <th className="py-3 px-3 font-semibold">7-Day Health Trend</th>
                 <th className="py-3 px-4 font-semibold text-right">Try It</th>
               </tr>
@@ -259,10 +374,26 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
                   </td>
                 </tr>
               ) : (
-                currentItems.map((item) => {
+                currentItems.map((item, rowIndex) => {
                   const isPassing = item.isPassing;
-                  const statusCode = item.latest?.s || (isPassing ? 200 : 'ERR');
-                  const latency = item.latest?.l;
+                  const latency = item.latest?.l ?? null;
+                  const tone = toneOf(latency, isPassing);
+
+                  let statusLabel = '200 OK';
+                  let dotColor = 'bg-emerald-500';
+
+                  if (tone === 'slow') {
+                    statusLabel = 'Slow';
+                    dotColor = 'bg-amber-400';
+                  } else if (tone === 'bad') {
+                    statusLabel = 'Degraded';
+                    dotColor = 'bg-red-500';
+                  } else if (tone === 'none') {
+                    statusLabel = 'No Data';
+                    dotColor = 'bg-slate-300 dark:bg-slate-600';
+                  }
+
+                  const openDown = rowIndex < 3;
 
                   return (
                     <tr
@@ -309,52 +440,22 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
 
                       {/* Status */}
                       <td className="py-3 px-3">
-                        {isPassing ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                            <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                            </span>
-                            <span>{statusCode} OK</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-500">
-                            <span className="w-2 h-2 rounded-full bg-rose-500" />
-                            <span>{statusCode} Degraded</span>
-                          </span>
-                        )}
-                      </td>
-
-                      {/* Latency */}
-                      <td className="py-3 px-3 font-mono text-xs">
-                        <span className={getLatencyBadgeColor(latency ?? null)}>
-                          {latency ? `${latency} ms` : '—'}
+                        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${TONE_TEXT_COLORS[tone]}`}>
+                          <span className={`w-2 h-2 rounded-full ${dotColor} shrink-0`} />
+                          <span>{statusLabel}</span>
                         </span>
                       </td>
 
-                      {/* 7-Day History */}
+                      {/* Latency (Right-aligned and mono) */}
+                      <td className="py-3 px-3 font-mono text-xs text-right">
+                        <span className={TONE_TEXT_COLORS[tone]}>
+                          {latency !== null ? `${latency} ms` : '—'}
+                        </span>
+                      </td>
+
+                      {/* 7-Day Health Trend (MiniBars) */}
                       <td className="py-3 px-3">
-                        <div className="flex items-center gap-1.5">
-                          {item.runs.length > 0 ? (
-                            item.runs.map((r, i) => (
-                              <div
-                                key={i}
-                                className={`w-2.5 h-2.5 rounded-full transition-transform hover:scale-125 cursor-help ${
-                                  r.result === null
-                                    ? 'bg-[var(--border)]'
-                                    : r.result.p === 1
-                                      ? 'bg-emerald-500 shadow-xs shadow-emerald-500/30'
-                                      : 'bg-rose-500 shadow-xs shadow-rose-500/30'
-                                }`}
-                                title={`${r.date}: ${
-                                  r.result ? (r.result.p === 1 ? 'Healthy (200 OK)' : 'Failed Check') : 'No run recorded'
-                                }`}
-                              />
-                            ))
-                          ) : (
-                            <span className="text-[10px] font-mono text-[var(--text-muted)]">7/7 Active</span>
-                          )}
-                        </div>
+                        <MiniBars days={item.history} openDown={openDown} />
                       </td>
 
                       {/* Action */}
@@ -374,6 +475,96 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile View: Clean Native Cards (block md:hidden) */}
+        <div className="block md:hidden divide-y divide-[var(--border)]">
+          {currentItems.length === 0 ? (
+            <div className="py-12 px-4 text-center">
+              <p className="text-sm font-semibold text-[var(--text)]">No endpoints match criteria</p>
+              <p className="text-xs text-[var(--text-muted)] mt-1">
+                Try clearing search text or resetting the active filter pills.
+              </p>
+            </div>
+          ) : (
+            currentItems.map((item) => {
+              const isPassing = item.isPassing;
+              const latency = item.latest?.l ?? null;
+              const tone = toneOf(latency, isPassing);
+
+              let statusLabel = '200 OK';
+              let dotColor = 'bg-emerald-500';
+
+              if (tone === 'slow') {
+                statusLabel = 'Slow';
+                dotColor = 'bg-amber-400';
+              } else if (tone === 'bad') {
+                statusLabel = 'Degraded';
+                dotColor = 'bg-red-500';
+              } else if (tone === 'none') {
+                statusLabel = 'No Data';
+                dotColor = 'bg-slate-300 dark:bg-slate-600';
+              }
+
+              return (
+                <div key={item.id} className="p-3.5 space-y-2.5">
+                  {/* Top Line: Name + Badges + Status & Latency */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <a
+                          href={`/explorer/${item.id}`}
+                          className="font-bold text-xs text-[var(--text)] hover:text-[var(--accent)] transition-colors no-underline truncate"
+                        >
+                          {item.name}
+                        </a>
+                        {item.verified && (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-mono font-medium text-emerald-500">
+                            <ShieldCheck size={10} />
+                            <span>Verified</span>
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)] mt-0.5">
+                        <span className={`font-mono font-bold text-[10px] ${getMethodColor(item.method)}`}>
+                          {item.method || 'GET'}
+                        </span>
+                        <span>•</span>
+                        <span className="truncate">{item.category}</span>
+                      </div>
+                    </div>
+
+                    {/* Status & Latency */}
+                    <div className="text-right shrink-0">
+                      <div className={`inline-flex items-center gap-1 text-xs font-bold ${TONE_TEXT_COLORS[tone]}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
+                        <span>{statusLabel}</span>
+                      </div>
+                      <div className={`text-[11px] font-mono ${TONE_TEXT_COLORS[tone]} mt-0.5`}>
+                        {latency !== null ? `${latency} ms` : '—'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Line: 7-Day Trend + Inspect Link */}
+                  <div className="flex items-center justify-between pt-1 border-t border-[var(--border)]/40">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-[var(--text-muted)]">7-Day:</span>
+                      <MiniBars days={item.history} openDown={false} />
+                    </div>
+
+                    <a
+                      href={`/explorer/${item.id}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline no-underline"
+                    >
+                      <span>Inspect</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
 
         {/* Pagination Footer */}
@@ -399,7 +590,7 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
               <ChevronLeft size={15} />
             </button>
 
-            <span className="px-3 py-1 rounded-lg bg-[var(--surface-2)] text-xs font-mono font-medium text-[var(--text)]">
+            <span className="px-2 py-1 text-xs font-mono font-medium text-[var(--text)]">
               {safePage} / {totalPages}
             </span>
 

@@ -14,15 +14,18 @@ interface NavbarProps {
   border?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
+export const Navbar: React.FC<NavbarProps> = ({ border = false }) => {
   const snap = useSnapshot(uiState);
   const navRef = useRef<HTMLElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Check if we are on the homepage (where the dark hero lives)
+  const isHomepage = typeof window !== 'undefined' ? window.location.pathname === '/' : true;
+
   // Reliable local state for instant hover reaction
   const [isMegaOpen, setIsMegaOpen] = useState(false);
-  const [isHeroExpanded, setIsHeroExpanded] = useState(false);
-  const [hasHeroOnPage, setHasHeroOnPage] = useState(true);
+  const [isHeroExpanded, setIsHeroExpanded] = useState(!isHomepage);
+  const [hasHeroOnPage, setHasHeroOnPage] = useState(isHomepage);
 
   // Logo source resolution
   const logoSrc =
@@ -30,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
       ? (logo as { src: string }).src
       : (logo as unknown as string);
 
-  // Smooth expanding frame trigger
+  // Smooth expanding frame trigger (only on pages with a hero)
   useEffect(() => {
     const heroExists = Boolean(document.getElementById('hero') || document.getElementById('hero-wrapper'));
     setHasHeroOnPage(heroExists);
@@ -139,14 +142,18 @@ export const Navbar: React.FC<NavbarProps> = ({ border = true }) => {
   return (
     <header
       ref={navRef}
-      className={`absolute z-50 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`absolute z-50 ${
+        shouldAnimateHero
+          ? 'transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+          : 'transition-none duration-0'
+      } ${
         isFramed
           ? 'top-2 sm:top-4 left-2 sm:left-4 right-2 sm:right-4 max-w-[calc(100%-16px)] sm:max-w-[calc(100%-32px)] mx-auto rounded-t-[20px] sm:rounded-t-[28px]'
           : 'top-0 left-0 right-0 w-full rounded-none'
       } ${
         isSolid
-          ? `bg-[var(--bg)] text-[var(--text)] ${border ? 'border-b border-[var(--border)]' : 'border-b-0'}`
-          : 'bg-transparent text-[var(--on-hero)] border-b border-transparent'
+          ? 'bg-[var(--bg)] text-[var(--text)] border-b-0'
+          : 'bg-transparent text-[var(--on-hero)] border-b-0'
       }`}
     >
       <div className={clsx('max-w-[1200px]', 'mx-auto', 'px-4', 'sm:px-6', 'lg:px-8', 'h-14', 'sm:h-16', 'flex', 'items-center', 'justify-between')}>
