@@ -165,23 +165,15 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
             placeholder="Search APIs by name, category, protocol..."
             className="w-full bg-transparent border-0 text-sm font-medium text-[var(--exp-text)] placeholder-[var(--exp-muted)]/70 focus:outline-none"
           />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                inputRef.current?.focus();
-              }}
-              className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors rounded cursor-pointer border-0 bg-transparent"
-              aria-label="Clear search"
-            >
-              <X size={15} />
-            </button>
-          ) : (
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[var(--exp-muted)] shadow-xs">
-              esc
-            </kbd>
-          )}
+          <button
+            type="button"
+            onClick={() => explorerActions.setSearchModalOpen(false)}
+            className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded cursor-pointer border-0 bg-transparent flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+            aria-label="Close search"
+            title="Close"
+          >
+            <X size={16} />
+          </button>
         </div>
 
         {/* Filter Chips Bar (Image 2 design reference) */}
@@ -313,29 +305,6 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
               );
             })
           )}
-        </div>
-
-        {/* Footer info bar (Image 2 style) */}
-        <div className="h-9 px-4 border-t border-[var(--exp-border)] bg-[var(--exp-surface)] flex items-center justify-between text-[11px] text-[var(--exp-muted)] flex-shrink-0 select-none">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 font-mono">
-              <kbd className="px-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)]">↑</kbd>
-              <kbd className="px-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)]">↓</kbd>
-              <span>Move</span>
-            </span>
-            <span className="flex items-center gap-1 font-mono">
-              <kbd className="px-1.5 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)]">↵</kbd>
-              <span>Open</span>
-            </span>
-            <span className="flex items-center gap-1 font-mono">
-              <kbd className="px-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)]">esc</kbd>
-              <span>Close</span>
-            </span>
-          </div>
-
-          <div className="font-mono text-[10px]">
-            {results.length} {results.length === 1 ? 'API' : 'APIs'}
-          </div>
         </div>
       </div>
     </div>

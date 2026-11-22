@@ -73,14 +73,11 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis, onOpenHelp }) 
         <button
           type="button"
           onClick={() => explorerActions.setSearchModalOpen(true)}
-          className="p-1.5 sm:p-2 bg-transparent text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded cursor-pointer border-0 flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          className="p-1.5 sm:p-2 bg-transparent text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded cursor-pointer border-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           title="Search APIs (Ctrl+K)"
           aria-label="Search APIs"
         >
           <Search size={15} />
-          <kbd className="hidden md:inline-flex items-center text-[10px] font-mono px-1.5 py-0.5 rounded border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[var(--exp-muted)] leading-none">
-            ⌘K
-          </kbd>
         </button>
 
         {/* GitHub Repo Link (No background, hover = brand orange identity, opens in new tab) */}

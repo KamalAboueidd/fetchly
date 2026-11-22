@@ -516,14 +516,11 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
         <button
           type="button"
           onClick={() => explorerActions.setSearchModalOpen(true)}
-          className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded bg-transparent border-0 cursor-pointer flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded bg-transparent border-0 cursor-pointer flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           title="Search APIs (Ctrl+K)"
           aria-label="Search APIs"
         >
-          <Search size={14} />
-          <kbd className="hidden sm:inline-flex text-[9px] font-mono px-1 py-0.5 rounded border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[var(--exp-muted)] leading-none">
-            ⌘K
-          </kbd>
+          <Search size={15} />
         </button>
       </div>
 
