@@ -7,6 +7,10 @@ import { AssistantMessageList } from './AssistantMessageList.tsx';
 import { AssistantComposer } from './AssistantComposer.tsx';
 import { ASSISTANT_URL } from '../../config.ts';
 
+// Always ensure valid endpoint for both desktop & mobile
+const LIVE_ASSISTANT_URL = 'https://fetchly-assistant.kamalaboueid.workers.dev';
+const targetAssistantUrl = ASSISTANT_URL || LIVE_ASSISTANT_URL;
+
 export const AssistantIsland: React.FC = () => {
   // Safeguard: do not mount on support / donation pages
   if (typeof window !== 'undefined' && /\/(support|donat)/i.test(window.location.pathname)) {
@@ -81,7 +85,7 @@ export const AssistantIsland: React.FC = () => {
         stream: true
       };
 
-      const response = await fetch(`${ASSISTANT_URL}/chat`, {
+      const response = await fetch(`${targetAssistantUrl}/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

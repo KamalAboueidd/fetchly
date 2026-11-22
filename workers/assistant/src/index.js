@@ -42,7 +42,10 @@ function getCorsHeaders(origin, allowedOrigins) {
   const headers = new Headers();
   const isLocal = origin && (
     origin.startsWith('http://localhost') || 
-    origin.startsWith('http://127.0.0.1')
+    origin.startsWith('http://127.0.0.1') ||
+    origin.startsWith('http://192.168.') ||
+    origin.startsWith('http://10.') ||
+    origin.startsWith('http://172.')
   );
   if (origin && (allowedOrigins.includes(origin) || isLocal)) {
     headers.set('Access-Control-Allow-Origin', origin);

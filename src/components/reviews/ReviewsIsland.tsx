@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Star, MessageSquarePlus, X, Check, Loader2 } from 'lucide-react';
-import { ASSISTANT_URL } from '../../config';
 
 export interface ReviewItem {
   id: string;
@@ -42,26 +41,26 @@ const INITIAL_REVIEWS: ReviewItem[] = [
   }
 ];
 
+// Always use live Cloudflare Worker where Cloudflare D1 database (fetchly-reviews) is mounted
+const LIVE_WORKER_URL = 'https://fetchly-assistant.kamalaboueid.workers.dev';
+
 export const ReviewsIsland: React.FC = () => {
   const [reviews, setReviews] = useState<ReviewItem[]>(INITIAL_REVIEWS);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const apiUrl = typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
-    ? 'https://fetchly-assistant.kamalaboueid.workers.dev'
-    : (ASSISTANT_URL || 'http://localhost:8787');
-
   useEffect(() => {
     let isMounted = true;
     async function fetchReviews() {
       try {
-        const res = await fetch(`${apiUrl}/reviews`);
+        const res = await fetch(`${LIVE_WORKER_URL}/reviews`);
         if (res.ok) {
           const data = await res.json();
           if (isMounted && data.reviews && data.reviews.length > 0) {
@@ -74,7 +73,14 @@ export const ReviewsIsland: React.FC = () => {
     }
     fetchReviews();
     return () => { isMounted = false; };
-  }, [apiUrl]);
+  }, []);
+
+  const handleOpenModal = () => {
+    setRating(0);
+    setHoverRating(0);
+    setError(null);
+    setIsModalOpen(true);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,6 +89,10 @@ export const ReviewsIsland: React.FC = () => {
     const trimmedName = name.trim();
     const trimmedComment = comment.trim();
 
+    if (!rating || rating < 1) {
+      setError('Please select a star rating (1 to 5).');
+      return;
+    }
     if (!trimmedName || trimmedName.length < 2) {
       setError('Please enter your name (at least 2 characters).');
       return;
@@ -94,7 +104,7 @@ export const ReviewsIsland: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(`${apiUrl}/reviews`, {
+      const res = await fetch(`${LIVE_WORKER_URL}/reviews`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -107,7 +117,7 @@ export const ReviewsIsland: React.FC = () => {
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || 'Failed to submit review');
+        throw new Error(errJson.error || 'Failed to save review');
       }
 
       // Optimistic update
@@ -126,10 +136,11 @@ export const ReviewsIsland: React.FC = () => {
         setName('');
         setRole('');
         setComment('');
-        setRating(5);
+        setRating(0);
+        setHoverRating(0);
       }, 1500);
     } catch (err: any) {
-      setError(err?.message || 'Something went wrong. Please try again.');
+      setError(err?.message || 'Failed to save review. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -138,66 +149,71 @@ export const ReviewsIsland: React.FC = () => {
   return (
     <div className="w-full">
       {/* Action Bar Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
-            Community Notes
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[var(--text)] mt-1">
-            Loved by builders worldwide
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-mono font-medium text-[var(--accent)] mb-2 select-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+            COMMUNITY VOICES
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
+            Built for builders, proven in practice
           </h2>
-          <p className="text-sm text-[var(--text-muted)] mt-1 font-normal max-w-xl">
-            Real feedback from frontend developers, mobile engineers, and students who ship with Fetchly.
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1 max-w-xl leading-relaxed">
+            What frontend, mobile, and AI developers are saying about testing free APIs on Fetchly.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--text-muted)] hover:bg-[var(--surface-2)] transition-all cursor-pointer shadow-sm self-start sm:self-auto select-none"
+          onClick={handleOpenModal}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-150 text-xs font-semibold select-none cursor-pointer shadow-sm active:scale-95"
         >
-          <MessageSquarePlus size={16} className="text-[var(--accent)]" />
-          <span>Write a review</span>
+          <MessageSquarePlus size={15} />
+          <span>Leave a Review</span>
         </button>
       </div>
 
-      {/* Minimal Reviews Grid */}
+      {/* Reviews Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {reviews.slice(0, 8).map((rev) => (
+        {reviews.map((rev) => (
           <div
             key={rev.id}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col justify-between shadow-sm hover:border-[var(--text-muted)] transition-colors duration-150"
+            className="group flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/40 transition-all duration-200 shadow-sm"
           >
             <div>
-              {/* Stars */}
+              {/* Star Rating */}
               <div className="flex items-center gap-1 mb-3">
-                {[1, 2, 3, 4, 5].map((star) => (
+                {[...Array(5)].map((_, i) => (
                   <Star
-                    key={star}
+                    key={i}
                     size={13}
-                    className={star <= rev.rating ? 'fill-[#FC4628] text-[#FC4628]' : 'text-[var(--border)]'}
+                    className={
+                      i < rev.rating
+                        ? 'fill-[#FC4628] text-[#FC4628]'
+                        : 'fill-transparent text-[var(--border)]'
+                    }
                   />
                 ))}
               </div>
 
-              {/* Comment text */}
-              <p className="text-[13px] text-[var(--text)] leading-relaxed font-sans font-normal">
-                "{rev.comment}"
+              {/* Review Text */}
+              <p className="text-xs text-[var(--text)] leading-relaxed font-sans line-clamp-4">
+                &ldquo;{rev.comment}&rdquo;
               </p>
             </div>
 
-            {/* Author info */}
-            <div className="flex items-center gap-2.5 pt-4 mt-4 border-t border-[var(--border)]">
-              <div className="w-7 h-7 rounded-full bg-[var(--surface-2)] text-[var(--text)] font-mono text-[11px] font-semibold flex items-center justify-center select-none uppercase">
-                {rev.name.charAt(0)}
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="text-xs font-semibold text-[var(--text)] truncate">
+            {/* Author Meta */}
+            <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between">
+              <div>
+                <h4 className="text-xs font-semibold text-[var(--text)] tracking-tight">
                   {rev.name}
-                </span>
-                <span className="text-[11px] text-[var(--text-muted)] font-mono truncate">
+                </h4>
+                <p className="text-[11px] text-[var(--text-muted)] font-sans">
                   {rev.role || 'Developer'}
-                </span>
+                </p>
+              </div>
+              <div className="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold text-[var(--text-muted)] uppercase">
+                {rev.name.charAt(0)}
               </div>
             </div>
           </div>
@@ -247,26 +263,37 @@ export const ReviewsIsland: React.FC = () => {
                   </div>
                 )}
 
-                {/* Star rating selector */}
+                {/* Star rating selector (White initially, colors upon hover/select) */}
                 <div>
                   <label className="block text-[11px] font-mono text-[var(--text-muted)] uppercase mb-1.5">
-                    Rating
+                    Rating {rating > 0 && <span className="text-[var(--accent)]">({rating}/5)</span>}
                   </label>
-                  <div className="flex items-center gap-1.5">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setRating(star)}
-                        className="p-1 rounded hover:scale-110 transition-transform cursor-pointer bg-transparent border-0"
-                        aria-label={`${star} stars`}
-                      >
-                        <Star
-                          size={20}
-                          className={star <= rating ? 'fill-[#FC4628] text-[#FC4628]' : 'text-[var(--border)]'}
-                        />
-                      </button>
-                    ))}
+                  <div
+                    className="flex items-center gap-1.5"
+                    onMouseLeave={() => setHoverRating(0)}
+                  >
+                    {[1, 2, 3, 4, 5].map((star) => {
+                      const isSelected = star <= (hoverRating || rating);
+                      return (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setRating(star)}
+                          onMouseEnter={() => setHoverRating(star)}
+                          className="p-1 rounded hover:scale-115 transition-transform cursor-pointer bg-transparent border-0 outline-none"
+                          aria-label={`${star} star${star > 1 ? 's' : ''}`}
+                        >
+                          <Star
+                            size={22}
+                            className={
+                              isSelected
+                                ? 'fill-[#FC4628] text-[#FC4628] transition-colors duration-150'
+                                : 'fill-white dark:fill-white/10 text-gray-300 dark:text-zinc-600 stroke-[1.5] hover:text-[#FC4628] hover:fill-[#FC4628]/30 transition-colors duration-150'
+                            }
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -282,7 +309,7 @@ export const ReviewsIsland: React.FC = () => {
                     maxLength={40}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Alex Chen"
+                    placeholder="e.g. Osman Khaled"
                     className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] text-xs font-sans outline-none focus:border-[var(--accent)] transition-colors"
                   />
                 </div>
@@ -298,7 +325,7 @@ export const ReviewsIsland: React.FC = () => {
                     maxLength={40}
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    placeholder="e.g. Flutter Dev, CS Student"
+                    placeholder="e.g. Software Engineer"
                     className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] text-xs font-sans outline-none focus:border-[var(--accent)] transition-colors"
                   />
                 </div>
@@ -320,33 +347,27 @@ export const ReviewsIsland: React.FC = () => {
                     maxLength={280}
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    placeholder="What do you think of Fetchly? How did it help your project?"
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] text-xs font-sans outline-none focus:border-[var(--accent)] transition-colors resize-none leading-relaxed"
+                    placeholder="What did you like about Fetchly? How did it help your project?"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] text-xs font-sans outline-none focus:border-[var(--accent)] transition-colors resize-none"
                   />
                 </div>
 
-                {/* Actions */}
-                <div className="pt-2 flex items-center justify-end gap-2.5">
+                {/* Buttons */}
+                <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-3.5 py-2 rounded-xl text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer bg-transparent border-0"
+                    className="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer bg-transparent"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent)] text-white hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer border-0 shadow-sm"
+                    className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-sm cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 size={13} className="animate-spin" />
-                        <span>Submitting...</span>
-                      </>
-                    ) : (
-                      <span>Publish Review</span>
-                    )}
+                    {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+                    <span>{isSubmitting ? 'Saving...' : 'Publish Review'}</span>
                   </button>
                 </div>
               </form>

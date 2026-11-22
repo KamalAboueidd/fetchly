@@ -46,44 +46,62 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock background page scroll while panel is open
+  // Lock background page scroll completely while panel is open on mobile
   useEffect(() => {
     if (!isOpen) return;
 
+    const scrollY = window.scrollY;
+    const originalPosition = document.body.style.position;
+    const originalTop = document.body.style.top;
+    const originalWidth = document.body.style.width;
     const originalOverflow = document.body.style.overflow;
-    const originalOverscroll = document.body.style.overscrollBehavior;
-    const originalTouchAction = document.body.style.touchAction;
 
-    document.body.style.overflow = 'hidden';
-    document.body.style.overscrollBehavior = 'none';
     if (window.innerWidth < 640) {
-      document.body.style.touchAction = 'none';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'hidden';
     }
 
     return () => {
+      document.body.style.position = originalPosition;
+      document.body.style.top = originalTop;
+      document.body.style.width = originalWidth;
       document.body.style.overflow = originalOverflow;
-      document.body.style.overscrollBehavior = originalOverscroll;
-      document.body.style.touchAction = originalTouchAction;
+      if (window.innerWidth < 640) {
+        window.scrollTo(0, scrollY);
+      }
     };
   }, [isOpen]);
 
-  // Mobile visualViewport handling for virtual keyboard
+  // Mobile visualViewport handling for virtual keyboard (pins panel height and top so homepage is NEVER exposed)
   useEffect(() => {
     if (!isOpen) return;
     const vv = window.visualViewport;
     if (!vv) return;
 
-    const handleResize = () => {
-      if (panelRef.current && window.innerWidth < 640) {
+    const handleViewport = () => {
+      if (!panelRef.current) return;
+      if (window.innerWidth < 640) {
         panelRef.current.style.height = `${vv.height}px`;
+        panelRef.current.style.top = `${vv.offsetTop}px`;
       }
     };
 
-    vv.addEventListener('resize', handleResize);
+    handleViewport();
+    vv.addEventListener('resize', handleViewport);
+    vv.addEventListener('scroll', handleViewport);
+    window.addEventListener('resize', handleViewport);
+
     return () => {
-      vv.removeEventListener('resize', handleResize);
+      vv.removeEventListener('resize', handleViewport);
+      vv.removeEventListener('scroll', handleViewport);
+      window.removeEventListener('resize', handleViewport);
       if (panelRef.current) {
         panelRef.current.style.height = '';
+        panelRef.current.style.top = '';
       }
     };
   }, [isOpen]);
@@ -92,21 +110,21 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
 
   return (
     <div
-      className="fixed inset-0 z-50 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end sm:justify-end p-0 sm:p-4"
+      className="fixed inset-0 z-50 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end sm:justify-end p-0 sm:p-4 bg-[#050505] sm:bg-transparent"
       role="dialog"
       aria-modal="true"
       aria-label="Fetchly Assistant"
     >
-      {/* Mobile backdrop (visual dimming only, pointer-events-none prevents closing when typing on mobile) */}
+      {/* Mobile solid opaque background backdrop (prevents any home page glimpses during keyboard animations) */}
       <div
-        className="fixed inset-0 bg-[var(--text)]/20 sm:hidden pointer-events-none"
+        className="fixed inset-0 bg-[#050505] sm:hidden pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Main Panel Box */}
       <div
         ref={panelRef}
-        className={`pointer-events-auto flex flex-col w-full h-[100dvh] sm:h-[640px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,height,transform] duration-200 ease-out sm:rounded-2xl overflow-hidden ${
+        className={`pointer-events-auto flex flex-col w-full h-[100dvh] sm:h-[640px] border-0 sm:border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,transform] duration-200 ease-out sm:rounded-2xl overflow-hidden relative shadow-2xl ${
           isExpanded
             ? 'sm:fixed sm:inset-y-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[720px] sm:h-[calc(100vh-48px)]'
             : 'sm:w-[420px]'
