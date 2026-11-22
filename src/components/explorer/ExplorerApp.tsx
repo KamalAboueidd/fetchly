@@ -27,6 +27,21 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
   const [isPillVisible, setIsPillVisible] = useState(true);
   const [showDesktopRecommendation, setShowDesktopRecommendation] = useState(false);
 
+  // Close Help Menu when Assistant opens, and close Assistant when Help opens
+  useEffect(() => {
+    if (isHelpOpen && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('fetchly:close-assistant'));
+    }
+  }, [isHelpOpen]);
+
+  useEffect(() => {
+    const handleCloseHelp = () => {
+      setIsHelpOpen(false);
+    };
+    window.addEventListener('fetchly:close-help', handleCloseHelp);
+    return () => window.removeEventListener('fetchly:close-help', handleCloseHelp);
+  }, []);
+
   // Initial Workspace Shimmer Duration (2 seconds)
   useEffect(() => {
     const timer = setTimeout(() => {

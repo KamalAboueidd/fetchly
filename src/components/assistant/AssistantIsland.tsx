@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type { AssistantMessage, AssistantStreamEvent } from './types.ts';
 import { AssistantLauncher } from './AssistantLauncher.tsx';
 import { AssistantPanel } from './AssistantPanel.tsx';
@@ -21,6 +21,21 @@ export const AssistantIsland: React.FC = () => {
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [recsPending, setRecsPending] = useState(false);
+
+  // Mutual exclusion: Close Help Menu when Assistant opens, and close Assistant when Help opens
+  useEffect(() => {
+    if (isOpen && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('fetchly:close-help'));
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleCloseAssistant = () => {
+      setIsOpen(false);
+    };
+    window.addEventListener('fetchly:close-assistant', handleCloseAssistant);
+    return () => window.removeEventListener('fetchly:close-assistant', handleCloseAssistant);
+  }, []);
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
