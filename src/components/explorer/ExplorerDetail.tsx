@@ -1026,28 +1026,24 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       aria-labelledby={`tab-${api.id}`}
       className="relative flex-1 h-full overflow-y-auto bg-[var(--exp-bg)] text-[var(--exp-text)] p-4 sm:p-8 dark-scroll"
     >
-      {/* Sleek Floating API Key Alert Toast (Appears on top-right, compact, 4s auto-dismiss) */}
+      {/* Top-Center Alert (Drops down from the top center of the screen, auto-dismisses) */}
       {keyToast?.visible && (
         <aside
           role="alert"
           aria-live="assertive"
-          className="fixed top-5 right-5 z-50 max-w-sm w-auto shadow-2xl rounded-r-xl rounded-l-none border border-[var(--exp-border)] border-l-4 border-l-amber-500 bg-[var(--exp-surface)] text-[var(--exp-text)] py-2.5 px-3.5 flex items-center gap-3 backdrop-blur-md select-none animate-in fade-in slide-in-from-right-4 duration-150"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] sm:w-auto shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_44px_rgba(0,0,0,0.6)] rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)]/95 text-[var(--exp-text)] py-2.5 px-4 flex items-center gap-3 backdrop-blur-xl select-none animate-in fade-in slide-in-from-top-6 duration-200"
         >
-          {/* Bare Fetchly Logo (no box, no background) */}
-          <img
-            src={logoSrc}
-            alt=""
-            width={18}
-            height={18}
-            className="w-4 h-4 object-contain flex-shrink-0"
-          />
+          {/* Key icon in soft amber badge */}
+          <div className="w-7 h-7 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+            <Key size={14} />
+          </div>
 
-          {/* Toast Text */}
+          {/* Alert Content */}
           <div className="flex-1 min-w-0 pr-1">
-            <span className="block text-[11px] font-mono font-semibold text-amber-500 uppercase tracking-wider">
+            <span className="block text-[11px] font-mono font-bold text-amber-500 uppercase tracking-wide">
               {keyToast.title}
             </span>
-            <p className="text-xs text-[var(--exp-text)] truncate mt-0.5">
+            <p className="text-xs text-[var(--exp-text)] truncate mt-0.5 font-medium">
               {keyToast.message}
             </p>
           </div>
@@ -1056,10 +1052,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           <button
             type="button"
             onClick={() => setKeyToast((prev) => (prev ? { ...prev, visible: false } : null))}
-            className="p-1 rounded-md text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-surface-2)] transition-colors flex-shrink-0"
+            className="p-1 rounded-lg text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:bg-[var(--exp-surface-elevated)] transition-colors duration-150 flex-shrink-0 cursor-pointer border-0 bg-transparent"
             aria-label="Dismiss alert"
           >
-            <X size={13} />
+            <X size={15} />
           </button>
         </aside>
       )}
