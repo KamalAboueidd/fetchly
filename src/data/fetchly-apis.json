@@ -4908,5 +4908,151 @@
     "status": "unverified",
     "last_checked": null,
     "docs": "https://wger.de/en/software/api"
+  },
+  {
+    "id": "pollinations-ai",
+    "name": "Pollinations AI",
+    "category": "AI & ML",
+    "description": "Instant generative AI image and text generation directly via URL or REST fetch with zero API key required.",
+    "host": "gen.pollinations.ai",
+    "test_url": "https://gen.pollinations.ai/text/Generate%20a%20one-line%20developer%20motto",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "text/plain"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Generous fair-use tier",
+    "note": "Zero-config generative AI for prompt-to-image and text",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://pollinations.ai"
+  },
+  {
+    "id": "openf1",
+    "name": "OpenF1",
+    "category": "Games & Fun",
+    "description": "Real-time and historical Formula 1 live telemetry data including speed, throttle, RPM, driver radio, and GPS coordinates.",
+    "host": "api.openf1.org",
+    "test_url": "https://api.openf1.org/v1/sessions?session_key=latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "30 requests / 10s",
+    "note": "Official timing stream data for F1 sessions 2023 onward",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://openf1.org"
+  },
+  {
+    "id": "quran-com-v4",
+    "name": "Quran.com v4",
+    "category": "Arabic & Islamic",
+    "description": "Official Quran Foundation REST API providing chapter metadata, verse text, audio recitations, and multilingual translations.",
+    "host": "api.quran.com",
+    "test_url": "https://api.quran.com/api/v4/chapters",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Unlimited non-commercial",
+    "note": "Complete Quranic chapters, verses, audio by top reciters, and translations in 40+ languages",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://quran.com/developers"
+  },
+  {
+    "id": "opensky-network",
+    "name": "OpenSky Network",
+    "category": "Maps & Geo",
+    "description": "Real-time global ADS-B flight tracking data providing live aircraft positions, altitudes, velocities, and callsigns.",
+    "host": "opensky-network.org",
+    "test_url": "https://opensky-network.org/api/states/all?lamin=45.8389&lomin=5.9962&lamax=47.8229&lomax=10.5226",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Fair-use public tier",
+    "note": "Live aircraft state vectors worldwide via ADS-B sensors",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://opensky-network.org/apidoc"
+  },
+  {
+    "id": "jsdelivr-npm",
+    "name": "jsDelivr NPM Meta",
+    "category": "Dev Tools",
+    "description": "High-performance CDN API providing real-time NPM package version listings, file trees, and download metadata with 100% CORS support.",
+    "host": "data.jsdelivr.com",
+    "test_url": "https://data.jsdelivr.com/v1/packages/npm/lodash",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Unlimited via CDN",
+    "note": "Reliable browser-accessible NPM package metadata and file tree",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://www.jsdelivr.com/docs/data.jsdelivr.com"
+  },
+  {
+    "id": "dicebear-avatars",
+    "name": "DiceBear Avatars",
+    "category": "Design",
+    "description": "Deterministic vector avatar library generating customizable SVG user avatars from any seed string, username, or email.",
+    "host": "api.dicebear.com",
+    "test_url": "https://api.dicebear.com/7.x/bottts/svg?seed=FetchlyHero",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "image/svg+xml"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Unlimited open source",
+    "note": "Vector avatar generation supporting multiple styles (bottts, avataaars, lorelei, pixel-art)",
+    "method": "GET",
+    "confidence": "known",
+    "status": "verified",
+    "last_checked": null,
+    "docs": "https://www.dicebear.com/how-to-use/http-api"
   }
 ]

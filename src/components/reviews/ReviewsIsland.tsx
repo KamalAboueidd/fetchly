@@ -195,12 +195,12 @@ export const ReviewsIsland: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">
-          {/* Sideways Navigation Controls (Borderless, Zero background on hover) */}
+          {/* Sideways Navigation Controls (Borderless) */}
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              className="p-1.5 border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer active:scale-90 outline-none select-none"
+              className="w-8 h-8 rounded-xl border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center cursor-pointer active:scale-90"
               aria-label="Previous review"
               title="Previous"
             >
@@ -209,7 +209,7 @@ export const ReviewsIsland: React.FC = () => {
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              className="p-1.5 border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer active:scale-90 outline-none select-none"
+              className="w-8 h-8 rounded-xl border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center cursor-pointer active:scale-90"
               aria-label="Next review"
               title="Next"
             >
