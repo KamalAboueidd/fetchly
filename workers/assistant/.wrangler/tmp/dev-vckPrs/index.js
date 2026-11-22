@@ -1,7 +1,7 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-// .wrangler/tmp/bundle-FMAYNQ/checked-fetch.js
+// .wrangler/tmp/bundle-DGbWuA/checked-fetch.js
 var urls = /* @__PURE__ */ new Set();
 function checkURL(request, init) {
   const url = request instanceof URL ? request : new URL(
@@ -4093,6 +4093,36 @@ async function* groqToolStreamGenerator(messages, env, signal) {
 __name(groqToolStreamGenerator, "groqToolStreamGenerator");
 
 // src/index.js
+var DEFAULT_REVIEWS = [
+  {
+    id: "rev-1",
+    name: "Omar Khaled",
+    role: "Flutter Engineer",
+    rating: 5,
+    comment: "Found the exact weather and geo APIs I needed for my Flutter capstone project in under two minutes without annoying signups."
+  },
+  {
+    id: "rev-2",
+    name: "Sarah Jenkins",
+    role: "Frontend Developer",
+    rating: 5,
+    comment: "The zero-CORS guarantee and in-browser Try It panel saved me hours of mock backend configuration. Truly developer-first."
+  },
+  {
+    id: "rev-3",
+    name: "Youssef Nabil",
+    role: "Full-Stack Student",
+    rating: 5,
+    comment: "Cleanest API directory on the web. Copying ready Dart and React snippets directly from the explorer is a game changer."
+  },
+  {
+    id: "rev-4",
+    name: "Alex Chen",
+    role: "Open Source Builder",
+    rating: 5,
+    comment: "The archetypes collection (booking, e-commerce, ai-chatbots) makes assembling demo projects for hackathons effortless."
+  }
+];
 function parseAllowedOrigins(env) {
   const raw = env && env.ALLOWED_ORIGINS || "http://localhost:4321,https://fetchly.kamaal.online";
   return raw.split(",").map((o) => o.trim()).filter(Boolean);
@@ -4104,7 +4134,7 @@ function getCorsHeaders(origin, allowedOrigins) {
   if (origin && (allowedOrigins.includes(origin) || isLocal)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Vary", "Origin");
-    headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+    headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     headers.set("Access-Control-Allow-Headers", "Content-Type, Accept");
   }
   return headers;
@@ -4264,6 +4294,54 @@ var src_default = {
       }
       return jsonResponse({ error: "Voice transcription is not available yet" }, 403, corsHeaders);
     }
+    if (url.pathname === "/reviews") {
+      if (request.method === "GET") {
+        if (env.DB) {
+          try {
+            const { results } = await env.DB.prepare(
+              "SELECT id, name, role, rating, comment, created_at FROM reviews WHERE status = ? ORDER BY created_at DESC LIMIT 30"
+            ).bind("approved").all();
+            if (results && results.length > 0) {
+              return jsonResponse({ reviews: results }, 200, corsHeaders);
+            }
+          } catch (err) {
+            console.error("Failed to query D1 reviews:", err);
+          }
+        }
+        return jsonResponse({ reviews: DEFAULT_REVIEWS }, 200, corsHeaders);
+      }
+      if (request.method === "POST") {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return jsonResponse({ error: "Malformed JSON payload" }, 400, corsHeaders);
+        }
+        const name = (body.name || "").trim().slice(0, 50);
+        const role = (body.role || "").trim().slice(0, 50);
+        const comment = (body.comment || "").trim().slice(0, 300);
+        const rating = Math.min(5, Math.max(1, parseInt(body.rating || "5", 10)));
+        if (!name || name.length < 2) {
+          return jsonResponse({ error: "Name must be at least 2 characters" }, 400, corsHeaders);
+        }
+        if (!comment || comment.length < 5) {
+          return jsonResponse({ error: "Comment must be at least 5 characters" }, 400, corsHeaders);
+        }
+        const id = `rev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        if (env.DB) {
+          try {
+            await env.DB.prepare(
+              "INSERT INTO reviews (id, name, role, rating, comment, status) VALUES (?, ?, ?, ?, ?, ?)"
+            ).bind(id, name, role || "Developer", rating, comment, "approved").run();
+          } catch (err) {
+            console.error("Failed to insert review into D1:", err);
+            return jsonResponse({ error: "Failed to save review" }, 500, corsHeaders);
+          }
+        }
+        return jsonResponse({ success: true, id }, 201, corsHeaders);
+      }
+      return jsonResponse({ error: "Method not allowed" }, 405, corsHeaders);
+    }
     return jsonResponse({ error: "Not found" }, 404, corsHeaders);
   }
 };
@@ -4315,7 +4393,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-FMAYNQ/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-DGbWuA/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -4347,7 +4425,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-FMAYNQ/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-DGbWuA/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

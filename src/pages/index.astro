@@ -9,6 +9,7 @@ import ProductCards from '../components/cards/ProductCards.astro';
 import StepperSection from '../components/stepper/StepperSection.astro';
 import CompareSection from '../components/compare/CompareSection.astro';
 import SummaryRow from '../components/summary/SummaryRow.astro';
+import ReviewsSection from '../components/reviews/ReviewsSection.astro';
 import CtaSection from '../components/cta/CtaSection.astro';
 import Footer from '../components/footer/Footer.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
@@ -46,6 +47,9 @@ import { SHOW_PRODUCT_CARDS } from '../config';
 
     <!-- "Three columns" summary row (Static Astro, zero JS) -->
     <SummaryRow />
+
+    <!-- Community Reviews Section (Interactive Minimal Island) -->
+    <ReviewsSection />
 
     <!-- Final CTA Section (Static Astro, zero JS) -->
     <CtaSection />

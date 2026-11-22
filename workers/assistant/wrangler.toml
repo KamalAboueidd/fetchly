@@ -20,3 +20,9 @@ TURNSTILE_ENABLED = "false"
 # binding = "ASSISTANT_KV"
 # id = "your-kv-namespace-id"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "fetchly-reviews"
+database_id = "bc15db9f-3859-4719-b5b9-398435132555"
+
+
