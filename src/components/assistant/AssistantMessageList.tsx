@@ -23,7 +23,13 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
   }, []);
 
   const scrollToBottom = useCallback((smooth = true) => {
-    if (bottomRef.current) {
+    if (containerRef.current) {
+      containerRef.current.scrollTo({
+        top: containerRef.current.scrollHeight,
+        behavior: smooth ? 'smooth' : 'auto',
+      });
+      setUserScrolledUp(false);
+    } else if (bottomRef.current) {
       bottomRef.current.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
       setUserScrolledUp(false);
     }
@@ -178,10 +184,10 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
         <button
           type="button"
           onClick={() => scrollToBottom(true)}
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs shadow-sm hover:border-[var(--text-muted)] transition-colors cursor-pointer select-none"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs shadow-md hover:border-[var(--text-muted)] hover:scale-105 active:scale-95 transition-all duration-150 cursor-pointer select-none animate-in fade-in slide-in-from-bottom-2 duration-200"
           aria-label="Jump to latest messages"
         >
-          <ArrowDown size={12} />
+          <ArrowDown size={12} className="text-[var(--accent)]" />
           <span>Jump to latest</span>
         </button>
       )}

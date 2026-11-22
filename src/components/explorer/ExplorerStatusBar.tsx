@@ -4,7 +4,7 @@ export const ExplorerStatusBar: React.FC = () => {
   return (
     <footer
       aria-label="Legal and Documentation Links"
-      className="w-full pt-16 pb-8 flex items-center justify-center gap-3 text-xs font-mono text-[var(--exp-muted)] select-none border-t border-[var(--exp-border)]/40 mt-12"
+      className="w-full pt-4 pb-6 flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-2.5 gap-y-1.5 text-xs font-mono text-[var(--exp-muted)] select-none border-t border-[var(--exp-border)]/40 mt-16"
     >
       <a href="/terms" className="hover:text-[var(--exp-text)] transition-colors">Terms</a>
       <span className="opacity-25">·</span>
