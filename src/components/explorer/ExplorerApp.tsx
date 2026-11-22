@@ -231,16 +231,16 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </div>
       </div>
 
-      {/* Floating Circled Help Button (Offset to the left of Ask Fetchly launcher to prevent overlap) */}
+      {/* Floating Help Icon (Offset to the left of Ask Fetchly launcher, NO border, hover turns orange) */}
       <button
         type="button"
         data-help-trigger="true"
         onClick={() => setIsHelpOpen((prev) => !prev)}
-        className="fixed bottom-4 right-[148px] sm:bottom-6 sm:right-[175px] z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] shadow-sm transition-all duration-150 flex items-center justify-center cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--exp-accent)]"
+        className="fixed bottom-4 right-[148px] sm:bottom-6 sm:right-[175px] z-40 p-2 rounded-full bg-transparent border-0 outline-none text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
         title="Explorer Guide & Help"
         aria-label="Explorer Guide & Help"
       >
-        <HelpCircle size={18} className="transition-colors" />
+        <HelpCircle size={22} className="transition-colors" />
       </button>
 
       {/* Explorer Help Popover Menu */}
