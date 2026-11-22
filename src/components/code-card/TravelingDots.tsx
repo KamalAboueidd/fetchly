@@ -119,7 +119,7 @@ export const TravelingDots: React.FC = () => {
         <use href="#path-out-1" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
         <use href="#path-out-2" fill="none" stroke="#D1D0CA" strokeWidth="1.75" />
 
-        {/* Glowing traveling dots with soft blue halo, smoothly riding along mpath */}
+        {/* Crisp, clean, simple solid traveling dots with no halo rings */}
         {isVisible && (
           <>
             {/* Input 1 Particle - moving into code card */}
@@ -128,7 +128,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-in-1" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
             <g opacity="0">
@@ -136,7 +135,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-in-1" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.4s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
 
@@ -146,7 +144,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-in-2" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0.7s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
             <g opacity="0">
@@ -154,7 +151,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-in-2" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="2.1s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
 
@@ -164,7 +160,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-out-1" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="0.35s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
             <g opacity="0">
@@ -172,7 +167,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-out-1" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.75s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
 
@@ -182,7 +176,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-out-2" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="1.05s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
             <g opacity="0">
@@ -190,7 +183,6 @@ export const TravelingDots: React.FC = () => {
                 <mpath href="#path-out-2" />
               </animateMotion>
               <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" begin="2.45s" />
-              <circle r="7.5" fill="var(--accent)" fillOpacity="0.25" />
               <circle r="3.5" fill="var(--accent)" />
             </g>
           </>
