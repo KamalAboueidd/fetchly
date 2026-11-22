@@ -157,8 +157,8 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       className="explorer-workspace w-full h-full flex flex-col bg-[var(--exp-bg)] text-[var(--exp-text)] overflow-hidden font-sans transition-colors duration-150"
       data-theme={snap.theme}
     >
-      {/* Top Workspace Titlebar (Back arrow, Brand, Theme Switcher, GitHub link) */}
-      <ExplorerTitlebar apis={apis} />
+      {/* Top Workspace Titlebar (Back arrow, Brand, Help, Theme Switcher, GitHub link) */}
+      <ExplorerTitlebar apis={apis} onOpenHelp={() => setIsHelpOpen((prev) => !prev)} />
 
       {/* Main Workspace Body */}
       <div className="flex-1 flex min-h-0 relative overflow-hidden">
@@ -231,16 +231,16 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </div>
       </div>
 
-      {/* Floating Circled Help Button (Always accessible at bottom-right, NO border, NO bg, hover turns accent) */}
+      {/* Floating Circled Help Button (Offset to the left of Ask Fetchly launcher to prevent overlap) */}
       <button
         type="button"
         data-help-trigger="true"
         onClick={() => setIsHelpOpen((prev) => !prev)}
-        className="fixed bottom-4 right-4 sm:right-6 z-40 p-1.5 rounded-full bg-transparent border-0 outline-none text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors cursor-pointer select-none"
+        className="fixed bottom-4 right-[148px] sm:bottom-6 sm:right-[175px] z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] shadow-sm transition-all duration-150 flex items-center justify-center cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--exp-accent)]"
         title="Explorer Guide & Help"
         aria-label="Explorer Guide & Help"
       >
-        <HelpCircle size={22} className="transition-colors" />
+        <HelpCircle size={18} className="transition-colors" />
       </button>
 
       {/* Explorer Help Popover Menu */}

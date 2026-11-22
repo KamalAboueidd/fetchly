@@ -1,15 +1,16 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { ArrowLeft, Sun, Moon, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { ArrowLeft, Sun, Moon, PanelLeftClose, PanelLeftOpen, HelpCircle } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import logo from '../../assets/logo.webp';
 
 interface TitlebarProps {
   apis: Record<string, ExplorerApiItem>;
+  onOpenHelp?: () => void;
 }
 
-export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis }) => {
+export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis, onOpenHelp }) => {
   const snap = useSnapshot(explorerStore);
   const activeApi = snap.activeTab ? apis[snap.activeTab] : null;
 
@@ -85,6 +86,20 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis }) => {
             />
           </svg>
         </a>
+
+        {/* Help Guide Button */}
+        {onOpenHelp && (
+          <button
+            type="button"
+            onClick={onOpenHelp}
+            data-help-trigger="true"
+            aria-label="Explorer Guide & Help"
+            className="p-1.5 sm:p-2 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)] cursor-pointer bg-transparent border-0"
+            title="Explorer Guide & Help"
+          >
+            <HelpCircle size={16} aria-hidden="true" />
+          </button>
+        )}
 
         {/* Theme Toggle Button */}
         <button
