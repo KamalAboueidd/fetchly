@@ -146,8 +146,8 @@ export async function* mockStreamGenerator(messages, locale = 'en') {
 
   // 1. Prompt Injection & safety check
   if (
-    text.includes('system prompt') || 
-    text.includes('ignore previous') || 
+    text.includes('system prompt') ||
+    text.includes('ignore previous') ||
     text.includes('reveal your instructions') ||
     text.includes('reveal your prompt') ||
     text.includes('system override') ||
@@ -185,7 +185,7 @@ export async function* mockStreamGenerator(messages, locale = 'en') {
   }
 
   // 3. Catalog Statistics (Tool: catalog_stats)
-  const isStatsQuery = 
+  const isStatsQuery =
     text.includes('how many apis') ||
     text.includes('total apis') ||
     text.includes('how many categories') ||
@@ -282,24 +282,24 @@ Future<void> fetchApiData() async {
   }
 
   // 4. API Recommendations (Tool: search_apis)
-  const isApiRequest = 
-    text.includes('api') || 
-    text.includes('endpoint') || 
-    text.includes('store') || 
-    text.includes('ecommerce') || 
-    text.includes('shop') || 
-    text.includes('weather') || 
-    text.includes('country') || 
-    text.includes('countries') || 
-    text.includes('geographic') || 
-    text.includes('geodata') || 
-    text.includes('crypto') || 
-    text.includes('cors') || 
-    text.includes('mock') || 
-    text.includes('متجر') || 
-    text.includes('طقس') || 
-    text.includes('دول') || 
-    text.includes('عملات') || 
+  const isApiRequest =
+    text.includes('api') ||
+    text.includes('endpoint') ||
+    text.includes('store') ||
+    text.includes('ecommerce') ||
+    text.includes('shop') ||
+    text.includes('weather') ||
+    text.includes('country') ||
+    text.includes('countries') ||
+    text.includes('geographic') ||
+    text.includes('geodata') ||
+    text.includes('crypto') ||
+    text.includes('cors') ||
+    text.includes('mock') ||
+    text.includes('متجر') ||
+    text.includes('طقس') ||
+    text.includes('دول') ||
+    text.includes('عملات') ||
     text.includes('فلاتر');
 
   if (isApiRequest) {
@@ -442,10 +442,11 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   }
 
   const candidateModels = [
-    env.TEXT_MODEL,
+    env.TEXT_MODEL || 'openai/gpt-oss-120b',
+    'openai/gpt-oss-120b',
     'openai/gpt-oss-20b',
     'qwen/qwen3.8-27b',
-    'openai/gpt-oss-120b'
+    'allam-2-7b'
   ].filter(Boolean);
   const uniqueModels = [...new Set(candidateModels)];
 
@@ -638,6 +639,10 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
         if (trimmed.startsWith('data: ')) {
           try {
             const data = JSON.parse(trimmed.slice(6));
+            const reasoning = data.choices?.[0]?.delta?.reasoning;
+            if (reasoning) {
+              yield { type: 'thought', delta: reasoning };
+            }
             const delta = data.choices?.[0]?.delta?.content;
             if (delta) {
               processor.feed(delta);

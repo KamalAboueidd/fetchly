@@ -3902,10 +3902,11 @@ async function* groqToolStreamGenerator(messages, env, signal) {
     throw new Error("GROQ_API_KEY_MISSING");
   }
   const candidateModels = [
-    env.TEXT_MODEL,
+    env.TEXT_MODEL || "openai/gpt-oss-120b",
+    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "qwen/qwen3.8-27b",
-    "openai/gpt-oss-120b"
+    "allam-2-7b"
   ].filter(Boolean);
   const uniqueModels = [...new Set(candidateModels)];
   yield {
@@ -4070,6 +4071,10 @@ async function* groqToolStreamGenerator(messages, env, signal) {
         if (trimmed.startsWith("data: ")) {
           try {
             const data = JSON.parse(trimmed.slice(6));
+            const reasoning = data.choices?.[0]?.delta?.reasoning;
+            if (reasoning) {
+              yield { type: "thought", delta: reasoning };
+            }
             const delta = data.choices?.[0]?.delta?.content;
             if (delta) {
               processor.feed(delta);
