@@ -77,12 +77,70 @@ const totalApis = apisRaw.length;
 const totalCollections = collections.length;
 const totalCategories = categories.length;
 
-const pageTitle = initialApiId && apis[initialApiId]
-  ? `${apis[initialApiId].name} — API Explorer — Fetchly`
-  : 'API Explorer — Fetchly';
+const isIndividualApi = Boolean(initialApiId && apis[initialApiId]);
+const currentApi = isIndividualApi ? apis[initialApiId] : null;
+
+const pageTitle = currentApi
+  ? `${currentApi.name} Free API — Endpoints, CORS & Code Examples | Fetchly (فيتشلي)`
+  : 'Fetchly API Explorer — Live Free API Testing Playground | فيتشلي اي بي اي';
+
+const pageDescription = currentApi
+  ? `${currentApi.name} (${currentApi.category}) free API reference, live test playground, CORS configuration, authentication details (${currentApi.auth || 'None'}), and copy-ready code snippets on Fetchly (فيتشلي).`
+  : 'Search, filter, and test all verified free APIs with live in-browser requests, headers, query parameters, and instant code generation on Fetchly API Explorer (فيتشلي).';
+
+const pageKeywords = currentApi
+  ? `${currentApi.name}, ${currentApi.name} api, ${currentApi.category} api, fetchly api, فيتشلي اي بي اي, ${currentApi.name} free api, ${currentApi.name} cors, ${currentApi.name} endpoint, free public apis`
+  : 'fetchly api, فيتشلي اي بي اي, fetchly all free apis, فيتشلي فري اي بي ايز, api explorer, test apis online, free rest apis, public apis catalog, test api in browser';
+
+const breadcrumbSchema = currentApi
+  ? {
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Home',
+          'item': 'https://fetchly.kamaal.online'
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'API Explorer',
+          'item': 'https://fetchly.kamaal.online/explorer'
+        },
+        {
+          '@type': 'ListItem',
+          'position': 3,
+          'name': currentApi.name,
+          'item': `https://fetchly.kamaal.online/explorer/${currentApi.id}`
+        }
+      ]
+    }
+  : {
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Home',
+          'item': 'https://fetchly.kamaal.online'
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'API Explorer',
+          'item': 'https://fetchly.kamaal.online/explorer'
+        }
+      ]
+    };
 ---
 
-<Layout title={pageTitle}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  schema={breadcrumbSchema}
+>
   <div class="h-screen w-screen flex flex-col overflow-hidden bg-black" data-page="explorer">
     <main class="flex-1 min-h-0 w-full h-full">
       <ExplorerApp
@@ -99,4 +157,3 @@ const pageTitle = initialApiId && apis[initialApiId]
     </main>
   </div>
 </Layout>
-

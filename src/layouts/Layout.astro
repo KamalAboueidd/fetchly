@@ -7,21 +7,95 @@ import { AssistantIsland } from '../components/assistant/AssistantIsland.tsx';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   noindex?: boolean;
   image?: string;
   hideAssistant?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, any> | Array<Record<string, any>>;
 }
 
 const {
-  title = 'Fetchly — Free API Reference for Frontend & Mobile Developers',
-  description = 'A curated reference of free APIs with live examples, ready-to-copy code for React, Flutter and more, and honest notes on keys, CORS and limits.',
+  title = 'Fetchly — Free API Directory & Developer Playground | فيتشلي',
+  description = 'Fetchly (فيتشلي) is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits.',
+  keywords = 'fetchly, فيتشلي, fetchly api, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis',
   noindex = false,
   image = 'https://fetchly.kamaal.online/favicon.png',
   hideAssistant = false,
+  type = 'website',
+  schema,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+const baseSchemas = [
+  {
+    '@type': 'WebSite',
+    '@id': 'https://fetchly.kamaal.online/#website',
+    'name': 'Fetchly',
+    'alternateName': ['فيتشلي', 'Fetchly API', 'Fetchly APIs'],
+    'url': 'https://fetchly.kamaal.online',
+    'description': description,
+    'inLanguage': ['en-US', 'ar-EG'],
+    'potentialAction': {
+      '@type': 'SearchAction',
+      'target': {
+        '@type': 'EntryPoint',
+        'urlTemplate': 'https://fetchly.kamaal.online/explorer?q={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string'
+    }
+  },
+  {
+    '@type': 'Organization',
+    '@id': 'https://fetchly.kamaal.online/#organization',
+    'name': 'Fetchly',
+    'alternateName': 'فيتشلي',
+    'url': 'https://fetchly.kamaal.online',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://fetchly.kamaal.online/favicon.png',
+      'width': 64,
+      'height': 64
+    },
+    'founder': {
+      '@type': 'Person',
+      'name': 'Kamal Abou Eid',
+      'alternateName': 'كمال أبو عيد',
+      'url': 'https://github.com/kamalaboueidd',
+      'sameAs': [
+        'https://github.com/kamalaboueidd',
+        'https://twitter.com/kamalaboueidd'
+      ]
+    },
+    'sameAs': [
+      'https://github.com/kamalaboueidd/fetchly',
+      'https://twitter.com/kamalaboueidd'
+    ]
+  },
+  {
+    '@type': 'WebApplication',
+    '@id': 'https://fetchly.kamaal.online/#webapp',
+    'name': 'Fetchly',
+    'alternateName': 'فيتشلي',
+    'applicationCategory': 'DeveloperApplication',
+    'operatingSystem': 'All (Web, Mobile, Desktop)',
+    'browserRequirements': 'Requires JavaScript. Requires HTML5.',
+    'offers': {
+      '@type': 'Offer',
+      'price': '0',
+      'priceCurrency': 'USD'
+    },
+    'description': 'Global directory and developer playground for free, verified public APIs with zero CORS surprises, in-browser live testing, and copy-paste code snippets.'
+  }
+];
+
+const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const fullJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [...baseSchemas, ...customSchemas]
+};
 ---
 
 <!doctype html>
@@ -30,24 +104,45 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Kamal Abou Eid" />
+    <meta name="creator" content="Kamal Abou Eid (@kamalaboueidd)" />
+    <meta name="publisher" content="Fetchly" />
+    <meta name="application-name" content="Fetchly" />
+    <meta name="apple-mobile-web-app-title" content="Fetchly" />
     <meta name="theme-color" content="#FAFAF8" />
+    
+    <!-- Canonical & Multilingual Alternates -->
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" hreflang="en" href={canonicalUrl} />
+    <link rel="alternate" hreflang="ar" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    )}
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
-    <meta property="og:site_name" content="Fetchly" />
+    <meta property="og:image:alt" content="Fetchly — Free API Directory & Developer Playground" />
+    <meta property="og:site_name" content="Fetchly — فيتشلي" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:locale:alternate" content="ar_AR" />
 
-    <!-- Twitter -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="Fetchly — Free API Directory & Developer Playground" />
     <meta name="twitter:site" content="@kamalaboueidd" />
     <meta name="twitter:creator" content="@kamalaboueidd" />
 
@@ -57,18 +152,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      'name': 'Fetchly',
-      'url': 'https://fetchly.kamaal.online',
-      'description': description,
-      'potentialAction': {
-        '@type': 'SearchAction',
-        'target': 'https://fetchly.kamaal.online/explorer?q={search_term_string}',
-        'query-input': 'required name=search_term_string'
-      }
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />
 
     <title>{title}</title>
   </head>

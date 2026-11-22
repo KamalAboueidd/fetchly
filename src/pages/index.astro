@@ -14,7 +14,11 @@ import Footer from '../components/footer/Footer.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
 ---
 
-<Layout>
+<Layout
+  title="Fetchly — Free API Directory & Developer Playground | فيتشلي"
+  description="Fetchly (فيتشلي) is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits."
+  keywords="fetchly, فيتشلي, fetchly api, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis"
+>
   <!-- Navbar React island loaded immediately for interactive header states -->
   <Navbar client:load />
 
@@ -50,4 +54,3 @@ import { SHOW_PRODUCT_CARDS } from '../config';
   <!-- Site Footer (Static Astro, zero JS) -->
   <Footer />
 </Layout>
-

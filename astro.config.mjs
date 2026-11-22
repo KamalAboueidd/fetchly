@@ -12,7 +12,19 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => !page.includes('/404'),
+      changefreq: 'daily',
+      priority: 0.8,
+      lastmod: new Date(),
+      serialize(item) {
+        if (item.url === 'https://fetchly.kamaal.online/' || item.url === 'https://fetchly.kamaal.online') {
+          item.priority = 1.0;
+          item.changefreq = 'daily';
+        } else if (item.url.includes('/explorer') || item.url.includes('/compare') || item.url.includes('/collections')) {
+          item.priority = 0.9;
+          item.changefreq = 'daily';
+        }
+        return item;
+      },
     }),
   ],
 });
-

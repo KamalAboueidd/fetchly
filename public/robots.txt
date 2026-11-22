@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://fetchly.kamaal.online/sitemap-index.xml
 
+# Host & Sitemaps
+Host: https://fetchly.kamaal.online
+Sitemap: https://fetchly.kamaal.online/sitemap-index.xml
