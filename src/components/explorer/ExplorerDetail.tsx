@@ -482,6 +482,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     return () => clearTimeout(timer);
   }, [keyToast?.visible]);
 
+  // Lock body/window scrolling when Proxy Opt-in Modal is visible so background doesn't shift
+  useEffect(() => {
+    if (showProxyModal) {
+      const originalOverflow = document.body.style.overflow;
+      const originalTouchAction = document.body.style.touchAction;
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        document.body.style.touchAction = originalTouchAction;
+      };
+    }
+  }, [showProxyModal]);
+
   const triggerKeyAlert = (apiItem?: ExplorerApiItem) => {
     const targetApi = apiItem || (snap.activeTab ? apis[snap.activeTab] : null);
     if (!targetApi) return;
@@ -508,11 +522,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       ? (logo as { src: string }).src
       : (logo as unknown as string);
 
-  // Reset states whenever user selects a different tab/API
+  // Reset states whenever user selects a different tab/API (1.5s skeleton display)
   useEffect(() => {
     setIsDetailLoading(true);
     setShowProxyModal(false);
-    const timer = setTimeout(() => setIsDetailLoading(false), 650);
+    const timer = setTimeout(() => setIsDetailLoading(false), 1500);
 
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
@@ -1053,7 +1067,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       {isDetailLoading ? (
         <DetailSkeleton />
       ) : (
-        <div className="max-w-none space-y-6">
+        <div className="max-w-none space-y-6 animate-in fade-in duration-300">
           {/* Top Header Row */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
@@ -2159,21 +2173,39 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       {/* Fetchly Proxy Opt-in Modal (C3: never rendered when final URL contains typed key or API auth is not none) */}
       {showProxyModal && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim() && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-150"
+          className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md animate-in fade-in duration-150 select-none overscroll-none touch-none ${
+            snap.theme === 'dark' ? 'bg-black/80' : 'bg-black/40'
+          }`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="proxy-modal-title"
           onClick={() => setShowProxyModal(false)}
+          onWheel={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+          }}
+          onTouchMove={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+          }}
         >
           <div
-            className="relative w-full max-w-sm rounded-3xl bg-[#000000] p-6 sm:p-7 shadow-[0_30px_100px_rgba(0,0,0,1)] text-center space-y-4"
+            className={`relative w-full max-w-sm rounded-3xl p-6 sm:p-7 text-center space-y-4 transition-colors duration-150 ${
+              snap.theme === 'dark'
+                ? 'bg-[#0a0a0a] text-white border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.9)]'
+                : 'bg-white text-zinc-900 border border-zinc-200/90 shadow-[0_30px_80px_rgba(0,0,0,0.15)]'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Close Button */}
             <button
               type="button"
               onClick={() => setShowProxyModal(false)}
-              className="absolute top-4 right-4 p-1.5 text-zinc-500 hover:text-[var(--accent)] transition-colors border-0 bg-transparent hover:bg-transparent cursor-pointer"
+              className={`absolute top-4 right-4 p-1.5 transition-colors border-0 bg-transparent hover:bg-transparent cursor-pointer ${
+                snap.theme === 'dark'
+                  ? 'text-zinc-500 hover:text-[var(--accent)]'
+                  : 'text-zinc-400 hover:text-[var(--accent)]'
+              }`}
               aria-label="Close dialog"
             >
               <X size={15} aria-hidden="true" />
@@ -2182,11 +2214,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             {/* Header: Fetchly + Cloudflare Logos */}
             <div className="flex flex-col items-center gap-2.5 pt-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-11 h-11 rounded-2xl bg-black flex items-center justify-center p-2 shadow-sm">
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center p-2 shadow-sm ${
+                  snap.theme === 'dark'
+                    ? 'bg-black border border-white/10'
+                    : 'bg-zinc-50 border border-zinc-200/80'
+                }`}>
                   <img src={logoSrc} alt="Fetchly" className="w-full h-full object-contain" />
                 </div>
-                <span className="text-zinc-600 text-xs font-mono font-bold">➔</span>
-                <div className="w-11 h-11 rounded-2xl bg-black flex items-center justify-center p-2 shadow-sm">
+                <span className={`text-xs font-mono font-bold ${
+                  snap.theme === 'dark' ? 'text-zinc-600' : 'text-zinc-400'
+                }`}>➔</span>
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center p-2 shadow-sm ${
+                  snap.theme === 'dark'
+                    ? 'bg-black border border-white/10'
+                    : 'bg-zinc-50 border border-zinc-200/80'
+                }`}>
                   {/* Official Cloudflare Cloud Icon */}
                   <svg viewBox="0 0 48 32" className="w-7 h-7 text-[#F38020]" fill="currentColor" aria-label="Cloudflare">
                     <path d="M38.5 13.5c-.8-5.3-5.3-9.5-10.8-9.5-4.5 0-8.4 2.8-9.9 6.8C16.8 10.3 15.4 10 14 10c-5 0-9 4-9 9 0 .4 0 .7.1 1.1C2.1 21.2 0 23.9 0 27c0 4.4 3.6 8 8 8h30.5c5.2 0 9.5-4.3 9.5-9.5 0-4.8-3.6-8.8-8.5-9.4l-.5-.6z" />
@@ -2195,7 +2237,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               </div>
 
               <div className="space-y-0.5">
-                <h3 id="proxy-modal-title" className="text-base sm:text-lg font-bold text-white tracking-tight">
+                <h3 id="proxy-modal-title" className={`text-base sm:text-lg font-bold tracking-tight ${
+                  snap.theme === 'dark' ? 'text-white' : 'text-zinc-900'
+                }`}>
                   Direct Request Blocked
                 </h3>
                 <p className="text-xs text-zinc-500 font-mono">
@@ -2205,27 +2249,39 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
 
             {/* Concise Recap (Borderless) */}
-            <div className="text-xs text-zinc-300 leading-relaxed bg-white/[0.04] rounded-2xl p-3.5 text-center space-y-1 font-sans">
+            <div className={`text-xs leading-relaxed rounded-2xl p-3.5 text-center space-y-1 font-sans ${
+              snap.theme === 'dark'
+                ? 'bg-white/[0.04] text-zinc-300 border border-white/5'
+                : 'bg-zinc-50 text-zinc-700 border border-zinc-200/60'
+            }`}>
               <p>
                 Direct browser request was blocked (CORS / network).
               </p>
-              <p className="text-zinc-400">
+              <p className={snap.theme === 'dark' ? 'text-zinc-400' : 'text-zinc-500'}>
                 Fetchly can securely route and run it via Cloudflare proxy.
               </p>
             </div>
 
-            {/* Trust & Safety (Borderless) */}
-            <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 text-xs font-medium">
+            {/* Trust & Safety */}
+            <div className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium ${
+              snap.theme === 'dark'
+                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
+            }`}>
               <ShieldCheck size={16} className="flex-shrink-0" />
               <span>100% Safe • Read-only GET • Cloudflare Edge</span>
             </div>
 
-            {/* Action Buttons (Cancel has ZERO border) */}
+            {/* Action Buttons */}
             <div className="flex items-center gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowProxyModal(false)}
-                className="flex-1 h-10 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition-colors bg-transparent border-0 outline-none cursor-pointer"
+                className={`flex-1 h-10 rounded-xl text-xs font-medium transition-colors bg-transparent border-0 outline-none cursor-pointer ${
+                  snap.theme === 'dark'
+                    ? 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100'
+                }`}
               >
                 Cancel
               </button>
@@ -2236,7 +2292,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   handleExecuteProxy();
                 }}
                 disabled={isLoading}
-                className="flex-1 h-10 rounded-xl text-xs font-semibold bg-white text-black hover:bg-zinc-200 transition-colors shadow-md border-0 outline-none cursor-pointer"
+                className={`flex-1 h-10 rounded-xl text-xs font-semibold transition-colors shadow-md border-0 outline-none cursor-pointer ${
+                  snap.theme === 'dark'
+                    ? 'bg-white text-black hover:bg-zinc-200'
+                    : 'bg-[#FC4628] text-white hover:bg-[#e03d20] shadow-orange-500/20'
+                }`}
               >
                 Fetch via Proxy
               </button>
@@ -2245,8 +2305,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
         </div>
       )}
 
-      {/* Minimal Centered Footer (Only appears when scrolling all the way to the end) */}
-      <ExplorerStatusBar />
+      {/* Minimal Centered Footer (Only appears when scrolling all the way to the end and not loading) */}
+      {!isDetailLoading && <ExplorerStatusBar />}
     </div>
   );
 };
