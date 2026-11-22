@@ -13,6 +13,7 @@ export interface ExplorerStore {
   searchQuery: string;
   authFilter: 'all' | 'none' | 'key' | 'service';
   corsFilter: boolean;
+  isSearchModalOpen: boolean;
 }
 
 function getInitialTheme(): 'light' | 'dark' {
@@ -39,6 +40,7 @@ export const explorerStore = proxy<ExplorerStore>({
   searchQuery: '',
   authFilter: 'all',
   corsFilter: false,
+  isSearchModalOpen: false,
 });
 
 function syncUrlToActiveApi(apiId: string | null) {
@@ -164,6 +166,12 @@ export const explorerActions = {
   },
   setSidebarCollapsed(collapsed: boolean) {
     explorerStore.isSidebarCollapsed = collapsed;
+  },
+  setSearchModalOpen(open: boolean) {
+    explorerStore.isSearchModalOpen = open;
+  },
+  toggleSearchModal() {
+    explorerStore.isSearchModalOpen = !explorerStore.isSearchModalOpen;
   },
   toggleTheme() {
     const nextTheme = explorerStore.theme === 'dark' ? 'light' : 'dark';

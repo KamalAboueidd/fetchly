@@ -8,6 +8,7 @@ import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
 import { ExplorerHelpMenu } from './ExplorerHelpMenu';
 import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
+import { ExplorerSearchModal } from './ExplorerSearchModal';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
 
@@ -114,6 +115,21 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [initialApiId, apis, collections, categories]);
+
+  // Global Shortcut for Command Palette Search (Ctrl+K / Cmd+K / /)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        explorerActions.toggleSearchModal();
+      } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
+        e.preventDefault();
+        explorerActions.setSearchModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const isFilterActive =
     snap.searchQuery.trim().length > 0 || snap.authFilter !== 'all' || snap.corsFilter;
@@ -327,6 +343,12 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           </div>
         </div>
       )}
+      {/* Centered Command Palette Search Modal */}
+      <ExplorerSearchModal
+        apis={apis}
+        collections={collections}
+        categories={categories}
+      />
     </div>
   );
 };

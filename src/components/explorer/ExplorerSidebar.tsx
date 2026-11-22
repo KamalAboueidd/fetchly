@@ -508,90 +508,23 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
 
   return (
     <div className="w-[280px] h-full flex flex-col bg-[var(--exp-surface)] text-[var(--exp-text)] select-none overflow-hidden font-sans">
-      {/* Sidebar Top Header */}
+      {/* Sidebar Top Header with Brand-Hover Backgroundless Search Button */}
       <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
         <span className="text-[11px] font-medium text-[var(--exp-muted)]">
           Workspace files
         </span>
-      </div>
-
-      {/* Quick Search Input (B4) */}
-      <div className="p-2 border-b border-[var(--exp-border)] flex-shrink-0 space-y-2">
-        <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--exp-bg)] border border-[var(--exp-border)] text-xs text-[var(--exp-text)]">
-          <Search size={12} className="text-[var(--exp-muted)] flex-shrink-0" />
-          <input
-            type="text"
-            value={snap.searchQuery}
-            onChange={(e) => explorerActions.setSearchQuery(e.target.value)}
-            placeholder="Search APIs by name, category..."
-            className="w-full bg-transparent border-0 text-xs text-[var(--exp-text)] placeholder-[var(--exp-muted)]/60 focus:outline-none"
-          />
-          {snap.searchQuery && (
-            <button
-              type="button"
-              onClick={() => explorerActions.setSearchQuery('')}
-              className="p-0.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors duration-150"
-              aria-label="Clear search"
-            >
-              <X size={11} />
-            </button>
-          )}
-        </div>
-
-        {/* Filter Toggle Chips (B4) */}
-        <div className="flex items-center gap-1 flex-wrap">
-          <button
-            type="button"
-            aria-pressed={snap.authFilter === 'none'}
-            onClick={() => explorerActions.toggleAuthFilter('none')}
-            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-              snap.authFilter === 'none'
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
-                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
-            }`}
-          >
-            No key
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={snap.authFilter === 'key'}
-            onClick={() => explorerActions.toggleAuthFilter('key')}
-            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-              snap.authFilter === 'key'
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
-                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
-            }`}
-          >
-            Needs key
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={snap.authFilter === 'service'}
-            onClick={() => explorerActions.toggleAuthFilter('service')}
-            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-              snap.authFilter === 'service'
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
-                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
-            }`}
-          >
-            Service
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={snap.corsFilter}
-            onClick={() => explorerActions.toggleCorsFilter()}
-            className={`h-5 px-2 text-[10px] rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-              snap.corsFilter
-                ? 'border-[var(--exp-accent)] text-[var(--exp-accent)] bg-[var(--exp-bg)] font-medium'
-                : 'border-[var(--exp-border)] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-muted)]/60 bg-transparent'
-            }`}
-          >
-            CORS expected
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => explorerActions.setSearchModalOpen(true)}
+          className="p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded bg-transparent border-0 cursor-pointer flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          title="Search APIs (Ctrl+K)"
+          aria-label="Search APIs"
+        >
+          <Search size={14} />
+          <kbd className="hidden sm:inline-flex text-[9px] font-mono px-1 py-0.5 rounded border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[var(--exp-muted)] leading-none">
+            ⌘K
+          </kbd>
+        </button>
       </div>
 
       {/* Tree Content Area (B1, B2, B3, B4, B5) */}

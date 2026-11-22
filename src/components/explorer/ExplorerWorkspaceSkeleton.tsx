@@ -37,17 +37,9 @@ export const ExplorerWorkspaceSkeleton: React.FC = () => {
         {/* Desktop Sidebar Skeleton (>= 1024px) */}
         <div className="hidden lg:flex w-[280px] h-full flex-col bg-[var(--exp-surface)] border-r border-[var(--exp-border)] flex-shrink-0">
           {/* Sidebar Header */}
-          <div className="h-10 px-4 flex items-center justify-between border-b border-[var(--exp-border)]">
-            <div className="w-28 h-3.5 rounded-md bg-[var(--exp-skeleton)]" />
-            <div className="w-5 h-5 rounded-md bg-[var(--exp-skeleton)]" />
-          </div>
-
-          {/* Search Bar Skeleton */}
-          <div className="p-2.5 border-b border-[var(--exp-border)]">
-            <div className="h-8 w-full rounded-lg bg-[var(--exp-skeleton-card)] border border-[var(--exp-skeleton-card-border)] px-3 flex items-center gap-2">
-              <div className="w-3.5 h-3.5 rounded-full bg-[var(--exp-skeleton)]" />
-              <div className="w-28 h-2.5 rounded bg-[var(--exp-skeleton)] opacity-70" />
-            </div>
+          <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)]">
+            <div className="w-24 h-3.5 rounded-md bg-[var(--exp-skeleton)]" />
+            <div className="w-4 h-4 rounded-md bg-[var(--exp-skeleton)]" />
           </div>
 
           {/* Sidebar Navigation Tree Skeleton */}
