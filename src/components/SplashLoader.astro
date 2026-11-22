@@ -9,7 +9,7 @@ const logoSrc =
 
 <div
   id="fetchly-splash"
-  class="fixed inset-0 z-[99999] bg-[#050505] flex flex-col items-center justify-center select-none transition-all duration-300 ease-out"
+  class="fixed inset-0 z-[99999] bg-[#050505] flex flex-col items-center justify-center select-none opacity-0 pointer-events-none transition-opacity duration-300 ease-out hidden"
   aria-hidden="true"
 >
   <div class="flex flex-col items-center">
@@ -18,30 +18,22 @@ const logoSrc =
       <img
         src={logoSrc}
         alt="Fetchly"
-        width="32"
-        height="32"
-        class="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+        width="36"
+        height="36"
+        class="w-8 h-8 sm:w-9 sm:h-9 object-contain"
       />
-      <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+      <span class="text-2xl sm:text-3xl font-bold tracking-tight text-white font-sans">
         Fetchly
       </span>
     </div>
 
-    {/* Ultra-minimal 1.5px laser progress line */}
-    <div class="w-32 sm:w-36 h-[2px] bg-white/[0.08] rounded-full overflow-hidden mt-6 relative">
+    {/* Bolder, wider progress line */}
+    <div class="w-56 sm:w-64 h-[4px] sm:h-[5px] bg-white/[0.12] rounded-full overflow-hidden mt-6 relative shadow-inner">
       <div
         id="splash-progress"
-        class="h-full w-0 bg-[#FC4628] rounded-full transition-all duration-400 ease-out shadow-[0_0_10px_rgba(252,70,40,0.8)]"
+        class="h-full w-0 bg-[var(--accent)] rounded-full shadow-[0_0_14px_rgba(252,70,40,0.95)]"
       ></div>
     </div>
-
-    {/* Clean Monospace Signal Status */}
-    <span
-      id="splash-status"
-      class="text-[10px] sm:text-[11px] font-mono text-zinc-500 tracking-wider mt-3"
-    >
-      connecting...
-    </span>
   </div>
 </div>
 
@@ -49,45 +41,88 @@ const logoSrc =
   (function () {
     const splash = document.getElementById('fetchly-splash');
     const bar = document.getElementById('splash-progress');
-    const status = document.getElementById('splash-status');
+    if (!splash || !bar) return;
 
-    if (!splash) return;
+    let isNavigating = false;
 
-    // Only show once per browser session for fast navigation
-    if (sessionStorage.getItem('fetchly_splash_seen')) {
-      splash.style.display = 'none';
-      return;
+    function triggerExplorerTransition(targetUrl) {
+      if (isNavigating) return;
+      isNavigating = true;
+
+      // Show splash
+      splash.classList.remove('hidden');
+      splash.style.pointerEvents = 'auto';
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+
+      // Force layout reflow
+      void bar.offsetWidth;
+
+      // Fade in splash
+      splash.style.opacity = '1';
+
+      // Animate progress smoothly over exactly 1.5 seconds (1500ms)
+      requestAnimationFrame(() => {
+        bar.style.transition = 'width 1.5s cubic-bezier(0.25, 1, 0.5, 1)';
+        bar.style.width = '100%';
+      });
+
+      // Navigate at 1.5s
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 1500);
     }
 
-    // Mark as seen
-    sessionStorage.setItem('fetchly_splash_seen', '1');
+    // Intercept any click navigating to /explorer
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
-    // Smooth 1-second calibrated progress animation
-    requestAnimationFrame(() => {
-      if (bar) bar.style.width = '35%';
-    });
+      const anchor = e.target.closest('a');
+      if (!anchor) return;
 
-    setTimeout(() => {
-      if (bar) bar.style.width = '75%';
-    }, 350);
+      const href = anchor.getAttribute('href');
+      if (!href) return;
 
-    setTimeout(() => {
-      if (bar) bar.style.width = '100%';
-      if (status) {
-        status.textContent = 'HTTP 200 OK';
-        status.style.color = '#27C93F';
+      // Check if target is explorer page
+      const isExplorerTarget =
+        href === '/explorer' ||
+        href.startsWith('/explorer/') ||
+        href.startsWith('/explorer?') ||
+        href.startsWith('/explorer#') ||
+        href === 'https://fetchly.kamaal.online/explorer' ||
+        href.startsWith('https://fetchly.kamaal.online/explorer/');
+
+      if (isExplorerTarget && anchor.target !== '_blank') {
+        // If already on that exact URL, do not re-trigger
+        if (window.location.pathname === href) return;
+
+        e.preventDefault();
+        triggerExplorerTransition(anchor.href);
       }
-    }, 650);
+    }, true);
 
-    // Fade out and reveal the site smoothly at exactly 1s (1000ms)
-    setTimeout(() => {
-      splash.style.opacity = '0';
-      splash.style.transform = 'translateY(-6px)';
-      splash.style.pointerEvents = 'none';
+    // If directly landing on /explorer (e.g. direct URL enter or reload):
+    if (window.location.pathname.startsWith('/explorer')) {
+      splash.classList.remove('hidden');
+      splash.style.pointerEvents = 'auto';
+      splash.style.opacity = '1';
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      void bar.offsetWidth;
+
+      requestAnimationFrame(() => {
+        bar.style.transition = 'width 1.5s cubic-bezier(0.25, 1, 0.5, 1)';
+        bar.style.width = '100%';
+      });
+
       setTimeout(() => {
-        splash.style.display = 'none';
-      }, 300);
-    }, 1000);
+        splash.style.opacity = '0';
+        splash.style.pointerEvents = 'none';
+        setTimeout(() => {
+          splash.classList.add('hidden');
+        }, 300);
+      }, 1500);
+    }
   })();
 </script>
-
