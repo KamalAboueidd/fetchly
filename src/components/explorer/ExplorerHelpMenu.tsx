@@ -71,7 +71,7 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
       ref={menuRef}
       role="dialog"
       aria-labelledby="help-menu-title"
-      className="fixed bottom-16 sm:bottom-20 right-3 sm:right-6 z-50 w-[370px] sm:w-[390px] max-w-[calc(100vw-24px)] max-h-[min(480px,calc(100vh-130px))] flex flex-col rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-text)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+      className="fixed top-12 sm:top-13 right-3 sm:right-6 z-50 w-[370px] sm:w-[390px] max-w-[calc(100vw-24px)] max-h-[min(500px,calc(100vh-70px))] flex flex-col rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-text)] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-3 duration-200"
     >
       {/* Header */}
       <div className="px-4 py-3 border-b border-[var(--exp-border)] flex items-center justify-between flex-shrink-0">

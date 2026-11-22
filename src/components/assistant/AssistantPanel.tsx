@@ -95,7 +95,7 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
       className="fixed inset-0 z-50 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end sm:justify-end p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Ask Fetchly Assistant"
+      aria-label="Fetchly Assistant"
     >
       {/* Mobile backdrop (visual dimming only, pointer-events-none prevents closing when typing on mobile) */}
       <div
@@ -116,7 +116,7 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
         <div className="h-12 px-4 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between shrink-0 select-none">
           <div className="flex items-center gap-2">
             <h2 className="text-xs font-semibold text-[var(--text)] tracking-tight">
-              Ask Fetchly
+              Fetchly
             </h2>
           </div>
 

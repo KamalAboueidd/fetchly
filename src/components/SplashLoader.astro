@@ -61,7 +61,7 @@ const logoSrc =
       // Fade in splash
       splash.style.opacity = '1';
 
-      // Animate progress smoothly over exactly 1.5 seconds (1500ms)
+      // Animate progress smoothly over exactly 1.5 seconds (1500ms) - single smooth pass from 0 to 100%
       requestAnimationFrame(() => {
         bar.style.transition = 'width 1.5s cubic-bezier(0.25, 1, 0.5, 1)';
         bar.style.width = '100%';
@@ -101,28 +101,5 @@ const logoSrc =
         triggerExplorerTransition(anchor.href);
       }
     }, true);
-
-    // If directly landing on /explorer (e.g. direct URL enter or reload):
-    if (window.location.pathname.startsWith('/explorer')) {
-      splash.classList.remove('hidden');
-      splash.style.pointerEvents = 'auto';
-      splash.style.opacity = '1';
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      void bar.offsetWidth;
-
-      requestAnimationFrame(() => {
-        bar.style.transition = 'width 1.5s cubic-bezier(0.25, 1, 0.5, 1)';
-        bar.style.width = '100%';
-      });
-
-      setTimeout(() => {
-        splash.style.opacity = '0';
-        splash.style.pointerEvents = 'none';
-        setTimeout(() => {
-          splash.classList.add('hidden');
-        }, 300);
-      }, 1500);
-    }
   })();
 </script>

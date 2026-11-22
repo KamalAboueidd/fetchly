@@ -24,7 +24,7 @@ export const AssistantEmptyState: React.FC<Props> = () => {
 
       {/* One title line */}
       <h3 className="text-sm font-semibold text-[var(--text)] tracking-tight mb-1">
-        Ask Fetchly
+        Fetchly
       </h3>
 
       {/* Subtitle */}

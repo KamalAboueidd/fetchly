@@ -231,18 +231,6 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </div>
       </div>
 
-      {/* Floating Help Icon (Offset to the left of Ask Fetchly launcher, NO border, hover turns orange) */}
-      <button
-        type="button"
-        data-help-trigger="true"
-        onClick={() => setIsHelpOpen((prev) => !prev)}
-        className="fixed bottom-4 right-[148px] sm:bottom-6 sm:right-[175px] z-40 p-2 rounded-full bg-transparent border-0 outline-none text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
-        title="Explorer Guide & Help"
-        aria-label="Explorer Guide & Help"
-      >
-        <HelpCircle size={22} className="transition-colors" />
-      </button>
-
       {/* Explorer Help Popover Menu */}
       <ExplorerHelpMenu
         isOpen={isHelpOpen}
@@ -281,7 +269,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
         </button>
       </div>
 
-      {/* Mobile Desktop Recommendation Dialog with Backdrop Blur */}
+      {/* Mobile Desktop Recommendation Dialog with Backdrop Blur (English only, clean icon with no background box) */}
       {showDesktopRecommendation && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
@@ -297,21 +285,19 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
             }}
             aria-hidden="true"
           />
-          <div className="relative w-full max-w-sm rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] p-5 sm:p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] flex items-center justify-center mb-4 shadow-sm">
-              <Monitor size={24} />
+          <div className="relative w-full max-w-sm rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
+            {/* Monitor icon without any background box */}
+            <div className="text-[var(--exp-accent)] mb-3 flex items-center justify-center">
+              <Monitor size={30} />
             </div>
             <h3
               id="desktop-rec-title"
-              className="text-base font-bold text-[var(--exp-text)] mb-2 font-sans"
+              className="text-base font-bold text-[var(--exp-text)] mb-2 font-sans tracking-tight"
             >
-              تجربة الديسك توب أفضل وأشمل
+              Best Experienced on Desktop
             </h3>
-            <p className="text-xs text-[var(--exp-muted)] leading-relaxed mb-1.5 font-sans">
-              تصفح الـ APIs، تشغيل الـ Endpoints، ومقارنة الأكواد والاستجابات مصمم بشكل مثالي لشاشات الكمبيوتر والديسك توب.
-            </p>
-            <p className="text-[11px] text-[var(--exp-muted)]/75 leading-relaxed mb-5 font-sans">
-              Fetchly is best experienced on desktop devices for testing endpoints and inspecting live responses.
+            <p className="text-xs text-[var(--exp-muted)] leading-relaxed mb-5 font-sans">
+              Testing endpoints, inspecting live responses, and viewing code snippets side-by-side are best experienced on desktop screens.
             </p>
             <button
               type="button"
@@ -321,7 +307,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
               }}
               className="w-full py-2.5 px-4 rounded-xl bg-[var(--exp-accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer outline-none"
             >
-              فهمت، متابعة على الهاتف
+              Got it, continue on mobile
             </button>
           </div>
         </div>
