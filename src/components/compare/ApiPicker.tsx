@@ -84,15 +84,34 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
   // Group APIs: current API's category first, then other categories
   const targetCategory = currentApi?.category;
 
+  // Helper for smart search (case-insensitive & hyphen/space/dot-agnostic)
+  const smartMatch = (target: string | undefined | null, query: string): boolean => {
+    if (!target) return false;
+    const t = target.toLowerCase();
+    const q = query.toLowerCase().trim();
+    if (t.includes(q)) return true;
+
+    const normTarget = t.replace(/[-_.\s]/g, '');
+    const normQuery = q.replace(/[-_.\s]/g, '');
+    if (normQuery && normTarget.includes(normQuery)) return true;
+
+    const tokens = q.split(/[-_.\s]+/).filter(Boolean);
+    if (tokens.length > 1 && tokens.every((tok) => t.includes(tok) || normTarget.includes(tok))) {
+      return true;
+    }
+
+    return false;
+  };
+
   // Flattened items for keyboard navigation
   const groupedApis = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim();
     const filtered = allApis.filter((a) => {
       if (!q) return true;
       return (
-        a.name.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q) ||
-        a.id.toLowerCase().includes(q)
+        smartMatch(a.name, q) ||
+        smartMatch(a.category, q) ||
+        smartMatch(a.id, q)
       );
     });
 
@@ -261,7 +280,7 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
             if (group.apis.length === 0) return null;
             return (
               <div key={group.category} className="space-y-1">
-                <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold bg-[var(--surface-2)]/30 rounded-md">
+                <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">
                   {group.category}
                 </div>
                 <div className="space-y-0.5">
@@ -274,7 +293,7 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
                       (id, idx) => idx !== slotIndex && id === api.id
                     );
                     const isAlreadySelected = otherSlotIdx !== -1;
-                    const slotLetter = ['A', 'B', 'C'][otherSlotIdx] || `#${otherSlotIdx + 1}`;
+                    const slotNumber = `#${otherSlotIdx + 1}`;
                     const isHighlighted = globalIdx === highlightedIndex;
 
                     return (
@@ -336,19 +355,19 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
                           )}
                         </div>
 
-                        {/* Right: Category or "Already in #2" (No overlap bug!) */}
+                        {/* Right: "Already in #2", search category label, or checkmark */}
                         <div className="flex items-center gap-2 flex-shrink-0 text-[10px] font-mono">
                           {isAlreadySelected ? (
                             <span className="text-amber-600 dark:text-amber-400 font-medium">
-                              Already in {slotLetter}
+                              Already in {slotNumber}
                             </span>
-                          ) : (
-                            <span className="text-[var(--text-muted)] uppercase tracking-wider">
+                          ) : searchQuery.trim().length > 0 ? (
+                            <span className="text-[var(--text-muted)] uppercase tracking-wider truncate max-w-[90px]">
                               {api.category}
                             </span>
-                          )}
+                          ) : null}
                           {isSelectedCurrent && (
-                            <Check size={13} className="text-[var(--accent)]" />
+                            <Check size={13} className="text-[var(--accent)] flex-shrink-0" />
                           )}
                         </div>
                       </div>
@@ -370,7 +389,7 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
         <div className="w-full max-h-[85vh] bg-[var(--surface)] rounded-t-2xl border-t border-[var(--border)] overflow-hidden shadow-2xl flex flex-col animate-in slide-in-from-bottom duration-200">
           <div className="p-3.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-2)]/60">
             <span className="text-xs font-semibold text-[var(--text)] uppercase tracking-wider font-mono">
-              Choose API for Slot {['A', 'B', 'C'][slotIndex] || slotIndex + 1}
+              Choose API for Slot #{slotIndex + 1}
             </span>
             <button
               type="button"
@@ -423,7 +442,11 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
 
       {/* Floating Dropdown Panel with smooth entry */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xl overflow-hidden min-w-[320px] max-w-[420px] animate-in fade-in zoom-in-95 duration-150 origin-top">
+        <div
+          className={`absolute top-full mt-1.5 z-40 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xl overflow-hidden min-w-[300px] sm:min-w-[340px] max-w-[420px] animate-in fade-in zoom-in-95 duration-150 origin-top ${
+            slotIndex >= 2 ? 'right-0' : 'left-0'
+          }`}
+        >
           {listboxContent}
         </div>
       )}

@@ -11,12 +11,47 @@ import {
   Plus,
   ArrowRight,
   Info,
+  CloudSun,
+  MapPin,
+  TrendingUp,
+  Coins,
+  Image as ImageIcon,
+  Code2,
+  Database,
+  Rocket,
+  Newspaper,
+  Gamepad2,
+  Music,
+  Film,
+  Sparkles,
+  Layers,
+  Activity,
 } from 'lucide-react';
 import type { ApiEntry } from '../../types/api';
 import type { StatusHistory } from '../../lib/status';
 import { toneOf, TONE_TEXT_COLORS, TONE_STATUS_LABELS } from '../health';
 import { MiniBarsReact, type DayProbe } from './MiniBarsReact';
 import { ApiPicker } from './ApiPicker';
+import {clsx } from 'clsx';
+
+export const getCategoryIcon = (category: string = '', size = 15) => {
+  const cat = (category || '').toLowerCase();
+  if (cat.includes('weather')) return <CloudSun size={size} />;
+  if (cat.includes('map') || cat.includes('geo')) return <MapPin size={size} />;
+  if (cat.includes('crypto')) return <Coins size={size} />;
+  if (cat.includes('finance') || cat.includes('market') || cat.includes('stock')) return <TrendingUp size={size} />;
+  if (cat.includes('image') || cat.includes('media') || cat.includes('photo')) return <ImageIcon size={size} />;
+  if (cat.includes('dev') || cat.includes('tool') || cat.includes('code')) return <Code2 size={size} />;
+  if (cat.includes('data') || cat.includes('mock') || cat.includes('json')) return <Database size={size} />;
+  if (cat.includes('space') || cat.includes('nasa')) return <Rocket size={size} />;
+  if (cat.includes('news') || cat.includes('article')) return <Newspaper size={size} />;
+  if (cat.includes('game') || cat.includes('entertainment')) return <Gamepad2 size={size} />;
+  if (cat.includes('music') || cat.includes('audio')) return <Music size={size} />;
+  if (cat.includes('video') || cat.includes('movie')) return <Film size={size} />;
+  if (cat.includes('ai') || cat.includes('machine')) return <Sparkles size={size} />;
+  if (cat.includes('health') || cat.includes('medical')) return <Activity size={size} />;
+  return <Layers size={size} />;
+};
 
 interface CompareTableProps {
   selectedApis: ApiEntry[];
@@ -136,7 +171,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             label: 'Category',
             getValueKey: (api) => api.category || '',
             renderCell: (api) => (
-              <span className="font-medium text-xs text-[var(--text)]">
+              <span className={clsx('font-medium', 'text-xs', 'text-[var(--text)]')}>
                 {api.category}
               </span>
             ),
@@ -148,7 +183,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             renderCell: (api) => {
               if (api.auth === 'none') {
                 return (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-xs', 'font-semibold', 'text-emerald-600', 'dark:text-emerald-400')}>
                     <ShieldCheck size={14} className="flex-shrink-0" />
                     <span>No key required</span>
                   </span>
@@ -156,14 +191,14 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               }
               if (api.auth === 'key') {
                 return (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                  <span className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-xs', 'font-semibold', 'text-amber-600', 'dark:text-amber-400')}>
                     <Key size={14} className="flex-shrink-0" />
                     <span>API key required</span>
                   </span>
                 );
               }
               return (
-                <span className="text-xs font-medium text-[var(--text)]">
+                <span className={clsx('text-xs', 'font-medium', 'text-[var(--text)]')}>
                   {api.auth}
                 </span>
               );
@@ -181,7 +216,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 return (
                   <span
                     title="No authentication required for this endpoint"
-                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                   >
                     <span>Unknown</span>
                     <Info size={11} className="opacity-60" />
@@ -190,14 +225,14 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               }
               if (api.key_in && api.key_name) {
                 return (
-                  <span className="font-mono text-xs text-[var(--text)] font-semibold">
+                  <span className={clsx('font-mono', 'text-xs', 'text-[var(--text)]', 'font-semibold')}>
                     {api.key_in} ({api.key_name})
                   </span>
                 );
               }
               if (api.key_in) {
                 return (
-                  <span className="font-mono text-xs text-[var(--text)] font-semibold">
+                  <span className={clsx('font-mono', 'text-xs', 'text-[var(--text)]', 'font-semibold')}>
                     {api.key_in}
                   </span>
                 );
@@ -205,7 +240,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               return (
                 <span
                   title="Specific key parameter name not published in documentation"
-                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                 >
                   <span>Unknown</span>
                   <Info size={11} className="opacity-60" />
@@ -224,7 +259,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                     href={api.key_signup_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline font-semibold text-xs"
+                    className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-[var(--accent)]', 'hover:underline', 'font-semibold', 'text-xs')}
                   >
                     <span>Developer Portal</span>
                     <ExternalLink size={12} />
@@ -234,7 +269,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               return (
                 <span
                   title="No direct key sign-up link required or published"
-                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                 >
                   <span>Unknown</span>
                   <Info size={11} className="opacity-60" />
@@ -249,7 +284,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             renderCell: (api) => {
               if (api.cors_expected === true) {
                 return (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-xs', 'font-semibold', 'text-emerald-600', 'dark:text-emerald-400')}>
                     <Check size={14} className="text-emerald-600" />
                     <span>Browser ready (CORS OK)</span>
                   </span>
@@ -257,7 +292,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               }
               if (api.cors_expected === false) {
                 return (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-500">
+                  <span className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-xs', 'font-semibold', 'text-rose-500')}>
                     <X size={14} className="text-rose-500" />
                     <span>No CORS (Server-side only)</span>
                   </span>
@@ -266,7 +301,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               return (
                 <span
                   title="CORS headers have not been probed yet"
-                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                  className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                 >
                   <span>Unknown</span>
                   <Info size={11} className="opacity-60" />
@@ -290,7 +325,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 return (
                   <span
                     title="Rate limit unverified or undocumented by provider"
-                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                   >
                     <span>Unknown</span>
                     <Info size={11} className="opacity-60" />
@@ -298,7 +333,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 );
               }
               return (
-                <span className="text-xs text-[var(--text)] font-mono leading-relaxed">
+                <span className={clsx('text-xs', 'text-[var(--text)]', 'font-mono', 'leading-relaxed')}>
                   {api.free_limit}
                 </span>
               );
@@ -325,7 +360,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 return (
                   <span
                     title="No live probe recorded"
-                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                   >
                     <span>Unknown</span>
                     <Info size={11} className="opacity-60" />
@@ -371,7 +406,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 return (
                   <span
                     title="No latency metric recorded"
-                    className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] cursor-help"
+                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
                   >
                     <span>Unknown</span>
                     <Info size={11} className="opacity-60" />
@@ -432,13 +467,13 @@ export const CompareTable: React.FC<CompareTableProps> = ({
 
               return (
                 <div className="space-y-1.5">
-                  <div className="p-2 rounded-lg bg-[var(--surface-2)]/80 font-mono text-[11px] text-[var(--text)] overflow-x-auto whitespace-pre leading-relaxed select-all">
+                  <div className={clsx('p-2', 'rounded-lg', 'bg-[var(--surface-2)]/80', 'font-mono', 'text-[11px]', 'text-[var(--text)]', 'overflow-x-auto', 'whitespace-pre', 'leading-relaxed', 'select-all')}>
                     {`fetch("${endpoint.length > 36 ? endpoint.slice(0, 36) + '...' : endpoint}")`}
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyPerApi}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-[11px]', 'font-semibold', 'text-[var(--accent)]', 'hover:underline', 'cursor-pointer')}
                   >
                     <Copy size={11} />
                     <span>Copy snippet</span>
@@ -461,85 +496,128 @@ export const CompareTable: React.FC<CompareTableProps> = ({
     return values.some((v) => v !== firstVal);
   };
 
-  const slotLetters = ['A', 'B', 'C'];
+  const getCategoryLabel = (api: ApiEntry, slotIdx: number) => {
+    const sameCatApis = selectedApis.filter(
+      (a) => (a.category || '').toLowerCase() === (api.category || '').toLowerCase()
+    );
+    if (sameCatApis.length > 1) {
+      const occurrence =
+        selectedApis
+          .slice(0, slotIdx + 1)
+          .filter((a) => (a.category || '').toLowerCase() === (api.category || '').toLowerCase())
+          .length;
+      return `${api.category} #${occurrence}`;
+    }
+    return api.category || `API #${slotIdx + 1}`;
+  };
+
+  // Build the slots to show (always at least 2 slots, up to 3)
+  const slotsToShow: (ApiEntry | null)[] = [];
+  if (selectedApis.length === 0) {
+    slotsToShow.push(null, null);
+  } else if (selectedApis.length === 1) {
+    slotsToShow.push(selectedApis[0], null);
+  } else {
+    slotsToShow.push(...selectedApis);
+  }
+  if (isAddingSlot3 && slotsToShow.length === 2) {
+    slotsToShow.push(null);
+  }
 
   return (
-    <div className="w-full space-y-6">
+    <div className={clsx('w-full', 'space-y-6')}>
       {/* ─── DESKTOP VIEW (Hidden on Mobile < 768px) ─── */}
-      <div className="hidden md:block rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+      <div className={clsx('hidden', 'md:block', 'rounded-2xl', 'border', 'border-[var(--border)]', 'bg-[var(--surface)]', 'shadow-xs')}>
         <div
           role="region"
           aria-label="API Comparison Table"
           tabIndex={0}
-          className="overflow-x-auto min-h-[460px] pb-44 dark-scroll focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className={clsx('overflow-x-auto', 'min-h-[460px]', 'pb-44', 'dark-scroll', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]')}
         >
-          <table className="w-full border-collapse text-left text-sm table-fixed min-w-[720px]">
+          <table className={clsx('w-full', 'border-collapse', 'text-left', 'text-sm', 'table-fixed', 'min-w-[720px]')}>
             <caption className="sr-only">
               Detailed side-by-side benchmark comparison of selected public APIs.
             </caption>
             <colgroup>
               <col className="w-[220px]" />
-              {selectedApis.map((api) => (
-                <col key={api.id} className="min-w-[240px]" />
+              {slotsToShow.map((_, i) => (
+                <col key={i} className="min-w-[240px]" />
               ))}
-              {selectedApis.length < 3 && <col className="w-[240px]" />}
+              {slotsToShow.length < 3 && <col className="w-[240px]" />}
             </colgroup>
 
             {/* STICKY HEADER */}
-            <thead className="sticky top-0 z-30 bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)]">
-              <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]/60">
+            <thead className={clsx('sticky', 'top-0', 'z-30', 'bg-[var(--surface)]', 'shadow-[0_1px_0_0_var(--border)]')}>
+              <tr className={clsx('border-b', 'border-[var(--border)]', 'bg-[var(--surface-2)]/60')}>
                 <th
                   scope="col"
-                  className="p-4 sm:p-5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] border-r border-[var(--border)] align-top"
+                  className={clsx('p-4', 'sm:p-5', 'text-xs', 'font-semibold', 'uppercase', 'tracking-wider', 'text-[var(--text-muted)]', 'border-r', 'border-[var(--border)]', 'align-top')}
                 >
                   <div className="space-y-1">
                     <span>Feature / Property</span>
-                    <div className="text-[11px] font-normal normal-case text-[var(--text-muted)]">
+                    <div className={clsx('text-[11px]', 'font-normal', 'normal-case', 'text-[var(--text-muted)]')}>
                       {selectedApis.length} of 3 slots used
                     </div>
                   </div>
                 </th>
 
-                {selectedApis.map((api, idx) => (
+                {slotsToShow.map((api, idx) => (
                   <th
-                    key={api.id}
+                    key={api ? api.id : `empty-slot-${idx}`}
                     scope="col"
-                    className="p-4 sm:p-5 align-top border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)]"
+                    className={clsx('p-4', 'sm:p-5', 'align-top', 'border-r', 'border-[var(--border)]', 'last:border-r-0', 'bg-[var(--surface)]')}
                   >
                     <div className="space-y-3">
                       {/* Slot Header & Remove */}
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-md bg-[var(--accent)] text-white text-[11px] font-mono font-bold flex items-center justify-center">
-                            {slotLetters[idx]}
-                          </span>
-                          <span className="text-[11px] font-mono text-[var(--accent)] font-semibold uppercase">
-                            API #{idx + 1}
-                          </span>
-                        </div>
+                      <div className={clsx('flex', 'items-center', 'justify-between', 'gap-2')}>
+                        {api ? (
+                          <div className={clsx('flex', 'items-center', 'gap-1.5', 'text-[var(--accent)]', 'font-mono', 'text-[11px]', 'font-semibold', 'uppercase', 'tracking-wider')}>
+                            {getCategoryIcon(api.category, 15)}
+                            <span>{getCategoryLabel(api, idx)}</span>
+                          </div>
+                        ) : (
+                          <div className={clsx('flex', 'items-center', 'gap-1.5', 'text-[var(--text-muted)]', 'font-mono', 'text-[11px]', 'font-semibold', 'uppercase', 'tracking-wider')}>
+                            <span>API #{idx + 1}</span>
+                          </div>
+                        )}
 
-                        {/* Remove X Button (Disabled if only 1 API remaining) */}
-                        <div className="relative group/x">
-                          <button
-                            type="button"
-                            onClick={() => onRemoveSlot(idx)}
-                            disabled={selectedApis.length <= 1}
-                            aria-label={`Remove ${api.name} from comparison`}
-                            className={`p-1 rounded-md transition-colors ${
-                              selectedApis.length <= 1
-                                ? 'text-[var(--text-muted)] opacity-30 cursor-not-allowed'
-                                : 'text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer'
-                            }`}
-                          >
-                            <X size={15} />
-                          </button>
-                          {selectedApis.length <= 1 && (
-                            <div className="absolute right-0 bottom-full mb-2 hidden group-hover/x:block z-30 px-3 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs font-medium whitespace-nowrap shadow-lg pointer-events-none">
-                              Keep at least one API
-                              <div className="absolute top-full right-2 border-4 border-transparent border-t-[var(--border)]" />
-                            </div>
-                          )}
-                        </div>
+                        {/* Remove X Button (Rule A2) */}
+                        {api && (
+                          <div className="relative group/remove">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (selectedApis.length > 1) {
+                                  onRemoveSlot(idx);
+                                }
+                              }}
+                              disabled={selectedApis.length <= 1}
+                              aria-disabled={selectedApis.length <= 1}
+                              aria-label={
+                                selectedApis.length <= 1
+                                  ? 'Keep at least one API'
+                                  : `Remove ${api.name} from comparison`
+                              }
+                              className={clsx(
+                                'p-1',
+                                'rounded-md',
+                                'transition-colors',
+                                selectedApis.length <= 1
+                                  ? 'text-[var(--text-muted)] opacity-30 cursor-not-allowed'
+                                  : 'text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer'
+                              )}
+                            >
+                              <X size={15} />
+                            </button>
+
+                            {/* Downwards tooltip so it is never clipped by top container border */}
+                            {selectedApis.length <= 1 && (
+                              <div className="absolute top-full mt-1.5 right-0 hidden group-hover/remove:flex items-center justify-center z-50 px-2.5 py-1.5 rounded-xl bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] font-sans text-xs font-semibold whitespace-nowrap shadow-2xl pointer-events-none">
+                                Keep at least one API
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {/* Dropdown Selector */}
@@ -551,90 +629,60 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                         statusHistory={statusHistory}
                         onSelect={onSelectApi}
                         onOpenChange={onDropdownOpenChange}
+                        placeholder={`Choose API #${idx + 1}...`}
                       />
 
-                      {/* Explorer Link */}
-                      <div className="pt-0.5">
-                        <a
-                          href={`/explorer/${api.id}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
-                        >
-                          <span>Try in Explorer</span>
-                          <ArrowRight size={12} />
-                        </a>
+                      {/* Explorer Link (Bold as requested) */}
+                      <div className={clsx('pt-0.5', 'min-h-[22px]')}>
+                        {api ? (
+                          <a
+                            href={`/explorer/${api.id}`}
+                            className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-xs', 'font-bold', 'text-[var(--accent)]', 'hover:underline')}
+                          >
+                            <span>Try in Explorer</span>
+                            <ArrowRight size={12} strokeWidth={2.5} />
+                          </a>
+                        ) : (
+                          <span className={clsx('text-[11px]', 'text-[var(--text-muted)]/50', 'italic')}>
+                            Select API to compare
+                          </span>
+                        )}
                       </div>
                     </div>
                   </th>
                 ))}
 
-                {/* Slot C: Interactive Picker or Add Button (NO random APIs added!) */}
-                {selectedApis.length < 3 && (
+                {/* Slot 3 Add Button (when 3rd slot is not open) */}
+                {slotsToShow.length < 3 && (
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 align-top bg-[var(--surface)] border-r border-[var(--border)] last:border-r-0"
+                    className={clsx('p-4', 'sm:p-5', 'align-top', 'bg-[var(--surface)]', 'border-r', 'border-[var(--border)]', 'last:border-r-0')}
                   >
-                    {isAddingSlot3 ? (
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-md bg-[var(--accent)] text-white text-[11px] font-mono font-bold flex items-center justify-center">
-                              C
-                            </span>
-                            <span className="text-[11px] font-mono text-[var(--accent)] font-semibold uppercase">
-                              API #3
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => setIsAddingSlot3(false)}
-                            className="p-1 rounded-md text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                            title="Cancel adding API #3"
-                          >
-                            <X size={15} />
-                          </button>
-                        </div>
-
-                        <ApiPicker
-                          currentApi={null}
-                          slotIndex={selectedApis.length}
-                          allApis={allApis}
-                          selectedIds={selectedIds}
-                          statusHistory={statusHistory}
-                          defaultOpen={true}
-                          placeholder="Select API to add..."
-                          onSelect={(slotIdx, newId) => {
-                            onSelectApi(slotIdx, newId);
-                            setIsAddingSlot3(false);
-                          }}
-                          onOpenChange={onDropdownOpenChange}
-                        />
+                    <button
+                      type="button"
+                      onClick={() => setIsAddingSlot3(true)}
+                      className={clsx('inline-flex', 'flex-col', 'items-center', 'justify-center', 'gap-2', 'p-5', 'w-full', 'rounded-2xl', 'border-2', 'border-dashed', 'border-[var(--border)]', 'hover:border-[var(--accent)]', 'text-[var(--text-muted)]', 'hover:text-[var(--accent)]', 'bg-[var(--surface)]', 'hover:bg-[var(--surface-2)]/50', 'transition-all', 'cursor-pointer', 'group', 'shadow-xs')}
+                    >
+                      <div className={clsx('w-8', 'h-8', 'rounded-full', 'bg-[var(--surface-2)]', 'group-hover:bg-[var(--accent)]', 'group-hover:text-white', 'flex', 'items-center', 'justify-center', 'transition-colors')}>
+                        <Plus size={16} />
                       </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setIsAddingSlot3(true)}
-                        className="inline-flex flex-col items-center justify-center gap-2 p-5 w-full rounded-2xl border-2 border-dashed border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-muted)] hover:text-[var(--accent)] bg-[var(--surface)] hover:bg-[var(--surface-2)]/50 transition-all cursor-pointer group shadow-xs"
-                      >
-                        <div className="w-8 h-8 rounded-full bg-[var(--surface-2)] group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-colors">
-                          <Plus size={16} />
+                      <div className="text-center">
+                        <div className={clsx('text-xs', 'font-semibold', 'text-[var(--text)]', 'group-hover:text-[var(--accent)]')}>
+                          Add API #3
                         </div>
-                        <div className="text-center">
-                          <div className="text-xs font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
-                            Add API #3
-                          </div>
-                          <div className="text-[10px] text-[var(--text-muted)] mt-0.5">
-                            Compare 3 side by side
-                          </div>
+                        <div className={clsx('text-[10px]', 'text-[var(--text-muted)]', 'mt-0.5')}>
+                          Compare 3 side by side
                         </div>
-                      </button>
-                    )}
+                      </div>
+                    </button>
                   </th>
                 )}
+          
               </tr>
             </thead>
 
             {/* TABLE BODY SECTIONS */}
-            <tbody className="divide-y divide-[var(--border)]">
+            <tbody className={clsx('divide-y', 'divide-[var(--border)]')}>
               {sections.map((section) => {
                 const isOpen = openSections[section.id];
                 // Filter rows if showDiffOnly is active
@@ -650,14 +698,14 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 return (
                   <React.Fragment key={section.id}>
                     {/* Collapsible Section Header Row */}
-                    <tr className="bg-[var(--surface-2)]/40 hover:bg-[var(--surface-2)]/70 transition-colors">
+                    <tr className={clsx('bg-[var(--surface-2)]/40', 'hover:bg-[var(--surface-2)]/70', 'transition-colors')}>
                       <td
                         colSpan={selectedApis.length + 1 + (selectedApis.length < 3 ? 1 : 0)}
-                        className="px-4 py-2.5 text-xs font-semibold text-[var(--text)] cursor-pointer select-none"
+                        className={clsx('px-4', 'py-2.5', 'text-xs', 'font-semibold', 'text-[var(--text)]', 'cursor-pointer', 'select-none')}
                         onClick={() => toggleSection(section.id)}
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-2 uppercase tracking-wider text-[11px] font-mono text-[var(--accent)]">
+                        <div className={clsx('flex', 'items-center', 'justify-between')}>
+                          <span className={clsx('flex', 'items-center', 'gap-2', 'uppercase', 'tracking-wider', 'text-[11px]', 'font-mono', 'text-[var(--accent)]')}>
                             <ChevronDown
                               size={14}
                               className={`transition-transform duration-250 ease-in-out ${
@@ -666,7 +714,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                             />
                             <span>{section.title}</span>
                           </span>
-                          <span className="text-[10px] text-[var(--text-muted)] font-normal">
+                          <span className={clsx('text-[10px]', 'text-[var(--text-muted)]', 'font-normal')}>
                             {isOpen ? 'Click to collapse' : 'Click to expand'}
                           </span>
                         </div>
@@ -679,25 +727,25 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                       return (
                         <tr
                           key={row.id}
-                          className="hover:bg-[var(--surface-2)]/25"
+                          className={clsx('hover:bg-[var(--surface-2)]/25', 'hover:relative', 'hover:z-20')}
                         >
                           <th
                             scope="row"
-                            className="p-0 border-r border-[var(--border)] bg-[var(--surface)] align-middle"
+                            className={clsx('p-0', 'border-r', 'border-[var(--border)]', 'bg-[var(--surface)]', 'align-middle')}
                           >
                             <div
-                              className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out overflow-hidden ${
+                              className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out text-xs sm:text-sm text-[var(--text)] ${
                                 isOpen
                                   ? 'grid-rows-[1fr] opacity-100 p-4 sm:p-5'
-                                  : 'grid-rows-[0fr] opacity-0 p-0'
+                                  : 'grid-rows-[0fr] opacity-0 p-0 overflow-hidden'
                               }`}
                             >
-                              <div className="overflow-hidden space-y-0.5">
-                                <div className="font-semibold text-[var(--text)]">
+                              <div className={`${isOpen ? '' : 'overflow-hidden'} space-y-0.5`}>
+                                <div className={clsx('font-semibold', 'text-[var(--text)]')}>
                                   {row.label}
                                 </div>
                                 {row.sublabel && (
-                                  <div className="text-[11px] text-[var(--text-muted)] font-normal leading-tight">
+                                  <div className={clsx('text-[11px]', 'text-[var(--text-muted)]', 'font-normal', 'leading-tight')}>
                                     {row.sublabel}
                                   </div>
                                 )}
@@ -705,30 +753,34 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                             </div>
                           </th>
 
-                          {selectedApis.map((api) => (
+                          {slotsToShow.map((api, colIdx) => (
                             <td
-                              key={api.id}
-                              className={`p-0 align-middle border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)] ${
-                                isDiff
+                              key={api ? api.id : `empty-td-${colIdx}`}
+                              className={`p-0 align-middle border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)] relative hover:z-30 overflow-visible ${
+                                isDiff && api
                                   ? 'border-l-2 border-l-amber-400 dark:border-l-amber-500'
                                   : ''
                               }`}
                             >
                               <div
-                                className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out overflow-hidden text-xs sm:text-sm text-[var(--text)] ${
+                                className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out text-xs sm:text-sm text-[var(--text)] ${
                                   isOpen
-                                    ? `grid-rows-[1fr] opacity-100 p-4 sm:p-5 ${
-                                        isDiff ? 'pl-3' : ''
+                                    ? `grid-rows-[1fr] opacity-100 p-4 sm:p-5 overflow-visible ${
+                                        isDiff && api ? 'pl-3' : ''
                                       }`
-                                    : 'grid-rows-[0fr] opacity-0 p-0'
+                                    : 'grid-rows-[0fr] opacity-0 p-0 overflow-hidden'
                                 }`}
                               >
-                                <div className="overflow-hidden">
-                                  {row.renderCell(
-                                    api,
-                                    statusHistory,
-                                    isDiff,
-                                    onShowToast
+                                <div className={isOpen ? 'overflow-visible' : 'overflow-hidden'}>
+                                  {api ? (
+                                    row.renderCell(
+                                      api,
+                                      statusHistory,
+                                      isDiff,
+                                      onShowToast
+                                    )
+                                  ) : (
+                                    <span className={clsx('text-[var(--text-muted)]/40', 'text-xs', 'font-mono', 'select-none')}>—</span>
                                   )}
                                 </div>
                               </div>
@@ -736,16 +788,16 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                           ))}
 
                           {/* Blank filler for column C without dashes */}
-                          {selectedApis.length < 3 && (
-                            <td className="p-0 bg-[var(--surface-2)]/10 border-r border-[var(--border)] last:border-r-0">
+                          {slotsToShow.length < 3 && (
+                            <td className={clsx('p-0', 'bg-[var(--surface-2)]/10', 'border-r', 'border-[var(--border)]', 'last:border-r-0')}>
                               <div
-                                className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out overflow-hidden ${
+                                className={`grid transition-[grid-template-rows,padding] duration-300 ease-in-out ${
                                   isOpen
                                     ? 'grid-rows-[1fr] p-4 sm:p-5'
-                                    : 'grid-rows-[0fr] p-0'
+                                    : 'grid-rows-[0fr] p-0 overflow-hidden'
                                 }`}
                               >
-                                <div className="overflow-hidden" />
+                                <div className={isOpen ? '' : 'overflow-hidden'} />
                               </div>
                             </td>
                           )}
@@ -761,32 +813,44 @@ export const CompareTable: React.FC<CompareTableProps> = ({
       </div>
 
       {/* ─── MOBILE VIEW (Block / Stacked Layout below 768px) ─── */}
-      <div className="block md:hidden space-y-4">
+      <div className={clsx('block', 'md:hidden', 'space-y-4')}>
         {/* Sticky Mobile Chips Bar */}
-        <div className="sticky top-0 z-30 -mx-4 px-4 py-3 bg-[var(--bg)] border-b border-[var(--border)] flex items-center gap-2 overflow-x-auto shadow-xs">
+        <div className={clsx('sticky', 'top-0', 'z-30', '-mx-4', 'px-4', 'py-3', 'bg-[var(--bg)]', 'border-b', 'border-[var(--border)]', 'flex', 'items-center', 'gap-2', 'overflow-x-auto', 'shadow-xs')}>
           {selectedApis.map((api, idx) => (
             <button
               key={api.id}
               type="button"
               onClick={() => setMobilePickerSlot(idx)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)] shadow-xs flex-shrink-0"
+              className={clsx('flex', 'items-center', 'gap-1.5', 'px-3', 'py-1.5', 'rounded-xl', 'border', 'border-[var(--border)]', 'bg-[var(--surface)]', 'text-xs', 'font-semibold', 'text-[var(--text)]', 'shadow-xs', 'flex-shrink-0')}
             >
-              <span className="w-4 h-4 rounded-full bg-[var(--accent)] text-white text-[10px] font-mono flex items-center justify-center">
-                {slotLetters[idx]}
+              <span className={clsx('text-[var(--accent)]', 'shrink-0')}>
+                {getCategoryIcon(api.category, 13)}
               </span>
-              <span className="truncate max-w-[110px]">{api.name}</span>
+              <span className={clsx('truncate', 'max-w-[120px]')}>{api.name}</span>
             </button>
           ))}
 
-          {/* Slot C on mobile (hidden if screen width < 360px) */}
-          {selectedApis.length < 3 && (
+          {/* Button to pick slots if fewer than 2 */}
+          {selectedApis.length < 2 && (
             <button
               type="button"
               onClick={() => setMobilePickerSlot(selectedApis.length)}
-              className="hidden min-[360px]:flex items-center gap-1 px-3 py-1.5 rounded-xl border border-dashed border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] text-xs font-semibold text-[var(--accent)] shadow-xs flex-shrink-0 cursor-pointer"
+              className={clsx('flex', 'items-center', 'gap-1', 'px-3', 'py-1.5', 'rounded-xl', 'border', 'border-dashed', 'border-[var(--border)]', 'hover:border-[var(--accent)]', 'bg-[var(--surface)]', 'text-xs', 'font-semibold', 'text-[var(--accent)]', 'shadow-xs', 'flex-shrink-0', 'cursor-pointer')}
             >
               <Plus size={13} />
-              <span>+ C</span>
+              <span>Choose API #{selectedApis.length + 1}</span>
+            </button>
+          )}
+
+          {/* Slot C on mobile (hidden if screen width < 360px) */}
+          {selectedApis.length >= 2 && selectedApis.length < 3 && (
+            <button
+              type="button"
+              onClick={() => setMobilePickerSlot(selectedApis.length)}
+              className={clsx('hidden', 'min-[360px]:flex', 'items-center', 'gap-1', 'px-3', 'py-1.5', 'rounded-xl', 'border', 'border-dashed', 'border-[var(--border)]', 'hover:border-[var(--accent)]', 'bg-[var(--surface)]', 'text-xs', 'font-semibold', 'text-[var(--accent)]', 'shadow-xs', 'flex-shrink-0', 'cursor-pointer')}
+            >
+              <Plus size={13} />
+              <span>+ Add API #3</span>
             </button>
           )}
         </div>
@@ -805,15 +869,15 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             return (
               <div
                 key={section.id}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-xs"
+                className={clsx('rounded-2xl', 'border', 'border-[var(--border)]', 'bg-[var(--surface)]', 'overflow-hidden', 'shadow-xs')}
               >
                 {/* Collapsible Mobile Section Title */}
                 <button
                   type="button"
                   onClick={() => toggleSection(section.id)}
-                  className="w-full px-4 py-3 bg-[var(--surface-2)]/50 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--accent)] font-mono select-none"
+                  className={clsx('w-full', 'px-4', 'py-3', 'bg-[var(--surface-2)]/50', 'flex', 'items-center', 'justify-between', 'text-xs', 'font-semibold', 'uppercase', 'tracking-wider', 'text-[var(--accent)]', 'font-mono', 'select-none')}
                 >
-                  <span className="flex items-center gap-2">
+                  <span className={clsx('flex', 'items-center', 'gap-2')}>
                     <ChevronDown
                       size={14}
                       className={`transition-transform duration-250 ease-in-out ${
@@ -822,7 +886,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                     />
                     <span>{section.title}</span>
                   </span>
-                  <span className="text-[10px] text-[var(--text-muted)] normal-case font-sans">
+                  <span className={clsx('text-[10px]', 'text-[var(--text-muted)]', 'normal-case', 'font-sans')}>
                     {isOpen ? 'Collapse' : 'Expand'}
                   </span>
                 </button>
@@ -835,18 +899,18 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                       : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
-                  <div className="overflow-hidden divide-y divide-[var(--border)]">
+                  <div className={clsx('overflow-hidden', 'divide-y', 'divide-[var(--border)]')}>
                     {visibleRows.map((row) => {
                       const isDiff = checkRowDifferences(row);
                       return (
-                        <div key={row.id} className="p-4 space-y-2.5">
+                        <div key={row.id} className={clsx('p-4', 'space-y-2.5')}>
                           {/* Property Name */}
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[var(--text)]">
+                          <div className={clsx('flex', 'items-center', 'justify-between')}>
+                            <span className={clsx('text-xs', 'font-bold', 'text-[var(--text)]')}>
                               {row.label}
                             </span>
                             {isDiff && (
-                              <span className="text-[10px] font-mono font-medium text-amber-600 dark:text-amber-400">
+                              <span className={clsx('text-[10px]', 'font-mono', 'font-medium', 'text-amber-600', 'dark:text-amber-400')}>
                                 Differs
                               </span>
                             )}
@@ -862,13 +926,13 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                                 }`}
                               >
                                 {isDiff && (
-                                  <span className="w-1 self-stretch my-0.5 rounded-full bg-amber-400 flex-shrink-0" />
+                                  <span className={clsx('w-1', 'self-stretch', 'my-0.5', 'rounded-full', 'bg-amber-400', 'flex-shrink-0')} />
                                 )}
-                                <span className="w-4 h-4 rounded-md bg-[var(--accent)] text-white text-[10px] font-mono font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
-                                  {slotLetters[idx]}
+                                <span className={clsx('text-[var(--accent)]', 'shrink-0', 'mt-0.5')}>
+                                  {getCategoryIcon(api.category, 14)}
                                 </span>
-                                <div className="flex-1 min-w-0">
-                                  <div className="text-[11px] font-semibold text-[var(--text-muted)] truncate mb-0.5">
+                                <div className={clsx('flex-1', 'min-w-0')}>
+                                  <div className={clsx('text-[11px]', 'font-semibold', 'text-[var(--text-muted)]', 'truncate', 'mb-0.5')}>
                                     {api.name}
                                   </div>
                                   <div className="text-xs">

@@ -8,6 +8,10 @@ import apisRaw from '../data/fetchly-apis.json';
 import { COLLECTIONS } from '../data/collections';
 import { EXPLORER_PAGE } from '../config';
 import { CollectionsHub } from '../components/collections/CollectionsHub';
+import { ensureTransparentHero } from '../lib/transparentHero';
+
+// Process and ensure the 3D illustration has its fake checkerboard background completely removed
+const heroImageUrl = await ensureTransparentHero();
 
 // Collection definitions with rich archetype metadata
 const COLLECTION_METADATA: Record<
@@ -92,24 +96,38 @@ const totalArchetypes = collectionsData.length;
   <main id="main-content" class="min-h-screen pt-24 sm:pt-28 pb-20">
     {/* Hero Section */}
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
-      <div class="max-w-3xl">
-        <span class="text-xs font-mono font-medium uppercase tracking-wider text-[var(--accent)]">
-          Curated Archetype Stacks
-        </span>
-        <h1 class="mt-2 text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)] leading-tight">
-          APIs organized by what you're actually building
-        </h1>
-        <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
-          Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
-        </p>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
+        <div class="max-w-2xl">
+          <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
+            Curated Archetype Stacks
+          </span>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)] leading-tight">
+            APIs organized by what you're actually building
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+            Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
+          </p>
 
-        {/* Stats Summary Badges (Clean, no boxes, no borders) */}
-        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[var(--text-muted)]">
-          <span><strong class="text-[var(--text)] font-semibold">{totalArchetypes}</strong> Project Archetypes</span>
-          <span class="opacity-30">•</span>
-          <span><strong class="text-[var(--text)] font-semibold">100%</strong> Tested & Verified</span>
-          <span class="opacity-30">•</span>
-          <span>Total Library: <strong class="text-[var(--text)] font-semibold">{totalApisCount}</strong> APIs</span>
+          {/* Stats Summary Badges (Bold & Clear) */}
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base font-mono text-[var(--text-muted)] font-medium">
+            <span><strong class="text-[var(--text)] font-bold">{totalArchetypes}</strong> Project Archetypes</span>
+            <span class="opacity-40">•</span>
+            <span><strong class="text-emerald-600 dark:text-emerald-400 font-bold">100%</strong> Tested & Verified</span>
+            <span class="opacity-40">•</span>
+            <span>Total Library: <strong class="text-[var(--text)] font-bold">{totalApisCount}</strong> APIs</span>
+          </div>
+        </div>
+
+        {/* Hero Illustration in the empty right side (Hidden below 768px, transparent background) */}
+        <div class="hidden md:flex items-center justify-end flex-shrink-0 w-full md:w-[420px] lg:w-[480px]">
+          <img
+            src={heroImageUrl}
+            alt="Fetchly Starter Stacks Illustration"
+            width={560}
+            height={420}
+            loading="eager"
+            class="w-full h-auto object-contain select-none"
+          />
         </div>
       </div>
     </section>

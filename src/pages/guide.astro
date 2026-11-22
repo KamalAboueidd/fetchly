@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import apisRaw from '../data/fetchly-apis.json';
+import { readHistory } from '../lib/status';
+import type { ApiEntry } from '../types/api';
+
+// Guide Components
+import { HeroDemo } from '../components/guide/HeroDemo';
+import { GoalPicker } from '../components/guide/GoalPicker';
+import { RequestJourney } from '../components/guide/RequestJourney';
+import { QuickStart } from '../components/guide/QuickStart';
+import { FeaturesList } from '../components/guide/FeaturesList';
+import { SnippetBuilder } from '../components/guide/SnippetBuilder';
+import { CommonMistakes } from '../components/guide/CommonMistakes';
+import { FaqSection } from '../components/guide/FaqSection';
+import { GuideToc } from '../components/guide/GuideToc';
+import { GuideSearchModal } from '../components/guide/GuideSearchModal';
+
+// Images for Goals
+import iconTravel from '../assets/Guide/كرة أرضية زجاجية مع طائرة ورقية.webp';
+import iconPortfolio from '../assets/Guide/أيقونة نافذة متصفح زجاجية ثلاثية الأبعاد.webp';
+import iconMobile from '../assets/Guide/هاتف ذكي وواجهة تطبيق ثلاثية الأبعاد.webp';
+import iconEcommerce from '../assets/Guide/حقيبة تسوق لامعة وبطاقة دفع.webp';
+import iconAi from '../assets/Guide/أيقونة محادثة زجاجية متوهجة.webp';
+
+// Images for Quick Start Steps
+import step1Img from '../assets/step1.webp';
+import step2Img from '../assets/step2.webp';
+import step3Img from '../assets/step3.webp';
+import step4Img from '../assets/step4.webp';
+
+// FAQs for JSON-LD
+import { GUIDE_FAQS, QUICK_START_STEPS } from '../data/guideData';
+
+const history = readHistory();
+const apis = apisRaw as ApiEntry[];
+
+const goalIcons: Record<string, string> = {
+  travel: iconTravel.src,
+  portfolio: iconPortfolio.src,
+  mobile: iconMobile.src,
+  ecommerce: iconEcommerce.src,
+  ai: iconAi.src,
+};
+
+const stepScreenshots: Record<string, string> = {
+  'step1.webp': step1Img.src,
+  'step2.webp': step2Img.src,
+  'step3.webp': step3Img.src,
+  'step4.webp': step4Img.src,
+};
+
+// JSON-LD Schemas
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: GUIDE_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Integrate a Public API with Fetchly in 2 Minutes',
+  description:
+    'A quick 4-step workflow to discover, test live, copy production code, and ship public APIs with verified CORS.',
+  step: QUICK_START_STEPS.map((s) => ({
+    '@type': 'HowToStep',
+    position: s.step,
+    name: s.title,
+    text: s.description,
+  })),
+};
+---
+
+<Layout
+  title="Fetchly Guide — From Idea to a Working API Call in Two Minutes | دليل فيتشلي"
+  description="Master public API integration with zero friction. Live API runner, CORS lifecycle explanation, interactive multi-language code snippets, and common architectural mistake fixes."
+  keywords="fetchly guide, دليل فيتشلي, public api guide, how to use free apis, api cors explained, api explorer tutorial, fetchly docs"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <Navbar client:load />
+
+  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-20 sm:pt-24 pb-20">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+        {/* Left Sticky Table of Contents & Checklist */}
+        <div class="lg:col-span-3">
+          <GuideToc client:load />
+        </div>
+
+        {/* Right Main Guide Stream */}
+        <div class="lg:col-span-9 min-w-0">
+          <HeroDemo client:load />
+          <GoalPicker
+            client:load
+            apis={apis}
+            statusHistory={history}
+            goalIcons={goalIcons}
+          />
+          <RequestJourney client:load />
+          <QuickStart client:load stepScreenshots={stepScreenshots} />
+          <FeaturesList client:load />
+          <SnippetBuilder client:load apis={apis} />
+          <CommonMistakes client:load />
+          <FaqSection client:load />
+        </div>
+      </div>
+    </div>
+
+    {/* Global Cmd+K Search Modal */}
+    <GuideSearchModal client:load />
+  </main>
+
+  <FooterMinimal />
+</Layout>

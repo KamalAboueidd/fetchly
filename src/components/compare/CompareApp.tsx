@@ -125,10 +125,8 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
       }
     }
 
-    // Direct visit: start from first preset (Open-Meteo & WeatherAPI)
-    const preset1 = PRESETS[0].ids.filter((id) => apiMap.has(id));
-    if (preset1.length > 0) return preset1;
-    return [apis[0]?.id, apis[1]?.id].filter(Boolean);
+    // Direct visit: start empty as requested
+    return [];
   });
 
   // Active preset tracker ('Weather', 'Mock Data', etc. or 'Custom')
@@ -241,11 +239,6 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   };
 
   const handleRemoveSlot = (slotIndex: number) => {
-    // Rule A2: Never allow an empty state. At least one API must always remain.
-    if (selectedIds.length <= 1) {
-      showToast('Keep at least one API');
-      return;
-    }
     const next = selectedIds.filter((_, idx) => idx !== slotIndex);
     setSelectedIds(next);
     setActivePreset('Custom');
@@ -391,9 +384,9 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         </div>
       </div>
 
-      {/* ─── MORE [CATEGORY] APIS STRIP (Section A7, E) ─── */}
+      {/* ─── MORE [CATEGORY] APIS STRIP (Desktop only - hidden on mobile) ─── */}
       {categorySiblings.length > 0 && (
-        <div className="p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="hidden md:flex p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-[var(--text)]">
             <span className="font-semibold">More {currentCategory} APIs:</span>
           </div>
@@ -473,15 +466,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         onShowToast={showToast}
       />
 
-      {/* ─── MOBILE STICKY BOTTOM BAR (Section D) ─── */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] shadow-lg flex items-center justify-center">
-        <CopyBar
-          selectedApis={selectedApis}
-          isDropdownOpen={isDropdownOpen}
-          onShowToast={showToast}
-          className="w-full justify-between"
-        />
-      </div>
+
 
       {/* ─── TOAST NOTIFICATION WITH UNDO (Rule A4, Quality Bar F) ─── */}
       {toast && (
