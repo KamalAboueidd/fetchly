@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Star, MessageSquarePlus, X, Check, Loader2 } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Star, MessageSquarePlus, X, Check, Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface ReviewItem {
   id: string;
@@ -56,6 +56,9 @@ export const ReviewsIsland: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
   useEffect(() => {
     let isMounted = true;
     async function fetchReviews() {
@@ -74,6 +77,32 @@ export const ReviewsIsland: React.FC = () => {
     fetchReviews();
     return () => { isMounted = false; };
   }, []);
+
+  // Sideways carousel auto-scroll (advances smoothly every 3.5s, pauses on hover / touch)
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= maxScroll - 12) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 340, behavior: 'smooth' });
+      }
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, reviews.length]);
+
+  const handleScroll = (direction: 'left' | 'right') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const amount = direction === 'left' ? -340 : 340;
+    el.scrollBy({ left: amount, behavior: 'smooth' });
+  };
 
   const handleOpenModal = () => {
     setRating(0);
@@ -130,6 +159,12 @@ export const ReviewsIsland: React.FC = () => {
       };
       setReviews((prev) => [newReview, ...prev]);
       setSubmitted(true);
+
+      // Scroll to start to show new review
+      if (scrollRef.current) {
+        scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+
       setTimeout(() => {
         setIsModalOpen(false);
         setSubmitted(false);
@@ -149,7 +184,7 @@ export const ReviewsIsland: React.FC = () => {
   return (
     <div className="w-full">
       {/* Action Bar Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-mono font-medium text-[var(--accent)] mb-2 select-none">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
@@ -163,61 +198,100 @@ export const ReviewsIsland: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleOpenModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-150 text-xs font-semibold select-none cursor-pointer shadow-sm active:scale-95"
-        >
-          <MessageSquarePlus size={15} />
-          <span>Leave a Review</span>
-        </button>
+        <div className="flex items-center gap-3 self-end sm:self-auto">
+          {/* Sideways Navigation Controls */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleScroll('left')}
+              className="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
+              aria-label="Previous review"
+              title="Previous"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleScroll('right')}
+              className="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors flex items-center justify-center cursor-pointer shadow-sm active:scale-95"
+              aria-label="Next review"
+              title="Next"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOpenModal}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-150 text-xs font-semibold select-none cursor-pointer shadow-sm active:scale-95"
+          >
+            <MessageSquarePlus size={15} />
+            <span>Leave a Review</span>
+          </button>
+        </div>
       </div>
 
-      {/* Reviews Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {reviews.map((rev) => (
-          <div
-            key={rev.id}
-            className="group flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/40 transition-all duration-200 shadow-sm"
-          >
-            <div>
-              {/* Star Rating */}
-              <div className="flex items-center gap-1 mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={13}
-                    className={
-                      i < rev.rating
-                        ? 'fill-[#FC4628] text-[#FC4628]'
-                        : 'fill-transparent text-[var(--border)]'
-                    }
-                  />
-                ))}
-              </div>
-
-              {/* Review Text */}
-              <p className="text-xs text-[var(--text)] leading-relaxed font-sans line-clamp-4">
-                &ldquo;{rev.comment}&rdquo;
-              </p>
-            </div>
-
-            {/* Author Meta */}
-            <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between">
+      {/* Horizontal Carousel Track */}
+      <div
+        className="relative -mx-4 px-4 sm:mx-0 sm:px-0"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+      >
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 pb-4 focus-visible:outline-none"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none'
+          }}
+        >
+          {reviews.map((rev) => (
+            <div
+              key={rev.id}
+              className="group flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/40 transition-all duration-200 shadow-sm w-[280px] sm:w-[320px] md:w-[340px] shrink-0 snap-start h-[190px]"
+            >
               <div>
-                <h4 className="text-xs font-semibold text-[var(--text)] tracking-tight">
-                  {rev.name}
-                </h4>
-                <p className="text-[11px] text-[var(--text-muted)] font-sans">
-                  {rev.role || 'Developer'}
+                {/* Star Rating */}
+                <div className="flex items-center gap-1 mb-2.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      size={13}
+                      className={
+                        i < rev.rating
+                          ? 'fill-[#FC4628] text-[#FC4628]'
+                          : 'fill-transparent text-[var(--border)]'
+                      }
+                    />
+                  ))}
+                </div>
+
+                {/* Review Text */}
+                <p className="text-xs text-[var(--text)] leading-relaxed font-sans line-clamp-3">
+                  &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
-              <div className="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold text-[var(--text-muted)] uppercase">
-                {rev.name.charAt(0)}
+
+              {/* Author Meta */}
+              <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
+                <div>
+                  <h4 className="text-xs font-semibold text-[var(--text)] tracking-tight">
+                    {rev.name}
+                  </h4>
+                  <p className="text-[11px] text-[var(--text-muted)] font-sans">
+                    {rev.role || 'Developer'}
+                  </p>
+                </div>
+                <div className="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold text-[var(--text-muted)] uppercase">
+                  {rev.name.charAt(0)}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Minimal Add Review Modal */}
