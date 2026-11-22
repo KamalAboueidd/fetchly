@@ -156,7 +156,7 @@ const fullJsonLd = {
 
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-white w-full max-w-full">
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--accent)] selection:text-white w-full max-w-full">
     <SplashLoader />
     <slot />
     {ASSISTANT_READY && !hideAssistant && <AssistantIsland client:idle />}
