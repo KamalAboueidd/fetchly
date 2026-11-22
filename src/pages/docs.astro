@@ -95,30 +95,30 @@ console.log(data);`;
           
           {/* Main Title (One <h1>) */}
           <header class="mb-14 pb-8 border-b border-[var(--border)]">
-            <span class="font-sans text-xs text-[var(--text-muted)] block mb-2 font-medium">
+            <span class="font-mono text-xs text-[var(--accent)] block mb-2 font-bold uppercase tracking-wider">
               Documentation & Guides
             </span>
-            <h1 class="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)] leading-tight">
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text)] leading-tight">
               Documentation
             </h1>
-            <p class="mt-4 text-[16.5px] leading-[1.7] text-[var(--text-muted)]">
+            <p class="mt-4 text-[16.5px] sm:text-[18px] font-medium leading-[1.7] text-[var(--text)]">
               An architectural reference for modern frontend and mobile engineers building applications with public HTTP endpoints.
             </p>
           </header>
 
           {/* Section 1: what-is-fetchly */}
           <section id="what-is-fetchly" class="mb-16 scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">01</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">01</span>
                 What is Fetchly?
               </span>
               <a href="#what-is-fetchly" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to What is Fetchly?">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['what-is-fetchly']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 Fetchly is an open directory of free application programming interfaces (APIs). Each entry lists its key requirement, CORS behavior, free tier limit, and practical notes. Fetchly includes an in-browser workspace where developers can send requests directly from the page and copy code snippets for common programming environments.
               </p>
@@ -126,15 +126,15 @@ console.log(data);`;
               {/* Stat bar: single container, 3 columns side-by-side on mobile & desktop, subtle divider line */}
               <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] grid grid-cols-3 divide-x divide-[var(--border)] my-4 overflow-hidden">
                 <div class="py-3 px-2 sm:p-4 text-center">
-                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{totalApisCount}</span>
+                  <span class="block text-xl sm:text-2xl font-bold text-[var(--text)] leading-tight">{totalApisCount}</span>
                   <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">APIs in catalog</span>
                 </div>
                 <div class="py-3 px-2 sm:p-4 text-center">
-                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{noKeyApisCount}</span>
+                  <span class="block text-xl sm:text-2xl font-bold text-[var(--text)] leading-tight">{noKeyApisCount}</span>
                   <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">Require no key</span>
                 </div>
                 <div class="py-3 px-2 sm:p-4 text-center">
-                  <span class="block text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">{categoriesCount}</span>
+                  <span class="block text-xl sm:text-2xl font-bold text-[var(--text)] leading-tight">{categoriesCount}</span>
                   <span class="text-[11px] sm:text-xs text-[var(--text-muted)] font-sans mt-1 block leading-tight">Categories</span>
                 </div>
               </div>
@@ -147,17 +147,17 @@ console.log(data);`;
 
           {/* Section 2: what-is-an-api */}
           <section id="what-is-an-api" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">02</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">02</span>
                 What is an API?
               </span>
               <a href="#what-is-an-api" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to What is an API?">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['what-is-an-api']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 An Application Programming Interface (API) is a structured bridge that allows two software programs to communicate. To understand how an API operates, consider the everyday analogy of dining at a restaurant:
               </p>
@@ -165,56 +165,56 @@ console.log(data);`;
               {/* Definition list for restaurant analogy without extra indent */}
               <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)] my-4">
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Client</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">You are the client. You sit at the table and decide what you want from the menu.</dd>
+                  <dt class="font-bold text-[var(--text)]">Client</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">You are the client. You sit at the table and decide what you want from the menu.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Request</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">The waiter takes your specific order and carries it back to the kitchen.</dd>
+                  <dt class="font-bold text-[var(--text)]">Request</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">The waiter takes your specific order and carries it back to the kitchen.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Server</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">The kitchen is the server. It receives the order, processes the ingredients, and prepares the dish.</dd>
+                  <dt class="font-bold text-[var(--text)]">Server</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">The kitchen is the server. It receives the order, processes the ingredients, and prepares the dish.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Response</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">The waiter carries the prepared meal back to your table so you can enjoy it.</dd>
+                  <dt class="font-bold text-[var(--text)]">Response</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">The waiter carries the prepared meal back to your table so you can enjoy it.</dd>
                 </div>
               </dl>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Core Concepts</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Core Concepts</h3>
               <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)] my-4">
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Client</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">The software application that requests data, such as a web browser, a mobile app, or a desktop tool.</dd>
+                  <dt class="font-bold text-[var(--text)]">Client</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">The software application that requests data, such as a web browser, a mobile app, or a desktop tool.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Server</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">A remote computer system that stores information, runs application logic, and handles incoming digital instructions.</dd>
+                  <dt class="font-bold text-[var(--text)]">Server</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">A remote computer system that stores information, runs application logic, and handles incoming digital instructions.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Endpoint</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">A specific digital address (URL) on a server where a particular type of data or action is made available.</dd>
+                  <dt class="font-bold text-[var(--text)]">Endpoint</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">A specific digital address (URL) on a server where a particular type of data or action is made available.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Request</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">A message formatted with an HTTP method, address, and headers transmitted by the client to the server.</dd>
+                  <dt class="font-bold text-[var(--text)]">Request</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">A message formatted with an HTTP method, address, and headers transmitted by the client to the server.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Response</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">The reply sent back by the server, comprising a numeric status code, response headers, and the body payload.</dd>
+                  <dt class="font-bold text-[var(--text)]">Response</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">The reply sent back by the server, comprising a numeric status code, response headers, and the body payload.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">JSON</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">JavaScript Object Notation, a standardized text structure representing key-value data readable by humans and computers.</dd>
+                  <dt class="font-bold text-[var(--text)]">JSON</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">JavaScript Object Notation, a standardized text structure representing key-value data readable by humans and computers.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Free tier</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">An allowance provided by a service that allows developers to issue requests up to a quota limit without paying money.</dd>
+                  <dt class="font-bold text-[var(--text)]">Free tier</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">An allowance provided by a service that allows developers to issue requests up to a quota limit without paying money.</dd>
                 </div>
               </dl>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Why Developers Use Public APIs</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Why Developers Use Public APIs</h3>
               <p>
                 Developers use public APIs to incorporate external data without having to build and maintain the underlying infrastructure. For instance, rather than deploying satellites and meteorological stations to display current weather forecasts, you connect to an open weather service. Rather than establishing financial brokerage connections to show foreign exchange rates, you query a currency conversion endpoint.
               </p>
@@ -223,17 +223,17 @@ console.log(data);`;
 
           {/* Section 3: requests-and-responses */}
           <section id="requests-and-responses" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">03</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">03</span>
                 Requests & Responses
               </span>
               <a href="#requests-and-responses" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Requests and Responses">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['requests-and-responses']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 Every HTTP interaction follows a structured format. Here is the anatomical breakdown of an actual endpoint request from our catalog:
               </p>
@@ -245,28 +245,28 @@ console.log(data);`;
               {/* Definition list for request anatomy aligned with article text */}
               <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)] my-4">
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Method (GET)</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Indicates the action to take. GET retrieves information from the server without modifying remote data.</dd>
+                  <dt class="font-bold text-[var(--text)]">Method (GET)</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Indicates the action to take. GET retrieves information from the server without modifying remote data.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Host / Endpoint Path</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1"><code>https://api.open-meteo.com/v1/forecast</code> points to the specific server route handling forecasts.</dd>
+                  <dt class="font-bold text-[var(--text)]">Host / Endpoint Path</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1"><code>https://api.open-meteo.com/v1/forecast</code> points to the specific server route handling forecasts.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Query Parameters</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Data passed after the question mark (<code>?latitude=30.04&amp;longitude=31.23&amp;current=temperature_2m</code>) configuring coordinates and variables.</dd>
+                  <dt class="font-bold text-[var(--text)]">Query Parameters</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Data passed after the question mark (<code>?latitude=30.04&amp;longitude=31.23&amp;current=temperature_2m</code>) configuring coordinates and variables.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Headers</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Key-value metadata sent along with the call. For example, <code>Accept: application/json</code> instructs the server to format its response as JSON text.</dd>
+                  <dt class="font-bold text-[var(--text)]">Headers</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Key-value metadata sent along with the call. For example, <code>Accept: application/json</code> instructs the server to format its response as JSON text.</dd>
                 </div>
               </dl>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">JSON Response Payload</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">JSON Response Payload</h3>
               <p>When the server accepts the query, it returns structured JSON:</p>
               <DocsCodeBlock code={sampleResponseJson} lang="json" label="Sample Response Body" />
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">HTTP Status Codes Reference</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">HTTP Status Codes Reference</h3>
               <p>Every response returns a three-digit status code communicating the outcome:</p>
               
               <div class="w-full max-w-full overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
@@ -305,39 +305,39 @@ console.log(data);`;
 
           {/* Section 4: api-keys */}
           <section id="api-keys" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">04</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">04</span>
                 API Keys & Authentication
               </span>
               <a href="#api-keys" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to API Keys and Authentication">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['api-keys']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 An API key is an identifier code string issued to a developer account. Providers use keys to track usage volume, enforce quota allowances, and block abusive patterns.
               </p>
               
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Three Authentication Kinds in Fetchly</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Three Authentication Kinds in Fetchly</h3>
               <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)] my-4">
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">No key</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Open endpoints that can be reached directly with zero account creation or registration steps.</dd>
+                  <dt class="font-bold text-[var(--text)]">No key</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Open endpoints that can be reached directly with zero account creation or registration steps.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Key</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Endpoints where you create a personal account on the provider developer portal to receive an individual access token. The token is appended as a URL query parameter or included in an Authorization request header.</dd>
+                  <dt class="font-bold text-[var(--text)]">Key</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Endpoints where you create a personal account on the provider developer portal to receive an individual access token. The token is appended as a URL query parameter or included in an Authorization request header.</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Service</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Full software platforms, cloud databases, or services requiring dedicated account setup or secret backend keys.</dd>
+                  <dt class="font-bold text-[var(--text)]">Service</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Full software platforms, cloud databases, or services requiring dedicated account setup or secret backend keys.</dd>
                 </div>
               </dl>
 
               {/* Architecture Comparison Table: No-Key vs Keyed vs Service */}
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
                 Deep Dive: APIs With a Key vs. APIs Without a Key
               </h3>
               <p>
@@ -404,7 +404,7 @@ console.log(data);`;
                 </div>
               </div>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Examples of Passing API Keys</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Examples of Passing API Keys</h3>
               <p>Keys are commonly supplied in one of two ways:</p>
               
               <div class="space-y-3">
@@ -422,7 +422,7 @@ console.log(data);`;
                 <strong>Crucial Security Rule:</strong> Secret API keys must never be placed inside browser JavaScript code or client application bundles. Because code running on user devices can be inspected, anyone can extract secret credentials. To safeguard private keys, call such endpoints from your own backend server, which holds the secret key privately and returns the resulting data to your client application.
               </div>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Catalog APIs by Authentication Type</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Catalog APIs by Authentication Type</h3>
               
               {/* List A: No Key */}
               <div class="mt-4">
@@ -512,17 +512,17 @@ console.log(data);`;
 
           {/* Section 5: cors-and-browsers */}
           <section id="cors-and-browsers" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">05</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">05</span>
                 CORS & Browser Security
               </span>
               <a href="#cors-and-browsers" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to CORS and Browser Security">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['cors-and-browsers']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 Cross-Origin Resource Sharing (CORS) is a browser security rule. Under this rule, code running on one domain (such as your local development server at <code>http://localhost:3000</code>) is prevented from reading responses returned from a different origin unless that remote server sends back an explicit <code>Access-Control-Allow-Origin</code> header.
               </p>
@@ -531,12 +531,12 @@ console.log(data);`;
                 <strong>Where CORS Applies:</strong> CORS is enforced exclusively by web browsers. Native mobile apps (Flutter on iOS/Android, Kotlin, Swift), desktop applications, and backend servers are not subject to CORS restrictions. However, web applications and Flutter Web run in a browser and are strictly subject to CORS.
               </div>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Mixed Content Policy</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Mixed Content Policy</h3>
               <p>
                 A web page delivered securely over HTTPS is not permitted to issue plain HTTP requests. Browsers block these unencrypted network calls as mixed content to preserve connection integrity.
               </p>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Why It Works in cURL but Fails in the Browser</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Why It Works in cURL but Fails in the Browser</h3>
               <p>
                 Command-line utilities like cURL or terminal scripts communicate directly over network sockets without browser sandboxing. Remote servers answer these requests without checking browser origin headers. In contrast, web browsers execute preflight checks and discard returned data if cross-origin permissions are absent.
               </p>
@@ -545,7 +545,7 @@ console.log(data);`;
                 In the Explorer, the "CORS expected" indicator is a catalog attribute documenting provider policy, rather than an active test executed within your personal browser session.
               </p>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Sandboxed Edge Proxy Fallback</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Sandboxed Edge Proxy Fallback</h3>
               <p>
                 When an endpoint lacks CORS headers for direct browser execution, Fetchly offers a sandboxed proxy fallback deployed on Cloudflare Workers (available when configured). The proxy acts as a remote server bridge to fetch the response on your behalf. This fallback applies solely to endpoints that require no private credentials.
               </p>
@@ -612,22 +612,22 @@ console.log(data);`;
 
           {/* Section 6: edge-proxy */}
           <section id="edge-proxy" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">06</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">06</span>
                 Edge Proxy & Cloudflare Routing
               </span>
               <a href="#edge-proxy" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Edge Proxy and Cloudflare">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['edge-proxy']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 What is an Edge Proxy, and why is it a vital tool for modern web and mobile developers? Think of a reverse proxy as an international diplomatic courier: your browser cannot directly access an API server that blocks cross-origin traffic, so the proxy receives your request at a nearby edge node, fetches the remote resource over a direct server-to-server connection, stamps it with permissive CORS headers, and returns it safely to your client application.
               </p>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
                 How the Cloudflare Edge Proxy Helps Us (5 Core Superpowers)
               </h3>
               
@@ -658,7 +658,7 @@ console.log(data);`;
                 </div>
               </div>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">
                 How to Route Requests Through Fetchly's Edge Proxy
               </h3>
               <p>
@@ -688,17 +688,17 @@ console.log(data);`;
 
           {/* Section 7: free-limits */}
           <section id="free-limits" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">07</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">07</span>
                 Free Limits & Quotas
               </span>
               <a href="#free-limits" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Free Limits and Quotas">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['free-limits']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 A rate limit is a constraint enforced by an API provider regulating how many requests a client IP or key may issue within a time window (for example, 60 requests every minute or 10,000 calls per day). If a client exceeds this ceiling, the server returns an HTTP status code 429 (Too Many Requests).
               </p>
@@ -707,20 +707,20 @@ console.log(data);`;
               </p>
               <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)] my-4">
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Open-Meteo</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">Non-commercial use only</dd>
+                  <dt class="font-bold text-[var(--text)]">Open-Meteo</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">Non-commercial use only</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">GitHub REST</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">60 requests/hour (unauthenticated)</dd>
+                  <dt class="font-bold text-[var(--text)]">GitHub REST</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">60 requests/hour (unauthenticated)</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">CoinGecko</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">30 calls/minute</dd>
+                  <dt class="font-bold text-[var(--text)]">CoinGecko</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">30 calls/minute</dd>
                 </div>
                 <div class="py-3">
-                  <dt class="font-semibold text-[var(--text)]">Nominatim</dt>
-                  <dd class="text-sm text-[var(--text-muted)] mt-1">1 request/second strictly enforced</dd>
+                  <dt class="font-bold text-[var(--text)]">Nominatim</dt>
+                  <dd class="text-sm font-medium text-[var(--text)] mt-1">1 request/second strictly enforced</dd>
                 </div>
               </dl>
               <p>
@@ -731,17 +731,17 @@ console.log(data);`;
 
           {/* Section 8: who-is-it-for */}
           <section id="who-is-it-for" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">08</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">08</span>
                 Who is Fetchly For?
               </span>
               <a href="#who-is-it-for" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Who is Fetchly For?">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['who-is-it-for']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 An HTTP API is language-agnostic: any programming language or environment capable of opening a network connection and transmitting an HTTP request can consume it.
               </p>
@@ -769,7 +769,7 @@ console.log(data);`;
                 </table>
               </div>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Audience Profiles</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Audience Profiles</h3>
               <div class="space-y-3 text-[16.5px] leading-[1.7]">
                 <p>
                   <strong>Web Frontend Developers:</strong> Engineers building user interfaces in React, Next.js, or plain JavaScript can find endpoints with browser-compatible CORS headers and copy ready-to-run fetch snippets.
@@ -792,14 +792,14 @@ console.log(data);`;
 
           {/* Section 9: features */}
           <section id="features" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">09</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">09</span>
                 Features Overview
               </span>
               <a href="#features" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Features Overview">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['features']}
             </p>
             <div class="space-y-4">
@@ -819,17 +819,17 @@ console.log(data);`;
 
           {/* Section 10: workflow */}
           <section id="workflow" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">10</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">10</span>
                 Step-by-Step Workflow
               </span>
               <a href="#workflow" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Step-by-Step Workflow">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['workflow']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 Here is a concrete walkthrough of integrating a public API using Open-Meteo (<code>open-meteo</code>) as an example:
               </p>
@@ -855,27 +855,27 @@ console.log(data);`;
                 </li>
               </ol>
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Generated Code Example (cURL)</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Generated Code Example (cURL)</h3>
               <DocsCodeBlock code={sampleWorkflowCurl} lang="bash" label="Terminal Call" />
 
-              <h3 class="text-lg font-medium text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Generated Code Example (JavaScript)</h3>
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Generated Code Example (JavaScript)</h3>
               <DocsCodeBlock code={sampleWorkflowJs} lang="javascript" label="Web Application Snippet" />
             </div>
           </section>
 
           {/* Section 11: how-we-test */}
           <section id="how-we-test" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">11</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">11</span>
                 How Automated Testing Works
               </span>
               <a href="#how-we-test" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to How Automated Testing Works">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['how-we-test']}
             </p>
-            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <p>
                 A scheduled GitHub Action sends one request to each API test URL once every 24 hours. The automated runner evaluates the outcome: a run is counted as passing only if the response returns HTTP status 200, contains valid JSON text, and has no error payload. APIs requiring personal keys are skipped during automated runs unless a dedicated key is configured.
               </p>
@@ -887,14 +887,14 @@ console.log(data);`;
 
           {/* Section 12: faq */}
           <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
-            <h2 class="text-2xl font-normal tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
-                <span class="text-sm font-normal text-[var(--text-muted)] mr-2.5 select-none">12</span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">12</span>
                 Frequently Asked Questions
               </span>
               <a href="#faq" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Frequently Asked Questions">#</a>
             </h2>
-            <p class="text-sm text-[var(--text-muted)] italic mb-4 leading-relaxed">
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['faq']}
             </p>
             <div class="space-y-6 text-[16.5px] leading-[1.7] text-[var(--text)]">
@@ -927,15 +927,15 @@ console.log(data);`;
               </div>
 
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">Where does my API key go when typed in the Explorer?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">Where does my API key go when typed in the Explorer?</h3>
+                <p class="text-[var(--text)] font-medium">
                   When you input an API key in the Explorer, it is inserted directly into the request URL query or header inside your browser's local memory for that immediate network call. It is never saved in localStorage, never stored in sessionStorage, and never transmitted to Fetchly or any server other than the destination API itself.
                 </p>
               </div>
 
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">How do I suggest an API or report an inactive endpoint?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">How do I suggest an API or report an inactive endpoint?</h3>
+                <p class="text-[var(--text)] font-medium">
                   Navigation links in the footer route to the GitHub repository issue tracker. Structured contribution issue templates are currently being prepared and will be available soon.
                 </p>
               </div>
@@ -945,8 +945,8 @@ console.log(data);`;
           {/* Bottom Action Card */}
           <div class="mt-12 p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h3 class="text-base font-semibold text-[var(--text)]">Ready to test an API?</h3>
-              <p class="text-xs text-[var(--text-muted)] mt-1">Open the interactive Explorer workspace and send a live HTTP call in seconds.</p>
+              <h3 class="text-base font-bold text-[var(--text)]">Ready to test an API?</h3>
+              <p class="text-xs font-medium text-[var(--text)] mt-1">Open the interactive Explorer workspace and send a live HTTP call in seconds.</p>
             </div>
             <Button href="/explorer" variant="white" size="sm">
               Open Explorer
