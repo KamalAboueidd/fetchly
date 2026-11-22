@@ -114,7 +114,7 @@ export const CompareApiDropdown: React.FC<CompareApiDropdownProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${apis.length} APIs by name or category...`}
+              placeholder={`Search ${allApis.length} APIs by name or category...`}
               className="w-full bg-transparent border-0 text-xs text-[var(--text)] placeholder-[var(--text-muted)]/70 focus:outline-none py-1 px-1"
             />
             {searchQuery && (

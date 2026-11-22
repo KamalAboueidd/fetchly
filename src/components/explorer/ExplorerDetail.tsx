@@ -2211,26 +2211,18 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               <X size={15} aria-hidden="true" />
             </button>
 
-            {/* Header: Fetchly + Cloudflare Logos */}
+            {/* Header: Fetchly + Cloudflare Logos (Backgroundless) */}
             <div className="flex flex-col items-center gap-2.5 pt-1">
               <div className="flex items-center gap-2.5">
-                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center p-2 shadow-sm ${
-                  snap.theme === 'dark'
-                    ? 'bg-black border border-white/10'
-                    : 'bg-zinc-50 border border-zinc-200/80'
-                }`}>
-                  <img src={logoSrc} alt="Fetchly" className="w-full h-full object-contain" />
+                <div className="w-10 h-10 flex items-center justify-center">
+                  <img src={logoSrc} alt="Fetchly" className="w-9 h-9 object-contain" />
                 </div>
                 <span className={`text-xs font-mono font-bold ${
                   snap.theme === 'dark' ? 'text-zinc-600' : 'text-zinc-400'
                 }`}>➔</span>
-                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center p-2 shadow-sm ${
-                  snap.theme === 'dark'
-                    ? 'bg-black border border-white/10'
-                    : 'bg-zinc-50 border border-zinc-200/80'
-                }`}>
+                <div className="w-10 h-10 flex items-center justify-center">
                   {/* Official Cloudflare Cloud Icon */}
-                  <svg viewBox="0 0 48 32" className="w-7 h-7 text-[#F38020]" fill="currentColor" aria-label="Cloudflare">
+                  <svg viewBox="0 0 48 32" className="w-9 h-9 text-[#F38020]" fill="currentColor" aria-label="Cloudflare">
                     <path d="M38.5 13.5c-.8-5.3-5.3-9.5-10.8-9.5-4.5 0-8.4 2.8-9.9 6.8C16.8 10.3 15.4 10 14 10c-5 0-9 4-9 9 0 .4 0 .7.1 1.1C2.1 21.2 0 23.9 0 27c0 4.4 3.6 8 8 8h30.5c5.2 0 9.5-4.3 9.5-9.5 0-4.8-3.6-8.8-8.5-9.4l-.5-.6z" />
                   </svg>
                 </div>
@@ -2262,11 +2254,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               </p>
             </div>
 
-            {/* Trust & Safety */}
-            <div className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium ${
-              snap.theme === 'dark'
-                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                : 'bg-emerald-50 text-emerald-700 border border-emerald-200/60'
+            {/* Trust & Safety (No background, no border, text color preserved) */}
+            <div className={`flex items-center justify-center gap-1.5 py-1 text-xs font-medium ${
+              snap.theme === 'dark' ? 'text-emerald-400' : 'text-emerald-700'
             }`}>
               <ShieldCheck size={16} className="flex-shrink-0" />
               <span>100% Safe • Read-only GET • Cloudflare Edge</span>

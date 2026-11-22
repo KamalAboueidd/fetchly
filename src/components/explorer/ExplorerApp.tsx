@@ -266,8 +266,8 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       <ExplorerHelpMenu
         isOpen={isHelpOpen}
         onClose={() => setIsHelpOpen(false)}
-        activeApiName={snap.activeTabId ? apis[snap.activeTabId]?.name : undefined}
-        activeApiId={snap.activeTabId ? apis[snap.activeTabId]?.id : undefined}
+        activeApiName={snap.activeTab ? apis[snap.activeTab]?.name : undefined}
+        activeApiId={snap.activeTab ? apis[snap.activeTab]?.id : undefined}
       />
 
       {/* Mobile Floating Action Capsule Pill (< 1024px) */}

@@ -10,6 +10,15 @@ interface Props {
   categories: ExplorerGroupItem[];
 }
 
+function getMethodColor(method?: string | null) {
+  const m = (method || 'GET').toUpperCase();
+  if (m === 'GET') return 'text-emerald-500 dark:text-emerald-400';
+  if (m === 'POST') return 'text-blue-500 dark:text-blue-400';
+  if (m === 'PUT' || m === 'PATCH') return 'text-amber-500 dark:text-amber-400';
+  if (m === 'DELETE') return 'text-rose-500 dark:text-rose-400';
+  return 'text-emerald-500 dark:text-emerald-400';
+}
+
 export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, categories }) => {
   const snap = useSnapshot(explorerStore);
   const isOpen = snap.isSearchModalOpen;
@@ -259,15 +268,9 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-mono font-bold ${
-                        isSelected
-                          ? 'bg-[var(--exp-accent)] text-white'
-                          : 'bg-[var(--exp-bg)] text-[var(--exp-muted)]'
-                      }`}
-                    >
+                    <span className={`font-mono text-[11px] font-bold tracking-wide shrink-0 w-8 ${getMethodColor(api.method)}`}>
                       {api.method || 'GET'}
-                    </div>
+                    </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold truncate text-[var(--exp-text)]">
