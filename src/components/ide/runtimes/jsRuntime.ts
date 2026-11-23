@@ -121,37 +121,9 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       const duration = Math.round(performance.now() - startTime);
       context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
 
-      const previewDoc = `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <style>
-    body {
-      background: #080808;
-      color: #71717A;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
-      text-align: center;
-      box-sizing: border-box;
-    }
-    p { font-size: 13px; color: #71717A; margin: 0; }
-  </style>
-</head>
-<body>
-  <p>Console output is in the Terminal panel below.</p>
-</body>
-</html>`;
-
       return {
         success: true,
         durationMs: duration,
-        previewSrcDoc: previewDoc,
       };
     } catch (runtimeErr: any) {
       const duration = Math.round(performance.now() - startTime);
