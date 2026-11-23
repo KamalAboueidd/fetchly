@@ -109,6 +109,8 @@ export const ideActions = {
         ideStore.activeFileId = ideStore.openTabs[Math.max(0, idx - 1)] || '';
       }
     }
+    // Close terminal panel when closing tab
+    ideStore.layout.terminalVisible = false;
   },
 
   updateContent(id: string, content: string) {
