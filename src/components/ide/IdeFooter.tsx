@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { GitBranch, CheckCircle2, AlertCircle, Sparkles, BookOpen, ExternalLink, Code2 } from 'lucide-react';
+import { GitBranch, CheckCircle2, AlertCircle, BookOpen, ExternalLink, Code2 } from 'lucide-react';
 import { ideStore } from './store/ideStore';
 
 interface IdeFooterProps {
@@ -23,7 +23,6 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
   const border = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
   const textMuted = isDark ? '#71717A' : '#71717A';
   const textPrimary = isDark ? '#D4D4D8' : '#18181B';
-  const hoverBg = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
 
   return (
     <footer
@@ -67,17 +66,15 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
 
         <div className="h-2.5 w-px" style={{ background: border }} />
 
-        {/* Fetchly APIs Library Button */}
+        {/* Fetchly APIs Library Button with Official Fetchly Icon */}
         <button
           type="button"
           onClick={onOpenApiLibrary}
           title="Browse 230+ Free Public APIs and insert ready fetch code"
-          className="flex items-center gap-1 px-1.5 py-0.5 rounded transition-all hover:text-[#F2481B] cursor-pointer"
+          className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
           style={{ color: textPrimary }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = hoverBg)}
-          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
         >
-          <Sparkles className="w-3 h-3 text-[#F2481B]" />
+          <img src="/favicon.svg" alt="Fetchly" className="w-3.5 h-3.5 object-contain shrink-0" />
           <span className="text-[10px] font-semibold">Fetchly APIs</span>
         </button>
 
@@ -87,10 +84,8 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
           target="_blank"
           rel="noopener noreferrer"
           title="Open Fetchly IDE Developer Reference Manual"
-          className="flex items-center gap-1 px-1.5 py-0.5 rounded transition-all hover:text-[#F2481B] cursor-pointer"
+          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
           style={{ color: textMuted }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = hoverBg)}
-          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
         >
           <BookOpen className="w-3 h-3" />
           <span className="text-[10px]">IDE Reference</span>
@@ -115,28 +110,19 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
 
         <div className="h-2.5 w-px" style={{ background: border }} />
 
-        {/* Powered by Kamal Abou Eid */}
+        {/* Powered by Kamal Abou Eid - Hover color only, zero background box */}
         <a
           href="https://kamalaboueidd.site"
           target="_blank"
           rel="noopener noreferrer"
           title="Created & Engineered by Kamal Abou Eid"
-          className="flex items-center gap-1 px-1.5 py-0.5 rounded transition-all group cursor-pointer"
-          style={{ color: textMuted }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = hoverBg;
-            e.currentTarget.style.color = '#F2481B';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'transparent';
-            e.currentTarget.style.color = textMuted;
-          }}
+          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors text-zinc-500 hover:text-[#F2481B] group cursor-pointer"
         >
           <span>Powered by</span>
-          <span className="font-semibold text-white group-hover:text-[#F2481B] transition-colors" style={{ color: textPrimary }}>
+          <span className="font-semibold text-zinc-300 group-hover:text-[#F2481B] transition-colors">
             kamalaboueidd.site
           </span>
-          <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100" />
+          <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100 group-hover:text-[#F2481B]" />
         </a>
       </div>
     </footer>

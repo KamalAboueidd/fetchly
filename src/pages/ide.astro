@@ -1,16 +1,4 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { IdeApp } from '../components/ide/IdeApp';
-import '../styles/ide-theme.css';
+// Canonical redirect: /ide -> /code/compiler/ide
+return Astro.redirect('/code/compiler/ide', 301);
 ---
-
-<Layout
-  title="Fetchly IDE — Online Code Sandbox"
-  description="Fetchly IDE is a professional online code sandbox with Monaco Editor, multi-language support, live preview, and integrated terminal."
-  keywords="fetchly ide, code sandbox, online ide, monaco editor, web sandbox, python wasm"
-  hideAssistant={true}
->
-  <main class="h-screen w-screen overflow-hidden bg-[#080808]">
-    <IdeApp client:only="react" />
-  </main>
-</Layout>

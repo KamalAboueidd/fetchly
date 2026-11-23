@@ -4,7 +4,7 @@ export const navLinks: NavLink[] = [
   { label: 'Browse', href: '/browse', hasMegaMenu: true },
   { label: 'Collections', href: '/collections' },
   { label: 'Explorer', href: '/explorer' },
-  { label: 'IDE', href: '/ide', external: true },
+  { label: 'IDE', href: '/code/compiler/ide', external: true },
   { label: 'Compare', href: '/compare' },
   { label: 'Guide', href: '/guide' },
   { label: 'Docs', href: '/docs' },
