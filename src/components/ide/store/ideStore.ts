@@ -1,4 +1,4 @@
-import { proxy } from 'valtio';
+import { proxy, subscribe } from 'valtio';
 import type { ProjectFile, ProjectTemplateId, ConsoleMessage, PreviewDevice, IdeSettings, SupportedLanguage } from '../types';
 import { IDE_TEMPLATES } from '../templates/index';
 import { detectLanguageFromFilename, detectLanguageFromContent } from '../intelligence/languageDetector';
@@ -262,3 +262,74 @@ export const ideActions = {
     ideStore.settings[key] = value;
   },
 };
+
+function decodeProjectState(encoded: string): any {
+  try {
+    const binary = atob(decodeURIComponent(encoded));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  } catch (err) {
+    console.warn('Failed to decode shared project URL:', err);
+    return null;
+  }
+}
+
+let persistenceInitialized = false;
+
+export function initWorkspacePersistence() {
+  if (typeof window === 'undefined' || persistenceInitialized) return;
+  persistenceInitialized = true;
+
+  // 1. Check if URL has #share=
+  if (window.location.hash.startsWith('#share=')) {
+    const encoded = window.location.hash.replace('#share=', '');
+    const data = decodeProjectState(encoded);
+    if (data && Array.isArray(data.files) && data.files.length > 0) {
+      ideStore.files = data.files;
+      ideStore.activeFileId = data.activeFileId || data.files[0].id;
+      ideStore.openTabs = data.files.map((f: any) => f.id);
+      if (data.templateId) ideStore.currentTemplateId = data.templateId;
+      if (data.projectName) ideStore.projectName = data.projectName;
+      return;
+    }
+  }
+
+  // 2. Otherwise restore from localStorage
+  try {
+    const saved = localStorage.getItem('fetchly_ide_workspace');
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (Array.isArray(data.files) && data.files.length > 0) {
+        ideStore.files = data.files;
+        ideStore.activeFileId = data.activeFileId || data.files[0].id;
+        ideStore.openTabs = data.openTabs || data.files.map((f: any) => f.id);
+        if (data.currentTemplateId) ideStore.currentTemplateId = data.currentTemplateId;
+      }
+    }
+  } catch (err) {
+    console.warn('Failed to restore workspace from localStorage:', err);
+  }
+
+  // 3. Auto-save debounced on change
+  let saveTimer: any = null;
+  subscribe(ideStore, () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(
+          'fetchly_ide_workspace',
+          JSON.stringify({
+            files: ideStore.files,
+            activeFileId: ideStore.activeFileId,
+            currentTemplateId: ideStore.currentTemplateId,
+            openTabs: ideStore.openTabs,
+          })
+        );
+      } catch {}
+    }, 400);
+  });
+}

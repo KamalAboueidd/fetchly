@@ -1,36 +1,23 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { Play, Download, Settings, Keyboard, Command, ArrowLeft, Sun, Moon } from 'lucide-react';
+import { Play, Settings, Command, ArrowLeft, Sun, Moon, Share2 } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface IdeNavbarProps {
   onOpenSettings: () => void;
-  onOpenShortcuts: () => void;
   onOpenCommands: () => void;
+  onOpenShare: () => void;
   onRun: () => void;
 }
 
 export const IdeNavbar: React.FC<IdeNavbarProps> = ({
   onOpenSettings,
-  onOpenShortcuts,
   onOpenCommands,
+  onOpenShare,
   onRun,
 }) => {
   const snap = useSnapshot(ideStore);
   const isDark = snap.theme === 'dark';
-
-  const handleExportZip = () => {
-    const bundle: Record<string, string> = {};
-    snap.files.forEach((f) => {
-      bundle[f.name] = f.content;
-    });
-    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${snap.projectName.toLowerCase().replace(/\s+/g, '-')}-project.json`;
-    a.click();
-  };
 
   return (
     <header
@@ -102,26 +89,15 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
           {isDark ? <Sun className="w-3.5 h-3.5" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
         </button>
 
-        {/* Export */}
+        {/* Share Button (Replaces Export & Shortcuts) */}
         <button
           type="button"
-          onClick={handleExportZip}
-          title="Export Project"
+          onClick={onOpenShare}
+          title="مشاركة المشروع (Share)"
           className="p-1.5 transition-colors"
           style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
-          <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
-        </button>
-
-        {/* Shortcuts */}
-        <button
-          type="button"
-          onClick={onOpenShortcuts}
-          title="Keyboard Shortcuts"
-          className="p-1.5 transition-colors"
-          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
-        >
-          <Keyboard className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <Share2 className="w-3.5 h-3.5" strokeWidth={1.75} />
         </button>
 
         {/* Settings */}

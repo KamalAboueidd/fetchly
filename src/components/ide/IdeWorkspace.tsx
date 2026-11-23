@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
-import { ideStore, ideActions } from './store/ideStore';
+import { ideStore, ideActions, initWorkspacePersistence } from './store/ideStore';
 import { IdeNavbar } from './IdeNavbar';
 import { ActivityBar } from './ActivityBar';
 import { FileExplorer } from './FileExplorer';
@@ -10,6 +10,7 @@ import { TerminalPanel } from './TerminalPanel';
 import { CommandPalette } from './CommandPalette';
 import { ShortcutsModal } from './ShortcutsModal';
 import { SettingsModal } from './SettingsModal';
+import { ShareModal } from './ShareModal';
 import { getRuntimeForLanguage } from './runtimes';
 import { X } from 'lucide-react';
 
@@ -20,7 +21,12 @@ export const IdeWorkspace: React.FC = () => {
   const [commandPaletteMode, setCommandPaletteMode] = useState<'commands' | 'files'>('commands');
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const hasRunOnce = useRef(false);
+
+  useEffect(() => {
+    initWorkspacePersistence();
+  }, []);
 
   const isDark = snap.theme === 'dark';
 
@@ -169,8 +175,8 @@ export const IdeWorkspace: React.FC = () => {
     <div className="h-screen w-screen flex flex-col overflow-hidden select-none" style={{ background: bg, color: text }}>
       <IdeNavbar
         onOpenSettings={() => setIsSettingsOpen(true)}
-        onOpenShortcuts={() => setIsShortcutsOpen(true)}
         onOpenCommands={() => { setCommandPaletteMode('commands'); setIsCommandPaletteOpen(true); }}
+        onOpenShare={() => setIsShareOpen(true)}
         onRun={ideActions.triggerRun}
       />
 
@@ -269,6 +275,7 @@ export const IdeWorkspace: React.FC = () => {
       <CommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} mode={commandPaletteMode} />
       <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
+      <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
     </div>
   );
 };
