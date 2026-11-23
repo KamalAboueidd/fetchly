@@ -2,7 +2,7 @@ import React from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
-import { FolderTree, Eye, SquareTerminal, Sparkles } from 'lucide-react';
+import { FolderTree, Eye, SquareTerminal } from 'lucide-react';
 import type { SupportedLanguage } from './types';
 
 const OFFICIAL_LOGOS: Record<string, string> = {
@@ -23,7 +23,7 @@ const OFFICIAL_LOGOS: Record<string, string> = {
   json: '/icons/languages/json.svg',
 };
 
-// Official language logos - pixel-perfect, authentic brand assets
+// Official language logos
 function LanguageLogo({ lang, isActive, isDark }: { lang: SupportedLanguage; isActive: boolean; isDark: boolean }) {
   const iconSrc = OFFICIAL_LOGOS[lang];
   if (!iconSrc) {
@@ -35,7 +35,6 @@ function LanguageLogo({ lang, isActive, isDark }: { lang: SupportedLanguage; isA
   }
 
   const opacity = isActive ? 1 : isDark ? 0.75 : 0.8;
-  // Rust logo defaults to black fill; invert to crisp white in dark theme
   const filter = lang === 'rust' && isDark ? 'brightness(0) invert(1)' : 'none';
 
   return (
@@ -71,8 +70,8 @@ export const ActivityBar: React.FC = () => {
               key={tpl.id}
               type="button"
               onClick={() => ideActions.loadTemplate(tpl.id as any)}
-              title={tpl.name}
-              className="group relative w-full h-10 flex items-center justify-center transition-all shrink-0"
+              aria-label={tpl.name}
+              className="group relative w-full h-10 flex items-center justify-center transition-all shrink-0 cursor-pointer"
               style={{
                 borderLeft: isActive ? '2px solid #F2481B' : '2px solid transparent',
                 background: isActive ? (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)') : 'transparent',
@@ -80,9 +79,9 @@ export const ActivityBar: React.FC = () => {
             >
               <LanguageLogo lang={tpl.mainLanguage} isActive={isActive} isDark={isDark} />
 
-              {/* Tooltip */}
+              {/* Tooltip: opacity only, no movement */}
               <span
-                className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 shadow-lg"
+                className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-150 z-50 rounded shadow-lg"
                 style={{
                   background: isDark ? '#1C1C1C' : '#333333',
                   color: '#FFFFFF',
@@ -105,41 +104,64 @@ export const ActivityBar: React.FC = () => {
         <button
           type="button"
           onClick={() => ideActions.togglePanel('explorer')}
-          title="Toggle Explorer (Ctrl+B)"
-          className="w-10 h-10 flex items-center justify-center transition-colors"
+          aria-label="Toggle Explorer (Ctrl+B)"
+          className="group relative w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
           style={{ color: snap.layout.explorerVisible ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
         >
           <FolderTree className="w-[18px] h-[18px]" strokeWidth={1.5} />
+          <span
+            className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-150 z-50 rounded shadow-lg"
+            style={{
+              background: isDark ? '#1C1C1C' : '#333333',
+              color: '#FFFFFF',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)'}`,
+              fontFamily: "'Inter Tight', system-ui, sans-serif",
+            }}
+          >
+            Toggle Explorer (Ctrl+B)
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => ideActions.togglePanel('preview')}
-          title="Toggle Preview"
-          className="w-10 h-10 flex items-center justify-center transition-colors"
+          aria-label="Toggle Preview"
+          className="group relative w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
           style={{ color: snap.layout.previewVisible ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
         >
           <Eye className="w-[18px] h-[18px]" strokeWidth={1.5} />
+          <span
+            className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-150 z-50 rounded shadow-lg"
+            style={{
+              background: isDark ? '#1C1C1C' : '#333333',
+              color: '#FFFFFF',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)'}`,
+              fontFamily: "'Inter Tight', system-ui, sans-serif",
+            }}
+          >
+            Toggle Preview
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => ideActions.togglePanel('terminal')}
-          title="Toggle Terminal (Ctrl+J)"
-          className="w-10 h-10 flex items-center justify-center transition-colors"
+          aria-label="Toggle Output (Ctrl+J)"
+          className="group relative w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
           style={{ color: snap.layout.terminalVisible ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
         >
           <SquareTerminal className="w-[18px] h-[18px]" strokeWidth={1.5} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => ideActions.toggleApiLibrary(true)}
-          title="Fetchly API Library (230+ Free Public APIs)"
-          className="w-10 h-10 flex items-center justify-center transition-colors hover:text-[#F2481B]"
-          style={{ color: snap.isApiLibraryOpen ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
-        >
-          <Sparkles className="w-[18px] h-[18px]" strokeWidth={1.5} />
+          <span
+            className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-150 z-50 rounded shadow-lg"
+            style={{
+              background: isDark ? '#1C1C1C' : '#333333',
+              color: '#FFFFFF',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)'}`,
+              fontFamily: "'Inter Tight', system-ui, sans-serif",
+            }}
+          >
+            Toggle Output (Ctrl+J)
+          </span>
         </button>
       </div>
     </div>
