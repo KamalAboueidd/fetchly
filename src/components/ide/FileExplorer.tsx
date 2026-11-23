@@ -142,7 +142,12 @@ export const FileExplorer: React.FC = () => {
           return (
             <div
               key={file.id}
-              onClick={() => ideActions.setActiveFile(file.id)}
+              onClick={() => {
+                ideActions.setActiveFile(file.id);
+                if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                  ideStore.layout.explorerVisible = false;
+                }
+              }}
               className="group flex items-center justify-between px-3 py-1.5 cursor-pointer text-xs transition-colors"
               style={{
                 background: isActive ? activeBg : 'transparent',

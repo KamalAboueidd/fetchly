@@ -46,6 +46,8 @@ const initialFiles: ProjectFile[] = defaultTemplate.files && Array.isArray(defau
   ? JSON.parse(JSON.stringify(defaultTemplate.files))
   : [];
 
+const isMobileClient = typeof window !== 'undefined' && window.innerWidth < 768;
+
 export const ideStore = proxy<IdeState>({
   files: initialFiles,
   activeFileId: initialFiles[0]?.id || '',
@@ -61,9 +63,9 @@ export const ideStore = proxy<IdeState>({
   runtimeMessage: '',
   theme: 'dark',
   layout: {
-    explorerVisible: true,
+    explorerVisible: !isMobileClient,
     previewVisible: initialFiles.some((f) => f.name.endsWith('.html') || f.name.endsWith('.htm')),
-    terminalVisible: true,
+    terminalVisible: !isMobileClient,
     explorerWidth: 220,
     previewWidth: 420,
     terminalHeight: 180,
@@ -344,6 +346,10 @@ export function initWorkspacePersistence() {
         ideStore.openTabs = data.openTabs || data.files.map((f: any) => f.id);
         if (data.currentTemplateId) ideStore.currentTemplateId = data.currentTemplateId;
       }
+    }
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      ideStore.layout.explorerVisible = false;
+      ideStore.layout.terminalVisible = false;
     }
   } catch (err) {
     console.warn('Failed to restore workspace from localStorage:', err);

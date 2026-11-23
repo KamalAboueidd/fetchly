@@ -50,7 +50,7 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
 
   return (
     <footer
-      className="h-[24px] px-3 flex items-center justify-between text-[11px] font-mono shrink-0 select-none z-20 border-t"
+      className="h-[24px] px-3 flex items-center justify-between text-[11px] font-mono shrink-0 select-none z-20 border-t whitespace-nowrap overflow-hidden"
       style={{
         background: bg,
         borderColor: border,
@@ -59,19 +59,17 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
       }}
     >
       {/* Left side: Project Name, Status Indicator, API Library, Docs */}
-      <div className="flex items-center gap-3">
-        {/* Project Name (replaces non-existent git branch) */}
+      <div className="flex items-center gap-2.5 overflow-hidden">
+        {/* Project Name (shown on sm: and up) */}
         {snap.projectName && (
-          <>
-            <div className="flex items-center gap-1.5" style={{ color: textPrimary }}>
-              <span className="font-semibold text-[10px] truncate max-w-[160px]">{snap.projectName}</span>
-            </div>
-            <div className="h-2.5 w-px" style={{ background: border }} />
-          </>
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0" style={{ color: textPrimary }}>
+            <span className="font-semibold text-[10px] truncate max-w-[120px]">{snap.projectName}</span>
+            <div className="h-2.5 w-px ml-1.5" style={{ background: border }} />
+          </div>
         )}
 
         {/* Real Store Status Machine */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           {isRunning ? (
             <span className="flex items-center gap-1 text-[#F2481B]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F2481B] animate-ping" />
@@ -85,93 +83,94 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
           ) : isError ? (
             <span className="flex items-center gap-1 text-[#EF4444]">
               <AlertCircle className="w-3 h-3 shrink-0" />
-              <span className="text-[10px] truncate max-w-[180px]">{snap.runtimeMessage || 'Error'}</span>
+              <span className="text-[10px] truncate max-w-[140px]">{snap.runtimeMessage || 'Error'}</span>
             </span>
           ) : isSuccess ? (
             <span className="flex items-center gap-1 text-[#22C55E]">
               <CheckCircle2 className="w-3 h-3 shrink-0" />
-              <span className="text-[10px]">{isSyntaxCheckOnly ? 'Syntax OK' : 'Success (Exit 0)'}</span>
+              <span className="text-[10px]">{isSyntaxCheckOnly ? 'Syntax OK' : 'Success'}</span>
             </span>
           ) : (
             <span className="flex items-center gap-1 text-zinc-500">
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
-              <span className="text-[10px]">Idle</span>
+              <span className="text-[10px]">Ready</span>
             </span>
           )}
         </div>
 
-        <div className="h-2.5 w-px" style={{ background: border }} />
+        {/* Fetchly APIs Library Button (desktop only >= md) */}
+        <div className="hidden md:flex items-center gap-2">
+          <div className="h-2.5 w-px" style={{ background: border }} />
+          <button
+            type="button"
+            onClick={onOpenApiLibrary}
+            title="Browse Free Public APIs and insert fetch code"
+            aria-label="Browse Free Public APIs and insert fetch code"
+            className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+            style={{ color: textPrimary }}
+          >
+            <img src="/favicon.svg" alt="Fetchly" className="w-3.5 h-3.5 object-contain shrink-0" />
+            <span className="text-[10px] font-semibold">Fetchly APIs</span>
+          </button>
+        </div>
 
-        {/* Fetchly APIs Library Button with Official Fetchly Icon */}
-        <button
-          type="button"
-          onClick={onOpenApiLibrary}
-          title="Browse Free Public APIs and insert fetch code"
-          aria-label="Browse Free Public APIs and insert fetch code"
-          className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
-          style={{ color: textPrimary }}
-        >
-          <img src="/favicon.svg" alt="Fetchly" className="w-3.5 h-3.5 object-contain shrink-0" />
-          <span className="text-[10px] font-semibold">Fetchly APIs</span>
-        </button>
-
-        {/* IDE Reference Docs Link */}
-        <a
-          href="/ide/docs"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Open Fetchly IDE Developer Reference Manual"
-          aria-label="Open Fetchly IDE Developer Reference Manual"
-          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
-          style={{ color: textMuted }}
-        >
-          <BookOpen className="w-3 h-3" />
-          <span className="text-[10px]">IDE Reference</span>
-        </a>
+        {/* IDE Reference Docs Link (desktop only >= md) */}
+        <div className="hidden md:flex items-center gap-2">
+          <div className="h-2.5 w-px" style={{ background: border }} />
+          <a
+            href="/ide/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open Fetchly IDE Developer Reference Manual"
+            aria-label="Open Fetchly IDE Developer Reference Manual"
+            className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+            style={{ color: textMuted }}
+          >
+            <BookOpen className="w-3 h-3" />
+            <span className="text-[10px]">Reference</span>
+          </a>
+        </div>
       </div>
 
       {/* Right side: Language Name, Syntax Check Tag, UTF-8, Powered by */}
-      <div className="flex items-center gap-3 text-[10px]">
+      <div className="flex items-center gap-2.5 text-[10px] shrink-0">
         {/* Active Language with exact capitalization and syntax-check tag */}
-        <div className="hidden sm:flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <Code2 className="w-3 h-3" style={{ color: textMuted }} />
           <span>{langName}</span>
           {isSyntaxCheckOnly && (
-            <span className="text-[9px] px-1 py-0.5 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 font-mono">
+            <span className="hidden sm:inline text-[9px] px-1 py-0.2 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 font-mono">
               Syntax check only
             </span>
           )}
         </div>
 
-        <div className="hidden sm:block h-2.5 w-px" style={{ background: border }} />
+        {/* Tab Size & Encoding (desktop only >= lg) */}
+        <span className="hidden lg:inline">&bull; Spaces: {snap.settings.tabSize}</span>
+        <span className="hidden lg:inline">&bull; UTF-8</span>
 
-        {/* Tab Size */}
-        <span className="hidden md:inline">Spaces: {snap.settings.tabSize}</span>
-
-        {/* Encoding */}
-        <span className="hidden md:inline">UTF-8</span>
-
-        <div className="h-2.5 w-px" style={{ background: border }} />
-
-        {/* Powered by Kamal Abou Eid */}
-        <a
-          href="https://kamalaboueidd.site"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Created & Engineered by Kamal Abou Eid"
-          aria-label="Created & Engineered by Kamal Abou Eid"
-          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors group cursor-pointer"
-          style={{ color: textMuted }}
-        >
-          <span className="transition-colors group-hover:text-[#F2481B]">Powered by</span>
-          <span
-            className="font-semibold transition-colors group-hover:text-[#F2481B]"
-            style={{ color: textPrimary }}
+        {/* Powered by Kamal Abou Eid (tablet/desktop >= sm) */}
+        <div className="hidden sm:flex items-center gap-1">
+          <div className="h-2.5 w-px mr-1" style={{ background: border }} />
+          <a
+            href="https://kamalaboueidd.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Created & Engineered by Kamal Abou Eid"
+            aria-label="Created & Engineered by Kamal Abou Eid"
+            className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors group cursor-pointer"
+            style={{ color: textMuted }}
           >
-            kamalaboueidd.site
-          </span>
-          <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100 group-hover:text-[#F2481B]" />
-        </a>
+            <span className="transition-colors group-hover:text-[#F2481B]">Powered by</span>
+            <span
+              className="font-semibold transition-colors group-hover:text-[#F2481B]"
+              style={{ color: textPrimary }}
+            >
+              kamalaboueidd.site
+            </span>
+            <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100 group-hover:text-[#F2481B]" />
+          </a>
+        </div>
       </div>
     </footer>
   );

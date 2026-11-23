@@ -323,17 +323,18 @@ export const IdeWorkspace: React.FC = () => {
       <div className="flex-1 flex overflow-hidden relative">
         <ActivityBar />
 
-        {snap.layout.explorerVisible && <FileExplorer />}
-
         {snap.layout.explorerVisible && (
-          <div
-            onMouseDown={() => { isResizingExplorer.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
-            className="w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
-            style={{ background: 'transparent' }}
-          />
+          <div className="md:relative fixed inset-y-0 left-12 z-30 shadow-2xl md:shadow-none flex" style={{ background: bg }}>
+            <FileExplorer />
+            <div
+              onMouseDown={() => { isResizingExplorer.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
+              className="hidden md:block w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
+              style={{ background: 'transparent' }}
+            />
+          </div>
         )}
 
-        <div className="flex-1 flex flex-col overflow-hidden min-w-[280px]" style={{ background: bg }}>
+        <div className="flex-1 flex flex-col overflow-hidden min-w-0" style={{ background: bg }}>
           {/* Shared Link Notice Banner */}
           {snap.isSharedProjectNoticeVisible && (
             <div className="px-4 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-xs flex items-center justify-between font-mono shrink-0">

@@ -83,7 +83,8 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
           type="button"
           onClick={ideActions.toggleTheme}
           title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          className="p-1.5 transition-colors"
+          aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="p-1.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
           style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           {isDark ? <Sun className="w-3.5 h-3.5" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
@@ -94,7 +95,8 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
           type="button"
           onClick={onOpenShare}
           title="Share Project"
-          className="p-1.5 transition-colors"
+          aria-label="Share Project"
+          className="p-1.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
           style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           <Share2 className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -105,7 +107,8 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
           type="button"
           onClick={onOpenSettings}
           title="Settings"
-          className="p-1.5 transition-colors"
+          aria-label="Settings"
+          className="p-1.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
           style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           <Settings className="w-3.5 h-3.5" strokeWidth={1.75} />
