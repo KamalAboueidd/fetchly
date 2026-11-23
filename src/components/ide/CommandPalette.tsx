@@ -12,6 +12,7 @@ interface CommandPaletteProps {
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, mode }) => {
   const snap = useSnapshot(ideStore);
+  const isDark = snap.theme === 'dark';
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -19,6 +20,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
   }, [isOpen, mode]);
 
   if (!isOpen) return null;
+
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const headerBg = isDark ? '#0D0D0D' : '#F8F8F8';
+  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const text = isDark ? '#FFFFFF' : '#18181B';
+  const textMuted = isDark ? '#A1A1AA' : '#71717A';
+  const hoverBg = isDark ? '#161616' : '#F4F4F5';
+  const kbdBg = isDark ? '#1A1A1A' : '#E4E4E7';
 
   const commands = [
     {
@@ -35,7 +44,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-toggle-term',
       label: 'Toggle Integrated Terminal',
       shortcut: 'Ctrl+J',
-      icon: <Terminal className="w-4 h-4 text-[#A1A1AA]" />,
+      icon: <Terminal className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.togglePanel('terminal');
         onClose();
@@ -45,7 +54,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-toggle-preview',
       label: 'Toggle Live Preview Panel',
       shortcut: 'Ctrl+\\',
-      icon: <Eye className="w-4 h-4 text-[#A1A1AA]" />,
+      icon: <Eye className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.togglePanel('preview');
         onClose();
@@ -55,7 +64,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-toggle-explorer',
       label: 'Toggle File Explorer Sidebar',
       shortcut: 'Ctrl+B',
-      icon: <Layers className="w-4 h-4 text-[#A1A1AA]" />,
+      icon: <Layers className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.togglePanel('explorer');
         onClose();
@@ -65,7 +74,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-clear',
       label: 'Clear Terminal & Console Logs',
       shortcut: 'Ctrl+L',
-      icon: <Terminal className="w-4 h-4 text-[#A1A1AA]" />,
+      icon: <Terminal className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.clearLogs();
         onClose();
@@ -75,7 +84,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: `tpl-${tpl.id}`,
       label: `Switch Template: ${tpl.name} (${tpl.mainLanguage})`,
       shortcut: '',
-      icon: <FileCode2 className="w-4 h-4 text-[#61AFEF]" />,
+      icon: <FileCode2 className="w-4 h-4 text-[#22C55E]" />,
       action: () => {
         ideActions.loadTemplate(tpl.id);
         onClose();
@@ -93,16 +102,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-24 p-4 bg-black/70 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-24 p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-[#0E0E0E] border border-white/15 shadow-2xl flex flex-col overflow-hidden text-[#FFFFFF]"
+        className="w-full max-w-lg rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
+        style={{ background: bg, border: `1px solid ${border}`, color: text }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="h-11 px-3 border-b border-white/10 flex items-center gap-2.5 bg-[#141414]">
-          <Search className="w-4 h-4 text-[#A1A1AA] shrink-0" />
+        <div
+          className="h-12 px-4 flex items-center gap-2.5 transition-colors"
+          style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
+        >
+          <Search className="w-4 h-4 shrink-0" style={{ color: textMuted }} />
           <input
             autoFocus
             type="text"
@@ -113,22 +126,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                 ? 'Type a file name to open (e.g. script.js)...'
                 : 'Type a command or template name...'
             }
-            className="w-full bg-transparent border-0 outline-none text-xs font-mono text-[#FFFFFF] placeholder-[#71717A]"
+            className="w-full bg-transparent border-0 outline-none text-xs font-mono transition-colors"
+            style={{ color: text }}
           />
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+            className="p-1 rounded-md hover:bg-white/10 transition-colors"
+            style={{ color: textMuted }}
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results List */}
-        <div className="max-h-72 overflow-y-auto p-1.5 space-y-0.5 ide-scrollbar font-mono text-xs">
+        <div className="max-h-72 overflow-y-auto p-2 space-y-0.5 ide-scrollbar font-mono text-xs">
           {mode === 'files' ? (
             filteredFiles.length === 0 ? (
-              <div className="p-3 text-center text-[#71717A]">No matching files found.</div>
+              <div className="p-3 text-center" style={{ color: textMuted }}>No matching files found.</div>
             ) : (
               filteredFiles.map((file) => (
                 <div
@@ -137,31 +152,40 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
                     ideActions.setActiveFile(file.id);
                     onClose();
                   }}
-                  className="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-[#1C1C1C] transition-colors"
+                  className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-colors"
+                  style={{ color: text }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = hoverBg)}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                 >
                   <div className="flex items-center gap-2">
-                    <FileCode2 className="w-4 h-4 text-[#A1A1AA]" />
-                    <span className="font-semibold text-[#FFFFFF]">{file.name}</span>
+                    <FileCode2 className="w-4 h-4" style={{ color: textMuted }} />
+                    <span className="font-semibold">{file.name}</span>
                   </div>
-                  <span className="text-[10px] text-[#71717A] uppercase">{file.language}</span>
+                  <span className="text-[10px] uppercase font-mono" style={{ color: textMuted }}>{file.language}</span>
                 </div>
               ))
             )
           ) : filteredCommands.length === 0 ? (
-            <div className="p-3 text-center text-[#71717A]">No matching commands found.</div>
+            <div className="p-3 text-center" style={{ color: textMuted }}>No matching commands found.</div>
           ) : (
             filteredCommands.map((cmd) => (
               <div
                 key={cmd.id}
                 onClick={cmd.action}
-                className="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-[#1C1C1C] transition-colors"
+                className="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-colors"
+                style={{ color: text }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = hoverBg)}
+                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
               >
                 <div className="flex items-center gap-2.5">
                   {cmd.icon}
-                  <span className="text-[#FFFFFF] font-medium">{cmd.label}</span>
+                  <span className="font-medium">{cmd.label}</span>
                 </div>
                 {cmd.shortcut && (
-                  <span className="text-[10px] text-[#A1A1AA] bg-[#222222] px-1.5 py-0.5 font-mono">
+                  <span
+                    className="text-[10px] px-2 py-0.5 rounded font-mono"
+                    style={{ background: kbdBg, color: textMuted }}
+                  >
                     {cmd.shortcut}
                   </span>
                 )}

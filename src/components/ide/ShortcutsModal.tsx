@@ -1,5 +1,7 @@
 import React from 'react';
+import { useSnapshot } from 'valtio';
 import { X, Keyboard } from 'lucide-react';
+import { ideStore } from './store/ideStore';
 
 interface ShortcutsModalProps {
   isOpen: boolean;
@@ -7,13 +9,24 @@ interface ShortcutsModalProps {
 }
 
 export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose }) => {
+  const snap = useSnapshot(ideStore);
+  const isDark = snap.theme === 'dark';
+
   if (!isOpen) return null;
+
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const headerBg = isDark ? '#0D0D0D' : '#F8F8F8';
+  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const text = isDark ? '#FFFFFF' : '#18181B';
+  const textMuted = isDark ? '#A1A1AA' : '#71717A';
+  const kbdBg = isDark ? '#1A1A1A' : '#E4E4E7';
 
   const shortcuts = [
     { key: 'Ctrl + Enter', desc: 'Run / Execute active project' },
     { key: 'Ctrl + S', desc: 'Save & validate project files' },
     { key: 'Ctrl + P', desc: 'Quick Open: search and switch files' },
     { key: 'Ctrl + Shift + P', desc: 'Command Palette: trigger all actions' },
+    { key: 'Ctrl + \\', desc: 'Split Editor Window side-by-side' },
     { key: 'Ctrl + B', desc: 'Toggle File Explorer sidebar' },
     { key: 'Ctrl + J', desc: 'Toggle Integrated Terminal' },
     { key: 'Ctrl + F', desc: 'Find in active file' },
@@ -24,32 +37,44 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[#0E0E0E] border border-white/15 shadow-2xl flex flex-col overflow-hidden text-[#FFFFFF]"
+        className="w-full max-w-md rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
+        style={{ background: bg, border: `1px solid ${border}`, color: text }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="h-10 px-4 border-b border-white/10 flex items-center justify-between bg-[#141414]">
-          <div className="flex items-center gap-2">
+        <div
+          className="h-11 px-5 flex items-center justify-between"
+          style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
+        >
+          <div className="flex items-center gap-2.5">
             <Keyboard className="w-4 h-4 text-[#F2481B]" />
             <span className="text-xs font-mono font-bold tracking-tight">Keyboard Shortcuts</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+            className="p-1 rounded-md hover:bg-white/10 transition-colors"
+            style={{ color: textMuted }}
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="p-4 space-y-2.5 font-mono text-xs max-h-80 overflow-y-auto ide-scrollbar">
+        <div className="p-5 space-y-2.5 font-mono text-xs max-h-80 overflow-y-auto ide-scrollbar">
           {shortcuts.map((s, idx) => (
-            <div key={idx} className="flex items-center justify-between py-1 border-b border-white/5">
-              <span className="text-[#A1A1AA]">{s.desc}</span>
-              <kbd className="bg-[#1C1C1C] border border-white/15 px-2 py-0.5 text-[11px] text-[#FFFFFF] font-mono">
+            <div
+              key={idx}
+              className="flex items-center justify-between py-1.5"
+              style={{ borderBottom: `1px solid ${border}` }}
+            >
+              <span style={{ color: textMuted }}>{s.desc}</span>
+              <kbd
+                className="px-2 py-0.5 text-[11px] font-mono rounded"
+                style={{ background: kbdBg, border: `1px solid ${border}`, color: text }}
+              >
                 {s.key}
               </kbd>
             </div>
