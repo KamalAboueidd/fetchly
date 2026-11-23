@@ -127,14 +127,19 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       };
     } catch (runtimeErr: any) {
       const duration = Math.round(performance.now() - startTime);
-      const errMsg = runtimeErr.stack || runtimeErr.message || 'Runtime execution error';
-      context.onStatusChange('error', `${entryFile.name}: ${runtimeErr.message}`);
+      const stack = runtimeErr.stack || '';
+      const stackMatch = stack.match(/<anonymous>:(\d+):(\d+)/) || stack.match(/eval:(\d+):(\d+)/);
+      const line = stackMatch ? Math.max(1, parseInt(stackMatch[1], 10) - 2) : 1;
+      const col = stackMatch ? parseInt(stackMatch[2], 10) : 1;
+
+      const errMsg = `${entryFile.name}:${line}:${col}: ${runtimeErr.message || 'Runtime execution error'}`;
+      context.onStatusChange('error', errMsg);
       context.onLog('error', errMsg);
       return {
         success: false,
         durationMs: duration,
         error: runtimeErr.message,
-        errorLocation: { file: entryFile.name, line: 1 },
+        errorLocation: { file: entryFile.name, line, column: col },
       };
     }
   },

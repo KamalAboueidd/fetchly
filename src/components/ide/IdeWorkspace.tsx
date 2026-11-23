@@ -4,7 +4,7 @@ import { ideStore, ideActions, initWorkspacePersistence } from './store/ideStore
 import { IdeNavbar } from './IdeNavbar';
 import { ActivityBar } from './ActivityBar';
 import { FileExplorer } from './FileExplorer';
-import { MonacoEditor, setMonacoModelMarkers, clearMonacoModelMarkers } from './MonacoEditor';
+import { MonacoEditor, setMonacoModelMarkers, clearMonacoModelMarkers, getActiveEditorValue } from './MonacoEditor';
 import { PreviewPanel } from './PreviewPanel';
 import { TerminalPanel } from './TerminalPanel';
 import { CommandPalette } from './CommandPalette';
@@ -40,12 +40,19 @@ export const IdeWorkspace: React.FC = () => {
     const currentActiveFile = ideStore.files.find((f) => f.id === activeId) || ideStore.files[0];
     if (!currentActiveFile) return;
 
+    // Synchronize live editor content immediately
+    const liveVal = getActiveEditorValue();
+    if (liveVal !== null && liveVal !== currentActiveFile.content) {
+      currentActiveFile.content = liveVal;
+      ideActions.updateContent(currentActiveFile.id, liveVal);
+    }
+
+    // Clear previous logs on new execution for pristine output
+    ideActions.clearLogs();
     clearMonacoModelMarkers();
     ideStore.isRunning = true;
-
-    if (ideStore.logs.length > 0) {
-      ideActions.addLog('system', `--- Execution: ${currentActiveFile.name} [${new Date().toLocaleTimeString()}] ---`);
-    }
+    ideStore.runtimeStatus = 'running';
+    ideStore.runtimeMessage = `Compiling & running ${currentActiveFile.name}...`;
 
     const hasHtml = ideStore.files.some((f) => f.name.endsWith('.html'));
     const runtime = getRuntimeForLanguage(currentActiveFile.language, hasHtml);

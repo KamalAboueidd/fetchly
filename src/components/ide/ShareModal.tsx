@@ -89,16 +89,16 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     a.click();
   };
 
-  const bg = isDark ? '#111111' : '#FFFFFF';
-  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-  const headerBg = isDark ? '#161616' : '#F6F6F6';
-  const cardBg = isDark ? '#181818' : '#FBFBFB';
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const border = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+  const headerBg = isDark ? '#080808' : '#FAFAFA';
+  const cardBg = isDark ? '#0F0F0F' : '#F5F5F5';
   const text = isDark ? '#FFFFFF' : '#1A1A1A';
-  const textMuted = isDark ? '#A1A1AA' : '#6B6B6B';
+  const textMuted = isDark ? '#9CA3AF' : '#6B6B6B';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none"
       onClick={onClose}
     >
       <div
@@ -123,7 +123,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
             style={{ color: textMuted }}
           >
             <X className="w-4 h-4" />
@@ -136,19 +136,14 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
             Choose how you want to share your project: create an instant shareable URL containing your entire workspace, or export as a JSON bundle.
           </p>
 
-          {/* Option 1: Shareable URL */}
+          {/* Option 1: Shareable URL (Borderless Card) */}
           <div
             className="p-4 space-y-3 rounded-xl transition-all"
-            style={{ background: cardBg, border: `1px solid ${border}` }}
+            style={{ background: cardBg }}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Link className="w-4 h-4 text-[#F2481B]" />
-                <span className="font-semibold text-xs text-white">Shareable URL</span>
-              </div>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tracking-wide text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/20">
-                Saves Full Workspace
-              </span>
+            <div className="flex items-center gap-2">
+              <Link className="w-4 h-4 text-[#F2481B]" />
+              <span className="font-semibold text-xs text-white">Shareable URL</span>
             </div>
 
             <p className="text-[11px] leading-normal" style={{ color: textMuted }}>
@@ -162,7 +157,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 value={shareUrl}
                 className="flex-1 text-[11px] px-3 py-2 rounded-lg font-mono outline-none truncate transition-colors"
                 style={{
-                  background: isDark ? '#0D0D0D' : '#FFFFFF',
+                  background: isDark ? '#050505' : '#FFFFFF',
                   border: `1px solid ${border}`,
                   color: isDark ? '#E4E4E7' : '#27272A',
                 }}
@@ -178,16 +173,14 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Option 2: Export as JSON */}
+          {/* Option 2: Export as JSON (Borderless Card) */}
           <div
             className="p-4 space-y-3 rounded-xl transition-all"
-            style={{ background: cardBg, border: `1px solid ${border}` }}
+            style={{ background: cardBg }}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FileJson className="w-4 h-4 text-[#38BDF8]" />
-                <span className="font-semibold text-xs text-white">JSON Bundle</span>
-              </div>
+            <div className="flex items-center gap-2">
+              <FileJson className="w-4 h-4 text-[#38BDF8]" />
+              <span className="font-semibold text-xs text-white">JSON Bundle</span>
             </div>
 
             <p className="text-[11px] leading-normal" style={{ color: textMuted }}>
@@ -200,7 +193,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 onClick={handleDownloadJson}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 active:scale-95"
                 style={{
-                  background: isDark ? '#242424' : '#EAEAEA',
+                  background: isDark ? '#1C1C1C' : '#E5E5E5',
                   color: text,
                   border: `1px solid ${border}`,
                 }}
@@ -214,7 +207,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 onClick={handleCopyJson}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 active:scale-95"
                 style={{
-                  background: isDark ? '#242424' : '#EAEAEA',
+                  background: isDark ? '#1C1C1C' : '#E5E5E5',
                   color: text,
                   border: `1px solid ${border}`,
                 }}

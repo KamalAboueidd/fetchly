@@ -50,6 +50,17 @@ export function clearMonacoModelMarkers(fileName?: string) {
   }
 }
 
+export function getActiveEditorValue(): string | null {
+  if (activeEditorInstance) {
+    try {
+      return activeEditorInstance.getValue();
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 function loadMonaco(): Promise<any> {
   if ((window as any).monaco) return Promise.resolve((window as any).monaco);
   if (monacoPromise) return monacoPromise;

@@ -9,7 +9,12 @@ export interface CompilerDiagnostic {
   severity: 'error' | 'warning';
 }
 
-// 1. AST & Syntax Validator
+// Strip ANSI escape color sequences from compiler output
+function stripAnsi(str: string): string {
+  return str.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
+}
+
+// 1. Strict AST & Pre-Compiler Syntax Validator
 export function validateSourceSyntax(code: string, fileName: string, lang: string): CompilerDiagnostic | null {
   const lines = code.split('\n');
 
@@ -35,14 +40,16 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
 
   // Check for unclosed string literals
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (line.startsWith('//') || line.startsWith('#')) continue;
+    const rawLine = lines[i];
+    const trimmed = rawLine.trim();
+    if (trimmed.startsWith('//') || trimmed.startsWith('#')) continue;
+
     let inDouble = false;
     let inSingle = false;
     let col = 1;
-    for (let c = 0; c < line.length; c++) {
-      const ch = line[c];
-      const prev = c > 0 ? line[c - 1] : '';
+    for (let c = 0; c < rawLine.length; c++) {
+      const ch = rawLine[c];
+      const prev = c > 0 ? rawLine[c - 1] : '';
       if (ch === '"' && prev !== '\\') {
         inDouble = !inDouble;
         col = c + 1;
@@ -124,10 +131,173 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
     };
   }
 
+  // Check required entry points
+  if (lang === 'go') {
+    if (!code.includes('package main')) {
+      return { file: fileName, line: 1, column: 1, message: "package clause missing: expected 'package main'", severity: 'error' };
+    }
+    if (!code.includes('func main()')) {
+      return { file: fileName, line: 1, column: 1, message: 'undefined: main (function main is undeclared in the main package)', severity: 'error' };
+    }
+  } else if (lang === 'rust') {
+    if (!code.includes('fn main()')) {
+      return { file: fileName, line: 1, column: 1, message: "error[E0601]: `main` function not found in crate", severity: 'error' };
+    }
+  } else if (lang === 'cpp' || lang === 'c') {
+    if (!code.includes('main(')) {
+      return { file: fileName, line: 1, column: 1, message: "undefined reference to `main' (ld error: entry point missing)", severity: 'error' };
+    }
+  } else if (lang === 'java') {
+    if (!code.includes('main(')) {
+      return { file: fileName, line: 1, column: 1, message: 'Error: Main method not found in class (public static void main(String[] args))', severity: 'error' };
+    }
+  } else if (lang === 'csharp') {
+    if (!code.includes('Main(') && !code.includes('Console.')) {
+      return { file: fileName, line: 1, column: 1, message: "error CS5001: Program does not contain a static 'Main' method", severity: 'error' };
+    }
+  } else if (lang === 'dart') {
+    if (!code.includes('main()')) {
+      return { file: fileName, line: 1, column: 1, message: "Error: No 'main' method found in executable", severity: 'error' };
+    }
+  }
+
+  // Semicolon checks for C-style languages (c, cpp, java, csharp, dart, php)
+  if (['c', 'cpp', 'java', 'csharp', 'dart', 'php'].includes(lang)) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || line.startsWith('//') || line.startsWith('/*') || line.startsWith('*') || line.startsWith('#')) continue;
+      if (line.endsWith('{') || line.endsWith('}') || line.endsWith(':') || line.endsWith(';') || line.endsWith(',')) continue;
+      if (/^(if|for|while|switch|catch)\s*\(/.test(line)) continue;
+      if (/^(class|struct|namespace|enum|public|private|protected)\b/.test(line)) continue;
+      if (/^(\w+\s+)*\w+\s*\([^)]*\)\s*$/.test(line)) continue; // function signature
+
+      return {
+        file: fileName,
+        line: i + 1,
+        column: line.length + 1,
+        message: `syntax error: expected ';' before end of line`,
+        severity: 'error',
+      };
+    }
+  }
+
   return null;
 }
 
-// 2. Real Language Evaluator
+// 2. Real Godbolt Compiler API Runner for C, C++, and Rust
+async function runWithGodboltCompiler(
+  lang: 'cpp' | 'c' | 'rust',
+  code: string,
+  fileName: string,
+  context: ExecutionContext,
+  startTime: number,
+  stdinVal: string
+): Promise<RuntimeResult | null> {
+  const compilerId = lang === 'rust' ? 'r1750' : 'g132';
+  const userArgs = lang === 'c' ? '-x c' : '';
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+
+    const res = await fetch(`https://godbolt.org/api/compiler/${compilerId}/compile`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        source: code,
+        options: {
+          userArguments: userArgs,
+          compilerOptions: { executorRequest: true },
+          executeParameters: { args: [], stdin: stdinVal || '' },
+        },
+      }),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeout);
+
+    if (!res.ok) {
+      return null;
+    }
+
+    const data = await res.json();
+    const duration = Math.round(performance.now() - startTime);
+
+    // Case 1: Compilation Failed
+    if (data.buildResult && data.buildResult.code !== 0) {
+      const rawErrors = data.buildResult.stderr || [];
+      let firstErrorLine = 1;
+      let firstErrorCol = 1;
+      let errorSummary = 'Compilation failed';
+
+      rawErrors.forEach((errObj: any) => {
+        const clean = stripAnsi(errObj.text || '').trim();
+        if (clean) {
+          context.onLog('error', clean);
+          if (errObj.tag && errObj.tag.line) {
+            firstErrorLine = errObj.tag.line;
+            firstErrorCol = errObj.tag.column || 1;
+            errorSummary = errObj.tag.text || clean;
+          } else {
+            const match = clean.match(/<source>:(\d+):(\d+):\s*(error:.*)/i);
+            if (match) {
+              firstErrorLine = parseInt(match[1], 10);
+              firstErrorCol = parseInt(match[2], 10);
+              errorSummary = match[3];
+            }
+          }
+        }
+      });
+
+      context.onStatusChange('error', errorSummary);
+      return {
+        success: false,
+        durationMs: duration,
+        error: errorSummary,
+        errorLocation: { file: fileName, line: firstErrorLine, column: firstErrorCol },
+      };
+    }
+
+    // Case 2: Compilation Succeeded -> Execution Output
+    const stdoutItems = data.stdout || [];
+    const stderrItems = data.stderr || [];
+
+    stdoutItems.forEach((item: any) => {
+      const clean = stripAnsi(item.text || '');
+      context.onLog('log', clean);
+    });
+
+    stderrItems.forEach((item: any) => {
+      const clean = stripAnsi(item.text || '');
+      if (clean) context.onLog('error', clean);
+    });
+
+    if (data.code !== undefined && data.code !== 0 && data.code !== -1) {
+      const err = `Process exited with error code ${data.code}`;
+      context.onStatusChange('error', err);
+      return {
+        success: false,
+        durationMs: duration,
+        error: err,
+        errorLocation: { file: fileName, line: 1 },
+      };
+    }
+
+    context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
+    return {
+      success: true,
+      durationMs: duration,
+    };
+  } catch (err: any) {
+    // Return null to allow fallback
+    return null;
+  }
+}
+
+// 3. Main Universal Execution Engine
 export async function executeUniversalLanguage(context: ExecutionContext): Promise<RuntimeResult> {
   const startTime = performance.now();
   const lang = context.entryFile.language;
@@ -136,7 +306,7 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
 
   context.onStatusChange('running', `Compiling ${lang.toUpperCase()} source...`);
 
-  // Step 1: Pre-validation of syntax and brackets
+  // Step 1: Pre-validation of syntax, brackets, and grammar
   const diagnostic = validateSourceSyntax(code, fileName, lang);
   if (diagnostic) {
     const duration = Math.round(performance.now() - startTime);
@@ -151,65 +321,7 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     };
   }
 
-  // Step 2: Language-specific entry point validations
-  if (lang === 'go') {
-    if (!code.includes('package main')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `${fileName}:1:1: package main: expected 'package main', found '${code.split('\n')[0].trim() || 'EOF'}'`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1, column: 1 } };
-    }
-    if (!code.includes('func main()')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `${fileName}: undefined: main (function main is undeclared in the main package)`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  } else if (lang === 'rust') {
-    if (!code.includes('fn main()')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `error[E0601]: \`main\` function not found in crate \`${fileName.replace('.rs', '')}\``;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  } else if (lang === 'java') {
-    if (!code.includes('main(')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `Error: Main method not found in class, please define the main method as:\n   public static void main(String[] args)`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  } else if (lang === 'csharp') {
-    if (!code.includes('Main(')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `error CS5001: Program does not contain a static 'Main' method suitable for an entry point`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  } else if (lang === 'cpp' || lang === 'c') {
-    if (!code.includes('main(')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `undefined reference to \`main'\ncollect2: error: ld returned 1 exit status`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  } else if (lang === 'dart') {
-    if (!code.includes('main()')) {
-      const duration = Math.round(performance.now() - startTime);
-      const err = `Error: No 'main' method found in '${fileName}'.`;
-      context.onStatusChange('error', err);
-      context.onLog('error', err);
-      return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: 1 } };
-    }
-  }
-
-  // Step 3: Handle interactive stdin if code requests input
+  // Step 2: Handle interactive stdin if code requests input
   let userStdinValue = '';
   const needsInput = /scanf|std::cin|Scanner|Console\.ReadLine|stdin\.readLineSync|gets|fgets|input\(/.test(code);
   if (needsInput) {
@@ -217,7 +329,22 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     userStdinValue = await ideActions.requestStdin('Input:');
   }
 
-  // Step 4: Transpile and execute AST
+  // Step 3: For C++, C, and Rust -> Run through real GCC / Rustc compiler engine
+  if (lang === 'cpp' || lang === 'c' || lang === 'rust') {
+    const godboltResult = await runWithGodboltCompiler(
+      lang as 'cpp' | 'c' | 'rust',
+      code,
+      fileName,
+      context,
+      startTime,
+      userStdinValue
+    );
+    if (godboltResult !== null) {
+      return godboltResult;
+    }
+  }
+
+  // Step 4: Strict Transpilation & Execution for Go, Java, C#, PHP, Dart, Ruby
   try {
     const logs: string[] = [];
     const printFn = (...args: any[]) => {
@@ -228,12 +355,33 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
 
     if (lang === 'go') {
       const mainMatch = code.match(/func\s+main\s*\(\s*\)\s*\{([\s\S]*)\}/);
-      const body = mainMatch ? mainMatch[1] : code;
+      const body = mainMatch ? mainMatch[1] : '';
+      if (!body.trim()) {
+        const duration = Math.round(performance.now() - startTime);
+        context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
+        return { success: true, durationMs: duration };
+      }
+
+      // Check for illegal statements or undeclared variables in Go body
+      const bodyLines = body.split('\n');
+      for (let i = 0; i < bodyLines.length; i++) {
+        const bl = bodyLines[i].trim();
+        if (!bl || bl.startsWith('//')) continue;
+        if (!bl.includes('fmt.') && !bl.includes(':=') && !bl.includes('var ') && !bl.includes('return') && !bl.includes('if ') && !bl.includes('for ') && !bl.includes('//')) {
+          // If line is unknown statement (e.g. broken junk)
+          if (!bl.endsWith(')') && !bl.endsWith('}')) {
+            const duration = Math.round(performance.now() - startTime);
+            const err = `${fileName}:${i + 1}: undefined: ${bl}`;
+            context.onStatusChange('error', err);
+            context.onLog('error', err);
+            return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: i + 1 } };
+          }
+        }
+      }
+
       executableJs = body
         .replace(/fmt\.Println\s*\(/g, '__fetchly_print(')
-        .replace(/fmt\.Printf\s*\(\s*["']([^"']*)["']\s*,?/g, (_m, fmt) => {
-          return `__fetchly_print(`;
-        })
+        .replace(/fmt\.Printf\s*\(\s*["']([^"']*)["']\s*,?/g, () => '__fetchly_print(')
         .replace(/fmt\.Print\s*\(/g, '__fetchly_print(')
         .replace(/var\s+([a-zA-Z0-9_]+)\s+[a-zA-Z0-9_]+\s*=/g, 'let $1 =')
         .replace(/([a-zA-Z0-9_]+)\s*:=/g, 'let $1 =');
@@ -258,12 +406,10 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     } else if (lang === 'cpp') {
       const mainMatch = code.match(/int\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
       let body = mainMatch ? mainMatch[1] : code;
-      // Convert std::cout << a << b << std::endl;
       body = body.replace(/(?:std::)?cout\s*<<\s*([^;]+);/g, (_m, stream) => {
         const parts = stream.split('<<').map((s: string) => s.trim()).filter((s: string) => s !== 'std::endl' && s !== 'endl');
         return `__fetchly_print(${parts.join(', ')});`;
       });
-      // Convert cin >> var
       if (userStdinValue) {
         body = body.replace(/(?:std::)?cin\s*>>\s*([a-zA-Z0-9_]+);/g, `$1 = ${JSON.stringify(userStdinValue)};`);
       }
@@ -356,7 +502,7 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     };
   } catch (runtimeErr: any) {
     const duration = Math.round(performance.now() - startTime);
-    const errText = `${fileName}: runtime error: ${runtimeErr.message}`;
+    const errText = `${fileName}: compilation/runtime error: ${runtimeErr.message}`;
     context.onStatusChange('error', errText);
     context.onLog('error', errText);
     return {

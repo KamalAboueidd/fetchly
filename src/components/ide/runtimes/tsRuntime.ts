@@ -130,13 +130,19 @@ export const tsRuntimeAdapter: RuntimeAdapter = {
       };
     } catch (runtimeErr: any) {
       const duration = Math.round(performance.now() - startTime);
-      const errMsg = runtimeErr.message || 'Execution error';
+      const stack = runtimeErr.stack || '';
+      const stackMatch = stack.match(/<anonymous>:(\d+):(\d+)/) || stack.match(/eval:(\d+):(\d+)/);
+      const line = stackMatch ? Math.max(1, parseInt(stackMatch[1], 10) - 2) : 1;
+      const col = stackMatch ? parseInt(stackMatch[2], 10) : 1;
+
+      const errMsg = `${fileName}:${line}:${col}: ${runtimeErr.message || 'Execution error'}`;
       context.onStatusChange('error', errMsg);
-      context.onLog('error', `TypeError / RuntimeError: ${errMsg} (${fileName})`);
+      context.onLog('error', errMsg);
       return {
         success: false,
         durationMs: duration,
-        error: errMsg,
+        error: runtimeErr.message,
+        errorLocation: { file: fileName, line, column: col },
       };
     }
   },
