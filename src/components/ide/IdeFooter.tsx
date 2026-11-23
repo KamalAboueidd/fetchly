@@ -110,16 +110,20 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
 
         <div className="h-2.5 w-px" style={{ background: border }} />
 
-        {/* Powered by Kamal Abou Eid - Hover color only, zero background box */}
+        {/* Powered by Kamal Abou Eid - Clean text, dynamic theme colors, zero border, zero background box */}
         <a
           href="https://kamalaboueidd.site"
           target="_blank"
           rel="noopener noreferrer"
           title="Created & Engineered by Kamal Abou Eid"
-          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors text-zinc-500 hover:text-[#F2481B] group cursor-pointer"
+          className="flex items-center gap-1 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors group cursor-pointer"
+          style={{ color: textMuted }}
         >
-          <span>Powered by</span>
-          <span className="font-semibold text-zinc-300 group-hover:text-[#F2481B] transition-colors">
+          <span className="transition-colors group-hover:text-[#F2481B]">Powered by</span>
+          <span
+            className="font-semibold transition-colors group-hover:text-[#F2481B]"
+            style={{ color: textPrimary }}
+          >
             kamalaboueidd.site
           </span>
           <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover:opacity-100 group-hover:text-[#F2481B]" />
