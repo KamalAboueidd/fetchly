@@ -81,3 +81,53 @@ code::-webkit-scrollbar-thumb:hover {
 .animate-fadeIn {
   animation: fadeIn 0.12s ease-out forwards;
 }
+
+/* Monaco Suggest Widget (IntelliSense) on Mobile */
+@media (max-width: 768px) {
+  /* Prevent left-clipping and overflow on small screens */
+  .monaco-editor .suggest-widget {
+    left: 4px !important;
+    max-width: calc(100vw - 60px) !important;
+    min-width: 180px !important;
+    width: auto !important;
+    max-height: 140px !important;
+    z-index: 1000 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .monaco-editor .suggest-widget .monaco-list {
+    max-height: 120px !important;
+    width: 100% !important;
+  }
+
+  .monaco-editor .suggest-widget .monaco-list-rows {
+    width: 100% !important;
+  }
+
+  .monaco-editor .suggest-widget .monaco-list-row {
+    height: 24px !important;
+    line-height: 24px !important;
+    font-size: 11px !important;
+    padding: 0 4px !important;
+  }
+
+  .monaco-editor .suggest-widget .monaco-list-row .contents {
+    padding-left: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .monaco-editor .suggest-widget .monaco-list-row .contents .main {
+    font-size: 11px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Hide the large documentation details side pane on mobile screens */
+  .monaco-editor .suggest-widget .details-pane,
+  .monaco-editor .suggest-widget.docs-side {
+    display: none !important;
+  }
+}

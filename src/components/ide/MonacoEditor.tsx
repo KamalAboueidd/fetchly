@@ -312,12 +312,16 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
             cursorSmoothCaretAnimation: 'on',
             letterSpacing: 0.3,
 
-            // Intelligent typing autocomplete
-            quickSuggestions: { other: true, comments: true, strings: true },
+            // Intelligent typing autocomplete - optimized for mobile & desktop
+            quickSuggestions: isMobile
+              ? { other: true, comments: false, strings: false }
+              : { other: true, comments: true, strings: true },
             suggestOnTriggerCharacters: true,
-            parameterHints: { enabled: true },
-            wordBasedSuggestions: 'allDocuments',
+            parameterHints: { enabled: !isMobile },
+            wordBasedSuggestions: isMobile ? 'currentDocument' : 'allDocuments',
             snippetSuggestions: 'top',
+            suggestFontSize: isMobile ? 11 : 12,
+            suggestLineHeight: isMobile ? 24 : 26,
             suggest: {
               showWords: true,
               showSnippets: true,
@@ -327,6 +331,10 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
               showClasses: true,
               showModules: true,
               showProperties: true,
+              showStatusBar: !isMobile,
+              preview: false,
+              filterGraceful: true,
+              maxVisibleSuggestions: isMobile ? 4 : 10,
             },
           });
 
