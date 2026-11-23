@@ -75,6 +75,35 @@ export function getActiveEditorValue(): string | null {
   return null;
 }
 
+export function formatActiveEditor(): boolean {
+  if (activeEditorInstance) {
+    try {
+      const formatAction = activeEditorInstance.getAction('editor.action.formatDocument');
+      if (formatAction) {
+        formatAction.run();
+        return true;
+      }
+    } catch (e) {
+      console.warn('Format action failed:', e);
+    }
+
+    // Smart fallback for JSON files
+    try {
+      const model = activeEditorInstance.getModel();
+      if (model) {
+        const val = model.getValue();
+        const lang = model.getLanguageId();
+        if (lang === 'json') {
+          const formatted = JSON.stringify(JSON.parse(val), null, 2);
+          model.setValue(formatted);
+          return true;
+        }
+      }
+    } catch {}
+  }
+  return false;
+}
+
 function loadMonaco(): Promise<any> {
   if ((window as any).monaco) return Promise.resolve((window as any).monaco);
   if (monacoPromise) return monacoPromise;
@@ -310,6 +339,10 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
 
           editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
             onRun();
+          });
+
+          editor.addCommand(monaco.KeyMod.Shift | monaco.KeyMod.Alt | monaco.KeyCode.KeyF, () => {
+            formatActiveEditor();
           });
 
           editorRef.current = editor;

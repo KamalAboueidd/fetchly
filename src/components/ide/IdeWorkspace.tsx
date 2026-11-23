@@ -4,7 +4,7 @@ import { ideStore, ideActions, initWorkspacePersistence } from './store/ideStore
 import { IdeNavbar } from './IdeNavbar';
 import { ActivityBar } from './ActivityBar';
 import { FileExplorer } from './FileExplorer';
-import { MonacoEditor, setMonacoModelMarkers, clearMonacoModelMarkers, getActiveEditorValue } from './MonacoEditor';
+import { MonacoEditor, setMonacoModelMarkers, clearMonacoModelMarkers, getActiveEditorValue, formatActiveEditor } from './MonacoEditor';
 import { PreviewPanel } from './PreviewPanel';
 import { TerminalPanel } from './TerminalPanel';
 import { CommandPalette } from './CommandPalette';
@@ -15,7 +15,7 @@ import { ShareModal } from './ShareModal';
 import { ApiLibraryModal } from './ApiLibraryModal';
 import { IdeFooter } from './IdeFooter';
 import { getRuntimeForLanguage } from './runtimes';
-import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen, Monitor } from 'lucide-react';
+import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen, Monitor, Wand2, Check } from 'lucide-react';
 
 const renderFileTabIcon = (fileName: string, isDark: boolean) => {
   const ext = fileName.split('.').pop()?.toLowerCase();
@@ -241,6 +241,15 @@ export const IdeWorkspace: React.FC = () => {
   const [splitDropdownOpen, setSplitDropdownOpen] = useState(false);
   const splitDropdownRef = useRef<HTMLDivElement>(null);
   const [showMobileNotice, setShowMobileNotice] = useState(false);
+  const [isFormatted, setIsFormatted] = useState(false);
+
+  const handleFormatCode = () => {
+    const ok = formatActiveEditor();
+    if (ok) {
+      setIsFormatted(true);
+      setTimeout(() => setIsFormatted(false), 800);
+    }
+  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -467,6 +476,7 @@ export const IdeWorkspace: React.FC = () => {
       if (mod && (e.key === 'b' || e.key === 'B')) { e.preventDefault(); ideActions.togglePanel('explorer'); return; }
       if (mod && (e.key === 'j' || e.key === 'J')) { e.preventDefault(); ideActions.togglePanel('terminal'); return; }
       if (mod && (e.key === '\\' || e.code === 'Backslash')) { e.preventDefault(); toggleSplitEditor(); return; }
+      if (e.shiftKey && e.altKey && (e.key === 'F' || e.key === 'f')) { e.preventDefault(); handleFormatCode(); return; }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -622,17 +632,29 @@ export const IdeWorkspace: React.FC = () => {
               })}
             </div>
 
-            {/* Split Editor Toggle Button (Desktop & Tablet only) */}
-            <div className="hidden md:flex items-center px-2 shrink-0">
+            {/* Tab Bar Action Buttons: Format Document & Split Window */}
+            <div className="flex items-center px-2 shrink-0 gap-1">
+              <button
+                type="button"
+                onClick={handleFormatCode}
+                title={isFormatted ? "Formatted!" : "Format Code (Shift+Alt+F)"}
+                aria-label="Format Code"
+                className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+                style={{ color: isFormatted ? '#22C55E' : textMuted }}
+              >
+                {isFormatted ? <Check className="w-3.5 h-3.5 text-[#22C55E]" strokeWidth={2} /> : <Wand2 className="w-3.5 h-3.5" strokeWidth={1.75} />}
+              </button>
+
+              {/* Split Editor Toggle Button (Desktop & Tablet only) */}
               <button
                 type="button"
                 onClick={toggleSplitEditor}
                 title={splitFileId ? "Close Split Editor (Ctrl+\\)" : "Split Editor Right (Ctrl+\\)"}
                 aria-label={splitFileId ? "Close Split Editor (Ctrl+\\)" : "Split Editor Right (Ctrl+\\)"}
-                className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+                className="hidden md:flex p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                 style={{ color: splitFileId ? '#F2481B' : textMuted }}
               >
-                <Columns2 className="w-3.5 h-3.5" />
+                <Columns2 className="w-3.5 h-3.5" strokeWidth={1.75} />
               </button>
             </div>
           </div>

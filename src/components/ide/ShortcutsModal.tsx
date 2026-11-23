@@ -27,6 +27,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
     { key: 'Ctrl + P', desc: 'Quick Open: search and switch files' },
     { key: 'Ctrl + Shift + P', desc: 'Command Palette: trigger all actions' },
     { key: 'Ctrl + \\', desc: 'Split Editor Window side-by-side' },
+    { key: 'Shift + Alt + F', desc: 'Format active document' },
     { key: 'Ctrl + B', desc: 'Toggle File Explorer sidebar' },
     { key: 'Ctrl + J', desc: 'Toggle Output Panel' },
     { key: 'Ctrl + F', desc: 'Find in active file' },
