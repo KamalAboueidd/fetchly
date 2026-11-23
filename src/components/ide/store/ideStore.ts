@@ -32,6 +32,7 @@ export interface IdeState {
   isWaitingForStdin: boolean;
   stdinPrompt: string;
   isApiLibraryOpen: boolean;
+  isHelpModalOpen: boolean;
   isSharedProjectNoticeVisible: boolean;
   sharedNoticeMessage: string;
   sharedNoticeType: 'info' | 'error';
@@ -76,6 +77,7 @@ export const ideStore = proxy<IdeState>({
   isWaitingForStdin: false,
   stdinPrompt: '',
   isApiLibraryOpen: false,
+  isHelpModalOpen: false,
   isSharedProjectNoticeVisible: false,
   sharedNoticeMessage: '',
   sharedNoticeType: 'info',
@@ -292,6 +294,10 @@ export const ideActions = {
 
   toggleApiLibrary(open?: boolean) {
     ideStore.isApiLibraryOpen = open !== undefined ? open : !ideStore.isApiLibraryOpen;
+  },
+
+  toggleHelp(open?: boolean) {
+    ideStore.isHelpModalOpen = open !== undefined ? open : !ideStore.isHelpModalOpen;
   },
 
   dismissSharedNotice() {

@@ -9,6 +9,7 @@ import { PreviewPanel } from './PreviewPanel';
 import { TerminalPanel } from './TerminalPanel';
 import { CommandPalette } from './CommandPalette';
 import { ShortcutsModal } from './ShortcutsModal';
+import { HelpModal } from './HelpModal';
 import { SettingsModal } from './SettingsModal';
 import { ShareModal } from './ShareModal';
 import { ApiLibraryModal } from './ApiLibraryModal';
@@ -86,6 +87,7 @@ export const IdeWorkspace: React.FC = () => {
   const hasRunOnce = useRef(false);
 
   const toggleSplitEditor = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     if (splitFileId) {
       setSplitFileId(null);
     } else {
@@ -98,6 +100,14 @@ export const IdeWorkspace: React.FC = () => {
 
   useEffect(() => {
     initWorkspacePersistence();
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setSplitFileId(null);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const isDark = snap.theme === 'dark';
@@ -419,8 +429,8 @@ export const IdeWorkspace: React.FC = () => {
               })}
             </div>
 
-            {/* Split Editor Toggle Button */}
-            <div className="flex items-center px-2 shrink-0">
+            {/* Split Editor Toggle Button (Desktop & Tablet only) */}
+            <div className="hidden md:flex items-center px-2 shrink-0">
               <button
                 type="button"
                 onClick={toggleSplitEditor}
@@ -576,6 +586,11 @@ export const IdeWorkspace: React.FC = () => {
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
       <ApiLibraryModal isOpen={snap.isApiLibraryOpen} onClose={() => ideActions.toggleApiLibrary(false)} />
+      <HelpModal
+        isOpen={snap.isHelpModalOpen}
+        onClose={() => ideActions.toggleHelp(false)}
+        onOpenShortcuts={() => setIsShortcutsOpen(true)}
+      />
 
       {/* Remote Compiler Explorer Confirmation Dialog (Session-scoped in memory) */}
       {snap.isRemoteRunConfirmOpen && (

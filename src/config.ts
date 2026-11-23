@@ -21,6 +21,7 @@ export const SITE = {
   authorName: "Kamal Abou Eid",
   authorUrl: "https://kamalaboueidd.site",
   contactUrl: "https://www.kamalaboueidd.site/#contact",
+  supportUrl: "",
   showLogoWatermark: false,
   showLocation: false,
 };

@@ -2,7 +2,7 @@ import React from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
-import { FolderTree, Eye, SquareTerminal } from 'lucide-react';
+import { FolderTree, Eye, SquareTerminal, HelpCircle } from 'lucide-react';
 import type { SupportedLanguage } from './types';
 
 const OFFICIAL_LOGOS: Record<string, string> = {
@@ -161,6 +161,28 @@ export const ActivityBar: React.FC = () => {
             }}
           >
             Toggle Output (Ctrl+J)
+          </span>
+        </button>
+
+        {/* Help & Documentation Modal trigger */}
+        <button
+          type="button"
+          onClick={() => ideActions.toggleHelp()}
+          aria-label="Help & Documentation"
+          className="group relative w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+          style={{ color: snap.isHelpModalOpen ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
+        >
+          <HelpCircle className="w-[18px] h-[18px]" strokeWidth={1.5} />
+          <span
+            className="absolute left-full ml-2 px-2 py-1 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-150 z-50 rounded shadow-lg"
+            style={{
+              background: isDark ? '#1C1C1C' : '#333333',
+              color: '#FFFFFF',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)'}`,
+              fontFamily: "'Inter Tight', system-ui, sans-serif",
+            }}
+          >
+            Help & Documentation
           </span>
         </button>
       </div>

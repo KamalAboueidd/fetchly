@@ -32,8 +32,8 @@ const currentYear = new Date().getFullYear();
       </span>
     </div>
 
-    {/* Main 4-Column Grid: EXPLORE, PLATFORM, PROJECT, ABOUT */}
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 gap-y-10">
+    {/* Main 5-Column Grid: EXPLORE, IDE, PLATFORM, PROJECT, ABOUT */}
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 sm:gap-x-8 lg:gap-x-10 gap-y-10">
       {/* Column 1: EXPLORE */}
       <div>
         <nav aria-label="Explore" class="flex flex-col">
@@ -79,6 +79,57 @@ const currentYear = new Date().getFullYear();
                 class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
                 Interactive Guide
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      {/* Column 2: IDE */}
+      <div>
+        <nav aria-label="IDE" class="flex flex-col">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
+            IDE
+          </h2>
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
+            <li>
+              <a
+                href="/code/compiler/ide"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Online IDE Sandbox
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                IDE Documentation
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#compiler-engines"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Remote Compilers
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#where-code-runs"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Execution Topology
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#shortcuts"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Keyboard Shortcuts
               </a>
             </li>
           </ul>
@@ -226,16 +277,18 @@ const currentYear = new Date().getFullYear();
                 Privacy Policy
               </a>
             </li>
-            <li>
-              <a
-                href="/support/fetchly/donation"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                Support Fetchly ↗
-              </a>
-            </li>
+            {SITE.supportUrl ? (
+              <li>
+                <a
+                  href={SITE.supportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+                >
+                  Support Fetchly ↗
+                </a>
+              </li>
+            ) : null}
             <li>
               <a
                 href={contactUrl}
@@ -253,6 +306,8 @@ const currentYear = new Date().getFullYear();
 
     {/* Horizontal Links Bar: NO DOTS, clean generous spacing */}
     <div class="mt-14 pt-8 border-t border-[var(--footer-border)] flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 gap-y-3 text-center text-xs sm:text-sm font-bold text-[var(--footer-muted)]">
+      <a href="/code/compiler/ide" class="hover:text-[var(--footer-text)] transition-colors duration-150">IDE</a>
+      <a href="/ide/docs" class="hover:text-[var(--footer-text)] transition-colors duration-150">IDE Docs</a>
       <a href="/terms" class="hover:text-[var(--footer-text)] transition-colors duration-150">Terms</a>
       <a href="/privacy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Privacy</a>
       <a href="/security" class="hover:text-[var(--footer-text)] transition-colors duration-150">Security</a>
@@ -260,7 +315,9 @@ const currentYear = new Date().getFullYear();
       <a href="/proxy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Proxy</a>
       <a href="/docs" class="hover:text-[var(--footer-text)] transition-colors duration-150">Docs</a>
       <a href="/guide" class="hover:text-[var(--footer-text)] transition-colors duration-150">Guide</a>
-      <a href="/support/fetchly/donation" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
+      {SITE.supportUrl ? (
+        <a href={SITE.supportUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
+      ) : null}
       <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
       <a href={cleanGithub} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { Play, Settings, Command, ArrowLeft, Sun, Moon, Share2 } from 'lucide-react';
+import { Play, Settings, Command, Sun, Moon, Share2 } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface IdeNavbarProps {
@@ -29,18 +29,15 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
         fontFamily: "'Inter Tight', system-ui, sans-serif",
       }}
     >
-      {/* Left: Brand */}
-      <div className="flex items-center gap-2.5">
-        <a
-          href="/"
-          className="inline-flex items-center gap-1.5 py-1 text-xs font-bold transition-colors"
-          title="Return to Fetchly"
+      {/* Left: Brand (No back arrow) */}
+      <div className="flex items-center gap-2">
+        <div
+          className="inline-flex items-center gap-1.5 py-1 text-xs font-bold select-none"
           style={{ color: isDark ? '#FFFFFF' : '#1A1A1A' }}
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
           <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain" />
           <span className="tracking-tight font-bold">Fetchly</span>
-        </a>
+        </div>
 
         <span style={{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }} className="font-bold">/</span>
         <span className="text-xs font-bold text-[#F2481B]">IDE</span>
