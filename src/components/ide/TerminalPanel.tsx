@@ -89,15 +89,19 @@ export const TerminalPanel: React.FC = () => {
           snap.logs.map((log) => {
             const isError = log.level === 'error';
             const isWarn = log.level === 'warn';
-            const isSystem = log.level === 'system';
+            const isSystem = log.level === 'system' || log.level === 'info';
 
             return (
               <div
                 key={log.id}
                 className="flex items-start gap-2 py-0.5 px-1.5"
                 style={{
-                  color: isError ? '#EF4444' : isWarn ? '#F59E0B' : isSystem ? '#38BDF8' : text,
-                  background: isError ? (isDark ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.06)') : isWarn ? (isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.05)') : 'transparent',
+                  color: isError ? '#EF4444' : isWarn ? '#F59E0B' : isSystem ? '#22C55E' : text,
+                  background: isError
+                    ? (isDark ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.06)')
+                    : isSystem
+                    ? (isDark ? 'rgba(34,197,94,0.08)' : 'rgba(34,197,94,0.05)')
+                    : 'transparent',
                 }}
               >
                 <span className="text-[10px] shrink-0 opacity-60 font-mono" style={{ color: textFaint }}>{log.timestamp}</span>
