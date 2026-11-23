@@ -58,7 +58,7 @@ export const ideStore = proxy<IdeState>({
   theme: 'dark',
   layout: {
     explorerVisible: true,
-    previewVisible: true,
+    previewVisible: initialFiles.some((f) => f.name.endsWith('.html') || f.name.endsWith('.htm')),
     terminalVisible: true,
     explorerWidth: 220,
     previewWidth: 420,
@@ -122,6 +122,9 @@ export const ideActions = {
     };
     ideStore.files.push(newFile);
     ideActions.setActiveFile(newFile.id);
+    if (trimmed.endsWith('.html') || trimmed.endsWith('.htm')) {
+      ideStore.layout.previewVisible = true;
+    }
   },
 
   createFolder(name: string) {
@@ -200,6 +203,10 @@ export const ideActions = {
     if (idx !== -1) {
       ideStore.files.splice(idx, 1);
       ideActions.closeTab(id);
+      const remainingHasHtml = ideStore.files.some((f) => f.name.endsWith('.html') || f.name.endsWith('.htm'));
+      if (!remainingHasHtml) {
+        ideStore.layout.previewVisible = false;
+      }
     }
   },
 
@@ -215,6 +222,11 @@ export const ideActions = {
     ideStore.logs = [];
     ideStore.runtimeStatus = 'idle';
     ideStore.runtimeMessage = '';
+
+    // Only show Preview when project has an HTML file!
+    const hasHtml = template.files.some((f) => f.name.endsWith('.html') || f.name.endsWith('.htm'));
+    ideStore.layout.previewVisible = hasHtml;
+    ideStore.layout.terminalVisible = true;
   },
 
   addLog(level: 'log' | 'info' | 'warn' | 'error' | 'system', message: string, timeMs?: number) {

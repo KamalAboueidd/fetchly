@@ -64,8 +64,12 @@ export const IdeWorkspace: React.FC = () => {
 
     if (result.success) {
       clearMonacoModelMarkers(currentActiveFile.name);
-      if (result.previewSrcDoc) {
+      if (result.previewSrcDoc && hasHtml) {
         setSrcDoc(result.previewSrcDoc);
+        ideStore.layout.previewVisible = true;
+      } else {
+        setSrcDoc('');
+        if (!hasHtml) ideStore.layout.previewVisible = false;
       }
     } else {
       ideStore.runtimeStatus = 'error';
