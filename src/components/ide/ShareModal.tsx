@@ -179,7 +179,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
             style={{ background: cardBg }}
           >
             <div className="flex items-center gap-2">
-              <FileJson className="w-4 h-4 text-[#38BDF8]" />
+              <FileJson className="w-4 h-4 text-[#22C55E]" />
               <span className="font-semibold text-xs text-white">JSON Bundle</span>
             </div>
 
