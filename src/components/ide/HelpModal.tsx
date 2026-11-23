@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, BookOpen, Keyboard, Sparkles, ExternalLink, HelpCircle, Code2 } from 'lucide-react';
+import { X, BookOpen, Keyboard, Globe, ExternalLink, HelpCircle, Code2 } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface HelpModalProps {
@@ -159,7 +159,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
               e.currentTarget.style.background = 'transparent';
             }}
           >
-            <Sparkles className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+            <Globe className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
                 <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
