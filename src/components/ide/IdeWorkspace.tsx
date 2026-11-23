@@ -266,56 +266,126 @@ export const IdeWorkspace: React.FC = () => {
         <div className="flex-1 flex flex-col overflow-hidden min-w-[280px]" style={{ background: bg }}>
           {/* Tabs */}
           <div
-            className="h-9 flex items-stretch overflow-x-auto no-scrollbar shrink-0"
+            className="h-9 flex items-stretch justify-between overflow-x-auto no-scrollbar shrink-0"
             style={{ background: panelBg, borderBottom: `1px solid ${border}` }}
           >
-            {snap.openTabs.map((tabId) => {
-              const file = snap.files.find((f) => f.id === tabId);
-              if (!file) return null;
-              const isActive = snap.activeFileId === tabId;
+            <div className="flex items-stretch overflow-x-auto no-scrollbar">
+              {snap.openTabs.map((tabId) => {
+                const file = snap.files.find((f) => f.id === tabId);
+                if (!file) return null;
+                const isActive = snap.activeFileId === tabId;
+                return (
+                  <div
+                    key={tabId}
+                    onClick={() => ideActions.setActiveFile(tabId)}
+                    className="group relative flex items-center px-3 h-full transition-colors duration-150 text-xs tracking-tight cursor-pointer rounded-none gap-2"
+                    style={{
+                      background: isActive ? tabActiveBg : 'transparent',
+                      color: isActive ? '#F2481B' : textMuted,
+                      fontWeight: isActive ? 700 : 500,
+                      borderRight: `1px solid ${border}`,
+                      borderBottom: isActive ? '2px solid #F2481B' : '2px solid transparent',
+                      fontFamily: "'Inter Tight', system-ui, sans-serif",
+                    }}
+                  >
+                    {renderFileTabIcon(file.name, isDark)}
+                    <span>{file.name}</span>
+                    {snap.openTabs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
+                        className="ml-1 p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                        style={{ color: textMuted }}
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Split Editor Toggle Button */}
+            <div className="flex items-center px-2 shrink-0">
+              <button
+                type="button"
+                onClick={toggleSplitEditor}
+                title={splitFileId ? "Close Split Editor (Ctrl+\\)" : "Split Editor Right (Ctrl+\\)"}
+                className="p-1 rounded hover:bg-white/10 transition-colors"
+                style={{ color: splitFileId ? '#F2481B' : textMuted }}
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Editors Container (Single or Split side-by-side) */}
+          <div className="flex-1 flex overflow-hidden relative">
+            {/* Primary Left Editor Pane */}
+            <div className={`h-full overflow-hidden relative flex flex-col ${splitFileId ? 'flex-1 border-r' : 'w-full'}`} style={{ borderColor: border }}>
+              {activeFile ? (
+                <MonacoEditor
+                  file={activeFile}
+                  onChange={(val) => ideActions.updateContent(activeFile.id, val)}
+                  onRun={ideActions.triggerRun}
+                  settings={snap.settings}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs" style={{ color: textFaint, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+                  No file open
+                </div>
+              )}
+            </div>
+
+            {/* Secondary Right Editor Pane (Split Window) */}
+            {splitFileId && (() => {
+              const splitFile = snap.files.find((f) => f.id === splitFileId) || snap.files[0];
+              if (!splitFile) return null;
               return (
-                <div
-                  key={tabId}
-                  onClick={() => ideActions.setActiveFile(tabId)}
-                  className="group relative flex items-center px-3.5 h-full transition-colors duration-150 text-xs tracking-tight cursor-pointer rounded-none"
-                  style={{
-                    background: isActive ? tabActiveBg : 'transparent',
-                    color: isActive ? '#F2481B' : textMuted,
-                    fontWeight: isActive ? 700 : 500,
-                    borderRight: `1px solid ${border}`,
-                    borderBottom: isActive ? '2px solid #F2481B' : '2px solid transparent',
-                    fontFamily: "'Inter Tight', system-ui, sans-serif",
-                  }}
-                >
-                  <span>{file.name}</span>
-                  {snap.openTabs.length > 1 && (
+                <div className="flex-1 h-full overflow-hidden relative flex flex-col" style={{ background: bg }}>
+                  {/* Split Pane Tab Header */}
+                  <div
+                    className="h-9 flex items-center justify-between px-3 shrink-0"
+                    style={{ background: panelBg, borderBottom: `1px solid ${border}` }}
+                  >
+                    <div className="flex items-center gap-2">
+                      {renderFileTabIcon(splitFile.name, isDark)}
+                      <select
+                        value={splitFile.id}
+                        onChange={(e) => setSplitFileId(e.target.value)}
+                        className="bg-transparent text-xs font-semibold outline-none cursor-pointer"
+                        style={{ color: text, fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+                      >
+                        {snap.files.map((f) => (
+                          <option key={f.id} value={f.id} style={{ background: isDark ? '#111' : '#FFF', color: isDark ? '#FFF' : '#111' }}>
+                            {f.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
-                      className="ml-2 p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={() => setSplitFileId(null)}
+                      title="Close Split (Ctrl+\\)"
+                      className="p-1 rounded hover:bg-white/10 transition-colors"
                       style={{ color: textMuted }}
                     >
                       <X className="w-3 h-3" />
                     </button>
-                  )}
+                  </div>
+
+                  <div className="flex-1 overflow-hidden relative">
+                    <MonacoEditor
+                      file={splitFile}
+                      onChange={(val) => ideActions.updateContent(splitFile.id, val)}
+                      onRun={ideActions.triggerRun}
+                      settings={snap.settings}
+                    />
+                  </div>
                 </div>
               );
-            })}
-          </div>
-
-          <div className="flex-1 overflow-hidden relative">
-            {activeFile ? (
-              <MonacoEditor
-                file={activeFile}
-                onChange={(val) => ideActions.updateContent(activeFile.id, val)}
-                onRun={ideActions.triggerRun}
-                settings={snap.settings}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs" style={{ color: textFaint, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-                No file open
-              </div>
-            )}
+            })()}
           </div>
         </div>
 
