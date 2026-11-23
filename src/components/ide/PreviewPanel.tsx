@@ -45,8 +45,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ srcDoc, onRefresh })
       >
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-          <span className="text-[11px] uppercase tracking-wider font-bold" style={{ color: textMuted }}>
-            Live Sandbox Viewport
+          <span className="text-[11px] font-bold" style={{ color: textMuted }}>
+            Preview
           </span>
         </div>
         <div className="flex items-center gap-1">

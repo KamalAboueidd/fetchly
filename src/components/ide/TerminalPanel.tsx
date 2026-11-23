@@ -44,8 +44,8 @@ export const TerminalPanel: React.FC = () => {
       <div className="h-8 px-3 flex items-center justify-between shrink-0" style={{ background: headerBg, borderBottom: `1px solid ${border}` }}>
         <div className="flex items-center gap-2.5">
           <Terminal className="w-3.5 h-3.5 text-[#F2481B]" strokeWidth={2} />
-          <span className="text-[11px] uppercase tracking-wider font-bold" style={{ color: textMuted, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-            Sandbox Console
+          <span className="text-[11px] font-bold" style={{ color: textMuted, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+            Terminal
           </span>
 
           <div className="flex items-center gap-1.5 ml-2 text-[11px]" style={{ color: textMuted }}>
@@ -100,19 +100,10 @@ export const TerminalPanel: React.FC = () => {
                   background: isError ? (isDark ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.06)') : isWarn ? (isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.05)') : 'transparent',
                 }}
               >
-                <span className="text-[10px] shrink-0" style={{ color: textFaint }}>{log.timestamp}</span>
-                <span
-                  className="text-[9px] font-bold uppercase tracking-wider px-1 shrink-0"
-                  style={{
-                    color: isError ? '#EF4444' : isWarn ? '#F59E0B' : isSystem ? '#38BDF8' : textMuted,
-                    border: `1px solid ${isError ? 'rgba(239,68,68,0.4)' : isWarn ? 'rgba(245,158,11,0.4)' : isSystem ? 'rgba(56,189,248,0.4)' : border}`,
-                  }}
-                >
-                  {isError ? 'STDERR' : isSystem ? 'SYSTEM' : isWarn ? 'WARN' : 'STDOUT'}
-                </span>
+                <span className="text-[10px] shrink-0 opacity-60 font-mono" style={{ color: textFaint }}>{log.timestamp}</span>
                 <pre className="flex-1 whitespace-pre-wrap break-all font-mono">{log.message}</pre>
                 {log.executionTimeMs !== undefined && (
-                  <span className="text-[10px] shrink-0 flex items-center gap-0.5" style={{ color: textFaint }}>
+                  <span className="text-[10px] shrink-0 flex items-center gap-0.5 opacity-60 font-mono" style={{ color: textFaint }}>
                     <Clock className="w-2.5 h-2.5" />
                     <span>{log.executionTimeMs}ms</span>
                   </span>

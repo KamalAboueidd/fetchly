@@ -140,31 +140,11 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       text-align: center;
       box-sizing: border-box;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      background: rgba(247, 223, 30, 0.1);
-      border: 1px solid rgba(247, 223, 30, 0.25);
-      color: #F7DF1E;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      font-family: monospace;
-    }
-    h2 { font-size: 15px; color: #F4F4F5; margin: 0 0 6px 0; font-weight: 600; }
-    p { font-size: 12px; color: #71717A; margin: 0; max-width: 320px; line-height: 1.5; }
+    p { font-size: 13px; color: #71717A; margin: 0; }
   </style>
 </head>
 <body>
-  <div class="badge">
-    <span>JS</span>
-    <span>EXECUTED</span>
-  </div>
-  <h2>JavaScript Engine Active</h2>
-  <p>Output streams directly to the <strong>Sandbox Console</strong> panel below.</p>
+  <p>Console output is in the Terminal panel below.</p>
 </body>
 </html>`;
 
