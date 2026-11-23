@@ -552,28 +552,30 @@ export const IdeWorkspace: React.FC = () => {
           {/* Shared Link Notice Banner */}
           {snap.isSharedProjectNoticeVisible && (
             <div
-              className={`px-4 py-2 border-b text-xs flex items-center justify-between font-mono shrink-0 ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 border-b text-[11px] sm:text-xs flex items-center justify-between font-mono shrink-0 ${
                 snap.sharedNoticeType === 'error'
                   ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
                   : 'bg-amber-500/10 border-amber-500/20 text-amber-300'
               }`}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 min-w-0 flex-1 mr-2">
                 <span
-                  className={`font-bold lowercase ${
+                  className={`font-bold shrink-0 whitespace-nowrap lowercase ${
                     snap.sharedNoticeType === 'error'
                       ? 'text-rose-400'
                       : 'text-amber-400'
                   }`}
                 >
-                  {snap.sharedNoticeType === 'error' ? 'warning :' : 'notice :'}
+                  {snap.sharedNoticeType === 'error' ? 'warning:' : 'notice:'}
                 </span>
-                <span>{snap.sharedNoticeMessage || 'This project came from a link. Read the code before running it.'}</span>
+                <span className="truncate">
+                  {snap.sharedNoticeMessage || 'This project came from a link. Read the code before running it.'}
+                </span>
               </div>
               <button
                 type="button"
                 onClick={ideActions.dismissSharedNotice}
-                className={`transition-colors cursor-pointer text-xs p-1 ${
+                className={`transition-colors cursor-pointer text-xs p-1 shrink-0 ${
                   snap.sharedNoticeType === 'error'
                     ? 'text-rose-400 hover:text-white'
                     : 'text-amber-400 hover:text-white'
