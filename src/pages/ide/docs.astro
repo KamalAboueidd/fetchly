@@ -19,12 +19,60 @@ const ideDocsSections = [
   { id: 'shortcuts', title: 'Pro Keyboard Shortcuts' },
   { id: 'workspace-sharing', title: 'State & URL Sharing' },
 ];
+const docsSchema = [
+  {
+    '@type': 'TechArticle',
+    '@id': 'https://fetchly.kamaal.online/ide/docs#article',
+    headline: 'Fetchly Compiler & IDE Developer Reference Manual',
+    alternativeHeadline: 'توثيق فيتشلي كومبايلر — Runtimes, Diagnostics & Execution Matrix',
+    description:
+      'Developer reference for Fetchly Compiler and IDE: multi-language compiler engines, in-browser Python WASM, GCC C++ toolchain, shortcuts, and API sandbox architecture.',
+    url: 'https://fetchly.kamaal.online/ide/docs',
+    author: {
+      '@type': 'Person',
+      name: 'Kamal Abou Eid',
+      alternateName: 'كمال أبو عيد',
+      url: 'https://kamalaboueidd.site',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Fetchly',
+      url: 'https://fetchly.kamaal.online',
+    },
+    inLanguage: ['en-US', 'ar-EG'],
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': 'https://fetchly.kamaal.online/ide/docs#breadcrumb',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://fetchly.kamaal.online',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Compiler & IDE',
+        item: 'https://fetchly.kamaal.online/code/compiler/ide',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Documentation',
+        item: 'https://fetchly.kamaal.online/ide/docs',
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Fetchly IDE — Developer Reference Manual & API Bridge"
-  description="Developer reference for Fetchly IDE: multi-language compiler engines, live API fetch integration, execution architecture, keyboard shortcuts, and runtime diagnostics."
-  keywords="fetchly ide reference, ide docs, fetchly api sandbox, online ide compiler, kamal abou eid, kamalaboueidd.site"
+  title="Fetchly Compiler & IDE Documentation — Architecture, Runtimes & Guide | توثيق فيتشلي كومبايلر"
+  description="Comprehensive developer documentation for Fetchly Compiler & IDE. Learn about multi-language execution engines, in-browser Python WASM, GCC C++ runtimes, API sandbox bridge, keyboard shortcuts, and security isolation."
+  keywords="fetchly compiler docs, fetchly ide documentation, online compiler architecture, online code sandbox guide, python pyodide wasm docs, gcc 13 compiler online, kamal abou eid, توثيق فيتشلي كومبايلر, توثيق فيتشلي ايدي"
+  schema={docsSchema}
   hideAssistant={true}
 >
   <div class="min-h-screen bg-[#080808] text-[#FFFFFF] selection:bg-[#F2481B] selection:text-white font-sans">

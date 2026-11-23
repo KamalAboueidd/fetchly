@@ -2,15 +2,163 @@
 import Layout from '../../../layouts/Layout.astro';
 import { IdeApp } from '../../../components/ide/IdeApp';
 import '../../../styles/ide-theme.css';
+
+const compilerSchemas = [
+  {
+    '@type': 'WebApplication',
+    '@id': 'https://fetchly.kamaal.online/code/compiler/ide#webapp',
+    name: 'Fetchly Compiler — Free Online Code Sandbox & IDE',
+    alternateName: [
+      'Fetchly Compiler',
+      'فيتشلي كومبايلر',
+      'Fetchly IDE',
+      'فيتشلي ايدي',
+      'Fetchly Code Sandbox',
+      'Fetchly Online Compiler',
+      'Fetchly Multi-Language Compiler'
+    ],
+    url: 'https://fetchly.kamaal.online/code/compiler/ide',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'All (Web, Mobile, Tablet, Desktop)',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    description:
+      'Fast, modern, zero-friction online compiler and code sandbox. Run JavaScript, TypeScript, Python WASM, C++ (GCC 13.2), Rust, Go, Dart, and HTML/CSS with live preview, integrated terminal, and 230+ preloaded public APIs.',
+    featureList: [
+      'Full Monaco Editor engine with IntelliSense, syntax highlighting, and auto-formatting (Shift+Alt+F)',
+      'Instant client-side JavaScript (ES2024) execution in an isolated sandboxed iframe',
+      'In-browser Python 3 execution powered by Pyodide WebAssembly (WASM)',
+      'Remote backend compilation for C++ (GCC 13.2), Rust (Rustc 1.75), Go, and Dart',
+      'Interactive HTML5 / CSS3 / JavaScript live sandbox preview with split-view layout',
+      'Integrated ANSI-colored terminal with standard output and error diagnostics',
+      'Fetchly API Library with one-click code generation for 230+ verified free public APIs',
+      'Zero setup required — instant shareable URL hashes with embedded code state'
+    ],
+    author: {
+      '@type': 'Person',
+      name: 'Kamal Abou Eid',
+      alternateName: 'كمال أبو عيد',
+      url: 'https://kamalaboueidd.site'
+    }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': 'https://fetchly.kamaal.online/code/compiler/ide#faq',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is Fetchly Compiler?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Fetchly Compiler is a free, professional in-browser online compiler, code sandbox, and IDE. It allows developers and students to write, compile, run, and test code in multiple programming languages (JavaScript, TypeScript, Python, C++, Rust, Go, Dart, and HTML/CSS) directly in their web browser with zero installation.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How does Fetchly Compiler run code?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Fetchly Compiler uses a hybrid client/cloud execution model. JavaScript, TypeScript, and HTML/CSS run immediately client-side in an isolated, secure iframe sandbox. Python runs locally in the browser using WebAssembly via Pyodide. Languages requiring compiled toolchains such as C++ (GCC 13.2) and Rust (Rustc 1.75) are compiled and executed via high-performance cloud runtime engines.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I test public APIs in Fetchly Compiler?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! Fetchly Compiler includes a built-in Fetchly API Library containing over 230 free public REST APIs (Open-Meteo, GitHub REST, NASA, Frankfurter, etc.). You can select any API and insert ready-to-run fetch code snippets in JavaScript, TypeScript, Dart/Flutter, Python, or cURL with one click.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Fetchly Compiler require an account or installation?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. Fetchly Compiler is 100% free, requires no account, no credit card, and no local installation. You can write code, run it, and share projects instantly via unique URL hashes.'
+        }
+      }
+    ]
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': 'https://fetchly.kamaal.online/code/compiler/ide#breadcrumb',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://fetchly.kamaal.online'
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Compiler & IDE',
+        item: 'https://fetchly.kamaal.online/code/compiler/ide'
+      }
+    ]
+  }
+];
 ---
 
 <Layout
-  title="Fetchly IDE — Online Code Sandbox & Compiler"
-  description="Fetchly IDE is a professional online code sandbox with Monaco Editor, multi-language support, real GCC 13.2 & Rustc 1.75 compilers, live preview, and integrated terminal."
-  keywords="fetchly ide, online compiler, code sandbox, monaco editor, web sandbox, python wasm, gcc compiler, rustc, fetchly code"
+  title="Fetchly Compiler — Free Online IDE & Code Sandbox (JS, TS, Python, C++, Rust, Go) | فيتشلي كومبايلر"
+  description="Fetchly Compiler (فيتشلي كومبايلر) is a free, fast online compiler & code sandbox. Run JavaScript, TypeScript, Python (WASM), C++ (GCC 13.2), Rust, Go, Dart, and HTML/CSS with live terminal, Monaco editor, and 230+ public APIs."
+  keywords="fetchly compiler, فيتشلي كومبايلر, fetchly ide, فيتشلي ايدي, online compiler, free online compiler, code sandbox, browser ide, monaco editor, online code runner, web compiler, javascript online compiler, python online compiler, python wasm, c++ online compiler, gcc compiler online, rust online compiler, rustc playground, go compiler online, golang playground, dart online compiler, flutter dart sandbox, html css js runner, web code runner, api testing sandbox, online code editor with terminal, kamal abou eid, كمال أبو عيد, كومبايلر اونلاين, محرر اكواد اونلاين, مترجم اكواد اونلاين, تشغيل كود اونلاين"
+  schema={compilerSchemas}
   hideAssistant={true}
 >
-  <main class="h-screen w-screen overflow-hidden bg-[#080808]">
+  <main class="h-screen w-screen overflow-hidden bg-[#080808] relative">
+    {/* Visually-hidden Semantic Crawlable Content for Googlebot and Search Engine Spiders */}
+    <div class="sr-only" aria-hidden="false">
+      <h1>Fetchly Compiler — Free Multi-Language Online Code Sandbox & Browser IDE</h1>
+      <p>
+        Fetchly Compiler is a zero-setup, in-browser developer playground and online code editor. Powered by Microsoft Monaco Editor (the core engine behind VS Code), Fetchly Compiler provides developers, engineers, and computer science students with a unified cloud development environment to write, test, debug, and execute code in real-time.
+      </p>
+
+      <h2>Supported Programming Languages & Compiler Engines</h2>
+      <ul>
+        <li><strong>JavaScript (ES2024 / Node.js standard)</strong>: Fast, isolated sandboxed execution with async/await, Promise diagnostics, and direct DOM/Fetch API access.</li>
+        <li><strong>TypeScript (TS 5.x)</strong>: Complete static type checking, interface definitions, and instant compilation to JavaScript.</li>
+        <li><strong>Python (Python 3.11 via Pyodide WebAssembly)</strong>: In-browser WebAssembly compilation with NumPy, standard library, and zero network latency.</li>
+        <li><strong>C++ (GCC 13.2 / Clang)</strong>: Modern C++20 and C++23 remote compilation with native ANSI terminal output and memory diagnostics.</li>
+        <li><strong>Rust (Rustc 1.75 / Cargo)</strong>: Full Rust compiler toolchain with strict borrow-checker diagnostics and high-performance execution.</li>
+        <li><strong>Go (Golang 1.22)</strong>: Native Go compiler with goroutines, channels, and standard library support.</li>
+        <li><strong>Dart & Flutter</strong>: Client-side Dart SDK execution with package:http support for cross-platform app logic testing.</li>
+        <li><strong>HTML5, CSS3 & JavaScript</strong>: Live split-screen interactive sandbox preview with hot reload for web components and responsive designs.</li>
+      </ul>
+
+      <h2>Key Features of Fetchly Compiler & IDE</h2>
+      <ul>
+        <li><strong>Full Monaco Editor Experience</strong>: Intelligent autocomplete (IntelliSense), syntax highlighting, bracket matching, multi-cursor editing, and automatic code formatting (Shift + Alt + F).</li>
+        <li><strong>Fetchly API Library Integration</strong>: Direct access to over 230 free, verified public REST APIs (Open-Meteo Weather, GitHub REST, NASA APOD, CoinGecko Crypto, Frankfurter Exchange Rates, DummyJSON, Supabase, etc.) with ready-to-run fetch snippets in 5 languages.</li>
+        <li><strong>Integrated Terminal & Output Console</strong>: Real-time execution logs, stdout, stderr, execution duration benchmarks, and error stack trace diagnostics.</li>
+        <li><strong>Shareable Code Snapshots</strong>: Instant URL hash compression (LZ-string & base64) to share runnable code snippets with team members, mentors, and social media with zero server storage overhead.</li>
+        <li><strong>Complete Developer Privacy</strong>: Client-side sandboxed execution ensures your tokens, code, and mock payloads never leave your browser unless explicitly targeted at remote compilers.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <article>
+        <h3>Is Fetchly Compiler free to use?</h3>
+        <p>Yes, Fetchly Compiler is 100% free with no hidden paywalls, subscription fees, or account registration requirements.</p>
+      </article>
+      <article>
+        <h3>How does Fetchly Compiler compare to other online compilers?</h3>
+        <p>Unlike standard online compilers that only run plain algorithm scripts, Fetchly Compiler uniquely bridges code editing with live public API testing. You can write code and call real public endpoints in real-time with zero CORS friction.</p>
+      </article>
+
+      <nav aria-label="Fetchly IDE Navigation">
+        <a href="/ide/docs">Fetchly Compiler Full Documentation</a>
+        <a href="/explorer">Explore 230+ Free Public APIs</a>
+        <a href="/compare">Compare Fetchly Features</a>
+        <a href="/guide">Developer Integration Guide</a>
+      </nav>
+    </div>
+
+    {/* The Interactive React Application */}
     <IdeApp client:only="react" />
   </main>
 </Layout>
