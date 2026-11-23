@@ -123,7 +123,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
           background: bg,
           border: `1px solid ${border}`,
           color: text,
-          fontFamily: "'Inter Tight', system-ui, sans-serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -182,11 +182,11 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono capitalize shrink-0 transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-md text-[11px] font-medium capitalize shrink-0 transition-colors cursor-pointer"
                     style={{
                       background: selectedCategory === cat ? '#F2481B' : (isDark ? '#1C1C1C' : '#E4E4E7'),
                       color: selectedCategory === cat ? '#FFFFFF' : textMuted,
-                      fontWeight: selectedCategory === cat ? 700 : 500,
+                      fontWeight: selectedCategory === cat ? 600 : 500,
                     }}
                   >
                     {cat}
@@ -249,15 +249,15 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <a
                         href={`/explorer/${selectedApi.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all border text-white bg-[#F2481B]/15 hover:bg-[#F2481B]/25 border-[#F2481B]/40 hover:border-[#F2481B] no-underline shadow-sm cursor-pointer"
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all text-zinc-400 hover:text-[#F2481B] hover:bg-[#F2481B]/10 border border-transparent hover:border-[#F2481B]/25 no-underline cursor-pointer"
                         title="Open interactive API Explorer & documentation"
                       >
-                        <Compass className="w-3.5 h-3.5 text-[#F2481B]" />
+                        <Compass className="w-3.5 h-3.5 transition-colors" />
                         <span>Open in Explorer</span>
                         <ExternalLink className="w-3 h-3 opacity-60" />
                       </a>
@@ -267,47 +267,48 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                           href={selectedApi.docs}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white hover:underline shrink-0"
+                          className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all no-underline shrink-0"
                         >
                           <span>Docs</span>
-                          <ExternalLink className="w-3 h-3" />
+                          <ExternalLink className="w-3 h-3 opacity-60" />
                         </a>
                       )}
                     </div>
                   </div>
 
                   {/* URL badge */}
-                  <div className="flex items-center gap-2 mt-2">
+                  <div className="flex items-center gap-2 mt-2.5">
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-[#F2481B]/10 text-[#F2481B]">
                       {selectedApi.method || 'GET'}
                     </span>
-                    <span className="text-[11px] font-mono truncate px-2 py-0.5 rounded border" style={{ borderColor: border, color: textMuted }}>
+                    <span className="text-xs font-mono truncate px-2.5 py-0.5 rounded border" style={{ borderColor: border, color: textMuted }}>
                       {selectedApi.test_url || selectedApi.host}
                     </span>
                   </div>
                 </div>
 
                 {/* Language Snippet Switcher */}
-                <div className="flex items-center justify-between pb-2">
-                  <div className="flex items-center gap-1">
+                <div className="flex items-center justify-between pb-2.5 gap-2 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-1 shrink-0">
                     {(['javascript', 'typescript', 'dart', 'python', 'curl'] as const).map((lang) => {
                       const labels: Record<string, string> = {
-                        javascript: 'JavaScript (fetch)',
+                        javascript: 'JavaScript',
                         typescript: 'TypeScript',
                         dart: 'Dart / Flutter',
                         python: 'Python',
                         curl: 'cURL',
                       };
+                      const isSelected = targetLang === lang;
                       return (
                         <button
                           key={lang}
                           type="button"
                           onClick={() => setTargetLang(lang)}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium transition-all cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer"
                           style={{
-                            background: targetLang === lang ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
-                            color: targetLang === lang ? '#FFFFFF' : textMuted,
-                            fontWeight: targetLang === lang ? 700 : 500,
+                            background: isSelected ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
+                            color: isSelected ? '#FFFFFF' : textMuted,
+                            fontWeight: isSelected ? 600 : 500,
                           }}
                         >
                           {labels[lang]}
@@ -316,9 +317,10 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                     })}
                   </div>
 
-                  <span className="text-[10px] font-mono" style={{ color: textMuted }}>
-                    Ready to execute
-                  </span>
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono shrink-0 whitespace-nowrap" style={{ color: textMuted }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span>Ready to execute</span>
+                  </div>
                 </div>
 
                 {/* Code Block */}
