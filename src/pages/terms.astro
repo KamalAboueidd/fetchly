@@ -15,7 +15,7 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
       {/* Header */}
       <header class="border-b border-[var(--border)] pb-8 mb-10">
         <div class="flex items-center gap-2 mb-3">
-          <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
             Legal & Governance
           </span>
           <span class="text-xs font-mono font-medium text-[var(--text-muted)]">
@@ -29,9 +29,9 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
           Fetchly is an open-source, non-commercial public API directory, interactive sandbox, and code reference. These terms outline fair use, service boundaries, and data responsibilities.
         </p>
 
-        {/* Executive Summary Card */}
-        <div class="mt-6 p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[13.5px] font-medium text-[var(--text)] leading-relaxed flex flex-col gap-2.5 shadow-xs">
-          <div class="font-bold text-sm text-[var(--text)] flex items-center gap-2">
+        {/* Executive Summary Card without background or border directly on page */}
+        <div class="mt-6 text-[14px] sm:text-[15px] font-medium text-[var(--text)] leading-relaxed space-y-2">
+          <div class="font-bold text-sm sm:text-base text-[var(--text)] flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
             In short for developers:
           </div>

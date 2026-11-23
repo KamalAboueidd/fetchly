@@ -885,11 +885,116 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Section 12: faq */}
-          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+          {/* Section 12: typescript-and-zod */}
+          <section id="typescript-and-zod" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
                 <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">12</span>
+                TypeScript & Zod Schemas
+              </span>
+              <a href="#typescript-and-zod" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to TypeScript and Zod Schemas">#</a>
+            </h2>
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
+              {inShortSummaries['typescript-and-zod']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
+              <p>
+                Public APIs can evolve over time: optional fields can turn null, new fields can be added, and numeric types can change precision. Writing defensive client applications requires validating incoming JSON before hydrating UI components.
+              </p>
+              
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Inferring Static Types with Zod</h3>
+              <p>
+                Using Zod, you define a single runtime schema that automatically generates compile-time TypeScript types without duplicate interface declarations:
+              </p>
+
+              <DocsCodeBlock
+                code={`import { z } from 'zod';
+
+// Define runtime schema
+export const WeatherResponseSchema = z.object({
+  latitude: z.number(),
+  longitude: z.number(),
+  current_weather: z.object({
+    temperature: z.number(),
+    windspeed: z.number(),
+    weathercode: z.number(),
+    time: z.string()
+  })
+});
+
+// Infer TypeScript type automatically
+export type WeatherResponse = z.infer<typeof WeatherResponseSchema>;
+
+// Safe parsing with error boundary
+export async function getLiveWeather() {
+  const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true");
+  const rawData = await res.json();
+  
+  const parsed = WeatherResponseSchema.safeParse(rawData);
+  if (!parsed.success) {
+    console.error("Schema mismatch:", parsed.error.format());
+    throw new Error("Invalid API payload structure");
+  }
+  return parsed.data; // Fully typed WeatherResponse
+}`}
+                lang="typescript"
+                label="Defensive Schema Validation"
+              />
+            </div>
+          </section>
+
+          {/* Section 13: rate-limiting-strategies */}
+          <section id="rate-limiting-strategies" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">13</span>
+                Rate Limiting & Exponential Backoff
+              </span>
+              <a href="#rate-limiting-strategies" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Rate Limiting and Exponential Backoff">#</a>
+            </h2>
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
+              {inShortSummaries['rate-limiting-strategies']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
+              <p>
+                When building search bars, autocomplete inputs, or polling dashboards, naive implementations can fire hundreds of requests per minute, triggering HTTP 429 Too Many Requests and temporary IP bans from public endpoints.
+              </p>
+
+              <h3 class="text-xl font-bold text-[var(--text)] mt-[var(--docs-h3-mt)] scroll-mt-[88px]">Exponential Backoff Implementation</h3>
+              <p>
+                When an endpoint returns a rate limit status (429) or temporary server error (503), retry the call with progressive delays:
+              </p>
+
+              <DocsCodeBlock
+                code={`async function fetchWithRetry(url: string, retries = 3, delayMs = 1000): Promise<Response> {
+  try {
+    const res = await fetch(url);
+    if (res.status === 429 && retries > 0) {
+      const retryAfter = Number(res.headers.get("Retry-After")) || (delayMs / 1000);
+      console.warn(\`Rate limited. Retrying in \${retryAfter} seconds...\`);
+      await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
+      return fetchWithRetry(url, retries - 1, delayMs * 2);
+    }
+    return res;
+  } catch (err) {
+    if (retries > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      return fetchWithRetry(url, retries - 1, delayMs * 2);
+    }
+    throw err;
+  }
+}`}
+                lang="typescript"
+                label="Exponential Backoff Algorithm"
+              />
+            </div>
+          </section>
+
+          {/* Section 14: faq */}
+          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">14</span>
                 Frequently Asked Questions
               </span>
               <a href="#faq" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Frequently Asked Questions">#</a>
@@ -897,31 +1002,31 @@ console.log(data);`;
             <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
               {inShortSummaries['faq']}
             </p>
-            <div class="space-y-6 text-[16.5px] leading-[1.7] text-[var(--text)]">
+            <div class="space-y-6 text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">Is Fetchly free?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">Is Fetchly free?</h3>
+                <p class="text-[var(--text)] font-medium">
                   Yes. Fetchly has no account registration, login system, or payment mechanisms. All catalog listings and exploration tools are freely accessible.
                 </p>
               </div>
 
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">Do I pay for the listed APIs?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">Do I pay for the listed APIs?</h3>
+                <p class="text-[var(--text)] font-medium">
                   Every listed API offers an unbilled free tier. However, independent providers may modify pricing or quota rules over time, so review the provider portal for current policies.
                 </p>
               </div>
 
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">Can I use these APIs in production applications?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">Can I use these APIs in production applications?</h3>
+                <p class="text-[var(--text)] font-medium">
                   Production permissions depend entirely on each provider's license and terms of service. Some endpoints allow commercial software, while others restrict free access to personal non-commercial projects.
                 </p>
               </div>
 
               <div>
-                <h3 class="text-base font-semibold text-[var(--text)] mb-1">Why did my request fail in the browser?</h3>
-                <p class="text-[var(--text-muted)]">
+                <h3 class="text-base font-bold text-[var(--text)] mb-1">Why did my request fail in the browser?</h3>
+                <p class="text-[var(--text)] font-medium">
                   From JavaScript running in a browser, errors can arise from several causes: missing cross-origin CORS headers on the remote server, mixed-content blocking (HTTP on an HTTPS page), DNS routing issues, provider rate-limiting, or local browser ad blockers intercepting the call.
                 </p>
               </div>
@@ -942,15 +1047,19 @@ console.log(data);`;
             </div>
           </section>
 
-          {/* Bottom Action Card */}
-          <div class="mt-12 p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          {/* Bottom Action Card with Interactive Text Link & Arrow */}
+          <div class="mt-12 p-6 sm:p-7 rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h3 class="text-base font-bold text-[var(--text)]">Ready to test an API?</h3>
-              <p class="text-xs font-medium text-[var(--text)] mt-1">Open the interactive Explorer workspace and send a live HTTP call in seconds.</p>
+              <h3 class="text-lg font-bold text-[var(--text)]">Ready to test an API?</h3>
+              <p class="text-xs sm:text-sm font-medium text-[var(--text-muted)] mt-1">Open the interactive Explorer workspace and send a live HTTP call in seconds.</p>
             </div>
-            <Button href="/explorer" variant="white" size="sm">
-              Open Explorer
-            </Button>
+            <a
+              href="/explorer"
+              class="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 group shrink-0"
+            >
+              <span>Open Explorer</span>
+              <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
 
         </article>

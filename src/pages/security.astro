@@ -15,88 +15,88 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
       {/* Header */}
       <header class="border-b border-[var(--border)] pb-8 mb-10">
         <div class="flex items-center gap-2 mb-3">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
             Security Architecture
           </span>
-          <span class="text-xs font-mono text-[var(--text-muted)]">
+          <span class="text-xs font-mono font-medium text-[var(--text-muted)]">
             Updated: November 2026
           </span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)]">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text)]">
           Security & Responsible Disclosure
         </h1>
-        <p class="mt-3 text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
+        <p class="mt-3.5 text-base sm:text-lg font-medium text-[var(--text)] leading-relaxed max-w-2xl">
           Fetchly is architected from the ground up to minimize attack surfaces. We do not maintain server-side user credentials, sessions, or private database stores.
         </p>
       </header>
 
       {/* Sections */}
-      <div class="space-y-10 text-[14.5px] leading-relaxed text-[var(--text)]">
+      <div class="space-y-10 text-[15.5px] font-medium leading-relaxed text-[var(--text)]">
         {/* Section 1 */}
         <section class="space-y-3">
-          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--text-muted)]">01.</span>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--accent)] font-bold">01.</span>
             Client-Side Isolation & Key Safety
           </h2>
-          <p class="text-[var(--text-muted)]">
+          <p class="text-[var(--text)] font-medium">
             Our interactive API sandbox lets developers test authenticated APIs without exposing credentials to Fetchly servers:
           </p>
-          <ul class="list-disc pl-5 space-y-1.5 text-[var(--text-muted)]">
+          <ul class="list-disc pl-5 space-y-2 text-[var(--text)] font-medium">
             <li>
-              <strong class="text-[var(--text)]">Ephemeral Memory:</strong> All user-supplied API keys are held purely in client-side runtime memory and ephemeral storage.
+              <strong class="font-bold text-[var(--text)]">Ephemeral Memory:</strong> All user-supplied API keys are held purely in client-side runtime memory and ephemeral storage.
             </li>
             <li>
-              <strong class="text-[var(--text)]">No Telemetry or Logging:</strong> Fetchly frontend scripts explicitly exclude authorization headers and keys from error reports and analytics.
+              <strong class="font-bold text-[var(--text)]">No Telemetry or Logging:</strong> Fetchly frontend scripts explicitly exclude authorization headers and keys from error reports and analytics.
             </li>
             <li>
-              <strong class="text-[var(--text)]">Export Scrubbing:</strong> Generated Postman collections v2.1 use collection-level variables (<code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">&#123;&#123;apiKey&#125;&#125;</code>) rather than hardcoded credentials.
+              <strong class="font-bold text-[var(--text)]">Export Scrubbing:</strong> Generated Postman collections v2.1 use collection-level variables (<code class="text-xs bg-[var(--surface-2)] px-1.5 py-0.5 rounded font-mono font-semibold">&#123;&#123;apiKey&#125;&#125;</code>) rather than hardcoded credentials.
             </li>
           </ul>
         </section>
 
         {/* Section 2 */}
         <section class="space-y-3">
-          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--text-muted)]">02.</span>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--accent)] font-bold">02.</span>
             CORS & In-Browser Request Model
           </h2>
-          <p class="text-[var(--text-muted)]">
-            Browser security rules (Same-Origin Policy) prevent unauthorized cross-origin requests. Fetchly performs automated probing to verify whether an API returns valid CORS response headers (<code class="text-xs bg-[var(--surface-2)] px-1 py-0.5 rounded">Access-Control-Allow-Origin: *</code>). We explicitly document CORS status so developers avoid unexpected runtime browser blocks.
+          <p class="text-[var(--text)] font-medium">
+            Browser security rules (Same-Origin Policy) prevent unauthorized cross-origin requests. Fetchly performs automated probing to verify whether an API returns valid CORS response headers (<code class="text-xs bg-[var(--surface-2)] px-1.5 py-0.5 rounded font-mono font-semibold">Access-Control-Allow-Origin: *</code>). We explicitly document CORS status so developers avoid unexpected runtime browser blocks.
           </p>
         </section>
 
         {/* Section 3 */}
         <section class="space-y-3">
-          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--text-muted)]">03.</span>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--accent)] font-bold">03.</span>
             Static Architecture & Supply Chain
           </h2>
-          <p class="text-[var(--text-muted)]">
+          <p class="text-[var(--text)] font-medium">
             Fetchly is compiled as a static site generated via Astro and hosted on high-availability global edge networks. With no relational databases, SQL queries, or backend servers running in production, common server-side vulnerabilities (SQL injection, server-side request forgery, remote code execution) are eliminated by design.
           </p>
         </section>
 
         {/* Section 4 */}
         <section class="space-y-3">
-          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--text-muted)]">04.</span>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--accent)] font-bold">04.</span>
             Vulnerability Reporting & Responsible Disclosure
           </h2>
-          <p class="text-[var(--text-muted)]">
+          <p class="text-[var(--text)] font-medium">
             We value the work of security researchers who help protect the open-source ecosystem. If you discover a security issue or vulnerability in Fetchly, we ask that you report it responsibly:
           </p>
-          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--text-muted)] space-y-2">
-            <div class="font-semibold text-[var(--text)]">How to report:</div>
+          <div class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[13.5px] font-medium text-[var(--text)] space-y-2.5">
+            <div class="font-bold text-sm text-[var(--text)]">How to report:</div>
             <p>
               1. Open a private security advisory on GitHub via
               <a
                 href="https://github.com/KamalAboueidd/fetchly/security/advisories/new"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[var(--accent)] hover:underline ml-1"
+                class="text-[var(--accent)] font-bold hover:underline ml-1"
               >
                 GitHub Security Advisories
-              </a>, or email us directly at <code class="text-[var(--text)] font-mono">security@kamaal.online</code>.
+              </a>, or email us directly at <code class="text-[var(--text)] font-mono font-bold">security@kamaal.online</code>.
             </p>
             <p>
               2. Include detailed reproduction steps, proof of concept, and affected components.
@@ -109,18 +109,32 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
 
         {/* Section 5 */}
         <section class="space-y-3 border-t border-[var(--border)] pt-8">
-          <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] flex items-center gap-2">
-            <span class="text-xs font-mono text-[var(--text-muted)]">05.</span>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+            <span class="text-xs font-mono text-[var(--accent)] font-bold">05.</span>
             Commitment to Quick Remediation
           </h2>
-          <p class="text-[var(--text-muted)]">
+          <p class="text-[var(--text)] font-medium">
             We aim to review and patch confirmed critical vulnerabilities within 72 hours of verification. Security researchers reporting valid vulnerabilities will be publicly recognized in our release notes (unless anonymity is requested).
           </p>
         </section>
+
+        {/* Bottom Action Card with Arrow Link */}
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-[var(--text)]">Ready to test an API?</h3>
+            <p class="text-xs sm:text-sm font-medium text-[var(--text-muted)] mt-1">Open the interactive Explorer workspace and send a live HTTP call in seconds.</p>
+          </div>
+          <a
+            href="/explorer"
+            class="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 group shrink-0"
+          >
+            <span>Open Explorer</span>
+            <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </main>
 
   <FooterMinimal />
 </Layout>
-

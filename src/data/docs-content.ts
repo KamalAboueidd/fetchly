@@ -116,6 +116,10 @@ export const inShortSummaries: Record<string, string> = {
     'In short: Select an endpoint, review its parameters, test it live in the playground, and copy working code into your project.',
   'how-we-test':
     'In short: A daily automated action checks whether open endpoint test URLs return successful HTTP 200 responses with valid JSON.',
+  'typescript-and-zod':
+    'In short: Protect your frontend application from breaking schema changes by validating API payloads with TypeScript and Zod.',
+  'rate-limiting-strategies':
+    'In short: Handle HTTP 429 errors gracefully with exponential backoff, client-side debouncing, and local caching.',
   'faq':
     'In short: Fetchly is completely free without accounts, while individual API terms, quotas, and production rights depend on each provider.',
 };
@@ -367,5 +371,7 @@ export const docSectionsList: DocSection[] = [
   { id: 'features', title: 'Features Overview' },
   { id: 'workflow', title: 'Step-by-Step Workflow' },
   { id: 'how-we-test', title: 'How Automated Testing Works' },
+  { id: 'typescript-and-zod', title: 'TypeScript & Zod Schemas' },
+  { id: 'rate-limiting-strategies', title: 'Rate Limiting & Backoff' },
   { id: 'faq', title: 'Frequently Asked Questions' },
 ];
