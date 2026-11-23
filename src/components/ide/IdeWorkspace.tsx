@@ -337,15 +337,33 @@ export const IdeWorkspace: React.FC = () => {
         <div className="flex-1 flex flex-col overflow-hidden min-w-0" style={{ background: bg }}>
           {/* Shared Link Notice Banner */}
           {snap.isSharedProjectNoticeVisible && (
-            <div className="px-4 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-xs flex items-center justify-between font-mono shrink-0">
+            <div
+              className={`px-4 py-2 border-b text-xs flex items-center justify-between font-mono shrink-0 ${
+                snap.sharedNoticeType === 'error'
+                  ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
+                  : 'bg-amber-500/10 border-amber-500/20 text-amber-300'
+              }`}
+            >
               <div className="flex items-center gap-2">
-                <span className="font-bold uppercase tracking-wider text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200">Notice</span>
-                <span>This project came from a link. Read the code before running it.</span>
+                <span
+                  className={`font-bold uppercase tracking-wider text-[10px] px-1.5 py-0.5 rounded ${
+                    snap.sharedNoticeType === 'error'
+                      ? 'bg-rose-500/20 text-rose-200'
+                      : 'bg-amber-500/20 text-amber-200'
+                  }`}
+                >
+                  {snap.sharedNoticeType === 'error' ? 'Warning' : 'Notice'}
+                </span>
+                <span>{snap.sharedNoticeMessage || 'This project came from a link. Read the code before running it.'}</span>
               </div>
               <button
                 type="button"
                 onClick={ideActions.dismissSharedNotice}
-                className="text-amber-400 hover:text-white transition-colors cursor-pointer text-xs p-1"
+                className={`transition-colors cursor-pointer text-xs p-1 ${
+                  snap.sharedNoticeType === 'error'
+                    ? 'text-rose-400 hover:text-white'
+                    : 'text-amber-400 hover:text-white'
+                }`}
                 title="Dismiss notice"
                 aria-label="Dismiss notice"
               >

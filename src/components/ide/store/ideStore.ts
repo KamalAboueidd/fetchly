@@ -33,6 +33,8 @@ export interface IdeState {
   stdinPrompt: string;
   isApiLibraryOpen: boolean;
   isSharedProjectNoticeVisible: boolean;
+  sharedNoticeMessage: string;
+  sharedNoticeType: 'info' | 'error';
   isRemoteRunConfirmOpen: boolean;
 }
 
@@ -75,6 +77,8 @@ export const ideStore = proxy<IdeState>({
   stdinPrompt: '',
   isApiLibraryOpen: false,
   isSharedProjectNoticeVisible: false,
+  sharedNoticeMessage: '',
+  sharedNoticeType: 'info',
   isRemoteRunConfirmOpen: false,
 });
 
@@ -330,8 +334,14 @@ export function initWorkspacePersistence() {
       ideStore.openTabs = data.files.map((f: any) => f.id);
       if (data.templateId) ideStore.currentTemplateId = data.templateId;
       if (data.projectName) ideStore.projectName = data.projectName;
+      ideStore.sharedNoticeMessage = 'This project came from a link. Read the code before running it.';
+      ideStore.sharedNoticeType = 'info';
       ideStore.isSharedProjectNoticeVisible = true;
       return;
+    } else {
+      ideStore.sharedNoticeMessage = 'This share link is invalid or corrupted. Loaded your local workspace instead.';
+      ideStore.sharedNoticeType = 'error';
+      ideStore.isSharedProjectNoticeVisible = true;
     }
   }
 
