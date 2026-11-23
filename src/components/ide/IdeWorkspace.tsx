@@ -15,7 +15,7 @@ import { ShareModal } from './ShareModal';
 import { ApiLibraryModal } from './ApiLibraryModal';
 import { IdeFooter } from './IdeFooter';
 import { getRuntimeForLanguage } from './runtimes';
-import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen, Monitor, Wand2, Check } from 'lucide-react';
+import { X, Columns2, FileCode2, ChevronDown, Globe, FolderOpen, Monitor, Wand2, Check } from 'lucide-react';
 
 const renderFileTabIcon = (fileName: string, isDark: boolean) => {
   const ext = fileName.split('.').pop()?.toLowerCase();
@@ -194,7 +194,7 @@ const IdeEmptyState: React.FC<{
           onClick={onOpenApiLibrary}
           className="flex items-center gap-1.5 px-3 py-1.5 font-semibold text-zinc-400 hover:text-[#F2481B] transition-colors cursor-pointer bg-transparent border-0"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#F2481B]" />
+          <Globe className="w-3.5 h-3.5 text-[#F2481B]" />
           <span>Browse 230+ APIs</span>
         </button>
 

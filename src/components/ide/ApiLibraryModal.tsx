@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight, ArrowLeft, Compass } from 'lucide-react';
+import { X, Search, Plus, Play, ExternalLink, Code2, Check, ArrowRight, ArrowLeft, Compass } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import apisRaw from '../../data/fetchly-apis.json';
 
