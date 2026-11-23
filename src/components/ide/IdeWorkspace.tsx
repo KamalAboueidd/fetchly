@@ -560,13 +560,13 @@ export const IdeWorkspace: React.FC = () => {
             >
               <div className="flex items-center gap-2">
                 <span
-                  className={`font-bold uppercase tracking-wider text-[10px] px-1.5 py-0.5 rounded ${
+                  className={`font-bold lowercase ${
                     snap.sharedNoticeType === 'error'
-                      ? 'bg-rose-500/20 text-rose-200'
-                      : 'bg-amber-500/20 text-amber-200'
+                      ? 'text-rose-400'
+                      : 'text-amber-400'
                   }`}
                 >
-                  {snap.sharedNoticeType === 'error' ? 'Warning' : 'Notice'}
+                  {snap.sharedNoticeType === 'error' ? 'warning :' : 'notice :'}
                 </span>
                 <span>{snap.sharedNoticeMessage || 'This project came from a link. Read the code before running it.'}</span>
               </div>
