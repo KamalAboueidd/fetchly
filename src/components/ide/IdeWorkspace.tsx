@@ -205,6 +205,7 @@ export const IdeWorkspace: React.FC = () => {
       if (mod && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); setCommandPaletteMode('files'); setIsCommandPaletteOpen(true); return; }
       if (mod && (e.key === 'b' || e.key === 'B')) { e.preventDefault(); ideActions.togglePanel('explorer'); return; }
       if (mod && (e.key === 'j' || e.key === 'J')) { e.preventDefault(); ideActions.togglePanel('terminal'); return; }
+      if (mod && (e.key === '\\' || e.code === 'Backslash')) { e.preventDefault(); toggleSplitEditor(); return; }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
