@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { Play, Settings, Command, Sun, Moon, Share2 } from 'lucide-react';
+import { Play, Settings, Command, Sun, Moon, Share2, BookOpen } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface IdeNavbarProps {
@@ -86,6 +86,19 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
         >
           {isDark ? <Sun className="w-3.5 h-3.5" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
         </button>
+
+        {/* IDE Documentation Link */}
+        <a
+          href="/ide/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="IDE Documentation & Manual"
+          aria-label="IDE Documentation & Manual"
+          className="p-1.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer inline-flex items-center justify-center no-underline"
+          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
+        >
+          <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+        </a>
 
         {/* Share Button (Replaces Export & Shortcuts) */}
         <button
