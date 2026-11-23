@@ -213,7 +213,9 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
   const isUpdatingFromProp = useRef(false);
   const [monacoLoaded, setMonacoLoaded] = useState(false);
 
-  const monacoTheme = snap.theme === 'dark' ? 'fetchly-dark' : 'fetchly-light';
+  const monacoTheme = snap.settings.highContrast
+    ? (snap.theme === 'dark' ? 'hc-black' : 'hc-light')
+    : (snap.theme === 'dark' ? 'fetchly-dark' : 'fetchly-light');
   const isDark = snap.theme === 'dark';
 
   // Create / switch editor model
@@ -247,25 +249,38 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
         }
 
         if (!editorRef.current) {
+          const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+          const effectiveFontSize = isMobile ? (settings.mobileFontSize || 12) : settings.fontSize;
+          const insertSpaces = settings.indentation !== 'tabs';
+          const tabSize = settings.indentation === '4 spaces' ? 4 : 2;
+
           const editor = monaco.editor.create(containerRef.current, {
             model,
             theme: monacoTheme,
-            fontSize: settings.fontSize,
-            fontFamily: "'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace",
+            fontSize: effectiveFontSize,
+            fontFamily: settings.fontFamily || "'JetBrains Mono', monospace",
             fontLigatures: true,
-            tabSize: settings.tabSize,
+            tabSize: tabSize,
+            insertSpaces: insertSpaces,
+            lineHeight: settings.lineHeight || 22,
+            lineNumbers: settings.lineNumbers || 'on',
+            renderWhitespace: settings.showWhitespace || 'none',
+            cursorStyle: settings.cursorStyle || 'line',
+            cursorBlinking: settings.cursorBlinking || 'smooth',
+            bracketPairColorization: { enabled: settings.bracketPairColorization ?? true },
+            autoClosingBrackets: settings.autoCloseBracketsQuotes ? 'always' : 'never',
+            autoClosingQuotes: settings.autoCloseBracketsQuotes ? 'always' : 'never',
+            formatOnPaste: settings.formatOnPaste ?? false,
+            accessibilitySupport: settings.screenReaderOptimization || 'auto',
             minimap: { enabled: settings.minimap },
             wordWrap: settings.wordWrap,
-            bracketPairColorization: { enabled: true },
             guides: { bracketPairs: true, indentation: true },
             smoothScrolling: true,
             automaticLayout: true,
             scrollBeyondLastLine: false,
             padding: { top: 14, bottom: 14 },
             renderLineHighlight: 'all',
-            cursorBlinking: 'smooth',
             cursorSmoothCaretAnimation: 'on',
-            lineHeight: 22,
             letterSpacing: 0.3,
 
             // Intelligent typing autocomplete
@@ -324,12 +339,37 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
   // Settings updates
   useEffect(() => {
     if (editorRef.current) {
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+      const effectiveFontSize = isMobile ? (settings.mobileFontSize || 12) : settings.fontSize;
+      const insertSpaces = settings.indentation !== 'tabs';
+      const tabSize = settings.indentation === '4 spaces' ? 4 : 2;
+
       editorRef.current.updateOptions({
-        fontSize: settings.fontSize,
-        tabSize: settings.tabSize,
+        fontSize: effectiveFontSize,
+        fontFamily: settings.fontFamily || "'JetBrains Mono', monospace",
+        lineHeight: settings.lineHeight || 22,
+        lineNumbers: settings.lineNumbers || 'on',
+        renderWhitespace: settings.showWhitespace || 'none',
+        cursorStyle: settings.cursorStyle || 'line',
+        cursorBlinking: settings.cursorBlinking || 'smooth',
+        bracketPairColorization: { enabled: settings.bracketPairColorization ?? true },
+        autoClosingBrackets: settings.autoCloseBracketsQuotes ? 'always' : 'never',
+        autoClosingQuotes: settings.autoCloseBracketsQuotes ? 'always' : 'never',
+        formatOnPaste: settings.formatOnPaste ?? false,
+        insertSpaces: insertSpaces,
+        tabSize: tabSize,
         minimap: { enabled: settings.minimap },
         wordWrap: settings.wordWrap,
+        accessibilitySupport: settings.screenReaderOptimization || 'auto',
       });
+
+      const model = editorRef.current.getModel();
+      if (model) {
+        model.updateOptions({
+          insertSpaces: insertSpaces,
+          tabSize: tabSize,
+        });
+      }
     }
   }, [settings]);
 

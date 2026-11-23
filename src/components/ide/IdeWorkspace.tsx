@@ -141,8 +141,10 @@ export const IdeWorkspace: React.FC = () => {
       }
     }
 
-    // Clear previous logs on new execution for pristine output
-    ideActions.clearLogs();
+    // Clear previous logs on new execution if configured
+    if (ideStore.settings.clearOutputBeforeRun) {
+      ideActions.clearLogs();
+    }
     clearMonacoModelMarkers();
 
     // Validate file extension and language

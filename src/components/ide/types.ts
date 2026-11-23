@@ -66,11 +66,14 @@ export interface ConsoleMessage {
 
 export type PreviewDevice = 'desktop' | 'tablet' | 'mobile';
 
-export interface IdeSettings {
-  fontSize: number;
-  tabSize: number;
-  minimap: boolean;
-  wordWrap: 'on' | 'off';
-  autoRun: boolean;
-  formatOnSave: boolean;
-}
+export type {
+  IdeSettings,
+  FontFamilyOption,
+  LineNumbersOption,
+  ShowWhitespaceOption,
+  CursorStyleOption,
+  CursorBlinkingOption,
+  IndentationOption,
+  JsTimeoutOption,
+  ScreenReaderOption,
+} from './store/settings';

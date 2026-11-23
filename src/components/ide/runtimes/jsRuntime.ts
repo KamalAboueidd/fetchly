@@ -1,5 +1,6 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 import { executeInSandbox } from './sandboxedRunner';
+import { ideStore } from '../store/ideStore';
 
 function validateJsSyntax(code: string, fileName: string): { error: string; line: number; column?: number } | null {
   if (!code || !code.trim()) return null;
@@ -79,12 +80,14 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       };
     }
 
-    // 2. Sandboxed Isolated Execution with 5s Watchdog
+    // 2. Sandboxed Isolated Execution with Watchdog
+    const timeoutSeconds = ideStore.settings?.jsExecutionTimeoutSeconds || 5;
     return executeInSandbox({
       code,
       fileName: entryFile.name,
       context,
       startTime,
+      timeoutMs: timeoutSeconds * 1000,
     });
   },
 };

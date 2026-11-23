@@ -2,6 +2,7 @@ import { proxy, subscribe } from 'valtio';
 import type { ProjectFile, ProjectTemplateId, ConsoleMessage, PreviewDevice, IdeSettings, SupportedLanguage } from '../types';
 import { IDE_TEMPLATES } from '../templates/index';
 import { detectLanguageFromFilename, detectLanguageFromContent } from '../intelligence/languageDetector';
+import { loadIdeSettings, saveIdeSettings, getIdeSettingsDefaults } from './settings';
 
 export type IdeTheme = 'dark' | 'light';
 
@@ -67,14 +68,7 @@ export const ideStore = proxy<IdeState>({
     previewWidth: 420,
     terminalHeight: 180,
   },
-  settings: {
-    fontSize: 14,
-    tabSize: 2,
-    minimap: false,
-    wordWrap: 'on',
-    autoRun: false,
-    formatOnSave: true,
-  },
+  settings: loadIdeSettings(),
   isWaitingForStdin: false,
   stdinPrompt: '',
   isApiLibraryOpen: false,
@@ -278,6 +272,16 @@ export const ideActions = {
 
   updateSettings<K extends keyof IdeSettings>(key: K, value: IdeSettings[K]) {
     ideStore.settings[key] = value;
+    if (key === 'indentation') {
+      ideStore.settings.tabSize = value === '4 spaces' ? 4 : 2;
+    }
+    saveIdeSettings(ideStore.settings);
+  },
+
+  resetSettings() {
+    const defaults = getIdeSettingsDefaults();
+    ideStore.settings = defaults;
+    saveIdeSettings(defaults);
   },
 
   toggleApiLibrary(open?: boolean) {

@@ -8,6 +8,7 @@ export interface SandboxExecutionOptions {
   fileName: string;
   context: ExecutionContext;
   startTime: number;
+  timeoutMs?: number;
 }
 
 /**
@@ -24,7 +25,10 @@ export function executeInSandbox({
   fileName,
   context,
   startTime,
+  timeoutMs: customTimeoutMs,
 }: SandboxExecutionOptions): Promise<RuntimeResult> {
+  const timeoutMs = typeof customTimeoutMs === 'number' && customTimeoutMs > 0 ? customTimeoutMs : JS_EXECUTION_TIMEOUT_MS;
+  const timeoutSeconds = Math.round(timeoutMs / 1000);
   return new Promise((resolve) => {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
       resolve({
@@ -111,22 +115,22 @@ export function executeInSandbox({
 
     window.addEventListener('message', handleMessage);
 
-    // Watchdog timer: terminate after timeout (default 5 seconds)
+    // Watchdog timer: terminate after timeout (default 5 seconds or user configured timeout)
     timeoutId = setTimeout(() => {
       if (settled) return;
       settled = true;
       cleanup();
 
-      const timeoutMsg = 'Stopped: the program ran longer than 5 seconds';
+      const timeoutMsg = `Stopped: the program ran longer than ${timeoutSeconds} seconds`;
       context.onStatusChange('error', timeoutMsg);
       context.onLog('error', timeoutMsg);
 
       resolve({
         success: false,
-        durationMs: JS_EXECUTION_TIMEOUT_MS,
+        durationMs: timeoutMs,
         error: timeoutMsg,
       });
-    }, JS_EXECUTION_TIMEOUT_MS);
+    }, timeoutMs);
 
     // Prepare iframe HTML payload with text sanitization
     const safeExecId = JSON.stringify(executionId);

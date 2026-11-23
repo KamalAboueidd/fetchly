@@ -1,5 +1,6 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 import { executeInSandbox } from './sandboxedRunner';
+import { ideStore } from '../store/ideStore';
 
 // Browser-based TypeScript & React JSX transpiler
 function transpileTypeScript(code: string): { js: string; error?: string; line?: number } {
@@ -105,12 +106,14 @@ export const tsRuntimeAdapter: RuntimeAdapter = {
       return { success: true, durationMs: duration, previewSrcDoc: previewDoc };
     }
 
-    // Pure TS script execution inside isolated sandbox with 5s watchdog
+    // Pure TS script execution inside isolated sandbox with watchdog
+    const timeoutSeconds = ideStore.settings?.jsExecutionTimeoutSeconds || 5;
     return executeInSandbox({
       code: js,
       fileName,
       context,
       startTime,
+      timeoutMs: timeoutSeconds * 1000,
     });
   },
 };
