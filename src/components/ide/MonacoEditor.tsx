@@ -299,6 +299,9 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
 
           editorRef.current = editor;
           activeEditorInstance = editor;
+          editor.onDidFocusEditorWidget(() => {
+            activeEditorInstance = editor;
+          });
           setMonacoLoaded(true);
         } else {
           if (editorRef.current.getModel() !== model) {
