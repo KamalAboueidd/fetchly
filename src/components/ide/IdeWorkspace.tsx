@@ -148,7 +148,7 @@ const IdeEmptyState: React.FC<{
 
       {/* Main Bold Heading & Subtitle */}
       <h2
-        className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-2"
+        className={`text-lg sm:text-2xl font-bold tracking-tight mb-2 ${isDark ? 'text-white' : 'text-zinc-900'}`}
         style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
       >
         Choose a Language &amp; Start Coding
@@ -167,7 +167,7 @@ const IdeEmptyState: React.FC<{
             key={lang.id}
             type="button"
             onClick={() => handlePickLanguage(lang)}
-            className="flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl transition-all text-left group cursor-pointer bg-transparent border border-transparent hover:bg-white/[0.04]"
+            className={`flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl transition-all text-left group cursor-pointer bg-transparent border border-transparent ${isDark ? 'hover:bg-white/[0.04]' : 'hover:bg-black/[0.04]'}`}
           >
             <img
               src={lang.icon}
@@ -176,7 +176,7 @@ const IdeEmptyState: React.FC<{
               draggable={false}
             />
             <div className="min-w-0">
-              <div className="text-xs font-bold text-white group-hover:text-[#F2481B] transition-colors truncate">
+              <div className={`text-xs font-bold group-hover:text-[#F2481B] transition-colors truncate ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                 {lang.name}
               </div>
               <div className="text-[10px] text-zinc-500 truncate font-mono">
@@ -192,7 +192,7 @@ const IdeEmptyState: React.FC<{
         <button
           type="button"
           onClick={onOpenApiLibrary}
-          className="flex items-center gap-1.5 px-3 py-1.5 font-semibold text-zinc-400 hover:text-[#F2481B] transition-colors cursor-pointer bg-transparent border-0"
+          className={`flex items-center gap-1.5 px-3 py-1.5 font-semibold transition-colors cursor-pointer bg-transparent border-0 ${isDark ? 'text-zinc-400 hover:text-[#F2481B]' : 'text-zinc-600 hover:text-[#F2481B]'}`}
         >
           <Globe className="w-3.5 h-3.5 text-[#F2481B]" />
           <span>Browse 230+ APIs</span>
@@ -201,9 +201,9 @@ const IdeEmptyState: React.FC<{
         <button
           type="button"
           onClick={onOpenExplorer}
-          className="flex items-center gap-1.5 px-3 py-1.5 font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer bg-transparent border-0"
+          className={`flex items-center gap-1.5 px-3 py-1.5 font-semibold transition-colors cursor-pointer bg-transparent border-0 ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-zinc-900'}`}
         >
-          <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
+          <FolderOpen className={`w-3.5 h-3.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`} />
           <span>Open File Explorer</span>
         </button>
       </div>
