@@ -52,8 +52,8 @@ export const ExplorerTabs: React.FC<TabsProps> = ({ apis }) => {
               snap.isRunning ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''
             } ${
               isActive
-                ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-b-2 border-b-[var(--exp-accent)] font-medium'
-                : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent'
+                ? 'bg-[var(--exp-bg)] text-[var(--exp-accent)] border-b-2 border-b-[var(--exp-accent)] font-bold'
+                : 'text-[var(--exp-muted)] hover:text-[var(--exp-accent)] bg-transparent font-semibold'
             }`}
           >
             <button

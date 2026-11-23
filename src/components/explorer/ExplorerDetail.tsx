@@ -166,7 +166,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('js')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'js' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'js' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             JS
@@ -176,7 +176,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('curl')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'curl' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'curl' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             cURL
@@ -186,7 +186,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('python')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'python' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'python' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             Python
@@ -196,7 +196,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('dart')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'dart' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'dart' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             Flutter
@@ -206,7 +206,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('sample')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             Sample
@@ -216,7 +216,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
             type="button"
             onClick={() => setSnippetTab('models')}
             className={`shrink-0 transition-colors duration-150 ${
-              snippetTab === 'models' ? 'text-[var(--exp-accent)] font-semibold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              snippetTab === 'models' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
             Models
@@ -1066,20 +1066,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--exp-text)]">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
                   {api.name}
                 </h1>
-                <span className="font-mono text-xs font-semibold text-[var(--exp-accent)]">
+                <span className="font-mono text-xs font-bold text-[var(--exp-accent)]">
                   {method}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--exp-muted)]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--exp-text)]">
                   {isNoKey ? <ShieldCheck size={13} aria-hidden="true" /> : <Key size={13} aria-hidden="true" />}
                   <span>{authBadgeLabel}</span>
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--exp-muted)]">
-                <span className="text-[var(--exp-text)] font-medium">{api.category}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--exp-text)]">
+                <span className="text-[var(--exp-text)] font-bold">{api.category}</span>
                 {api.collections.length > 0 && (
                   <>
                     <span>·</span>
@@ -1087,7 +1087,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                       {api.collections.map((col) => (
                         <span
                           key={col}
-                          className="text-[11px] font-mono text-[var(--exp-muted)]"
+                          className="text-[11px] font-mono font-semibold text-[var(--exp-accent)]"
                         >
                           #{col}
                         </span>
@@ -1167,7 +1167,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
-              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
+              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
                 activeView === 'doc'
@@ -1191,7 +1191,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   setActiveView('try');
                 }
               }}
-              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-medium transition-colors duration-150 whitespace-nowrap ${
+              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
                 activeView === 'try'
@@ -1214,33 +1214,33 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             <div className="space-y-6 text-sm font-sans">
               {/* What this API delivers */}
               <div className="space-y-1.5">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   What this API delivers
                 </span>
-                <p className="text-[var(--exp-text)] leading-relaxed text-sm sm:text-base">
+                <p className="text-[var(--exp-text)] leading-relaxed font-medium text-sm sm:text-base">
                   {insights.whatItDoes}
                 </p>
               </div>
 
               {/* Response structure */}
               <div className="space-y-1.5">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Response Payload Format
                 </span>
-                <p className="font-mono text-xs sm:text-sm text-[var(--exp-accent)] py-0.5">
+                <p className="font-mono text-xs sm:text-sm text-[var(--exp-accent)] font-bold py-0.5">
                   {insights.responseFormat}
                 </p>
               </div>
 
               {/* How to query & use this endpoint */}
               <div className="space-y-2.5">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   How to query & use this endpoint
                 </span>
-                <div className="space-y-2 text-xs sm:text-sm text-[var(--exp-text)]">
+                <div className="space-y-2 text-xs sm:text-sm text-[var(--exp-text)] font-medium">
                   {insights.howToUse.map((step, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 py-0.5">
-                      <span className="font-mono text-[var(--exp-accent)] font-semibold select-none flex-shrink-0">
+                      <span className="font-mono text-[var(--exp-accent)] font-bold select-none flex-shrink-0">
                         {idx + 1}.
                       </span>
                       <p className="leading-relaxed">{step}</p>
@@ -1253,24 +1253,24 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               {insights.parameters && insights.parameters.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                    <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                       Documented Parameters (Official Reference)
                     </span>
-                    <span className="text-xs font-mono text-[var(--exp-muted)]">
+                    <span className="text-xs font-mono text-[var(--exp-accent)] font-bold">
                       {insights.parameters.length} parameters documented
                     </span>
                   </div>
 
                   <div className="overflow-x-auto dark-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
                     <table className="w-full text-left text-xs sm:text-sm font-sans min-w-[660px]">
-                      <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
+                      <thead className="text-[var(--exp-text)] font-mono border-b border-[var(--exp-border)]">
                         <tr>
-                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Parameter</th>
-                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Type</th>
-                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Placement</th>
-                          <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Required</th>
-                          <th className="py-2.5 pr-4 font-medium min-w-[240px]">Description</th>
-                          <th className="py-2.5 font-medium text-right whitespace-nowrap">Action</th>
+                          <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Parameter</th>
+                          <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Type</th>
+                          <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Placement</th>
+                          <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Required</th>
+                          <th className="py-2.5 pr-4 font-bold min-w-[240px]">Description</th>
+                          <th className="py-2.5 font-bold text-right whitespace-nowrap">Action</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--exp-border)]">
@@ -1278,17 +1278,17 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                           const isQuery = param.in === 'query';
                           return (
                             <tr key={param.name} className="hover:text-[var(--exp-accent)] transition-colors">
-                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-semibold whitespace-nowrap">
+                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-bold whitespace-nowrap">
                                 {param.name}
                               </td>
-                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs whitespace-nowrap">
+                              <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs font-semibold whitespace-nowrap">
                                 {param.type}
                               </td>
                               <td className="py-2.5 pr-4 font-mono text-xs whitespace-nowrap">
                                 {/* Clean text-only placement (no border, no boxed background) */}
                                 <span
-                                  className={`font-semibold uppercase tracking-wider text-xs whitespace-nowrap ${
-                                    isQuery ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'
+                                  className={`font-bold uppercase tracking-wider text-xs whitespace-nowrap ${
+                                    isQuery ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'
                                   }`}
                                 >
                                   {param.in}
@@ -1296,20 +1296,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                               </td>
                               <td className="py-2.5 pr-4 text-xs font-mono whitespace-nowrap">
                                 {param.required ? (
-                                  <span className="text-[var(--syn-number)] font-semibold">required</span>
+                                  <span className="text-[var(--syn-number)] font-bold">required</span>
                                 ) : (
-                                  <span className="text-[var(--exp-muted)]">optional</span>
+                                  <span className="text-[var(--exp-muted)] font-semibold">optional</span>
                                 )}
                               </td>
-                              <td className="py-2.5 pr-4 text-[var(--exp-text)] min-w-[240px]">
+                              <td className="py-2.5 pr-4 text-[var(--exp-text)] min-w-[240px] font-medium">
                                 <p className="leading-relaxed">{param.description}</p>
                                 {param.allowedValues && param.allowedValues.length > 0 && (
                                   <div className="flex flex-wrap items-center gap-1 mt-1.5">
-                                    <span className="text-xs text-[var(--exp-muted)] select-none">Options:</span>
+                                    <span className="text-xs text-[var(--exp-muted)] font-semibold select-none">Options:</span>
                                     {param.allowedValues.map((val) => (
                                       <code
                                         key={val}
-                                        className="px-1.5 py-0.2 rounded bg-[var(--exp-surface)] text-xs text-[var(--exp-accent)] font-mono border border-[var(--exp-border)]"
+                                        className="px-1.5 py-0.2 rounded bg-[var(--exp-surface)] text-xs text-[var(--exp-accent)] font-mono font-bold border border-[var(--exp-border)]"
                                       >
                                         {val}
                                       </code>
@@ -1322,13 +1322,13 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleAddOrUpdateParam(param.name, param.defaultValue || '')}
-                                    className="text-xs sm:text-sm font-mono text-[var(--exp-accent)] hover:underline whitespace-nowrap"
+                                    className="text-xs sm:text-sm font-mono text-[var(--exp-accent)] font-bold hover:underline whitespace-nowrap"
                                     title={`Inject ?${param.name}=${param.defaultValue || ''} into playground`}
                                   >
                                     + Test in Playground
                                   </button>
                                 ) : (
-                                  <span className="text-xs font-mono text-[var(--exp-muted)] px-1.5 py-0.5 select-none whitespace-nowrap">
+                                  <span className="text-xs font-mono text-[var(--exp-muted)] font-semibold px-1.5 py-0.5 select-none whitespace-nowrap">
                                     in URL path
                                   </span>
                                 )}
@@ -1345,7 +1345,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               {/* Ready-to-run example queries */}
               {insights.exampleQueries && insights.exampleQueries.length > 0 && (
                 <div className="space-y-2.5">
-                  <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                  <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                     Ready-to-run example queries
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -1357,7 +1357,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                           handleUrlInputChange(ex.query);
                           setActiveView('try');
                         }}
-                        className="px-3 py-1.5 text-xs sm:text-sm font-mono rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
+                        className="px-3 py-1.5 text-xs sm:text-sm font-mono font-bold rounded bg-[var(--exp-surface)] border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-accent)] hover:border-[var(--exp-accent)] transition-colors duration-150"
                         title={ex.description}
                       >
                         {ex.label}
@@ -1369,10 +1369,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
               {/* What you can build with it */}
               <div className="space-y-2.5">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   What you can build with it
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm font-medium">
                   {insights.appIdeas.map((idea, idx) => (
                     <div
                       key={idx}
@@ -1387,28 +1387,28 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
               {/* Primary data attributes */}
               <div className="space-y-2.5">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Primary data attributes & fields
                 </span>
                 <div className="overflow-x-auto dark-scroll -mx-4 px-4 sm:mx-0 sm:px-0">
                   <table className="w-full text-left text-xs sm:text-sm font-sans min-w-[520px]">
-                    <thead className="text-[var(--exp-muted)] font-mono border-b border-[var(--exp-border)]">
+                    <thead className="text-[var(--exp-text)] font-mono border-b border-[var(--exp-border)]">
                       <tr>
-                        <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Field</th>
-                        <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Type</th>
-                        <th className="py-2.5 font-medium min-w-[200px]">Description</th>
+                        <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Field</th>
+                        <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Type</th>
+                        <th className="py-2.5 font-bold min-w-[200px]">Description</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--exp-border)]">
                       {insights.keyFields.map((field) => (
                         <tr key={field.name} className="hover:text-[var(--exp-accent)] transition-colors">
-                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-medium whitespace-nowrap">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-accent)] font-bold whitespace-nowrap">
                             {field.name}
                           </td>
-                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs whitespace-nowrap">
+                          <td className="py-2.5 pr-4 font-mono text-[var(--exp-muted)] text-xs font-semibold whitespace-nowrap">
                             {field.type}
                           </td>
-                          <td className="py-2.5 text-[var(--exp-text)] min-w-[200px]">
+                          <td className="py-2.5 text-[var(--exp-text)] font-medium min-w-[200px]">
                             {field.description}
                           </td>
                         </tr>
@@ -1422,15 +1422,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             {/* Authentication Guide (Displayed when API requires key or service) */}
             {!isNoKey && (
               <div className="space-y-3">
-                <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Authentication Guide
                 </span>
 
                 <div className="font-sans text-xs sm:text-sm divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
                   {api.key_in && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                      <span className="text-[var(--exp-muted)] uppercase tracking-wider">Key Placement</span>
-                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Key Placement</span>
+                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)] font-medium">
                         {api.key_in === 'header' ? 'HTTP Header' : 'Query Parameter (?key=...)'}
                       </span>
                     </div>
@@ -1438,16 +1438,16 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
                   {api.key_name && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                      <span className="text-[var(--exp-muted)] uppercase tracking-wider">Parameter Name</span>
-                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Parameter Name</span>
+                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)] font-medium">
                         {api.key_name}
                       </span>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                    <span className="text-[var(--exp-muted)] uppercase tracking-wider">Credit Card Required</span>
-                    <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                    <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Credit Card Required</span>
+                    <span className="sm:col-span-2 font-mono text-[var(--exp-text)] font-medium">
                       {api.key_card_required === true
                         ? 'Yes'
                         : api.key_card_required === false
@@ -1458,8 +1458,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
                   {api.free_limit && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                      <span className="text-[var(--exp-muted)] uppercase tracking-wider">Free Tier Quota</span>
-                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Free Tier Quota</span>
+                      <span className="sm:col-span-2 font-mono text-[var(--exp-text)] font-medium">
                         {api.free_limit}
                       </span>
                     </div>
@@ -1471,7 +1471,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                         href={safeExternalHref(api.key_signup_url)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-accent)] hover:underline font-medium"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--exp-accent)] hover:underline font-bold"
                       >
                         <span>Get API key from provider developer portal</span>
                         <ExternalLink size={13} aria-hidden="true" />
@@ -1484,14 +1484,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
             {/* Specifications & Policy Table */}
             <div className="space-y-3">
-              <span className="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+              <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                 API Specifications & Policy
               </span>
 
               <div className="font-sans text-xs sm:text-sm divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                  <span className="text-[var(--exp-muted)] uppercase tracking-wider">CORS Support</span>
-                  <span className="sm:col-span-2 font-mono text-[var(--exp-text)]">
+                  <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">CORS Support</span>
+                  <span className="sm:col-span-2 font-mono text-[var(--exp-text)] font-medium">
                     {api.cors_expected === true
                       ? 'Yes (Browser friendly)'
                       : api.cors_expected === false
@@ -1501,16 +1501,16 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                  <span className="text-[var(--exp-muted)] uppercase tracking-wider">Audit Status</span>
-                  <span className="sm:col-span-2 font-mono uppercase text-[var(--exp-text)]">
+                  <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Audit Status</span>
+                  <span className="sm:col-span-2 font-mono uppercase text-[var(--exp-accent)] font-bold">
                     {api.status || 'unverified'}
                   </span>
                 </div>
 
                 {api.note && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5">
-                    <span className="text-[var(--exp-muted)] uppercase tracking-wider">Developer Note</span>
-                    <span className="sm:col-span-2 text-[var(--exp-text)] leading-relaxed">
+                    <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Developer Note</span>
+                    <span className="sm:col-span-2 text-[var(--exp-text)] leading-relaxed font-medium">
                       {api.note}
                     </span>
                   </div>
@@ -1521,7 +1521,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             {/* Integration Example (JavaScript) */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Quickstart Integration (JavaScript)
                 </span>
                 <button
@@ -1613,11 +1613,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             <div className="flex items-center justify-between border-b border-[var(--exp-border)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Play size={12} fill="currentColor" className="text-[var(--exp-accent)]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-text)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Live Playground
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-[var(--exp-muted)]">
+              <span className="text-[11px] font-mono text-[var(--exp-accent)] font-bold">
                 Side-by-Side Sandbox
               </span>
             </div>
@@ -1625,7 +1625,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             {/* Endpoint URL Bar */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--exp-muted)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--exp-text)]">
                   Request Endpoint
                 </span>
 

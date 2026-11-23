@@ -89,19 +89,19 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
       {/* Panel Top Status Bar */}
       <div className="h-10 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-transparent select-none gap-2">
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-nowrap overflow-hidden">
-          <span className="text-[11px] font-medium text-[var(--exp-muted)] flex-shrink-0 whitespace-nowrap">
+          <span className="text-[11px] font-bold text-[var(--exp-text)] uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
             Response
           </span>
 
           {isLoading ? (
-            <span className="text-[11px] font-mono text-[var(--exp-accent)] whitespace-nowrap">
+            <span className="text-[11px] font-mono text-[var(--exp-accent)] font-bold whitespace-nowrap">
               Sending request...
             </span>
           ) : response ? (
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-nowrap">
               {/* HTTP Status Badge - borderless & backgroundless */}
               <span
-                className={`text-[11px] font-mono font-semibold whitespace-nowrap flex-shrink-0 ${
+                className={`text-[11px] font-mono font-bold whitespace-nowrap flex-shrink-0 ${
                   isSuccess ? 'text-[var(--ok)]' : 'text-[var(--syn-number)]'
                 }`}
               >
@@ -109,21 +109,21 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               </span>
 
               {/* Latency */}
-              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[var(--exp-text)] whitespace-nowrap flex-shrink-0">
                 <Clock size={11} aria-hidden="true" />
                 <span>{response.timeMs} ms</span>
               </span>
 
               {/* Proxy indicator */}
               {response.isProxy && (
-                <span className="inline-flex text-[10px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+                <span className="inline-flex text-[10px] font-mono text-[var(--exp-accent)] font-bold whitespace-nowrap flex-shrink-0">
                   (proxy)
                 </span>
               )}
 
               {/* Size */}
               {response.sizeBytes > 0 && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] whitespace-nowrap flex-shrink-0">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[var(--exp-text)] whitespace-nowrap flex-shrink-0">
                   <HardDrive size={11} aria-hidden="true" />
                   <span>
                     {response.sizeBytes < 1024
@@ -146,20 +146,20 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                 onClick={() => setActiveTab('body')}
                 className={`text-[11px] font-mono transition-colors duration-150 ${
                   activeTab === 'body'
-                    ? 'text-[var(--exp-accent)] font-semibold'
-                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    ? 'text-[var(--exp-accent)] font-bold'
+                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
                 }`}
               >
                 Body
               </button>
-              <span className="text-[var(--exp-muted)] opacity-40">/</span>
+              <span className="text-[var(--exp-border)] font-bold">/</span>
               <button
                 type="button"
                 onClick={() => setActiveTab('headers')}
                 className={`text-[11px] font-mono transition-colors duration-150 ${
                   activeTab === 'headers'
-                    ? 'text-[var(--exp-accent)] font-semibold'
-                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                    ? 'text-[var(--exp-accent)] font-bold'
+                    : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
                 }`}
               >
                 Headers

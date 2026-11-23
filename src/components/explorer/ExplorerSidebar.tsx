@@ -510,7 +510,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
     <div className="w-[280px] h-full flex flex-col bg-[var(--exp-surface)] text-[var(--exp-text)] select-none overflow-hidden font-sans">
       {/* Sidebar Top Header with Brand-Hover Backgroundless Search Button */}
       <div className="h-9 px-3 flex items-center justify-between border-b border-[var(--exp-border)] flex-shrink-0">
-        <span className="text-[11px] font-medium text-[var(--exp-muted)]">
+        <span className="text-[11px] font-bold text-[var(--exp-text)] uppercase tracking-wider">
           Workspace files
         </span>
         <button
@@ -577,11 +577,11 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                         }`}
                       />
                       <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                      <span className="font-medium text-[var(--exp-text)] truncate">
+                      <span className="font-bold text-[var(--exp-text)] truncate">
                         Collections
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                    <span className="text-[11px] font-mono text-[var(--exp-text)] font-bold ml-1 flex-shrink-0">
                       {processedCollections.length}
                     </span>
                   </div>
@@ -618,7 +618,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                   }`}
                                 />
                                 <ColIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                                <span className="text-[var(--exp-text)] truncate">
+                                <span className="text-[var(--exp-text)] font-semibold truncate">
                                   {col.name}
                                 </span>
                               </div>
@@ -633,7 +633,7 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 >
                                   <Download size={12} aria-hidden="true" />
                                 </a>
-                                <span className="text-[10px] font-mono text-[var(--exp-muted)]">
+                                <span className="text-[10px] font-mono text-[var(--exp-text)] font-bold">
                                   {isFilterActive ? matchingIds.length : col.count}
                                 </span>
                               </div>
@@ -828,11 +828,11 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                         }`}
                       />
                       <Folder size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                      <span className="font-medium text-[var(--exp-text)] truncate">
+                      <span className="font-bold text-[var(--exp-text)] truncate">
                         Categories
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                    <span className="text-[11px] font-mono text-[var(--exp-text)] font-bold ml-1 flex-shrink-0">
                       {processedCategories.length}
                     </span>
                   </div>
@@ -869,11 +869,11 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                   }`}
                                 />
                                 <CatIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                                <span className="text-[var(--exp-text)] truncate">
+                                <span className="text-[var(--exp-text)] font-semibold truncate">
                                   {cat.name}
                                 </span>
                               </div>
-                              <span className="text-[10px] font-mono text-[var(--exp-muted)] ml-1 flex-shrink-0">
+                              <span className="text-[10px] font-mono text-[var(--exp-text)] font-bold ml-1 flex-shrink-0">
                                 {isFilterActive ? matchingIds.length : cat.count}
                               </span>
                             </div>

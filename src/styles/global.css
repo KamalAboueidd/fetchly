@@ -163,9 +163,9 @@ body {
   --exp-bg: #000000;              /* True pitch black (0% light) */
   --exp-surface: #060606;         /* Subtle deep black for sidebar/titlebar */
   --exp-surface-elevated: #0C0C0C; /* Elevated cards and code containers */
-  --exp-border: rgba(255, 255, 255, 0.08); /* Crisp ultra-thin divider */
-  --exp-text: #F4F4F5;            /* Crisp high contrast white */
-  --exp-muted: #71717A;           /* Clean muted gray */
+  --exp-border: rgba(255, 255, 255, 0.12); /* Crisp ultra-thin divider */
+  --exp-text: #FFFFFF;            /* Pure crisp high contrast white */
+  --exp-muted: #A1A1AA;           /* Crisp, readable high-contrast gray */
   --exp-accent: #FC4628;          /* Fetchly brand logo orange */
   --exp-brand: #FC4628;
   --exp-skeleton: #24252A;        /* High-contrast solid soft charcoal for dark skeleton */
@@ -183,7 +183,7 @@ body {
   --exp-surface-elevated: var(--surface-2);
   --exp-border: var(--border);
   --exp-text: var(--text);
-  --exp-muted: var(--text-muted);
+  --exp-muted: #4B4B47;
   --exp-accent: #FC4628;
   --exp-brand: #FC4628;
   --exp-skeleton: #E5E3DC;        /* Warm soft neutral block matching design reference */

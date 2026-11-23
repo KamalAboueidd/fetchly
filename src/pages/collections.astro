@@ -101,32 +101,32 @@ const totalArchetypes = collectionsData.length;
           <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
             Curated Archetype Stacks
           </span>
-          <h1 class="mt-2 text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[var(--text)] leading-tight">
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-tight">
             APIs organized by what you're actually building
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p class="mt-4 text-base sm:text-lg text-[var(--text)] leading-relaxed font-medium">
             Skip the search. Instead of sifting through dozens of unrelated endpoints, pick a curated stack tailored specifically for your target project archetype.
           </p>
 
-          {/* Stats Summary Badges (Bold & Clear) */}
-          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base font-mono text-[var(--text-muted)] font-medium">
-            <span><strong class="text-[var(--text)] font-bold">{totalArchetypes}</strong> Project Archetypes</span>
-            <span class="opacity-40">•</span>
-            <span><strong class="text-emerald-600 dark:text-emerald-400 font-bold">100%</strong> Tested & Verified</span>
-            <span class="opacity-40">•</span>
-            <span>Total Library: <strong class="text-[var(--text)] font-bold">{totalApisCount}</strong> APIs</span>
+          {/* Stats Summary Badges (Side-by-side on mobile & desktop, bold, compact font) */}
+          <div class="mt-6 flex items-center gap-x-2 sm:gap-x-3.5 text-[11px] sm:text-xs md:text-sm font-mono font-bold text-[var(--text)] flex-nowrap overflow-x-auto no-scrollbar py-0.5">
+            <span class="whitespace-nowrap"><strong class="text-[var(--text)] font-black">{totalArchetypes}</strong> Project Archetypes</span>
+            <span class="text-[var(--border)] select-none">•</span>
+            <span class="whitespace-nowrap"><strong class="text-[var(--accent)] font-black">100%</strong> Tested & Verified</span>
+            <span class="text-[var(--border)] select-none">•</span>
+            <span class="whitespace-nowrap">Total Library: <strong class="text-[var(--text)] font-black">{totalApisCount}</strong> APIs</span>
           </div>
         </div>
 
-        {/* Hero Illustration in the empty right side (Hidden below 768px, transparent background) */}
-        <div class="hidden md:flex items-center justify-end flex-shrink-0 w-full md:w-[420px] lg:w-[480px]">
+        {/* Hero Illustration (Visible on mobile centered & desktop on the right, transparent background) */}
+        <div class="flex items-center justify-center md:justify-end flex-shrink-0 w-full md:w-[420px] lg:w-[480px] max-w-[280px] sm:max-w-[340px] md:max-w-none mx-auto md:mx-0">
           <img
             src={heroImageUrl}
             alt="Fetchly Starter Stacks Illustration"
             width={560}
             height={420}
             loading="eager"
-            class="w-full h-auto object-contain select-none"
+            class="w-full h-auto object-contain select-none drop-shadow-sm"
           />
         </div>
       </div>
@@ -148,10 +148,10 @@ const totalArchetypes = collectionsData.length;
           height={36}
           class="w-9 h-9 object-contain mb-4 select-none opacity-90"
         />
-        <h3 class="text-2xl sm:text-3xl font-normal text-[var(--text)] tracking-tight">
+        <h3 class="text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-tight">
           Need a specific API collection for your stack?
         </h3>
-        <p class="mt-3 text-sm sm:text-base text-[var(--text-muted)] max-w-xl leading-relaxed">
+        <p class="mt-3 text-sm sm:text-base text-[var(--text)] font-medium max-w-xl leading-relaxed">
           Have an idea for a collection or want to contribute an endpoint? Fetchly is an open directory created by developers for developers.
         </p>
 

@@ -232,7 +232,7 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
               {activeCollection.name}
             </h2>
 
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed font-normal">
+            <p className="mt-2 text-sm sm:text-base text-[var(--text)] leading-relaxed font-medium">
               {activeCollection.description}
             </p>
 
@@ -282,12 +282,12 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
             </div>
 
             {/* Micro Stats (Single line, nowrap, bold) */}
-            <div className="pt-2 flex items-center justify-between gap-2 text-xs sm:text-sm font-mono font-bold text-[var(--text-muted)] px-0.5 whitespace-nowrap">
+            <div className="pt-2 flex items-center justify-between gap-2 text-xs sm:text-sm font-mono font-bold text-[var(--text)] px-0.5 whitespace-nowrap">
               <span className="whitespace-nowrap">{stats.noKey} Zero-Key</span>
               <span className="text-[var(--border)]">•</span>
               <span className="whitespace-nowrap">{stats.keyReq} Key-Req</span>
               <span className="text-[var(--border)]">•</span>
-              <span className="whitespace-nowrap text-emerald-600 dark:text-emerald-400 font-bold">100% Tested</span>
+              <span className="whitespace-nowrap text-[var(--accent)] font-bold">100% Tested</span>
             </div>
           </div>
         </div>
@@ -421,13 +421,13 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                     </div>
 
                     {/* Description */}
-                    <p className="mt-2.5 text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed font-normal">
+                    <p className="mt-2.5 text-sm text-[var(--text)] line-clamp-2 leading-relaxed font-medium">
                       {api.description || 'Public API endpoint tested and verified on Fetchly.'}
                     </p>
                   </div>
 
                   {/* Card Bottom: Host + Inspect link */}
-                  <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono font-semibold text-[var(--text-muted)]">
+                  <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono font-bold text-[var(--text)]">
                     <span className="truncate max-w-[140px]" title={api.host}>
                       {api.host}
                     </span>

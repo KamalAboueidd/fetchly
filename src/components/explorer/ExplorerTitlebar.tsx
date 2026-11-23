@@ -27,16 +27,16 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis, onOpenHelp }) 
         <a
           href="/"
           aria-label="Back to home"
-          className="inline-flex items-center gap-2 py-1 px-1.5 text-xs font-semibold !text-[var(--exp-text)] hover:!text-[var(--exp-accent)] no-underline transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          className="inline-flex items-center gap-2 py-1 px-1.5 text-xs font-bold !text-[var(--exp-text)] hover:!text-[var(--exp-accent)] no-underline transition-colors duration-150 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           style={{ color: 'inherit' }}
         >
           <ArrowLeft size={14} aria-hidden="true" />
           <img src={logoSrc} alt="" className="w-4 h-4 object-contain" />
-          <span className="tracking-tight font-sans">Fetchly</span>
+          <span className="tracking-tight font-sans font-bold">Fetchly</span>
         </a>
 
-        <span className="text-[var(--exp-border)]" aria-hidden="true">/</span>
-        <span className="text-xs font-mono font-medium text-[var(--exp-muted)]">Explorer</span>
+        <span className="text-[var(--exp-border)] font-bold" aria-hidden="true">/</span>
+        <span className="text-xs font-mono font-bold text-[var(--exp-text)]">Explorer</span>
 
         {/* Sidebar Toggle Button for Desktop */}
         <button
@@ -55,25 +55,25 @@ export const ExplorerTitlebar: React.FC<TitlebarProps> = ({ apis, onOpenHelp }) 
       </div>
 
       {/* Center: Active API Breadcrumb (Desktop) */}
-      <div className="hidden md:flex items-center gap-2 text-xs font-mono text-[var(--exp-muted)] truncate max-w-[320px]">
+      <div className="hidden md:flex items-center gap-2 text-xs font-mono font-bold text-[var(--exp-text)] truncate max-w-[320px]">
         {activeApi ? (
           <>
-            <span className="text-[var(--exp-muted)]">{activeApi.category}</span>
-            <span className="text-[var(--exp-border)]">/</span>
-            <span className="text-[var(--exp-text)] truncate">{activeApi.name}</span>
+            <span className="text-[var(--exp-muted)] font-semibold">{activeApi.category}</span>
+            <span className="text-[var(--exp-border)] font-bold">/</span>
+            <span className="text-[var(--exp-text)] font-bold truncate">{activeApi.name}</span>
           </>
         ) : (
-          <span className="text-[var(--exp-muted)]">Workspace</span>
+          <span className="text-[var(--exp-text)] font-bold">Workspace</span>
         )}
       </div>
 
       {/* Right: Search, GitHub Link, Help Guide, Theme Toggle */}
       <div className="flex items-center gap-1.5 sm:gap-2">
-        {/* Quick Search Button (Backgroundless, hover brand orange) */}
+        {/* Quick Search Button (Hidden on desktop, visible on mobile) */}
         <button
           type="button"
           onClick={() => explorerActions.setSearchModalOpen(true)}
-          className="p-1.5 sm:p-2 bg-transparent text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded cursor-pointer border-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
+          className="lg:hidden p-1.5 sm:p-2 bg-transparent text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 rounded cursor-pointer border-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--exp-accent)]"
           title="Search APIs (Ctrl+K)"
           aria-label="Search APIs"
         >
