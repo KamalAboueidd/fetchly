@@ -1,12 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FooterMinimal from '../../components/footer/FooterMinimal.astro';
+import fetchlyApis from '../../data/fetchly-apis.json';
 import '../../styles/ide-theme.css';
+
+const apisCount = fetchlyApis.length;
 
 const ideDocsSections = [
   { id: 'overview', title: 'What is Fetchly IDE?' },
   { id: 'api-requests', title: 'Fetchly API Integration' },
-  { id: 'compiler-engines', title: 'Real Compilers (GCC & Rustc)' },
+  { id: 'compiler-engines', title: 'Compiler Engines & Diagnostics' },
+  { id: 'where-code-runs', title: 'Where your code runs' },
+  { id: 'privacy', title: 'Privacy & Data Flow' },
+  { id: 'limits', title: 'Limits & Known Limitations' },
   { id: 'shortcuts', title: 'Pro Keyboard Shortcuts' },
   { id: 'workspace-sharing', title: 'State & URL Sharing' },
 ];
@@ -14,7 +20,7 @@ const ideDocsSections = [
 
 <Layout
   title="Fetchly IDE — Developer Reference Manual & API Bridge"
-  description="Comprehensive developer reference for Fetchly IDE: multi-language compiler engines, live API fetch integration, keyboard shortcuts, and runtime diagnostics."
+  description="Developer reference for Fetchly IDE: multi-language compiler engines, live API fetch integration, execution architecture, keyboard shortcuts, and runtime diagnostics."
   keywords="fetchly ide reference, ide docs, fetchly api sandbox, online ide compiler, kamal abou eid, kamalaboueidd.site"
   hideAssistant={true}
 >
@@ -74,10 +80,10 @@ const ideDocsSections = [
               Developer Reference Manual &bull; Fetchly IDE
             </span>
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-              Architecture, Runtimes & <span class="text-[#F2481B]">API Integration</span>
+              Architecture, Runtimes &amp; <span class="text-[#F2481B]">API Integration</span>
             </h1>
             <p class="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
-              Everything you need to master Fetchly IDE: real compilers for C, C++, and Rust, Pyodide WASM for Python, instant live API requests, and zero-setup cloud execution.
+              Technical documentation for Fetchly IDE: compilers for C, C++, and Rust via Compiler Explorer, Pyodide WebAssembly for Python, and in-browser execution for JavaScript and TypeScript.
             </p>
           </header>
 
@@ -90,7 +96,7 @@ const ideDocsSections = [
               Connecting the IDE to Fetchly API Requests
             </h2>
             <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-              Fetchly IDE is built from the ground up to test, prototype, and debug live HTTP requests. You can fetch any public API or use Fetchly's verified catalog of 230+ endpoints without leaving your editor.
+              Fetchly IDE supports testing, prototyping, and debugging HTTP requests directly in the editor. You can query public APIs supporting CORS or browse Fetchly's catalog of {apisCount} endpoints without leaving your workspace.
             </p>
 
             {/* Code Examples Grid */}
@@ -98,7 +104,7 @@ const ideDocsSections = [
               {/* JS / TS */}
               <div class="rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-white/10 bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <span class="font-bold text-zinc-200">JavaScript / TypeScript &mdash; Native fetch()</span>
+                  <span class="font-bold text-zinc-200">JavaScript / TypeScript &mdash; fetch()</span>
                   <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in Browser V8</span>
                 </div>
                 <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`// 1. Fetch public data directly
@@ -111,7 +117,7 @@ console.log("Current Temperature:", data.current.temperature_2m + "°C");`}</cod
               {/* Python */}
               <div class="rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-white/10 bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <span class="font-bold text-zinc-200">Python &mdash; urllib.request & json</span>
+                  <span class="font-bold text-zinc-200">Python &mdash; urllib.request &amp; json</span>
                   <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in Pyodide WASM</span>
                 </div>
                 <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`import urllib.request
@@ -130,8 +136,8 @@ with urllib.request.urlopen(req) as res:
               {/* Rust / C++ */}
               <div class="rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-white/10 bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <span class="font-bold text-zinc-200">C++ / Rust &mdash; Remote Real Compilers</span>
-                  <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in GCC 13.2 / Rustc 1.75</span>
+                  <span class="font-bold text-zinc-200">C++ / Rust &mdash; Remote Compilers</span>
+                  <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in GCC 13.2 / Rustc 1.75.0</span>
                 </div>
                 <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`// C++ with Standard Streams
 #include <iostream>
@@ -152,64 +158,227 @@ int main() {
               <span>02 &bull; Compilation Engines</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Multi-Language Compilers & Diagnostics
+              Multi-Language Compilers &amp; Diagnostics
             </h2>
             <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-              Fetchly IDE runs real compilers with zero fake simulation. When you introduce a syntax error or compilation mistake, real diagnostics highlight the exact line and column in the Monaco Editor.
+              Fetchly IDE uses remote compilation for C, C++, and Rust via the Compiler Explorer API, and browser-side execution for JavaScript, TypeScript, and Python. When compilation or syntax errors occur, diagnostic line and column markers are placed on the editor.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 font-mono text-xs">
               <div class="p-5 rounded-2xl border border-white/10 bg-[#0E0E0E] flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="font-bold text-white text-sm">GCC 13.2</span>
-                    <span class="px-2 py-0.5 rounded text-[10px] bg-red-500/10 text-red-400 font-bold uppercase">C & C++</span>
+                    <div class="flex items-center gap-2">
+                      <img src="/icons/languages/cpp.svg" alt="C and C++" class="w-5 h-5 object-contain bg-transparent" />
+                      <span class="font-bold text-white text-sm">GCC 13.2</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-red-500/10 text-red-400 font-bold uppercase">C &amp; C++</span>
                   </div>
                   <p class="text-zinc-400 text-[11px] leading-relaxed">
-                    Native GCC compiler toolchain compiling C++23 and ANSI C with full STD libraries and remote sandbox isolation.
+                    Remote GCC compiler (g132) via Compiler Explorer with C++23 and C support, returning stderr diagnostic text and exit codes.
                   </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-white/5 text-[10px] text-[#22C55E]">
-                  &bull; Live Stderr & Line Pinpointing
+                  &bull; Stderr Line &amp; Column Pinpointing
                 </div>
               </div>
 
               <div class="p-5 rounded-2xl border border-white/10 bg-[#0E0E0E] flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="font-bold text-white text-sm">Rustc 1.75</span>
+                    <div class="flex items-center gap-2">
+                      <img src="/icons/languages/rust.svg" alt="Rust" class="w-5 h-5 object-contain bg-transparent" />
+                      <span class="font-bold text-white text-sm">Rustc 1.75.0</span>
+                    </div>
                     <span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 font-bold uppercase">Rust</span>
                   </div>
                   <p class="text-zinc-400 text-[11px] leading-relaxed">
-                    Official Rust compiler engine running Edition 2021 with borrow-checker diagnostics and exact column markers.
+                    Remote Rust compiler (r1750) via Compiler Explorer, returning borrow-checker and syntax diagnostics with line references.
                   </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-white/5 text-[10px] text-[#22C55E]">
-                  &bull; Full Borrow-Checker Errors
+                  &bull; Borrow-Checker Diagnostic Mapping
                 </div>
               </div>
 
               <div class="p-5 rounded-2xl border border-white/10 bg-[#0E0E0E] flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <span class="font-bold text-white text-sm">Pyodide WASM</span>
-                    <span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/10 text-blue-400 font-bold uppercase">Python 3.11</span>
+                    <div class="flex items-center gap-2">
+                      <img src="/icons/languages/python.svg" alt="Python" class="w-5 h-5 object-contain bg-transparent" />
+                      <span class="font-bold text-white text-sm">Pyodide v0.26.4</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/10 text-blue-400 font-bold uppercase">Python 3.12</span>
                   </div>
                   <p class="text-zinc-400 text-[11px] leading-relaxed">
-                    In-browser WebAssembly Python execution with support for standard libraries, json parsing, math, and data handling.
+                    Client-side WebAssembly Python execution (Python 3.12 environment in Pyodide v0.26.4) with standard libraries and json parsing.
                   </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-white/5 text-[10px] text-[#22C55E]">
-                  &bull; 0ms Local Execution Latency
+                  &bull; WebAssembly In-Browser Runtime
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Section 3: Keyboard Shortcuts */}
+          {/* Section 3: Where your code runs */}
+          <section id="where-code-runs" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
+            <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+              <span>03 &bull; Execution Matrix</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Where your code runs
+            </h2>
+            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+              The execution target varies depending on language. JavaScript, TypeScript, and Python execute locally within the client browser, while C, C++, and Rust execute remotely via Compiler Explorer.
+            </p>
+
+            {/* Architecture Diagram */}
+            <div class="my-6 rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden p-2">
+              <img
+                src="/images/ide-architecture.jpg"
+                alt="Fetchly IDE Execution Architecture"
+                class="w-full h-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+              <div class="p-3 text-[11px] text-zinc-500 font-mono text-center">
+                Fetchly IDE dual execution topology: browser runtime (left) vs remote compiler runner (right).
+              </div>
+            </div>
+
+            {/* Matrix Table */}
+            <div class="mt-6 rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden font-mono text-xs">
+              <div class="overflow-x-auto ide-scrollbar">
+                <table class="w-full text-left border-collapse min-w-[620px]">
+                  <thead>
+                    <tr class="border-b border-white/10 bg-[#141414] text-zinc-400">
+                      <th class="p-3.5 font-semibold">Language</th>
+                      <th class="p-3.5 font-semibold">Where it runs</th>
+                      <th class="p-3.5 font-semibold">Who runs it</th>
+                      <th class="p-3.5 font-semibold">Limits (time, memory, output)</th>
+                      <th class="p-3.5 font-semibold">Network access from program</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/5 text-zinc-300">
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">JavaScript</td>
+                      <td class="p-3.5 text-emerald-400">Browser</td>
+                      <td class="p-3.5">Host browser V8 engine (new Function)</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Browser fetch() (subject to CORS)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">TypeScript</td>
+                      <td class="p-3.5 text-emerald-400">Browser</td>
+                      <td class="p-3.5">Host browser engine (client-side transpile)</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Browser fetch() (subject to CORS)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">Python</td>
+                      <td class="p-3.5 text-emerald-400">Browser</td>
+                      <td class="p-3.5">Pyodide v0.26.4 (Python 3.12 WASM)</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Browser-mediated network (subject to CORS)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">C</td>
+                      <td class="p-3.5 text-blue-400">Remote</td>
+                      <td class="p-3.5">godbolt.org (GCC 13.2, g132)</td>
+                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">C++</td>
+                      <td class="p-3.5 text-blue-400">Remote</td>
+                      <td class="p-3.5">godbolt.org (GCC 13.2, g132)</td>
+                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">Rust</td>
+                      <td class="p-3.5 text-blue-400">Remote</td>
+                      <td class="p-3.5">godbolt.org (Rustc 1.75.0, r1750)</td>
+                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">Go, Java, C#, PHP, Ruby, Dart</td>
+                      <td class="p-3.5 text-emerald-400">Browser</td>
+                      <td class="p-3.5">Client-side AST validator &amp; evaluator</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5 text-zinc-500">None</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold text-white">HTML / CSS</td>
+                      <td class="p-3.5 text-emerald-400">Browser</td>
+                      <td class="p-3.5">Browser rendering engine (iframe sandbox)</td>
+                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Browser network (subject to CORS)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 4: Privacy & Data Flow */}
+          <section id="privacy" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
+            <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+              <span>04 &bull; Data Governance</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Privacy &amp; Remote Transmission
+            </h2>
+            <div class="mt-4 space-y-4 text-sm text-zinc-400 leading-relaxed">
+              <p>
+                <strong class="text-white">Fetchly Storage:</strong> Fetchly does not maintain a database or server backend for code storage. Source code edited in the workspace is stored in browser memory and local storage on the client machine.
+              </p>
+              <p>
+                <strong class="text-white">Remote Services:</strong> When executing C, C++, or Rust, source code is transmitted in an HTTPS POST request to <code class="text-zinc-200">https://godbolt.org/api/compiler/[compilerId]/compile</code> (Compiler Explorer) for remote compilation and execution. For all other languages (JavaScript, TypeScript, Python, HTML, CSS), source code is executed locally in the browser and is not sent to any remote compilation server.
+              </p>
+              <p>
+                <strong class="text-white">Project Sharing:</strong> Share links encode workspace files into base64 within the URL hash fragment (<code class="text-zinc-200">#share=...</code>). The hash fragment is read locally by client-side JavaScript and is not transmitted to the HTTP server in page requests.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 5: Limits & Known Limitations */}
+          <section id="limits" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
+            <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+              <span>05 &bull; Constraints</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Limits &amp; Known Limitations
+            </h2>
+            <div class="mt-4 space-y-4 text-sm text-zinc-400 leading-relaxed">
+              <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
+                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Timeouts &amp; Execution Limits</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed font-mono">
+                  Remote compilation requests to the Compiler Explorer API are aborted by an AbortController signal after 12000 milliseconds (12 seconds). Client-side JavaScript and Pyodide executions do not have execution watchdog timers in code; unbounded loops will block the browser thread.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
+                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">CORS Restrictions on fetch()</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed font-mono">
+                  HTTP calls made via JavaScript <code class="text-zinc-200">fetch()</code> or Python <code class="text-zinc-200">urllib</code> execute from the browser origin. Requests to third-party endpoints that do not return explicit <code class="text-zinc-200">Access-Control-Allow-Origin</code> headers are blocked by browser security policies.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
+                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Library &amp; Toolchain Boundaries</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed font-mono">
+                  Pyodide runs inside WebAssembly and only supports pure-Python packages or pre-compiled WebAssembly wheels. Native C-extensions requiring local system headers or raw sockets are not supported. For Go, Java, C#, PHP, Ruby, and Dart, executions rely on client-side AST checking and static evaluation rather than installed native SDKs.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 6: Keyboard Shortcuts */}
           <section id="shortcuts" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>03 &bull; Productivity</span>
+              <span>06 &bull; Productivity</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Pro Keyboard Shortcuts
@@ -227,7 +396,7 @@ int main() {
                 <tbody class="divide-y divide-white/5 text-zinc-300">
                   <tr>
                     <td class="p-3.5 text-[#F2481B] font-bold">Ctrl + Enter</td>
-                    <td class="p-3.5">Run & Execute Active Project</td>
+                    <td class="p-3.5">Run &amp; Execute Active Project</td>
                     <td class="p-3.5 text-zinc-500 hidden sm:table-cell">Global</td>
                   </tr>
                   <tr>
@@ -255,26 +424,21 @@ int main() {
                     <td class="p-3.5">Toggle File Explorer Sidebar</td>
                     <td class="p-3.5 text-zinc-500 hidden sm:table-cell">Global</td>
                   </tr>
-                  <tr>
-                    <td class="p-3.5 text-[#F2481B] font-bold">Ctrl + L</td>
-                    <td class="p-3.5">Clear Terminal & Console Logs</td>
-                    <td class="p-3.5 text-zinc-500 hidden sm:table-cell">Terminal</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          {/* Section 4: Workspace Sharing */}
+          {/* Section 7: Workspace Sharing */}
           <section id="workspace-sharing" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>04 &bull; Collaboration</span>
+              <span>07 &bull; Collaboration</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Workspace State & URL Sharing
+              Workspace State &amp; URL Sharing
             </h2>
             <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-              Every file in your project is encoded into a deterministic, self-contained URL hash or structured JSON bundle. When anyone opens your share link, Fetchly IDE parses the base64 payload and restores the entire multi-file project instantly in memory with zero backend databases.
+              Workspace files are serialized into JSON and encoded into a base64 string stored in the URL hash fragment. When a share link is loaded, the client application decodes the payload and restores files directly into client memory without querying a backend database.
             </p>
 
             <div class="mt-6 p-4 rounded-xl border border-white/10 bg-[#0E0E0E] flex items-center justify-between text-xs font-mono">
