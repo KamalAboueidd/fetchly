@@ -11,6 +11,7 @@ const ideDocsSections = [
   { id: 'api-requests', title: 'Fetchly API Integration' },
   { id: 'compiler-engines', title: 'Compiler Engines & Diagnostics' },
   { id: 'where-code-runs', title: 'Where your code runs' },
+  { id: 'syntax-only', title: 'Why Syntax Check Only' },
   { id: 'privacy', title: 'Privacy & Data Flow' },
   { id: 'limits', title: 'Limits & Known Limitations' },
   { id: 'shortcuts', title: 'Pro Keyboard Shortcuts' },
@@ -267,50 +268,50 @@ int main() {
                     <tr>
                       <td class="p-3.5 font-bold text-white">JavaScript</td>
                       <td class="p-3.5 text-emerald-400">Browser</td>
-                      <td class="p-3.5">Host browser V8 engine (new Function)</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Sandboxed iframe (sandbox="allow-scripts", origin "null")</td>
+                      <td class="p-3.5">Watchdog timeout: 5s</td>
                       <td class="p-3.5">Browser fetch() (subject to CORS)</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">TypeScript</td>
                       <td class="p-3.5 text-emerald-400">Browser</td>
-                      <td class="p-3.5">Host browser engine (client-side transpile)</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Sandboxed iframe (sandbox="allow-scripts", origin "null")</td>
+                      <td class="p-3.5">Watchdog timeout: 5s</td>
                       <td class="p-3.5">Browser fetch() (subject to CORS)</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">Python</td>
                       <td class="p-3.5 text-emerald-400">Browser</td>
                       <td class="p-3.5">Pyodide v0.26.4 (Python 3.12 WASM)</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5 text-zinc-500">Execution timeout: NOT KNOWN; Memory: NOT KNOWN</td>
                       <td class="p-3.5">Browser-mediated network (subject to CORS)</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">C</td>
                       <td class="p-3.5 text-blue-400">Remote</td>
                       <td class="p-3.5">godbolt.org (GCC 13.2, g132)</td>
-                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Client abort timeout: 12s; Client rate limit: 1 run per 3s; Server limits: NOT CHECKED</td>
+                      <td class="p-3.5 text-zinc-500">NOT CHECKED</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">C++</td>
                       <td class="p-3.5 text-blue-400">Remote</td>
                       <td class="p-3.5">godbolt.org (GCC 13.2, g132)</td>
-                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Client abort timeout: 12s; Client rate limit: 1 run per 3s; Server limits: NOT CHECKED</td>
+                      <td class="p-3.5 text-zinc-500">NOT CHECKED</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">Rust</td>
                       <td class="p-3.5 text-blue-400">Remote</td>
                       <td class="p-3.5">godbolt.org (Rustc 1.75.0, r1750)</td>
-                      <td class="p-3.5">Client abort timeout: 12s; server limits: NOT KNOWN</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Client abort timeout: 12s; Client rate limit: 1 run per 3s; Server limits: NOT CHECKED</td>
+                      <td class="p-3.5 text-zinc-500">NOT CHECKED</td>
                     </tr>
                     <tr>
                       <td class="p-3.5 font-bold text-white">Go, Java, C#, PHP, Ruby, Dart</td>
                       <td class="p-3.5 text-emerald-400">Browser</td>
-                      <td class="p-3.5">Client-side AST validator &amp; evaluator</td>
-                      <td class="p-3.5 text-zinc-500">NOT KNOWN</td>
+                      <td class="p-3.5">Client-side AST validator</td>
+                      <td class="p-3.5">Syntax check only (not executed in the browser)</td>
                       <td class="p-3.5 text-zinc-500">None</td>
                     </tr>
                     <tr>
@@ -326,10 +327,28 @@ int main() {
             </div>
           </section>
 
-          {/* Section 4: Privacy & Data Flow */}
+          {/* Section 4: Why some languages only get a syntax check */}
+          <section id="syntax-only" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
+            <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+              <span>04 &bull; Language Support Scope</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Why some languages only get a syntax check
+            </h2>
+            <div class="mt-4 space-y-3 text-sm text-zinc-400 leading-relaxed font-mono">
+              <p>
+                In Fetchly IDE, languages such as Go, Java, C#, PHP, Ruby, and Dart receive syntax, grammar, bracket, and entry-point validation, but are not executed in the browser.
+              </p>
+              <p>
+                Real local execution of these languages in the client browser would require multi-megabyte WebAssembly binaries or dedicated backend execution clusters. To maintain absolute technical accuracy and avoid misleading developers, Fetchly does not use regex string replacement or simulated mock execution. When you run one of these languages, the IDE performs structural AST validation, reports syntax errors with exact line and column numbers if any are found, and explicitly labels the status: <span class="text-zinc-200">"Syntax check only: this language is not executed in the browser"</span>.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 5: Privacy & Data Flow */}
           <section id="privacy" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>04 &bull; Data Governance</span>
+              <span>05 &bull; Data Governance</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Privacy &amp; Remote Transmission
@@ -339,50 +358,63 @@ int main() {
                 <strong class="text-white">Fetchly Storage:</strong> Fetchly does not maintain a database or server backend for code storage. Source code edited in the workspace is stored in browser memory and local storage on the client machine.
               </p>
               <p>
-                <strong class="text-white">Remote Services:</strong> When executing C, C++, or Rust, source code is transmitted in an HTTPS POST request to <code class="text-zinc-200">https://godbolt.org/api/compiler/[compilerId]/compile</code> (Compiler Explorer) for remote compilation and execution. For all other languages (JavaScript, TypeScript, Python, HTML, CSS), source code is executed locally in the browser and is not sent to any remote compilation server.
+                <strong class="text-white">Remote Compilation Confirmation:</strong> Before the first remote compilation of C, C++, or Rust in a browser tab session, Fetchly requires explicit user confirmation via an inline dialog stating that code will be transmitted to Compiler Explorer (<code class="text-zinc-200">godbolt.org</code>). This confirmation is remembered in memory only for that tab session and is never persisted to disk or storage.
               </p>
               <p>
-                <strong class="text-white">Project Sharing:</strong> Share links encode workspace files into base64 within the URL hash fragment (<code class="text-zinc-200">#share=...</code>). The hash fragment is read locally by client-side JavaScript and is not transmitted to the HTTP server in page requests.
+                <strong class="text-white">Local-Only Languages:</strong> For JavaScript, TypeScript, Python, HTML, CSS, Go, Java, C#, PHP, Ruby, and Dart, source code never leaves the client browser and is never sent to any remote service.
+              </p>
+              <p>
+                <strong class="text-white">Sandbox Isolation:</strong> JavaScript and TypeScript execute inside an isolated sandboxed iframe configured with <code class="text-zinc-200">sandbox="allow-scripts"</code> without <code class="text-zinc-200">allow-same-origin</code>. The browser assigns it an opaque <code class="text-zinc-200">"null"</code> origin, preventing the executed code from accessing parent window cookies, local storage, session storage, or the surrounding DOM.
+              </p>
+              <p>
+                <strong class="text-white">Project Sharing:</strong> Share links encode workspace files into base64 within the URL hash fragment (<code class="text-zinc-200">#share=...</code>). The hash fragment is read locally by client-side JavaScript and is not transmitted to the HTTP server in page requests. Opening a shared link never executes code automatically; an advisory banner reminds developers to review source code before triggering execution.
               </p>
             </div>
           </section>
 
-          {/* Section 5: Limits & Known Limitations */}
+          {/* Section 6: Limits & Known Limitations */}
           <section id="limits" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>05 &bull; Constraints</span>
+              <span>06 &bull; Constraints</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Limits &amp; Known Limitations
             </h2>
             <div class="mt-4 space-y-4 text-sm text-zinc-400 leading-relaxed">
               <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
-                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Timeouts &amp; Execution Limits</h3>
+                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Timeouts &amp; Rate Limits</h3>
                 <p class="text-xs text-zinc-400 leading-relaxed font-mono">
-                  Remote compilation requests to the Compiler Explorer API are aborted by an AbortController signal after 12000 milliseconds (12 seconds). Client-side JavaScript and Pyodide executions do not have execution watchdog timers in code; unbounded loops will block the browser thread.
+                  JavaScript and TypeScript executions are monitored by a client-side watchdog timer with a default timeout of 5 seconds (5000ms). If execution exceeds 5 seconds, the sandboxed context is terminated with the message "Stopped: the program ran longer than 5 seconds". Remote C, C++, and Rust compilations are subject to a client-side rate limit of 1 run per 3 seconds and a network abort timeout of 12 seconds. Remote service limits on godbolt.org are NOT CHECKED.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
+                <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Sandbox Access Boundaries</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed font-mono">
+                  The execution sandbox has access to standard ECMAScript APIs, Math, Date, JSON, and browser fetch() (subject to standard browser CORS restrictions). The sandbox cannot read parent cookies (document.cookie), cannot read or write parent localStorage or sessionStorage, cannot submit HTML forms, cannot trigger modal dialogs (alert, confirm, prompt), and cannot navigate the top-level window.
                 </p>
               </div>
 
               <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
                 <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">CORS Restrictions on fetch()</h3>
                 <p class="text-xs text-zinc-400 leading-relaxed font-mono">
-                  HTTP calls made via JavaScript <code class="text-zinc-200">fetch()</code> or Python <code class="text-zinc-200">urllib</code> execute from the browser origin. Requests to third-party endpoints that do not return explicit <code class="text-zinc-200">Access-Control-Allow-Origin</code> headers are blocked by browser security policies.
+                  HTTP calls made via JavaScript <code class="text-zinc-200">fetch()</code> or Python <code class="text-zinc-200">urllib</code> execute from the client browser. Requests to third-party endpoints that do not return explicit <code class="text-zinc-200">Access-Control-Allow-Origin</code> headers are blocked by browser security policies.
                 </p>
               </div>
 
               <div class="p-4 rounded-xl border border-white/10 bg-[#0E0E0E]">
                 <h3 class="font-bold text-white text-xs uppercase font-mono tracking-wider mb-1">Library &amp; Toolchain Boundaries</h3>
                 <p class="text-xs text-zinc-400 leading-relaxed font-mono">
-                  Pyodide runs inside WebAssembly and only supports pure-Python packages or pre-compiled WebAssembly wheels. Native C-extensions requiring local system headers or raw sockets are not supported. For Go, Java, C#, PHP, Ruby, and Dart, executions rely on client-side AST checking and static evaluation rather than installed native SDKs.
+                  Pyodide runs inside WebAssembly and supports pure-Python packages or pre-compiled WebAssembly wheels. Native C-extensions requiring local system headers or raw OS sockets are not supported. Moving Pyodide to a Web Worker is not implemented in this static build due to interactive stdin requiring SharedArrayBuffer with COOP/COEP HTTP headers.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Section 6: Keyboard Shortcuts */}
+          {/* Section 7: Keyboard Shortcuts */}
           <section id="shortcuts" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>06 &bull; Productivity</span>
+              <span>07 &bull; Productivity</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Pro Keyboard Shortcuts
@@ -433,10 +465,10 @@ int main() {
             </div>
           </section>
 
-          {/* Section 7: Workspace Sharing */}
+          {/* Section 8: Workspace Sharing */}
           <section id="workspace-sharing" class="mb-16 pt-8 border-t border-white/10 scroll-mt-20">
             <div class="flex items-center gap-2.5 text-[#F2481B] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-              <span>07 &bull; Collaboration</span>
+              <span>08 &bull; Collaboration</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Workspace State &amp; URL Sharing
