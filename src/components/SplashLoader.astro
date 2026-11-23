@@ -45,6 +45,24 @@ const logoSrc =
 
     let isNavigating = false;
 
+    function hideSplash() {
+      isNavigating = false;
+      splash.classList.add('hidden');
+      splash.style.opacity = '0';
+      splash.style.pointerEvents = 'none';
+      if (bar) {
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+      }
+    }
+
+    // Safely dismiss splash on bfcache restoration (Back/Forward browser buttons)
+    window.addEventListener('pageshow', hideSplash);
+    window.addEventListener('pagehide', hideSplash);
+    window.addEventListener('popstate', hideSplash);
+    document.addEventListener('astro:page-load', hideSplash);
+    document.addEventListener('astro:after-swap', hideSplash);
+
     function triggerExplorerTransition(targetUrl) {
       if (isNavigating) return;
       isNavigating = true;

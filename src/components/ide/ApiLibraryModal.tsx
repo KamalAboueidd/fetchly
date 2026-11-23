@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight, Compass } from 'lucide-react';
+import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight, ArrowLeft, Compass } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import apisRaw from '../../data/fetchly-apis.json';
 
@@ -18,6 +18,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
   const [selectedApiId, setSelectedApiId] = useState<string>(apisRaw[0]?.id || '');
   const [targetLang, setTargetLang] = useState<'javascript' | 'typescript' | 'dart' | 'python' | 'curl'>('javascript');
   const [copied, setCopied] = useState(false);
+  const [mobileView, setMobileView] = useState<'list' | 'detail'>('list');
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -114,11 +115,11 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl h-[600px] rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
+        className="w-full max-w-4xl h-[92vh] sm:h-[600px] rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
         style={{
           background: bg,
           border: `1px solid ${border}`,
@@ -129,33 +130,46 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
       >
         {/* Modal Header */}
         <div
-          className="h-12 px-5 flex items-center justify-between shrink-0"
+          className="h-12 px-4 sm:px-5 flex items-center justify-between shrink-0"
           style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
         >
           <div className="flex items-center gap-2.5">
             <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain shrink-0" />
             <div>
               <span className="text-sm font-bold tracking-tight">Fetchly API Library</span>
-              <span className="text-[11px] ml-2 text-zinc-500 font-mono">{apisRaw.length} Free Public APIs</span>
+              <span className="text-[11px] ml-2 text-zinc-500 font-mono hidden sm:inline">{apisRaw.length} Free Public APIs</span>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
-            style={{ color: textMuted }}
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="/explorer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-[#F2481B] hover:bg-white/5 transition-colors no-underline cursor-pointer"
+              title="Open full interactive Explorer"
+            >
+              <Compass className="w-3.5 h-3.5 text-[#F2481B]" />
+              <span>Explorer &rarr;</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+              style={{ color: textMuted }}
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Modal Main Area: Left API list & search, Right snippet inspector */}
         <div className="flex-1 flex overflow-hidden">
           {/* Left: API Search & List */}
           <div
-            className="w-80 flex flex-col shrink-0 border-r"
+            className={`${mobileView === 'detail' ? 'hidden md:flex' : 'flex'} w-full md:w-80 flex-col shrink-0 md:border-r overflow-hidden`}
             style={{ background: sidebarBg, borderColor: border }}
           >
             {/* Search Input */}
@@ -207,7 +221,10 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                   return (
                     <div
                       key={api.id}
-                      onClick={() => setSelectedApiId(api.id)}
+                      onClick={() => {
+                        setSelectedApiId(api.id);
+                        setMobileView('detail');
+                      }}
                       className="p-2.5 rounded-xl cursor-pointer transition-all"
                       style={{
                         background: isSelected ? (isDark ? '#1C1C1C' : '#FFFFFF') : 'transparent',
@@ -234,7 +251,23 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
           </div>
 
           {/* Right: Code Generator & Action Panel */}
-          <div className="flex-1 flex flex-col overflow-hidden p-5" style={{ background: bg }}>
+          <div
+            className={`${mobileView === 'list' ? 'hidden md:flex' : 'flex'} flex-1 flex-col overflow-hidden p-3.5 sm:p-5`}
+            style={{ background: bg }}
+          >
+            {/* Mobile Back Button */}
+            <div className="md:hidden pb-2 mb-2 border-b flex items-center justify-between" style={{ borderColor: border }}>
+              <button
+                type="button"
+                onClick={() => setMobileView('list')}
+                className="flex items-center gap-1.5 text-xs font-bold text-[#F2481B] hover:underline cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>&larr; Back to API List</span>
+              </button>
+              <span className="text-[10px] font-mono text-zinc-500 uppercase">{selectedApi?.id}</span>
+            </div>
+
             {selectedApi ? (
               <div className="flex-1 flex flex-col overflow-hidden">
                 {/* API Details Banner */}

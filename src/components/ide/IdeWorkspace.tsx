@@ -138,54 +138,36 @@ const IdeEmptyState: React.FC<{
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none overflow-y-auto ide-scrollbar">
-      {/* Fetchly Arrow Logo Watermark */}
-      <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl flex items-center justify-center bg-white/[0.03] border border-white/10 shadow-2xl mb-4 sm:mb-5 transition-transform hover:scale-105 shrink-0">
-        <img
-          src="/fetchly-arrow-logo.png"
-          alt="Fetchly"
-          className="w-10 sm:w-12 h-10 sm:h-12 object-contain select-none"
-          style={{
-            opacity: isDark ? 0.45 : 0.6,
-            filter: isDark ? 'invert(1)' : 'none',
-          }}
-          draggable={false}
-        />
-      </div>
+      {/* Official Fetchly Logo - Clean, no container box, no border, no background */}
+      <img
+        src="/favicon.svg"
+        alt="Fetchly"
+        className="w-14 sm:w-16 h-14 sm:h-16 object-contain mb-4 shrink-0 transition-transform hover:scale-105 select-none"
+        draggable={false}
+      />
 
       {/* Main Bold Heading & Subtitle */}
       <h2
         className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-2"
-        style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+        style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
       >
-        Choose a Language & Start Coding
+        Choose a Language &amp; Start Coding
       </h2>
       <p
         className="text-xs sm:text-sm max-w-md leading-relaxed mb-5 sm:mb-6 font-medium px-2"
-        style={{ color: isDark ? '#A1A1AA' : '#6B6B6B', fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+        style={{ color: isDark ? '#A1A1AA' : '#6B6B6B', fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
       >
         Select a runtime to create a starter file, test live public APIs, or inspect real-time responses in the sandbox.
       </p>
 
-      {/* Language Quick Selection Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-xl mb-5 sm:mb-6">
+      {/* Language Quick Selection Cards - No border, no background */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 w-full max-w-xl mb-5 sm:mb-6">
         {starterLanguages.map((lang) => (
           <button
             key={lang.id}
             type="button"
             onClick={() => handlePickLanguage(lang)}
-            className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl border transition-all text-left group cursor-pointer"
-            style={{
-              background: isDark ? '#0D0D0D' : '#F4F4F5',
-              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#F2481B';
-              e.currentTarget.style.background = isDark ? '#141414' : '#ECECEE';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-              e.currentTarget.style.background = isDark ? '#0D0D0D' : '#F4F4F5';
-            }}
+            className="flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl transition-all text-left group cursor-pointer bg-transparent border border-transparent hover:bg-white/[0.04]"
           >
             <img
               src={lang.icon}
@@ -205,12 +187,12 @@ const IdeEmptyState: React.FC<{
         ))}
       </div>
 
-      {/* Secondary Quick Action Links */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
+      {/* Secondary Quick Action Links - No border, no background */}
+      <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
         <button
           type="button"
           onClick={onOpenApiLibrary}
-          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-white/10 hover:border-[#F2481B] bg-white/[0.03] hover:bg-white/[0.08] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 font-semibold text-zinc-400 hover:text-[#F2481B] transition-colors cursor-pointer bg-transparent border-0"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#F2481B]" />
           <span>Browse 230+ APIs</span>
@@ -219,7 +201,7 @@ const IdeEmptyState: React.FC<{
         <button
           type="button"
           onClick={onOpenExplorer}
-          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-white/10 hover:border-[#F2481B] bg-white/[0.03] hover:bg-white/[0.08] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer bg-transparent border-0"
         >
           <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
           <span>Open File Explorer</span>
