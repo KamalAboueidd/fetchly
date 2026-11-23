@@ -30,25 +30,48 @@ export const FileExplorer: React.FC = () => {
 
   const getFileIcon = (fileName: string) => {
     const ext = fileName.split('.').pop()?.toLowerCase();
-    const base = 'text-[10px] font-bold mr-1.5 leading-none';
-    switch (ext) {
-      case 'html': return <span className={`${base} text-[#E34F26]`}>&lt;/&gt;</span>;
-      case 'css': return <span className={`${base} text-[#1572B6]`}>#</span>;
-      case 'js': case 'mjs': return <span className={`${base} text-[#F7DF1E]`}>JS</span>;
-      case 'ts': case 'tsx': return <span className={`${base} text-[#3178C6]`}>TS</span>;
-      case 'py': return <span className={`${base} text-[#3776AB]`}>PY</span>;
-      case 'dart': return <span className={`${base} text-[#0175C2]`}>DT</span>;
-      case 'rs': return <span className={`${base} text-[#DEA584]`}>RS</span>;
-      case 'go': return <span className={`${base} text-[#00ADD8]`}>GO</span>;
-      case 'cpp': case 'cc': case 'cxx': case 'hpp': case 'h': return <span className={`${base} text-[#00599C]`}>C++</span>;
-      case 'c': return <span className={`${base} text-[#A8B9CC]`}>C</span>;
-      case 'java': return <span className={`${base} text-[#EA2D2E]`}>JV</span>;
-      case 'cs': return <span className={`${base} text-[#239120]`}>C#</span>;
-      case 'php': return <span className={`${base} text-[#777BB4]`}>PHP</span>;
-      case 'rb': return <span className={`${base} text-[#CC342D]`}>RB</span>;
-      case 'json': return <span className={`${base}`} style={{ color: isDark ? '#98C379' : '#22863A' }}>{'{}'}</span>;
-      default: return <FileCode2 className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} style={{ color: isDark ? '#A1A1AA' : '#999' }} />;
+    const map: Record<string, string> = {
+      html: '/icons/languages/html.svg',
+      htm: '/icons/languages/html.svg',
+      css: '/icons/languages/css.svg',
+      js: '/icons/languages/javascript.svg',
+      mjs: '/icons/languages/javascript.svg',
+      cjs: '/icons/languages/javascript.svg',
+      ts: '/icons/languages/typescript.svg',
+      tsx: '/icons/languages/typescript.svg',
+      py: '/icons/languages/python.svg',
+      pyw: '/icons/languages/python.svg',
+      dart: '/icons/languages/dart.svg',
+      rs: '/icons/languages/rust.svg',
+      go: '/icons/languages/go.svg',
+      cpp: '/icons/languages/cpp.svg',
+      cc: '/icons/languages/cpp.svg',
+      cxx: '/icons/languages/cpp.svg',
+      hpp: '/icons/languages/cpp.svg',
+      h: '/icons/languages/c.svg',
+      c: '/icons/languages/c.svg',
+      java: '/icons/languages/java.svg',
+      cs: '/icons/languages/csharp.svg',
+      php: '/icons/languages/php.svg',
+      rb: '/icons/languages/ruby.svg',
+      json: '/icons/languages/json.svg',
+    };
+
+    const iconSrc = ext ? map[ext] : null;
+    if (iconSrc) {
+      return (
+        <img
+          src={iconSrc}
+          alt=""
+          className="w-3.5 h-3.5 mr-1.5 object-contain select-none inline-block shrink-0"
+          style={{
+            filter: ext === 'rs' && isDark ? 'brightness(0) invert(1)' : 'none',
+          }}
+          draggable={false}
+        />
+      );
     }
+    return <FileCode2 className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} style={{ color: isDark ? '#A1A1AA' : '#999' }} />;
   };
 
   const bg = isDark ? '#080808' : '#FAFAFA';
