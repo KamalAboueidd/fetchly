@@ -341,14 +341,25 @@ export const IdeWorkspace: React.FC = () => {
         <ActivityBar />
 
         {snap.layout.explorerVisible && (
-          <div className="md:relative fixed inset-y-0 left-12 z-30 shadow-2xl md:shadow-none flex" style={{ background: bg }}>
-            <FileExplorer />
+          <>
+            {/* Mobile Explorer Backdrop (Click outside to close) */}
             <div
-              onMouseDown={() => { isResizingExplorer.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
-              className="hidden md:block w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
-              style={{ background: 'transparent' }}
+              className="md:hidden fixed inset-0 z-20 bg-black/50 backdrop-blur-xs"
+              onClick={() => ideActions.togglePanel('explorer')}
+              aria-hidden="true"
             />
-          </div>
+            <div
+              className="fixed md:static inset-y-0 left-12 md:left-auto md:top-auto md:bottom-auto z-30 shadow-2xl md:shadow-none flex shrink-0"
+              style={{ background: bg }}
+            >
+              <FileExplorer />
+              <div
+                onMouseDown={() => { isResizingExplorer.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
+                className="hidden md:block w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
+                style={{ background: 'transparent' }}
+              />
+            </div>
+          </>
         )}
 
         <div className="flex-1 flex flex-col overflow-hidden min-w-0" style={{ background: bg }}>

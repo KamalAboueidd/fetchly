@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight } from 'lucide-react';
+import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight, Compass } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import apisRaw from '../../data/fetchly-apis.json';
 
@@ -16,7 +16,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedApiId, setSelectedApiId] = useState<string>(apisRaw[0]?.id || '');
-  const [targetLang, setTargetLang] = useState<'javascript' | 'python' | 'curl' | 'rust' | 'go'>('javascript');
+  const [targetLang, setTargetLang] = useState<'javascript' | 'typescript' | 'dart' | 'python' | 'curl'>('javascript');
   const [copied, setCopied] = useState(false);
 
   // Extract unique categories
@@ -59,21 +59,23 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
   // Generate Snippets
   const generateSnippet = (api: any, lang: string): string => {
     const url = api.test_url || `https://${api.host || 'api.example.com'}/v1`;
+    const cleanFn = api.name.replace(/[^a-zA-Z0-9]/g, '');
+
     switch (lang) {
       case 'javascript':
-        return `// Fetchly API Request: ${api.name}\n// Docs: ${api.docs || url}\nasync function fetch${api.name.replace(/[^a-zA-Z0-9]/g, '')}() {\n  try {\n    console.log("Fetching ${api.name}...");\n    const response = await fetch("${url}");\n    if (!response.ok) throw new Error(\`HTTP error \${response.status}\`);\n    const data = await response.json();\n    console.log("API Response:", data);\n  } catch (err) {\n    console.error("Fetch failed:", err.message);\n  }\n}\n\nfetch${api.name.replace(/[^a-zA-Z0-9]/g, '')}();\n`;
+        return `// Fetchly API Request: ${api.name}\n// Docs: ${api.docs || url}\nasync function fetch${cleanFn}() {\n  try {\n    console.log("Fetching ${api.name}...");\n    const response = await fetch("${url}");\n    if (!response.ok) throw new Error(\`HTTP error \${response.status}\`);\n    const data = await response.json();\n    console.log("API Response:", data);\n  } catch (err) {\n    console.error("Fetch failed:", err.message);\n  }\n}\n\nfetch${cleanFn}();\n`;
+
+      case 'typescript':
+        return `// Fetchly API Request: ${api.name} (TypeScript)\n// Docs: ${api.docs || url}\ninterface ApiResponse {\n  [key: string]: any;\n}\n\nasync function fetch${cleanFn}(): Promise<void> {\n  try {\n    console.log("Fetching ${api.name}...");\n    const response = await fetch("${url}");\n    if (!response.ok) throw new Error(\`HTTP error \${response.status}\`);\n    const data: ApiResponse = await response.json();\n    console.log("API Response:", data);\n  } catch (err: any) {\n    console.error("Fetch failed:", err?.message || err);\n  }\n}\n\nfetch${cleanFn}();\n`;
+
+      case 'dart':
+        return `// Fetchly API Request: ${api.name}\n// Flutter / Dart (package:http)\nimport 'package:http/http.dart' as http;\nimport 'dart:convert';\n\nFuture<void> main() async {\n  final url = Uri.parse('${url}');\n  print('Fetching ${api.name}...');\n  try {\n    final res = await http.get(url, headers: {'Accept': 'application/json'});\n    if (res.statusCode == 200) {\n      final data = jsonDecode(res.body);\n      print('API Response: \${data}');\n    } else {\n      print('HTTP error: \${res.statusCode}');\n    }\n  } catch (e) {\n    print('Fetch failed: \$e');\n  }\n}\n`;
 
       case 'python':
-        return `# Fetchly API Request: ${api.name}\nimport urllib.request\nimport json\n\nurl = "${url}"\nprint(f"Connecting to {url}...")\ntry:\n    req = urllib.request.Request(url, headers={'User-Agent': 'Fetchly-IDE'})\n    with urllib.request.urlopen(req) as res:\n        data = json.loads(res.read().decode('utf-8'))\n        print(json.dumps(data, indent=2))\nexcept Exception as e:\n    print(f"Error fetching data: {e}")\n`;
+        return `# Fetchly API Request: ${api.name}\nimport urllib.request\nimport json\n\nurl = "${url}"\nprint(f"Connecting to {url}...")\ntry:\n    req = urllib.request.Request(url, headers={'User-Agent': 'Fetchly-IDE', 'Accept': 'application/json'})\n    with urllib.request.urlopen(req) as res:\n        data = json.loads(res.read().decode('utf-8'))\n        print(json.dumps(data, indent=2))\nexcept Exception as e:\n    print(f"Error fetching data: {e}")\n`;
 
       case 'curl':
         return `curl -X GET "${url}" \\\n  -H "Accept: application/json" \\\n  -H "User-Agent: Fetchly-IDE"`;
-
-      case 'rust':
-        return `// Rust Fetchly Request\n// Dependencies: reqwest, tokio, serde_json\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let res = reqwest::get("${url}")\n        .await?\n        .text()\n        .await?;\n    println!("{res}");\n    Ok(())\n}\n`;
-
-      case 'go':
-        return `// Go Fetchly Request\npackage main\n\nimport (\n    "fmt"\n    "io"\n    "net/http"\n)\n\nfunc main() {\n    resp, err := http.Get("${url}")\n    if err != nil {\n        fmt.Println("Error:", err)\n        return\n    }\n    defer resp.Body.Close()\n    body, _ := io.ReadAll(resp.Body)\n    fmt.Println(string(body))\n}\n`;
 
       default:
         return `fetch("${url}")\n  .then(res => res.json())\n  .then(console.log);\n`;
@@ -94,10 +96,10 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
   const handleCreateAndRun = () => {
     const extMap: Record<string, string> = {
       javascript: 'js',
+      typescript: 'ts',
+      dart: 'dart',
       python: 'py',
       curl: 'sh',
-      rust: 'rs',
-      go: 'go',
     };
     const ext = extMap[targetLang] || 'js';
     const cleanId = selectedApi.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 15);
@@ -237,27 +239,41 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
               <div className="flex-1 flex flex-col overflow-hidden">
                 {/* API Details Banner */}
                 <div className="pb-3 border-b mb-3" style={{ borderColor: border }}>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h2 className="text-base font-bold tracking-tight" style={{ color: text }}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold tracking-tight truncate" style={{ color: text }}>
                         {selectedApi.name}
                       </h2>
-                      <p className="text-xs mt-0.5 leading-relaxed" style={{ color: textMuted }}>
+                      <p className="text-xs mt-0.5 leading-relaxed line-clamp-2" style={{ color: textMuted }}>
                         {selectedApi.description || selectedApi.note}
                       </p>
                     </div>
 
-                    {selectedApi.docs && (
+                    <div className="flex items-center gap-2.5 shrink-0">
                       <a
-                        href={selectedApi.docs}
+                        href={`/explorer/${selectedApi.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-[11px] text-[#F2481B] hover:underline shrink-0"
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all border text-white bg-[#F2481B]/15 hover:bg-[#F2481B]/25 border-[#F2481B]/40 hover:border-[#F2481B] no-underline shadow-sm cursor-pointer"
+                        title="Open interactive API Explorer & documentation"
                       >
-                        <span>Official Docs</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <Compass className="w-3.5 h-3.5 text-[#F2481B]" />
+                        <span>Open in Explorer</span>
+                        <ExternalLink className="w-3 h-3 opacity-60" />
                       </a>
-                    )}
+
+                      {selectedApi.docs && (
+                        <a
+                          href={selectedApi.docs}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white hover:underline shrink-0"
+                        >
+                          <span>Docs</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   {/* URL badge */}
@@ -274,21 +290,30 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                 {/* Language Snippet Switcher */}
                 <div className="flex items-center justify-between pb-2">
                   <div className="flex items-center gap-1">
-                    {(['javascript', 'python', 'curl', 'rust', 'go'] as const).map((lang) => (
-                      <button
-                        key={lang}
-                        type="button"
-                        onClick={() => setTargetLang(lang)}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium capitalize transition-all cursor-pointer"
-                        style={{
-                          background: targetLang === lang ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
-                          color: targetLang === lang ? '#FFFFFF' : textMuted,
-                          fontWeight: targetLang === lang ? 700 : 500,
-                        }}
-                      >
-                        {lang === 'javascript' ? 'JavaScript (fetch)' : lang}
-                      </button>
-                    ))}
+                    {(['javascript', 'typescript', 'dart', 'python', 'curl'] as const).map((lang) => {
+                      const labels: Record<string, string> = {
+                        javascript: 'JavaScript (fetch)',
+                        typescript: 'TypeScript',
+                        dart: 'Dart / Flutter',
+                        python: 'Python',
+                        curl: 'cURL',
+                      };
+                      return (
+                        <button
+                          key={lang}
+                          type="button"
+                          onClick={() => setTargetLang(lang)}
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium transition-all cursor-pointer"
+                          style={{
+                            background: targetLang === lang ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
+                            color: targetLang === lang ? '#FFFFFF' : textMuted,
+                            fontWeight: targetLang === lang ? 700 : 500,
+                          }}
+                        >
+                          {labels[lang]}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <span className="text-[10px] font-mono" style={{ color: textMuted }}>
