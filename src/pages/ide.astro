@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { IdeApp } from '../components/ide/IdeApp';
+import '../styles/ide-theme.css';
+---
+
+<Layout
+  title="Fetchly IDE — Professional Online Code Sandbox | فيتشلي معمل الأكواد"
+  description="Fetchly IDE (فيتشلي) is a professional online code sandbox inspired by CodeSandbox and VS Code with multi-language execution, Monaco Editor, live responsive preview, integrated terminal, and file explorer."
+  keywords="fetchly ide, code sandbox, online ide, monaco editor, web sandbox, python wasm, developer sandbox, kamal abou eid"
+  hideAssistant={true}
+>
+  <main class="h-screen w-screen overflow-hidden bg-[#080808]">
+    <IdeApp client:only="react" />
+  </main>
+</Layout>

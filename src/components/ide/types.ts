@@ -1,0 +1,68 @@
+export type SupportedLanguage =
+  | 'javascript'
+  | 'typescript'
+  | 'html'
+  | 'css'
+  | 'json'
+  | 'python'
+  | 'dart'
+  | 'rust'
+  | 'go'
+  | 'cpp'
+  | 'c'
+  | 'csharp'
+  | 'java'
+  | 'php'
+  | 'ruby';
+
+export interface ProjectFile {
+  id: string;
+  name: string;
+  path: string;
+  content: string;
+  language: SupportedLanguage;
+  isFolder?: boolean;
+  children?: ProjectFile[];
+  parentId?: string | null;
+}
+
+export type ProjectTemplateId =
+  | 'web-starter'
+  | 'react-tailwind'
+  | 'typescript-core'
+  | 'python-data'
+  | 'javascript-algo'
+  | 'dart-flutter'
+  | 'rust-basic'
+  | 'go-service';
+
+export interface ProjectTemplate {
+  id: ProjectTemplateId;
+  name: string;
+  description: string;
+  category: 'Web' | 'Fullstack' | 'Backend' | 'Mobile' | 'Systems';
+  mainLanguage: SupportedLanguage;
+  files: ProjectFile[];
+  defaultEntryFile: string;
+}
+
+export type RuntimeEnvironment = 'browser-web' | 'browser-wasm-python' | 'browser-js-v8' | 'backend-runner';
+
+export interface ConsoleMessage {
+  id: string;
+  level: 'log' | 'info' | 'warn' | 'error' | 'system';
+  message: string;
+  timestamp: string;
+  executionTimeMs?: number;
+}
+
+export type PreviewDevice = 'desktop' | 'tablet' | 'mobile';
+
+export interface IdeSettings {
+  fontSize: number;
+  tabSize: number;
+  minimap: boolean;
+  wordWrap: 'on' | 'off';
+  autoRun: boolean;
+  formatOnSave: boolean;
+}

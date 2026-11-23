@@ -140,12 +140,12 @@ const totalArchetypes = collectionsData.length;
     {/* Bottom Callout Section (Direct on screen, no boxed card or border) */}
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
       <div class="py-12 sm:py-16 text-center flex flex-col items-center">
-        {/* Fetchly Mark Logo Alone (No text, just the brand mark) */}
-        <Image
-          src={logoImg}
-          alt=""
-          width={36}
-          height={36}
+        {/* Fetchly Mark Logo Alone (SVG Vector, zero broken image risk) */}
+        <img
+          src="/favicon.svg"
+          alt="Fetchly"
+          width="36"
+          height="36"
           class="w-9 h-9 object-contain mb-4 select-none opacity-90"
         />
         <h3 class="text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-tight">
