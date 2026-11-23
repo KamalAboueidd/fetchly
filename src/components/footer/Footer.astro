@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import logoImg from '../../assets/logo.webp';
 import { SITE, EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../../config';
 
-const hasGithub = Boolean(SITE.githubUrl && SITE.githubUrl.trim().length > 0);
-const cleanGithub = hasGithub ? SITE.githubUrl.replace(/\/+$/, '') : 'https://github.com/KamalAboueidd/fetchly';
+const cleanGithub = SITE.githubUrl ? SITE.githubUrl.replace(/\/+$/, '') : 'https://github.com/KamalAboueidd/fetchly';
 const suggestUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml';
 const deadReportUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml';
 const licenseUrl = 'https://github.com/KamalAboueidd/fetchly/blob/main/LICENSE';
@@ -16,201 +15,275 @@ const currentYear = new Date().getFullYear();
 <footer
   id="site-footer"
   aria-label="Site Footer"
-  class="relative w-full bg-[var(--footer-bg)] text-[var(--footer-text)] pt-[96px] pb-[40px] overflow-hidden [content-visibility:auto] [contain-intrinsic-size:1px_640px]"
+  class="relative w-full bg-[var(--footer-bg)] text-[var(--footer-text)] pt-16 sm:pt-20 pb-10 overflow-hidden select-none"
 >
   <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
-    {/* Main Grid: 2 columns on mobile (Explore & About side-by-side), 1.6fr 1fr 1fr 1fr on desktop */}
-    <div class="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-x-6 gap-y-10 sm:gap-[48px]">
-      {/* Column 1: Brand (spans full width on mobile & tablet, 1 column on desktop) */}
-      <div class="col-span-2 lg:col-span-1 flex flex-col items-start">
-        {/* Logo (28x28) + Brand Name (22px, weight 500) */}
-        <div class="flex items-center gap-[10px]">
-          <img
-            src="/favicon.png"
-            width="28"
-            height="28"
-            class="w-[28px] h-[28px] object-contain flex-shrink-0"
-            alt="Fetchly"
-          />
-          <span class="text-[22px] font-medium tracking-tight text-[var(--footer-text)]">
-            Fetchly
-          </span>
-        </div>
-      </div>
+    {/* Top Brand Strip */}
+    <div class="flex items-center gap-2.5 pb-8 mb-10 border-b border-[var(--footer-border)]">
+      <img
+        src="/favicon.png"
+        width="28"
+        height="28"
+        class="w-7 h-7 object-contain flex-shrink-0"
+        alt="Fetchly"
+      />
+      <span class="text-xl font-bold tracking-tight text-[var(--footer-text)]">
+        Fetchly
+      </span>
+      <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] ml-2">
+        Open API Workbench
+      </span>
+    </div>
 
-      {/* Column 2: Explore */}
+    {/* Main Structured 4-Column Grid (Organized in 2 columns on mobile, 4 columns on desktop) */}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 gap-y-10">
+      {/* Column 1: Explore */}
       <div>
         <nav aria-label="Explore" class="flex flex-col">
-          <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
             Explore
           </h2>
-          <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
+            <li>
+              <a
+                href="/browse"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Browse Catalog
+              </a>
+            </li>
             <li>
               <a
                 href={EXPLORER_PAGE}
-                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                Explorer
+                API Explorer
               </a>
             </li>
             <li>
               <a
                 href={COLLECTIONS_PAGE}
-                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                Collections
+                Starter Stacks
               </a>
             </li>
             <li>
               <a
                 href={COMPARE_PAGE}
-                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                Compare
+                Side-by-Side Compare
+              </a>
+            </li>
+            <li>
+              <a
+                href="/guide"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 flex items-center gap-1.5"
+              >
+                <span>Interactive Guide</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
               </a>
             </li>
           </ul>
         </nav>
       </div>
 
-      {/* Column 3: Project (rendered only if githubUrl is set) */}
-      {
-        hasGithub && (
-          <div>
-            <nav aria-label="Project" class="flex flex-col">
-              <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
-                Project
-              </h2>
-              <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
-                <li>
-                  <a
-                    href={cleanGithub}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={suggestUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
-                  >
-                    Suggest an API
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={deadReportUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
-                  >
-                    Report a dead API
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={licenseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
-                  >
-                    License MIT
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        )
-      }
+      {/* Column 2: Platform */}
+      <div>
+        <nav aria-label="Platform" class="flex flex-col">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
+            Platform
+          </h2>
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
+            <li>
+              <a
+                href="/docs"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Documentation
+              </a>
+            </li>
+            <li>
+              <a
+                href="/status"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 flex items-center gap-1.5"
+              >
+                <span>Status Dashboard</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="/proxy"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Cloudflare Edge Proxy
+              </a>
+            </li>
+            <li>
+              <a
+                href="/security"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Security Architecture
+              </a>
+            </li>
+            <li>
+              <a
+                href="/browse?auth=none"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Zero-Key APIs
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
 
-      {/* Column 4: About */}
+      {/* Column 3: Project */}
+      <div>
+        <nav aria-label="Project" class="flex flex-col">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
+            Project
+          </h2>
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
+            <li>
+              <a
+                href={cleanGithub}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                GitHub Repository ↗
+              </a>
+            </li>
+            <li>
+              <a
+                href={suggestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Suggest an API
+              </a>
+            </li>
+            <li>
+              <a
+                href={deadReportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Report a Dead API
+              </a>
+            </li>
+            <li>
+              <a
+                href={licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                License MIT
+              </a>
+            </li>
+            <li>
+              <a
+                href="/collections"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Export Postman Collections
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      {/* Column 4: About & Legal */}
       <div>
         <nav aria-label="About" class="flex flex-col">
-          <h2 class="text-[15px] font-medium text-[var(--footer-text)] tracking-normal m-0">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
             About
           </h2>
-          <ul class="mt-[20px] flex flex-col gap-[14px] list-none p-0 m-0">
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
             <li>
               <a
                 href="/about"
-                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
                 Why Fetchly
               </a>
             </li>
             <li>
               <a
-                href={SITE.authorUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[15px] font-normal text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--footer-bg)] rounded-sm"
+                href="/terms"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                Built by {SITE.authorName}
+                Terms of Service
               </a>
             </li>
-            <li class="text-[15px] font-normal text-[var(--footer-muted)] tracking-normal">
-              Not affiliated with the listed APIs.
+            <li>
+              <a
+                href="/privacy"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="/support/fetchly/donation"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Support Fetchly ↗
+              </a>
+            </li>
+            <li>
+              <a
+                href={contactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Contact Maintainers
+              </a>
             </li>
           </ul>
         </nav>
       </div>
     </div>
 
-    {/* Optional Logo Watermark silhouette behind links if enabled and logo has transparent alpha */}
-    {
-      SITE.showLogoWatermark && (
-        <div
-          class="absolute right-0 top-[80px] w-[220px] h-[220px] pointer-events-none opacity-40 select-none hidden lg:block"
-          style={`background-color: var(--footer-wordmark); mask-image: url(${logoImg.src}); -webkit-mask-image: url(${logoImg.src}); mask-size: contain; -webkit-mask-size: contain; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-position: right center; -webkit-mask-position: right center;`}
-          aria-hidden="true"
-        />
-      )
-    }
-
-    {/* Links Bar: Terms, Privacy, Security, Status, Proxy, Docs, Support, Contact, GitHub (Above the line) */}
-    <div class="mt-[40px] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-center text-[13px] sm:text-[14px] font-normal text-[var(--footer-muted)]">
+    {/* Horizontal Links Bar */}
+    <div class="mt-12 pt-6 border-t border-[var(--footer-border)] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 text-center text-xs sm:text-sm font-bold text-[var(--footer-muted)]">
       <a href="/terms" class="hover:text-[var(--footer-text)] transition-colors duration-150">Terms</a>
+      <span class="opacity-30">•</span>
       <a href="/privacy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Privacy</a>
+      <span class="opacity-30">•</span>
       <a href="/security" class="hover:text-[var(--footer-text)] transition-colors duration-150">Security</a>
+      <span class="opacity-30">•</span>
       <a href="/status" class="hover:text-[var(--footer-text)] transition-colors duration-150">Status</a>
+      <span class="opacity-30">•</span>
       <a href="/proxy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Proxy</a>
+      <span class="opacity-30">•</span>
       <a href="/docs" class="hover:text-[var(--footer-text)] transition-colors duration-150">Docs</a>
+      <span class="opacity-30">•</span>
+      <a href="/guide" class="hover:text-[var(--footer-text)] transition-colors duration-150">Guide</a>
+      <span class="opacity-30">•</span>
       <a href="/support/fetchly/donation" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
+      <span class="opacity-30">•</span>
       <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
-      <a href={cleanGithub || 'https://github.com/KamalAboueidd/fetchly'} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
+      <span class="opacity-30">•</span>
+      <a href={cleanGithub} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
     </div>
 
-    {/* Bottom Bar: border line + copyright */}
-    <div class="mt-[20px] border-t border-[var(--footer-border)] pt-[20px] flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center text-[13px] font-normal text-[var(--footer-muted)]/80">
+    {/* Bottom Copyright Bar */}
+    <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-center text-xs font-semibold text-[var(--footer-muted)]/70">
       <div>
-        &copy; {currentYear} Fetchly &middot; Powered by{' '}
-        <a
-          href={SITE.authorUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-[var(--footer-text)] transition-colors duration-150 underline-offset-2 hover:underline"
-        >
-          kamalaboueidd.site
-        </a>
+        &copy; {currentYear} Fetchly &middot; Not affiliated with the listed third-party APIs.
       </div>
-      {SITE.showLocation && <div class="hidden sm:block">&middot;</div>}
-      {SITE.showLocation && <div>Made in Alexandria, Egypt</div>}
-    </div>
-
-    {/* Giant decorative wordmark "Fetchly": full display without clipping, aria-hidden, pointer-events-none */}
-    <div
-      class="w-full mt-[48px] flex items-center justify-center select-none pointer-events-none [font-size:clamp(80px,18vw,260px)]"
-      aria-hidden="true"
-    >
-      <span class="font-medium tracking-[-0.02em] leading-none text-[var(--footer-wordmark)] whitespace-nowrap block text-center">
-        Fetchly
-      </span>
     </div>
   </div>
 </footer>
-
