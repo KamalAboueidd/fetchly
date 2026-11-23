@@ -12,7 +12,53 @@ import { ShortcutsModal } from './ShortcutsModal';
 import { SettingsModal } from './SettingsModal';
 import { ShareModal } from './ShareModal';
 import { getRuntimeForLanguage } from './runtimes';
-import { X } from 'lucide-react';
+import { X, Columns2, FileCode2 } from 'lucide-react';
+
+const renderFileTabIcon = (fileName: string, isDark: boolean) => {
+  const ext = fileName.split('.').pop()?.toLowerCase();
+  const map: Record<string, string> = {
+    html: '/icons/languages/html.svg',
+    htm: '/icons/languages/html.svg',
+    css: '/icons/languages/css.svg',
+    js: '/icons/languages/javascript.svg',
+    mjs: '/icons/languages/javascript.svg',
+    cjs: '/icons/languages/javascript.svg',
+    ts: '/icons/languages/typescript.svg',
+    tsx: '/icons/languages/typescript.svg',
+    py: '/icons/languages/python.svg',
+    pyw: '/icons/languages/python.svg',
+    dart: '/icons/languages/dart.svg',
+    rs: '/icons/languages/rust.svg',
+    go: '/icons/languages/go.svg',
+    cpp: '/icons/languages/cpp.svg',
+    cc: '/icons/languages/cpp.svg',
+    cxx: '/icons/languages/cpp.svg',
+    hpp: '/icons/languages/cpp.svg',
+    h: '/icons/languages/c.svg',
+    c: '/icons/languages/c.svg',
+    java: '/icons/languages/java.svg',
+    cs: '/icons/languages/csharp.svg',
+    php: '/icons/languages/php.svg',
+    rb: '/icons/languages/ruby.svg',
+    json: '/icons/languages/json.svg',
+  };
+
+  const iconSrc = ext ? map[ext] : null;
+  if (iconSrc) {
+    return (
+      <img
+        src={iconSrc}
+        alt=""
+        className="w-3.5 h-3.5 object-contain select-none inline-block shrink-0"
+        style={{
+          filter: ext === 'rs' && isDark ? 'brightness(0) invert(1)' : 'none',
+        }}
+        draggable={false}
+      />
+    );
+  }
+  return <FileCode2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} style={{ color: isDark ? '#A1A1AA' : '#999' }} />;
+};
 
 export const IdeWorkspace: React.FC = () => {
   const snap = useSnapshot(ideStore);
