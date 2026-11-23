@@ -52,31 +52,74 @@ const ideDocsSections = [
       </div>
     </header>
 
-    {/* Main Container with Sticky TOC Sidebar */}
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 w-full min-w-0">
-      {/* Mobile Table of Contents (<1024px) */}
-      <details class="lg:hidden mb-8 rounded-xl border border-white/10 bg-[#0E0E0E] p-4 select-none w-full">
-        <summary class="font-sans text-xs font-semibold text-white cursor-pointer outline-none">
-          On this page
-        </summary>
-        <ul class="mt-4 space-y-2.5 list-none p-0 text-sm font-sans border-t border-white/10 pt-3">
+    {/* Mobile TOC Drawer Toggle Button (Fixed on Left side) */}
+    <button
+      id="mobile-toc-toggle"
+      type="button"
+      aria-label="Open Table of Contents"
+      class="lg:hidden fixed bottom-6 left-4 z-40 px-3.5 py-2.5 rounded-full bg-[#141414] text-white border border-white/20 shadow-2xl flex items-center gap-2 text-xs font-mono font-bold hover:border-[#F2481B] active:scale-95 transition-all cursor-pointer backdrop-blur-md"
+    >
+      <svg class="w-4 h-4 text-[#F2481B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+      </svg>
+      <span>Contents</span>
+    </button>
+
+    {/* Mobile TOC Drawer Overlay & Panel (Left Slide-Over) */}
+    <div id="mobile-toc-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden lg:hidden transition-opacity duration-200"></div>
+
+    <aside
+      id="mobile-toc-drawer"
+      class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-[#0E0E0E] border-r border-white/15 z-50 p-6 flex flex-col shadow-2xl transform -translate-x-full transition-transform duration-200 ease-in-out lg:hidden"
+      aria-label="Mobile Table of Contents"
+    >
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#F2481B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+          </svg>
+          <span class="font-mono text-xs uppercase tracking-wider text-white font-bold">
+            On this page
+          </span>
+        </div>
+        <button
+          id="mobile-toc-close"
+          type="button"
+          aria-label="Close Table of Contents"
+          class="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 flex-1 overflow-y-auto ide-scrollbar pr-1">
+        <ul class="space-y-1.5 list-none p-0 m-0 text-xs font-mono">
           {ideDocsSections.map((sec, idx) => (
             <li>
               <a
                 href={`#${sec.id}`}
-                class="ide-docs-nav-link text-zinc-400 hover:text-white transition-colors block py-0.5 truncate"
+                class="ide-docs-nav-link mobile-toc-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 transition-colors no-underline font-medium"
               >
-                <span class="ide-docs-nav-idx text-xs text-zinc-500 mr-2 font-mono select-none transition-colors">{String(idx + 1).padStart(2, '0')}</span>
-                <span class="ide-docs-nav-text transition-colors">{sec.title}</span>
+                <span class="ide-docs-nav-idx text-xs text-zinc-500 mr-2.5 font-mono font-bold select-none transition-colors">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span class="ide-docs-nav-text transition-colors">
+                  {sec.title}
+                </span>
               </a>
             </li>
           ))}
         </ul>
-      </details>
+      </div>
+    </aside>
 
+    {/* Main Container with Sticky TOC Sidebar */}
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 w-full min-w-0">
       <div class="flex flex-col lg:flex-row items-start justify-between gap-12 w-full min-w-0">
         {/* Article Column (max 780px) */}
-        <article class="w-full lg:max-w-[780px] flex-1 min-w-0 overflow-x-hidden">
+        <article class="w-full lg:max-w-[780px] flex-1 min-w-0 overflow-x-hidden font-medium">
           {/* Main Title Header */}
           <header id="overview" class="mb-12 pb-8 border-b border-white/10 scroll-mt-20">
             <span class="font-mono text-xs text-[#F2481B] block mb-2 font-bold uppercase tracking-wider">
@@ -85,7 +128,7 @@ const ideDocsSections = [
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
               Architecture, Runtimes &amp; <span class="text-[#F2481B]">API Integration</span>
             </h1>
-            <p class="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
+            <p class="mt-4 text-base sm:text-lg text-zinc-200 font-semibold leading-relaxed">
               Technical documentation for Fetchly IDE: compilers for C, C++, and Rust via Compiler Explorer, Pyodide WebAssembly for Python, and in-browser execution for JavaScript and TypeScript.
             </p>
           </header>
@@ -98,7 +141,7 @@ const ideDocsSections = [
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Connecting the IDE to Fetchly API Requests
             </h2>
-            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            <p class="mt-3 text-sm text-zinc-200 font-semibold leading-relaxed">
               Fetchly IDE supports testing, prototyping, and debugging HTTP requests directly in the editor. You can query public APIs supporting CORS or browse Fetchly's catalog of {apisCount} endpoints without leaving your workspace.
             </p>
 
@@ -655,10 +698,71 @@ int main() {
           }
         });
       });
+
+      // Mobile TOC Drawer Open / Close Handlers
+      var toggleBtn = document.getElementById('mobile-toc-toggle');
+      var drawer = document.getElementById('mobile-toc-drawer');
+      var backdrop = document.getElementById('mobile-toc-backdrop');
+      var closeBtn = document.getElementById('mobile-toc-close');
+      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-toc-link'));
+
+      function openDrawer() {
+        if (!drawer || !backdrop) return;
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        if (!drawer || !backdrop) return;
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      mobileLinks.forEach(function (mLink) {
+        mLink.addEventListener('click', function () {
+          closeDrawer();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
     });
   </script>
 
   <style is:global>
+    article {
+      font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    }
+    article p {
+      font-weight: 500;
+      color: #E4E4E7;
+      line-height: 1.7;
+    }
+    article p strong {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    article h2 {
+      font-weight: 800 !important;
+      letter-spacing: -0.02em;
+    }
+    article h3 {
+      font-weight: 700 !important;
+    }
+    article table th {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    article table td {
+      font-weight: 500;
+    }
     .ide-docs-nav-link.active-toc {
       color: #F2481B !important;
       font-weight: 700 !important;

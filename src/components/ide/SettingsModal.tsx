@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, Settings as SettingsIcon, Sliders, Palette, Play, Eye, RotateCcw } from 'lucide-react';
+import { X, Settings as SettingsIcon, Sliders, Palette, Play, Eye, RotateCcw, ChevronDown, Check } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import type {
   IdeSettings,
@@ -27,6 +27,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   const triggerElementRef = useRef<HTMLElement | null>(null);
   const [resetConfirming, setResetConfirming] = useState(false);
   const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const [fontDropdownOpen, setFontDropdownOpen] = useState(false);
+  const fontDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (fontDropdownRef.current && !fontDropdownRef.current.contains(e.target as Node)) {
+        setFontDropdownOpen(false);
+      }
+    };
+    if (fontDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [fontDropdownOpen]);
 
   // Capture trigger element on open and restore on close
   useEffect(() => {
@@ -228,19 +243,81 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               <span className="text-[11px] block mt-0.5 mb-2 leading-snug" style={{ color: textMuted }}>
                 Monospace typeface used across the editor (bundled and system fonts)
               </span>
-              <select
-                id="settings-font-family"
-                value={snap.settings.fontFamily}
-                onChange={(e) => ideActions.updateSettings('fontFamily', e.target.value as FontFamilyOption)}
-                className="w-full px-3 py-1.5 rounded-lg border text-xs font-mono outline-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F2481B]"
-                style={{ background: buttonBg, borderColor: border, color: text }}
-              >
-                <option value="'JetBrains Mono', monospace">JetBrains Mono (Bundled)</option>
-                <option value="'Fira Code', monospace">Fira Code (Bundled/System)</option>
-                <option value="'Consolas', monospace">Consolas (System Monospace)</option>
-                <option value="'Courier New', monospace">Courier New (Generic Monospace)</option>
-                <option value="monospace">System Default Monospace</option>
-              </select>
+              <div className="relative" ref={fontDropdownRef}>
+                <button
+                  type="button"
+                  id="settings-font-family"
+                  aria-haspopup="listbox"
+                  aria-expanded={fontDropdownOpen}
+                  onClick={() => setFontDropdownOpen((prev) => !prev)}
+                  className="w-full px-3 py-2 rounded-lg border text-xs font-mono flex items-center justify-between transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F2481B]"
+                  style={{ background: buttonBg, borderColor: fontDropdownOpen ? '#F2481B' : border, color: text }}
+                >
+                  <span>
+                    {(() => {
+                      const fonts: Record<string, string> = {
+                        "'JetBrains Mono', monospace": 'JetBrains Mono (Bundled)',
+                        "'Fira Code', monospace": 'Fira Code (Bundled/System)',
+                        "'Consolas', monospace": 'Consolas (System Monospace)',
+                        "'Courier New', monospace": 'Courier New (Generic Monospace)',
+                        monospace: 'System Default Monospace',
+                      };
+                      return fonts[snap.settings.fontFamily] || snap.settings.fontFamily;
+                    })()}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 ml-2 ${
+                      fontDropdownOpen ? 'rotate-180 text-[#F2481B]' : 'text-zinc-400'
+                    }`}
+                  />
+                </button>
+
+                {fontDropdownOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Font family options"
+                    className="absolute left-0 right-0 mt-1 rounded-xl border shadow-2xl p-1 z-50 overflow-hidden"
+                    style={{ background: isDark ? '#141414' : '#FFFFFF', borderColor: border }}
+                  >
+                    {[
+                      { label: 'JetBrains Mono (Bundled)', value: "'JetBrains Mono', monospace" as FontFamilyOption },
+                      { label: 'Fira Code (Bundled/System)', value: "'Fira Code', monospace" as FontFamilyOption },
+                      { label: 'Consolas (System Monospace)', value: "'Consolas', monospace" as FontFamilyOption },
+                      { label: 'Courier New (Generic Monospace)', value: "'Courier New', monospace" as FontFamilyOption },
+                      { label: 'System Default Monospace', value: 'monospace' as FontFamilyOption },
+                    ].map((opt) => {
+                      const isSelected = snap.settings.fontFamily === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => {
+                            ideActions.updateSettings('fontFamily', opt.value);
+                            setFontDropdownOpen(false);
+                          }}
+                          className="w-full px-3 py-2 rounded-lg text-xs font-mono flex items-center justify-between text-left transition-colors cursor-pointer border-0"
+                          style={{
+                            background: isSelected ? 'rgba(242, 72, 27, 0.12)' : 'transparent',
+                            color: isSelected ? '#F2481B' : text,
+                            fontWeight: isSelected ? 700 : 500,
+                          }}
+                          onMouseEnter={(e) => {
+                            if (!isSelected) (e.currentTarget as HTMLElement).style.background = isDark ? '#1F1F1F' : '#F4F4F5';
+                          }}
+                          onMouseLeave={(e) => {
+                            if (!isSelected) (e.currentTarget as HTMLElement).style.background = 'transparent';
+                          }}
+                        >
+                          <span>{opt.label}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[#F2481B] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Line Height */}
