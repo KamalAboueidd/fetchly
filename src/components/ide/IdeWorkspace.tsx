@@ -15,7 +15,7 @@ import { ShareModal } from './ShareModal';
 import { ApiLibraryModal } from './ApiLibraryModal';
 import { IdeFooter } from './IdeFooter';
 import { getRuntimeForLanguage } from './runtimes';
-import { X, Columns2, FileCode2, ChevronDown } from 'lucide-react';
+import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen } from 'lucide-react';
 
 const renderFileTabIcon = (fileName: string, isDark: boolean) => {
   const ext = fileName.split('.').pop()?.toLowerCase();
@@ -61,6 +61,172 @@ const renderFileTabIcon = (fileName: string, isDark: boolean) => {
     );
   }
   return <FileCode2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} style={{ color: isDark ? '#A1A1AA' : '#999' }} />;
+};
+
+const IdeEmptyState: React.FC<{
+  isDark: boolean;
+  onOpenExplorer: () => void;
+  onOpenApiLibrary: () => void;
+}> = ({ isDark, onOpenExplorer, onOpenApiLibrary }) => {
+  const snap = useSnapshot(ideStore);
+
+  const starterLanguages = [
+    {
+      id: 'javascript',
+      name: 'JavaScript',
+      ext: 'js',
+      defaultFile: 'index.js',
+      icon: '/icons/languages/javascript.svg',
+      desc: 'Browser sandbox & Fetch',
+      template: `// Fetchly Sandbox - JavaScript\nconsole.log("Welcome to Fetchly IDE!");\n\n// Example: Test a public API\nasync function testApi() {\n  console.log("Fetching live data from Open-Meteo...");\n  const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true");\n  const data = await res.json();\n  console.log("Current Weather:", data.current_weather);\n}\n\ntestApi();\n`,
+    },
+    {
+      id: 'typescript',
+      name: 'TypeScript',
+      ext: 'ts',
+      defaultFile: 'main.ts',
+      icon: '/icons/languages/typescript.svg',
+      desc: 'Type-checked API models',
+      template: `// Fetchly Sandbox - TypeScript\ninterface WeatherResponse {\n  current_weather: {\n    temperature: number;\n    windspeed: number;\n  };\n}\n\nasync function fetchWeather(): Promise<void> {\n  console.log("Fetching weather data (TypeScript)...");\n  const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true");\n  const data: WeatherResponse = await res.json();\n  console.log(\`Temp: \${data.current_weather.temperature}°C, Wind: \${data.current_weather.windspeed} km/h\`);\n}\n\nfetchWeather();\n`,
+    },
+    {
+      id: 'python',
+      name: 'Python',
+      ext: 'py',
+      defaultFile: 'main.py',
+      icon: '/icons/languages/python.svg',
+      desc: 'Pyodide WASM runtime',
+      template: `# Fetchly Sandbox - Python (Pyodide)\nimport urllib.request\nimport json\n\nprint("Connecting to public API...")\nurl = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true"\nwith urllib.request.urlopen(url) as response:\n    data = json.loads(response.read().decode('utf-8'))\n    print("Weather Data:", json.dumps(data.get('current_weather', {}), indent=2))\n`,
+    },
+    {
+      id: 'dart',
+      name: 'Dart / Flutter',
+      ext: 'dart',
+      defaultFile: 'main.dart',
+      icon: '/icons/languages/dart.svg',
+      desc: 'Flutter HTTP client models',
+      template: `// Fetchly Sandbox - Flutter / Dart\nimport 'package:http/http.dart' as http;\nimport 'dart:convert';\n\nFuture<void> main() async {\n  print('Fetching API data from Dart...');\n  final res = await http.get(Uri.parse('https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true'));\n  if (res.statusCode == 200) {\n    final data = jsonDecode(res.body);\n    print('Current Weather: \${data["current_weather"]}');\n  }\n}\n`,
+    },
+    {
+      id: 'html',
+      name: 'HTML / Web',
+      ext: 'html',
+      defaultFile: 'index.html',
+      icon: '/icons/languages/html.svg',
+      desc: 'Interactive UI preview',
+      template: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Fetchly Preview</title>\n  <style>\n    body { font-family: sans-serif; background: #0c0c0e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }\n    h1 { color: #f2481b; }\n  </style>\n</head>\n<body>\n  <h1>Hello from Fetchly!</h1>\n  <p>Edit HTML, CSS, and JS to see live updates in Preview.</p>\n</body>\n</html>\n`,
+    },
+    {
+      id: 'cpp',
+      name: 'C / C++',
+      ext: 'cpp',
+      defaultFile: 'main.cpp',
+      icon: '/icons/languages/cpp.svg',
+      desc: 'Remote compiled execution',
+      template: `// Fetchly Sandbox - C++ Remote Compiler\n#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++ in Fetchly IDE!" << std::endl;\n    return 0;\n}\n`,
+    },
+  ];
+
+  const handlePickLanguage = (lang: typeof starterLanguages[0]) => {
+    const existing = snap.files.find((f) => f.name.endsWith(`.${lang.ext}`));
+    if (existing) {
+      ideActions.setActiveFile(existing.id);
+    } else {
+      ideActions.createFile(lang.defaultFile, lang.template);
+    }
+  };
+
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none overflow-y-auto ide-scrollbar">
+      {/* Fetchly Arrow Logo Watermark */}
+      <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl flex items-center justify-center bg-white/[0.03] border border-white/10 shadow-2xl mb-4 sm:mb-5 transition-transform hover:scale-105 shrink-0">
+        <img
+          src="/fetchly-arrow-logo.png"
+          alt="Fetchly"
+          className="w-10 sm:w-12 h-10 sm:h-12 object-contain select-none"
+          style={{
+            opacity: isDark ? 0.45 : 0.6,
+            filter: isDark ? 'invert(1)' : 'none',
+          }}
+          draggable={false}
+        />
+      </div>
+
+      {/* Main Bold Heading & Subtitle */}
+      <h2
+        className="text-lg sm:text-2xl font-bold tracking-tight text-white mb-2"
+        style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+      >
+        Choose a Language & Start Coding
+      </h2>
+      <p
+        className="text-xs sm:text-sm max-w-md leading-relaxed mb-5 sm:mb-6 font-medium px-2"
+        style={{ color: isDark ? '#A1A1AA' : '#6B6B6B', fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+      >
+        Select a runtime to create a starter file, test live public APIs, or inspect real-time responses in the sandbox.
+      </p>
+
+      {/* Language Quick Selection Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-xl mb-5 sm:mb-6">
+        {starterLanguages.map((lang) => (
+          <button
+            key={lang.id}
+            type="button"
+            onClick={() => handlePickLanguage(lang)}
+            className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl border transition-all text-left group cursor-pointer"
+            style={{
+              background: isDark ? '#0D0D0D' : '#F4F4F5',
+              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = '#F2481B';
+              e.currentTarget.style.background = isDark ? '#141414' : '#ECECEE';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+              e.currentTarget.style.background = isDark ? '#0D0D0D' : '#F4F4F5';
+            }}
+          >
+            <img
+              src={lang.icon}
+              alt={lang.name}
+              className="w-5 h-5 object-contain shrink-0 group-hover:scale-110 transition-transform"
+              draggable={false}
+            />
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-white group-hover:text-[#F2481B] transition-colors truncate">
+                {lang.name}
+              </div>
+              <div className="text-[10px] text-zinc-500 truncate font-mono">
+                .{lang.ext} • {lang.desc}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Secondary Quick Action Links */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
+        <button
+          type="button"
+          onClick={onOpenApiLibrary}
+          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-white/10 hover:border-[#F2481B] bg-white/[0.03] hover:bg-white/[0.08] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#F2481B]" />
+          <span>Browse 230+ APIs</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenExplorer}
+          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-white/10 hover:border-[#F2481B] bg-white/[0.03] hover:bg-white/[0.08] font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
+        >
+          <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
+          <span>Open File Explorer</span>
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export const IdeWorkspace: React.FC = () => {
@@ -140,8 +306,13 @@ export const IdeWorkspace: React.FC = () => {
   const handleExecute = async () => {
     // ALWAYS read from ideStore directly to avoid stale React closure!
     const activeId = ideStore.activeFileId;
-    const currentActiveFile = ideStore.files.find((f) => f.id === activeId) || ideStore.files[0];
-    if (!currentActiveFile) return;
+    const currentActiveFile = ideStore.openTabs.includes(activeId)
+      ? ideStore.files.find((f) => f.id === activeId)
+      : (ideStore.openTabs.length > 0 ? ideStore.files.find((f) => f.id === ideStore.openTabs[0]) : null);
+    if (!currentActiveFile) {
+      ideActions.addLog('warn', 'Please select or create a file to run.');
+      return;
+    }
 
     // Synchronize live editor content immediately
     const liveVal = getActiveEditorValue();
@@ -317,7 +488,9 @@ export const IdeWorkspace: React.FC = () => {
     return () => { window.removeEventListener('mousemove', handleMouseMove); window.removeEventListener('mouseup', handleMouseUp); };
   }, []);
 
-  const activeFile = snap.files.find((f) => f.id === snap.activeFileId) || snap.files[0];
+  const activeFile = snap.openTabs.includes(snap.activeFileId)
+    ? snap.files.find((f) => f.id === snap.activeFileId)
+    : (snap.openTabs.length > 0 ? snap.files.find((f) => f.id === snap.openTabs[0]) : null);
 
   // Theme colors
   const bg = isDark ? '#080808' : '#FFFFFF';
@@ -452,17 +625,16 @@ export const IdeWorkspace: React.FC = () => {
                         Syntax check only
                       </span>
                     )}
-                    {snap.openTabs.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
-                        aria-label="Close tab"
-                        className="ml-1 p-0.5 opacity-0 group-hover:opacity-100 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
-                        style={{ color: textMuted }}
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
+                      aria-label="Close tab"
+                      title="Close tab"
+                      className="ml-1 p-0.5 opacity-60 md:opacity-0 md:group-hover:opacity-100 hover:opacity-100 bg-transparent hover:bg-transparent transition-opacity hover:text-[#F2481B] cursor-pointer"
+                      style={{ color: textMuted }}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </div>
                 );
               })}
@@ -495,9 +667,15 @@ export const IdeWorkspace: React.FC = () => {
                   settings={snap.settings}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-xs" style={{ color: textFaint, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-                  No file open
-                </div>
+                <IdeEmptyState
+                  isDark={isDark}
+                  onOpenExplorer={() => {
+                    ideStore.layout.explorerVisible = true;
+                  }}
+                  onOpenApiLibrary={() => {
+                    ideActions.toggleApiLibrary(true);
+                  }}
+                />
               )}
             </div>
 
