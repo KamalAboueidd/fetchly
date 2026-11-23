@@ -294,7 +294,7 @@ export const IdeWorkspace: React.FC = () => {
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
-                        className="ml-1 p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="ml-1 p-0.5 opacity-0 group-hover:opacity-100 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                         style={{ color: textMuted }}
                       >
                         <X className="w-3 h-3" />
@@ -368,7 +368,7 @@ export const IdeWorkspace: React.FC = () => {
                       type="button"
                       onClick={() => setSplitFileId(null)}
                       title="Close Split (Ctrl+\\)"
-                      className="p-1 rounded hover:bg-white/10 transition-colors"
+                      className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                       style={{ color: textMuted }}
                     >
                       <X className="w-3 h-3" />

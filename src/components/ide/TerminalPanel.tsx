@@ -74,7 +74,7 @@ export const TerminalPanel: React.FC = () => {
           <button type="button" onClick={ideActions.clearLogs} title="Clear Console" className="p-1 transition-colors" style={{ color: textMuted }}>
             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
           </button>
-          <button type="button" onClick={() => ideActions.togglePanel('terminal')} title="Hide" className="p-1 transition-colors" style={{ color: textMuted }}>
+          <button type="button" onClick={() => ideActions.togglePanel('terminal')} title="Hide" className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer" style={{ color: textMuted }}>
             <X className="w-3.5 h-3.5" strokeWidth={1.75} />
           </button>
         </div>

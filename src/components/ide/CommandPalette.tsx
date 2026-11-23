@@ -132,7 +132,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-md hover:bg-white/10 transition-colors"
+            className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
             style={{ color: textMuted }}
           >
             <X className="w-4 h-4" />
