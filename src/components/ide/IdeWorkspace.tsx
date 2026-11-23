@@ -68,7 +68,19 @@ export const IdeWorkspace: React.FC = () => {
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
+  const [splitFileId, setSplitFileId] = useState<string | null>(null);
   const hasRunOnce = useRef(false);
+
+  const toggleSplitEditor = () => {
+    if (splitFileId) {
+      setSplitFileId(null);
+    } else {
+      const secondary = snap.files.find((f) => f.id !== snap.activeFileId) || activeFile;
+      if (secondary) {
+        setSplitFileId(secondary.id);
+      }
+    }
+  };
 
   useEffect(() => {
     initWorkspacePersistence();
