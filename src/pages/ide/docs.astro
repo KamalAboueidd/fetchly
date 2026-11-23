@@ -78,7 +78,7 @@ import '../../styles/ide-theme.css';
             <span class="font-bold text-zinc-200">JavaScript / TypeScript &mdash; Native fetch()</span>
             <span class="text-[10px] text-zinc-500 uppercase">Runs in Browser V8</span>
           </div>
-          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed"><code>{`// 1. Fetch public data directly
+          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`// 1. Fetch public data directly
 const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m");
 const data = await response.json();
 
@@ -91,7 +91,7 @@ console.log("Current Temperature:", data.current.temperature_2m + "°C");`}</cod
             <span class="font-bold text-zinc-200">Python &mdash; urllib.request & json</span>
             <span class="text-[10px] text-zinc-500 uppercase">Runs in Pyodide WASM</span>
           </div>
-          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed"><code>{`import urllib.request
+          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`import urllib.request
 import json
 
 url = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP"
@@ -110,7 +110,7 @@ with urllib.request.urlopen(req) as res:
             <span class="font-bold text-zinc-200">C++ / Rust &mdash; Remote Real Compilers</span>
             <span class="text-[10px] text-zinc-500 uppercase">Runs in GCC 13.2 / Rustc 1.75</span>
           </div>
-          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed"><code>{`// C++ with Standard Streams
+          <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`// C++ with Standard Streams
 #include <iostream>
 #include <string>
 
