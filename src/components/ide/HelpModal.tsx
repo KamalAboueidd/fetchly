@@ -40,13 +40,13 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
         aria-hidden="true"
       />
 
-      {/* Popover anchored directly from the '?' icon */}
+      {/* Popover anchored higher up above the '?' icon and footer */}
       <div
         ref={popoverRef}
         role="dialog"
         aria-modal="true"
         aria-label="Help and Documentation"
-        className="fixed z-50 bottom-14 left-2 sm:bottom-3 sm:left-14 w-[330px] max-w-[calc(100vw-16px)] rounded-2xl border shadow-2xl overflow-hidden flex flex-col font-sans animate-scaleIn select-none"
+        className="fixed z-50 bottom-20 left-2 sm:bottom-16 sm:left-14 w-[330px] max-w-[calc(100vw-16px)] rounded-2xl border shadow-2xl overflow-hidden flex flex-col font-sans animate-scaleIn select-none"
         style={{
           background: bg,
           borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)',
@@ -75,17 +75,20 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
           </button>
         </div>
 
-        {/* Content list - Deep Darkness cards with NO icon backgrounds */}
-        <div className="p-3 space-y-2 text-xs">
-          {/* Link 1: Full Documentation */}
+        {/* Content list - Borderless list items separated by clean divider lines */}
+        <div className="flex flex-col text-xs py-1">
+          {/* Item 1: Full Documentation */}
           <a
             href="/ide/docs"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-2.5 p-3 rounded-xl border transition-all group no-underline"
-            style={{
-              background: itemBg,
-              borderColor: border,
+            className="flex items-start gap-3 px-4 py-3 transition-colors group no-underline"
+            style={{ background: 'transparent' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'transparent';
             }}
           >
             <BookOpen className="w-4 h-4 text-[#F2481B] shrink-0 mt-0.5" />
@@ -102,17 +105,23 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             </div>
           </a>
 
-          {/* Link 2: Keyboard Shortcuts */}
+          {/* Divider */}
+          <div className="h-px mx-4" style={{ background: border }} />
+
+          {/* Item 2: Keyboard Shortcuts */}
           <button
             type="button"
             onClick={() => {
               onClose();
               onOpenShortcuts();
             }}
-            className="w-full flex items-start gap-2.5 p-3 rounded-xl border transition-all group text-left cursor-pointer"
-            style={{
-              background: itemBg,
-              borderColor: border,
+            className="w-full flex items-start gap-3 px-4 py-3 transition-colors group text-left cursor-pointer"
+            style={{ background: 'transparent' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'transparent';
             }}
           >
             <Keyboard className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -131,17 +140,23 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             </div>
           </button>
 
-          {/* Link 3: Fetchly API Library */}
+          {/* Divider */}
+          <div className="h-px mx-4" style={{ background: border }} />
+
+          {/* Item 3: Fetchly API Library */}
           <button
             type="button"
             onClick={() => {
               onClose();
               ideActions.toggleApiLibrary(true);
             }}
-            className="w-full flex items-start gap-2.5 p-3 rounded-xl border transition-all group text-left cursor-pointer"
-            style={{
-              background: itemBg,
-              borderColor: border,
+            className="w-full flex items-start gap-3 px-4 py-3 transition-colors group text-left cursor-pointer"
+            style={{ background: 'transparent' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'transparent';
             }}
           >
             <Sparkles className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
@@ -160,26 +175,32 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             </div>
           </button>
 
-          {/* Link 4: Report Issue on GitHub */}
+          {/* Divider */}
+          <div className="h-px mx-4" style={{ background: border }} />
+
+          {/* Item 4: Report Issue on GitHub */}
           <a
             href="https://github.com/KamalAboueidd/fetchly/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all group no-underline"
-            style={{
-              background: itemBg,
-              borderColor: border,
+            className="flex items-start gap-3 px-4 py-3 transition-colors group no-underline"
+            style={{ background: 'transparent' }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'transparent';
             }}
           >
             <Code2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="font-semibold text-xs tracking-tight" style={{ color: text }}>
+                <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
                   GitHub Issues
                 </span>
                 <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-purple-400 transition-colors shrink-0" />
               </div>
-              <p className="mt-0.5 leading-snug text-[10px]" style={{ color: textMuted }}>
+              <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
                 Report bugs or request compiler features.
               </p>
             </div>
