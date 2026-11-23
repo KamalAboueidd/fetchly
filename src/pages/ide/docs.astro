@@ -612,9 +612,9 @@ int main() {
               Workspace files are serialized into JSON and encoded into a base64 string stored in the URL hash fragment. When a share link is loaded, the client application decodes the payload and restores files directly into client memory without querying a backend database.
             </p>
 
-            <div class="mt-6 p-4 rounded-xl border border-white/10 bg-[#0E0E0E] flex items-center justify-between text-xs font-mono">
-              <span class="text-zinc-400">Share Format:</span>
-              <code class="text-[#22C55E]">https://fetchly.kamaal.online/code/compiler/ide#share=...</code>
+            <div class="mt-6 p-3 sm:p-4 rounded-xl border border-white/10 bg-[#0E0E0E] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono overflow-hidden">
+              <span class="text-zinc-400 shrink-0">Share Format:</span>
+              <code class="text-[#22C55E] break-all select-all">https://fetchly.kamaal.online/code/compiler/ide#share=...</code>
             </div>
           </section>
         </article>
@@ -643,27 +643,69 @@ int main() {
       </div>
     </main>
 
-    {/* Dedicated IDE Documentation Footer */}
-    <footer class="border-t border-white/10 bg-[#050505] py-12">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-zinc-400 font-mono">
-        <div class="flex items-center gap-2.5">
-          <img src="/favicon.svg" alt="Fetchly" class="w-4 h-4 object-contain" />
-          <span class="font-bold text-white">Fetchly IDE</span>
-          <span class="text-zinc-600">&bull;</span>
-          <span>Online Multi-Language Sandbox</span>
-        </div>
-
-        <div class="flex items-center gap-4">
+    {/* Dedicated IDE Documentation Footer with Horizontal Fetchly Navigation */}
+    <footer class="border-t border-white/10 bg-[#050505] py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+        {/* Horizontal Navigation Links across Fetchly */}
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono">
+          <a href="/" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            &larr; Fetchly Home
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
+          <a href="/code/compiler/ide" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            Launch Compiler
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
+          <a href="/explorer" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            API Explorer
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
+          <a href="/compare" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            Compare APIs
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
+          <a href="/collections" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            Collections
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
+          <a href="/guide" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline">
+            Guide
+          </a>
+          <span class="text-white/10 hidden sm:inline">&bull;</span>
           <a
-            href="https://kamalaboueidd.site"
+            href="https://github.com/KamalAboueidd/fetchly"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center gap-1.5 text-zinc-400 hover:text-[#F2481B] transition-colors group cursor-pointer"
+            class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline"
           >
-            <span>Powered by</span>
-            <span class="font-bold text-zinc-200 group-hover:text-[#F2481B] transition-colors">kamalaboueidd.site</span>
-            <span class="text-[10px]">&nearr;</span>
+            GitHub
           </a>
+        </div>
+
+        {/* Subtle Divider */}
+        <div class="h-px w-full bg-white/5"></div>
+
+        {/* Bottom bar */}
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
+          <div class="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="Fetchly" class="w-4 h-4 object-contain" />
+            <span class="font-bold text-white">Fetchly</span>
+            <span class="text-zinc-600">&bull;</span>
+            <span>Free API Directory &amp; Online Compiler</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <a
+              href="https://kamalaboueidd.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 text-zinc-400 hover:text-[#F2481B] transition-colors group cursor-pointer"
+            >
+              <span>Built by</span>
+              <span class="font-bold text-zinc-200 group-hover:text-[#F2481B] transition-colors">kamalaboueidd.site</span>
+              <span class="text-[10px]">&nearr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
