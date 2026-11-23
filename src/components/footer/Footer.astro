@@ -32,7 +32,7 @@ const currentYear = new Date().getFullYear();
       </span>
     </div>
 
-    {/* Main 5-Column Grid: EXPLORE, IDE, PLATFORM, PROJECT, ABOUT */}
+    {/* Main 5-Column Grid: EXPLORE, PLATFORM, PROJECT, ABOUT, IDE */}
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 sm:gap-x-8 lg:gap-x-10 gap-y-10">
       {/* Column 1: EXPLORE */}
       <div>
@@ -79,57 +79,6 @@ const currentYear = new Date().getFullYear();
                 class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
                 Interactive Guide
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      {/* Column 2: IDE */}
-      <div>
-        <nav aria-label="IDE" class="flex flex-col">
-          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
-            IDE
-          </h2>
-          <ul class="flex flex-col gap-3 list-none p-0 m-0">
-            <li>
-              <a
-                href="/code/compiler/ide"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                Online IDE Sandbox
-              </a>
-            </li>
-            <li>
-              <a
-                href="/ide/docs"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                IDE Documentation
-              </a>
-            </li>
-            <li>
-              <a
-                href="/ide/docs#compiler-engines"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                Remote Compilers
-              </a>
-            </li>
-            <li>
-              <a
-                href="/ide/docs#where-code-runs"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                Execution Topology
-              </a>
-            </li>
-            <li>
-              <a
-                href="/ide/docs#shortcuts"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
-              >
-                Keyboard Shortcuts
               </a>
             </li>
           </ul>
@@ -302,6 +251,58 @@ const currentYear = new Date().getFullYear();
           </ul>
         </nav>
       </div>
+
+      {/* Column 5: IDE */}
+      <div>
+        <nav aria-label="IDE" class="flex flex-col">
+          <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
+            IDE
+          </h2>
+          <ul class="flex flex-col gap-3 list-none p-0 m-0">
+            <li>
+              <a
+                href="/code/compiler/ide"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Online IDE Sandbox
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                IDE Documentation
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#compiler-engines"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Remote Compilers
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#where-code-runs"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Execution Topology
+              </a>
+            </li>
+            <li>
+              <a
+                href="/ide/docs#shortcuts"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Keyboard Shortcuts
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
     </div>
 
     {/* Horizontal Links Bar: NO DOTS, clean generous spacing */}
