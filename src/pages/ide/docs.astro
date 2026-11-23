@@ -61,10 +61,10 @@ const ideDocsSections = [
             <li>
               <a
                 href={`#${sec.id}`}
-                class="text-zinc-400 hover:text-white transition-colors block py-0.5 truncate"
+                class="ide-docs-nav-link text-zinc-400 hover:text-white transition-colors block py-0.5 truncate"
               >
-                <span class="text-xs text-zinc-500 mr-2 font-mono select-none">{String(idx + 1).padStart(2, '0')}</span>
-                {sec.title}
+                <span class="ide-docs-nav-idx text-xs text-zinc-500 mr-2 font-mono select-none transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+                <span class="ide-docs-nav-text transition-colors">{sec.title}</span>
               </a>
             </li>
           ))}
@@ -472,10 +472,10 @@ int main() {
                 <li>
                   <a
                     href={`#${sec.id}`}
-                    class="block py-1 text-zinc-400 hover:text-[#F2481B] transition-colors no-underline truncate"
+                    class="ide-docs-nav-link block py-1 text-zinc-400 hover:text-[#F2481B] transition-colors no-underline truncate"
                   >
-                    <span class="text-[11px] text-zinc-600 mr-2 select-none">{String(idx + 1).padStart(2, '0')}</span>
-                    {sec.title}
+                    <span class="ide-docs-nav-idx text-[11px] text-zinc-600 mr-2 select-none transition-colors">{String(idx + 1).padStart(2, '0')}</span>
+                    <span class="ide-docs-nav-text transition-colors">{sec.title}</span>
                   </a>
                 </li>
               ))}
@@ -510,4 +510,100 @@ int main() {
       </div>
     </footer>
   </div>
+
+  {/* Active TOC Scroll Spy Script */}
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.ide-docs-nav-link'));
+      if (!links.length) return;
+
+      var sectionMap = {};
+      var sectionEls = [];
+
+      links.forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          var id = href.slice(1);
+          var el = document.getElementById(id);
+          if (el && !sectionMap[id]) {
+            sectionMap[id] = el;
+            sectionEls.push(el);
+          }
+        }
+      });
+
+      function activate(id) {
+        links.forEach(function (link) {
+          var match = link.getAttribute('href') === '#' + id;
+          if (match) {
+            link.classList.add('active-toc');
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.classList.remove('active-toc');
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      // Default active: first section if near top
+      if (sectionEls.length > 0) {
+        activate(sectionEls[0].id);
+      }
+
+      // Scroll listener with throttle for crisp real-time response
+      var scrollTimeout;
+      function onScroll() {
+        var scrollY = window.scrollY || window.pageYOffset;
+        var threshold = scrollY + 140; // offset below sticky navbar
+
+        var currentId = sectionEls[0].id;
+        for (var i = 0; i < sectionEls.length; i++) {
+          var top = sectionEls[i].offsetTop;
+          if (top <= threshold) {
+            currentId = sectionEls[i].id;
+          } else {
+            break;
+          }
+        }
+        activate(currentId);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!scrollTimeout) {
+          scrollTimeout = requestAnimationFrame(function () {
+            onScroll();
+            scrollTimeout = null;
+          });
+        }
+      }, { passive: true });
+
+      onScroll();
+
+      // Click handler
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            activate(href.slice(1));
+          }
+        });
+      });
+    });
+  </script>
+
+  <style is:global>
+    .ide-docs-nav-link.active-toc {
+      color: #F2481B !important;
+      font-weight: 700 !important;
+    }
+    .ide-docs-nav-link.active-toc .ide-docs-nav-idx {
+      color: #F2481B !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+    }
+    .ide-docs-nav-link.active-toc .ide-docs-nav-text {
+      color: #F2481B !important;
+      font-weight: 700 !important;
+    }
+  </style>
 </Layout>
