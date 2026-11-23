@@ -48,7 +48,8 @@ export const TerminalPanel: React.FC = () => {
             Output
           </span>
 
-          <div className="flex items-center gap-1.5 ml-2 text-[11px]" style={{ color: textMuted }}>
+          {/* Status badge in header: desktop only to keep mobile header clean & uncluttered */}
+          <div className="hidden md:flex items-center gap-1.5 ml-2 text-[11px] truncate" style={{ color: textMuted }}>
             {snap.runtimeStatus === 'running' && (
               <span className="flex items-center gap-1 text-[#F2481B]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F2481B] animate-ping" />

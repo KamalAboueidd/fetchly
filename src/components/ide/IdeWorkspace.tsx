@@ -304,6 +304,9 @@ export const IdeWorkspace: React.FC = () => {
   };
 
   const handleExecute = async () => {
+    // Automatically reveal terminal on execution (especially on mobile)
+    ideStore.layout.terminalVisible = true;
+
     // ALWAYS read from ideStore directly to avoid stale React closure!
     const activeId = ideStore.activeFileId;
     const currentActiveFile = ideStore.openTabs.includes(activeId)
