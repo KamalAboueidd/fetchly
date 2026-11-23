@@ -89,59 +89,70 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     a.click();
   };
 
-  const bg = isDark ? '#0E0E0E' : '#FFFFFF';
-  const border = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)';
-  const headerBg = isDark ? '#141414' : '#F5F5F5';
-  const cardBg = isDark ? '#161616' : '#F9F9F9';
+  const bg = isDark ? '#111111' : '#FFFFFF';
+  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const headerBg = isDark ? '#161616' : '#F6F6F6';
+  const cardBg = isDark ? '#181818' : '#FBFBFB';
   const text = isDark ? '#FFFFFF' : '#1A1A1A';
   const textMuted = isDark ? '#A1A1AA' : '#6B6B6B';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn select-none"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg shadow-2xl flex flex-col overflow-hidden"
-        style={{ background: bg, border: `1px solid ${border}`, color: text, fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+        className="w-full max-w-lg rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
+        style={{
+          background: bg,
+          border: `1px solid ${border}`,
+          color: text,
+          fontFamily: "'Inter Tight', system-ui, sans-serif",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="h-11 px-4 flex items-center justify-between" style={{ background: headerBg, borderBottom: `1px solid ${border}` }}>
-          <div className="flex items-center gap-2">
+        <div
+          className="h-12 px-5 flex items-center justify-between"
+          style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
+        >
+          <div className="flex items-center gap-2.5">
             <Share2 className="w-4 h-4 text-[#F2481B]" />
-            <span className="text-xs font-bold tracking-tight">مشاركة المشروع (Share Project)</span>
+            <span className="text-sm font-semibold tracking-tight">Share Project</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors"
             style={{ color: textMuted }}
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-4 text-xs">
+        <div className="p-5 space-y-4 text-xs">
           <p className="text-[12px] leading-relaxed" style={{ color: textMuted }}>
-            اختر طريقة مشاركة الكود؛ إما عبر رابط مباشر يحفظ حالة المشروع بالكامل، أو تصدير ملف JSON:
+            Choose how you want to share your project: create an instant shareable URL containing your entire workspace, or export as a JSON bundle.
           </p>
 
           {/* Option 1: Shareable URL */}
-          <div className="p-3 space-y-2.5 rounded-none" style={{ background: cardBg, border: `1px solid ${border}` }}>
+          <div
+            className="p-4 space-y-3 rounded-xl transition-all"
+            style={{ background: cardBg, border: `1px solid ${border}` }}
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Link className="w-3.5 h-3.5 text-[#F2481B]" />
-                <span className="font-bold text-[12px]">رابط الصفحة الحالية (Shareable URL)</span>
+                <Link className="w-4 h-4 text-[#F2481B]" />
+                <span className="font-semibold text-xs text-white">Shareable URL</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30">
-                يحفظ كل الكود
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tracking-wide text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/20">
+                Saves Full Workspace
               </span>
             </div>
 
-            <p className="text-[11px]" style={{ color: textMuted }}>
-              رابط مباشر مشفر يحتوي على كافة ملفات الكود والإعدادات، وعند فتحه يسترجع الكود كما تركته تماماً.
+            <p className="text-[11px] leading-normal" style={{ color: textMuted }}>
+              Encodes all workspace files into a self-contained URL. Anyone with this link restores your exact code state.
             </p>
 
             <div className="flex items-center gap-2 pt-1">
@@ -149,64 +160,67 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
                 type="text"
                 readOnly
                 value={shareUrl}
-                className="flex-1 text-[11px] px-2.5 py-1.5 font-mono outline-none truncate"
+                className="flex-1 text-[11px] px-3 py-2 rounded-lg font-mono outline-none truncate transition-colors"
                 style={{
-                  background: isDark ? '#0A0A0A' : '#FFFFFF',
+                  background: isDark ? '#0D0D0D' : '#FFFFFF',
                   border: `1px solid ${border}`,
-                  color: isDark ? '#D4D4D8' : '#333333',
+                  color: isDark ? '#E4E4E7' : '#27272A',
                 }}
               />
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white transition-all bg-[#F2481B] hover:bg-[#d83a12] shrink-0 active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-white transition-all bg-[#F2481B] hover:bg-[#d83a12] shrink-0 active:scale-95 shadow-sm"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'تم النسخ!' : 'نسخ الرابط'}</span>
+                <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
               </button>
             </div>
           </div>
 
           {/* Option 2: Export as JSON */}
-          <div className="p-3 space-y-2.5 rounded-none" style={{ background: cardBg, border: `1px solid ${border}` }}>
+          <div
+            className="p-4 space-y-3 rounded-xl transition-all"
+            style={{ background: cardBg, border: `1px solid ${border}` }}
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileJson className="w-3.5 h-3.5 text-[#38BDF8]" />
-                <span className="font-bold text-[12px]">ملف أو نص JSON (JSON Bundle)</span>
+                <FileJson className="w-4 h-4 text-[#38BDF8]" />
+                <span className="font-semibold text-xs text-white">JSON Bundle</span>
               </div>
             </div>
 
-            <p className="text-[11px]" style={{ color: textMuted }}>
-              حزمة JSON متكاملة تحتوي على أسماء الملفات وأكوادها لتضمينها في أي مشروع أو حفظها محلياً.
+            <p className="text-[11px] leading-normal" style={{ color: textMuted }}>
+              Export project files and source contents as a structured JSON object to backup locally or integrate elsewhere.
             </p>
 
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={handleDownloadJson}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all shrink-0 active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 active:scale-95"
                 style={{
-                  background: isDark ? '#222222' : '#E5E5E5',
+                  background: isDark ? '#242424' : '#EAEAEA',
                   color: text,
                   border: `1px solid ${border}`,
                 }}
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>تحميل كـ JSON</span>
+                <span>Download JSON</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyJson}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all shrink-0 active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 active:scale-95"
                 style={{
-                  background: isDark ? '#222222' : '#E5E5E5',
+                  background: isDark ? '#242424' : '#EAEAEA',
                   color: text,
                   border: `1px solid ${border}`,
                 }}
               >
                 {copiedJson ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedJson ? 'تم نسخ JSON!' : 'نسخ كود JSON'}</span>
+                <span>{copiedJson ? 'JSON Copied!' : 'Copy JSON'}</span>
               </button>
             </div>
           </div>
@@ -215,3 +229,4 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     </div>
   );
 };
+

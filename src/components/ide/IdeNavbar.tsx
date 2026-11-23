@@ -93,7 +93,7 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
         <button
           type="button"
           onClick={onOpenShare}
-          title="مشاركة المشروع (Share)"
+          title="Share Project"
           className="p-1.5 transition-colors"
           style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
