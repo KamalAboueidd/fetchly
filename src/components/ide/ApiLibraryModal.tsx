@@ -146,11 +146,12 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
               href="/explorer"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-[#F2481B] hover:bg-white/5 transition-colors no-underline cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-[#F2481B] bg-transparent hover:bg-transparent transition-colors no-underline cursor-pointer border-0"
               title="Open full interactive Explorer"
             >
-              <Compass className="w-3.5 h-3.5 text-[#F2481B]" />
-              <span>Explorer &rarr;</span>
+              <Compass className="w-3.5 h-3.5 transition-colors" />
+              <span>Open in Explorer</span>
+              <ExternalLink className="w-3 h-3 opacity-60" />
             </a>
 
             <button
@@ -252,7 +253,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
 
           {/* Right: Code Generator & Action Panel */}
           <div
-            className={`${mobileView === 'list' ? 'hidden md:flex' : 'flex'} flex-1 flex-col overflow-hidden p-3.5 sm:p-5`}
+            className={`${mobileView === 'list' ? 'hidden md:flex' : 'flex'} flex-1 flex-col overflow-hidden p-2.5 sm:p-5`}
             style={{ background: bg }}
           >
             {/* Mobile Back Button */}
@@ -271,13 +272,13 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
             {selectedApi ? (
               <div className="flex-1 flex flex-col overflow-hidden">
                 {/* API Details Banner */}
-                <div className="pb-3 border-b mb-3" style={{ borderColor: border }}>
-                  <div className="flex items-start justify-between gap-3">
+                <div className="pb-2.5 sm:pb-3 border-b mb-2.5 sm:mb-3" style={{ borderColor: border }}>
+                  <div className="flex items-start justify-between gap-2 sm:gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-base font-bold tracking-tight truncate" style={{ color: text }}>
+                      <h2 className="text-sm sm:text-base font-bold tracking-tight truncate" style={{ color: text }}>
                         {selectedApi.name}
                       </h2>
-                      <p className="text-xs mt-0.5 leading-relaxed line-clamp-2" style={{ color: textMuted }}>
+                      <p className="text-[11px] sm:text-xs mt-0.5 leading-normal line-clamp-2" style={{ color: textMuted }}>
                         {selectedApi.description || selectedApi.note}
                       </p>
                     </div>
@@ -287,7 +288,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                         href={`/explorer/${selectedApi.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all text-zinc-400 hover:text-[#F2481B] hover:bg-[#F2481B]/10 border border-transparent hover:border-[#F2481B]/25 no-underline cursor-pointer"
+                        className="flex items-center gap-1.5 text-xs font-medium transition-all text-zinc-400 hover:text-[#F2481B] bg-transparent hover:bg-transparent border-0 no-underline cursor-pointer"
                         title="Open interactive API Explorer & documentation"
                       >
                         <Compass className="w-3.5 h-3.5 transition-colors" />
@@ -300,7 +301,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                           href={selectedApi.docs}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-all no-underline shrink-0"
+                          className="flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-white transition-all no-underline shrink-0"
                         >
                           <span>Docs</span>
                           <ExternalLink className="w-3 h-3 opacity-60" />
@@ -310,18 +311,18 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                   </div>
 
                   {/* URL badge */}
-                  <div className="flex items-center gap-2 mt-2.5">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-[#F2481B]/10 text-[#F2481B]">
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className="text-[9px] sm:text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded font-bold uppercase bg-[#F2481B]/10 text-[#F2481B]">
                       {selectedApi.method || 'GET'}
                     </span>
-                    <span className="text-xs font-mono truncate px-2.5 py-0.5 rounded border" style={{ borderColor: border, color: textMuted }}>
+                    <span className="text-[10px] sm:text-xs font-mono truncate px-2 py-0.5 rounded border" style={{ borderColor: border, color: textMuted }}>
                       {selectedApi.test_url || selectedApi.host}
                     </span>
                   </div>
                 </div>
 
                 {/* Language Snippet Switcher */}
-                <div className="flex items-center justify-between pb-2.5 gap-2 overflow-x-auto no-scrollbar">
+                <div className="flex items-center justify-between pb-2 gap-1.5 overflow-x-auto no-scrollbar">
                   <div className="flex items-center gap-1 shrink-0">
                     {(['javascript', 'typescript', 'dart', 'python', 'curl'] as const).map((lang) => {
                       const labels: Record<string, string> = {
@@ -337,7 +338,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                           key={lang}
                           type="button"
                           onClick={() => setTargetLang(lang)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer"
+                          className="px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer"
                           style={{
                             background: isSelected ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
                             color: isSelected ? '#FFFFFF' : textMuted,
@@ -350,7 +351,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                     })}
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono shrink-0 whitespace-nowrap" style={{ color: textMuted }}>
+                  <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono shrink-0 whitespace-nowrap" style={{ color: textMuted }}>
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span>Ready to execute</span>
                   </div>
@@ -358,31 +359,31 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
 
                 {/* Code Block */}
                 <div
-                  className="flex-1 rounded-xl p-3.5 font-mono text-xs overflow-auto ide-scrollbar border relative group"
+                  className="flex-1 rounded-xl p-2.5 sm:p-3.5 font-mono text-[11px] sm:text-xs overflow-auto ide-scrollbar border relative group"
                   style={{ background: codeBg, borderColor: border, color: isDark ? '#E4E4E7' : '#18181B' }}
                 >
                   <pre className="whitespace-pre leading-relaxed">{snippet}</pre>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex items-center justify-end gap-3 pt-4 shrink-0">
+                {/* Action Buttons - Compact on Mobile */}
+                <div className="flex items-center justify-end gap-2 sm:gap-3 pt-2.5 sm:pt-4 shrink-0">
                   <button
                     type="button"
                     onClick={handleInsertIntoEditor}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all border cursor-pointer hover:border-[#F2481B]"
+                    className="flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all border cursor-pointer hover:border-[#F2481B]"
                     style={{ background: cardBg, borderColor: border, color: text }}
                   >
-                    <Plus className="w-3.5 h-3.5 text-[#F2481B]" />
-                    <span>Insert into Active File</span>
+                    <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F2481B]" />
+                    <span>Insert into File</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleCreateAndRun}
-                    className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold text-white transition-all bg-[#F2481B] hover:bg-[#d83a12] shadow-sm cursor-pointer active:scale-95"
+                    className="flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 sm:px-5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold text-white whitespace-nowrap transition-all bg-[#F2481B] hover:bg-[#d83a12] shadow-sm cursor-pointer active:scale-95"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Create File & Run Code</span>
+                    <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
+                    <span>Create &amp; Run</span>
                   </button>
                 </div>
               </div>
