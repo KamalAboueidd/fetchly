@@ -74,6 +74,7 @@ export const IdeWorkspace: React.FC = () => {
   const [splitFileId, setSplitFileId] = useState<string | null>(null);
   const [splitDropdownOpen, setSplitDropdownOpen] = useState(false);
   const splitDropdownRef = useRef<HTMLDivElement>(null);
+  const [showMobileNotice, setShowMobileNotice] = useState(false);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -106,6 +107,12 @@ export const IdeWorkspace: React.FC = () => {
       }
     };
     handleResize();
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      const dismissed = sessionStorage.getItem('fetchly_ide_mobile_notice_dismissed');
+      if (!dismissed) {
+        setShowMobileNotice(true);
+      }
+    }
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -345,6 +352,27 @@ export const IdeWorkspace: React.FC = () => {
         )}
 
         <div className="flex-1 flex flex-col overflow-hidden min-w-0" style={{ background: bg }}>
+          {/* Mobile Screen Experience Notice (Dismissible) */}
+          {showMobileNotice && (
+            <div className="md:hidden px-3 py-1.5 bg-[#0A0A0A] border-b border-white/10 text-zinc-300 text-[11px] flex items-center justify-between font-mono shrink-0 select-none">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-bold text-[#F2481B] shrink-0">Tip:</span>
+                <span className="truncate">Best experienced on PC or tablet for full keyboard & screen space.</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMobileNotice(false);
+                  sessionStorage.setItem('fetchly_ide_mobile_notice_dismissed', 'true');
+                }}
+                className="text-zinc-500 hover:text-white transition-colors cursor-pointer p-0.5 shrink-0 ml-2"
+                aria-label="Dismiss desktop recommendation"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* Shared Link Notice Banner */}
           {snap.isSharedProjectNoticeVisible && (
             <div

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
-import { X, BookOpen, Keyboard, Sparkles, ExternalLink, HelpCircle, Code2, ShieldAlert } from 'lucide-react';
+import { X, BookOpen, Keyboard, Sparkles, ExternalLink, HelpCircle, Code2 } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface HelpModalProps {
@@ -12,7 +12,7 @@ interface HelpModalProps {
 export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenShortcuts }) => {
   const snap = useSnapshot(ideStore);
   const isDark = snap.theme === 'dark';
-  const modalRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -25,34 +25,43 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
 
   if (!isOpen) return null;
 
-  const bg = isDark ? '#0D0D0D' : '#FFFFFF';
-  const itemBg = isDark ? '#141414' : '#F4F4F5';
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const itemBg = isDark ? '#050505' : '#FAFAFA';
   const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
   const text = isDark ? '#FFFFFF' : '#18181B';
   const textMuted = isDark ? '#A1A1AA' : '#71717A';
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Help and Documentation"
-      onClick={onClose}
-    >
+    <>
+      {/* Light Backdrop (click outside to dismiss) */}
       <div
-        ref={modalRef}
+        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs animate-fadeIn"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Popover anchored directly from the '?' icon */}
+      <div
+        ref={popoverRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Help and Documentation"
+        className="fixed z-50 bottom-14 left-2 sm:bottom-3 sm:left-14 w-[330px] max-w-[calc(100vw-16px)] rounded-2xl border shadow-2xl overflow-hidden flex flex-col font-sans animate-scaleIn select-none"
+        style={{
+          background: bg,
+          borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)',
+          boxShadow: isDark ? '0 20px 40px -10px rgba(0,0,0,0.8), 0 0 1px 1px rgba(255,255,255,0.05)' : '0 20px 40px -10px rgba(0,0,0,0.2)',
+        }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden flex flex-col font-sans"
-        style={{ background: bg, borderColor: border }}
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-5 py-4 border-b shrink-0"
-          style={{ borderColor: border }}
+          className="flex items-center justify-between px-4 py-3 border-b shrink-0"
+          style={{ borderColor: border, background: isDark ? '#050505' : '#F9F9F9' }}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-[#F2481B]" />
-            <h2 className="text-sm font-bold tracking-tight" style={{ color: text }}>
+            <h2 className="text-xs font-bold tracking-tight uppercase tracking-wider" style={{ color: text }}>
               Help &amp; Reference
             </h2>
           </div>
@@ -60,34 +69,35 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Content list */}
-        <div className="p-4 space-y-2.5 text-xs">
+        {/* Content list - Deep Darkness cards with NO icon backgrounds */}
+        <div className="p-3 space-y-2 text-xs">
           {/* Link 1: Full Documentation */}
           <a
             href="/ide/docs"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 p-3.5 rounded-xl border transition-all group no-underline"
-            style={{ background: itemBg, borderColor: border }}
+            className="flex items-start gap-2.5 p-3 rounded-xl border transition-all group no-underline"
+            style={{
+              background: itemBg,
+              borderColor: border,
+            }}
           >
-            <div className="p-2 rounded-lg bg-[#F2481B]/10 text-[#F2481B] shrink-0 mt-0.5">
-              <BookOpen className="w-4 h-4" />
-            </div>
+            <BookOpen className="w-4 h-4 text-[#F2481B] shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="font-bold text-sm tracking-tight" style={{ color: text }}>
-                  IDE Documentation &amp; Manual
+                <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
+                  IDE Documentation
                 </span>
-                <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#F2481B] transition-colors shrink-0" />
+                <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-[#F2481B] transition-colors shrink-0" />
               </div>
-              <p className="mt-1 leading-relaxed" style={{ color: textMuted }}>
-                Architecture, remote compilers for C, C++, and Rust, Pyodide WASM, and sandbox security model.
+              <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
+                Compilers guide, runtimes, and execution matrix.
               </p>
             </div>
           </a>
@@ -99,23 +109,24 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
               onClose();
               onOpenShortcuts();
             }}
-            className="w-full flex items-start gap-3 p-3.5 rounded-xl border transition-all group text-left cursor-pointer"
-            style={{ background: itemBg, borderColor: border }}
+            className="w-full flex items-start gap-2.5 p-3 rounded-xl border transition-all group text-left cursor-pointer"
+            style={{
+              background: itemBg,
+              borderColor: border,
+            }}
           >
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
-              <Keyboard className="w-4 h-4" />
-            </div>
+            <Keyboard className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="font-bold text-sm tracking-tight" style={{ color: text }}>
+                <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
                   Keyboard Shortcuts
                 </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-500/15 text-zinc-400 border border-zinc-500/20">
-                  Ctrl + /
+                <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-zinc-500/15 text-zinc-400 border border-zinc-500/20">
+                  Ctrl+/
                 </span>
               </div>
-              <p className="mt-1 leading-relaxed" style={{ color: textMuted }}>
-                Speed up your workflow with hotkeys for execution, navigation, and editing.
+              <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
+                Hotkeys for run, split window, and search.
               </p>
             </div>
           </button>
@@ -127,23 +138,24 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
               onClose();
               ideActions.toggleApiLibrary(true);
             }}
-            className="w-full flex items-start gap-3 p-3.5 rounded-xl border transition-all group text-left cursor-pointer"
-            style={{ background: itemBg, borderColor: border }}
+            className="w-full flex items-start gap-2.5 p-3 rounded-xl border transition-all group text-left cursor-pointer"
+            style={{
+              background: itemBg,
+              borderColor: border,
+            }}
           >
-            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
-              <Sparkles className="w-4 h-4" />
-            </div>
+            <Sparkles className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="font-bold text-sm tracking-tight" style={{ color: text }}>
+                <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
                   Fetchly API Library
                 </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
-                  Insert Code
+                <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
+                  Code
                 </span>
               </div>
-              <p className="mt-1 leading-relaxed" style={{ color: textMuted }}>
-                Browse curated public APIs and insert ready-to-execute fetch snippets directly into your file.
+              <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
+                Insert ready-to-run API snippets directly.
               </p>
             </div>
           </button>
@@ -153,21 +165,22 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             href="https://github.com/KamalAboueidd/fetchly/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 p-3 rounded-xl border transition-all group no-underline"
-            style={{ background: itemBg, borderColor: border }}
+            className="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all group no-underline"
+            style={{
+              background: itemBg,
+              borderColor: border,
+            }}
           >
-            <div className="p-2 rounded-lg bg-purple-500/10 text-purple-400 shrink-0 mt-0.5">
-              <Code2 className="w-4 h-4" />
-            </div>
+            <Code2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
                 <span className="font-semibold text-xs tracking-tight" style={{ color: text }}>
-                  GitHub Issues &amp; Feedback
+                  GitHub Issues
                 </span>
                 <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-purple-400 transition-colors shrink-0" />
               </div>
-              <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
-                Report compiler bugs or suggest new features.
+              <p className="mt-0.5 leading-snug text-[10px]" style={{ color: textMuted }}>
+                Report bugs or request compiler features.
               </p>
             </div>
           </a>
@@ -175,13 +188,13 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
 
         {/* Footer */}
         <div
-          className="px-5 py-3 border-t flex items-center justify-between text-[11px] font-mono shrink-0"
-          style={{ borderColor: border, color: textMuted }}
+          className="px-4 py-2 border-t flex items-center justify-between text-[10px] font-mono shrink-0"
+          style={{ borderColor: border, color: textMuted, background: isDark ? '#050505' : '#F9F9F9' }}
         >
-          <span>Fetchly IDE v1.0</span>
-          <span>Powered by kamalaboueidd.site</span>
+          <span>Fetchly IDE</span>
+          <span>kamalaboueidd.site</span>
         </div>
       </div>
-    </div>
+    </>
   );
 };
