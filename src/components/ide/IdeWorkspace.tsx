@@ -12,7 +12,7 @@ import { ShortcutsModal } from './ShortcutsModal';
 import { SettingsModal } from './SettingsModal';
 import { ShareModal } from './ShareModal';
 import { getRuntimeForLanguage } from './runtimes';
-import { X, Columns2, FileCode2 } from 'lucide-react';
+import { X, Columns2, FileCode2, ChevronDown } from 'lucide-react';
 
 const renderFileTabIcon = (fileName: string, isDark: boolean) => {
   const ext = fileName.split('.').pop()?.toLowerCase();
@@ -69,6 +69,18 @@ export const IdeWorkspace: React.FC = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [splitFileId, setSplitFileId] = useState<string | null>(null);
+  const [splitDropdownOpen, setSplitDropdownOpen] = useState(false);
+  const splitDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (splitDropdownRef.current && !splitDropdownRef.current.contains(event.target as Node)) {
+        setSplitDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
   const hasRunOnce = useRef(false);
 
   const toggleSplitEditor = () => {
@@ -375,20 +387,60 @@ export const IdeWorkspace: React.FC = () => {
                     className="h-9 flex items-center justify-between px-3 shrink-0"
                     style={{ background: panelBg, borderBottom: `1px solid ${border}` }}
                   >
-                    <div className="flex items-center gap-2">
-                      {renderFileTabIcon(splitFile.name, isDark)}
-                      <select
-                        value={splitFile.id}
-                        onChange={(e) => setSplitFileId(e.target.value)}
-                        className="bg-transparent text-xs font-semibold outline-none cursor-pointer"
-                        style={{ color: text, fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+                    <div className="relative" ref={splitDropdownRef}>
+                      <button
+                        type="button"
+                        onClick={() => setSplitDropdownOpen(!splitDropdownOpen)}
+                        className="flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold cursor-pointer transition-colors"
+                        style={{
+                          color: text,
+                          background: splitDropdownOpen ? (isDark ? '#1F1F1F' : '#E5E5E5') : 'transparent',
+                          fontFamily: "'Inter Tight', system-ui, sans-serif",
+                        }}
                       >
-                        {snap.files.map((f) => (
-                          <option key={f.id} value={f.id} style={{ background: isDark ? '#111' : '#FFF', color: isDark ? '#FFF' : '#111' }}>
-                            {f.name}
-                          </option>
-                        ))}
-                      </select>
+                        {renderFileTabIcon(splitFile.name, isDark)}
+                        <span>{splitFile.name}</span>
+                        <ChevronDown className={`w-3 h-3 transition-transform ${splitDropdownOpen ? 'rotate-180 text-[#F2481B]' : 'opacity-60'}`} />
+                      </button>
+
+                      {splitDropdownOpen && (
+                        <div
+                          className="absolute left-0 top-full mt-1 w-44 rounded-xl shadow-2xl p-1 z-50 animate-fadeIn"
+                          style={{
+                            background: isDark ? '#111111' : '#FFFFFF',
+                            border: `1px solid ${border}`,
+                            boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.8)' : '0 10px 30px rgba(0,0,0,0.12)',
+                          }}
+                        >
+                          {snap.files.map((f) => {
+                            const isSelected = f.id === splitFile.id;
+                            return (
+                              <div
+                                key={f.id}
+                                onClick={() => {
+                                  setSplitFileId(f.id);
+                                  setSplitDropdownOpen(false);
+                                }}
+                                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg cursor-pointer text-xs transition-colors"
+                                style={{
+                                  background: isSelected ? (isDark ? 'rgba(242,72,27,0.12)' : 'rgba(242,72,27,0.08)') : 'transparent',
+                                  color: isSelected ? '#F2481B' : text,
+                                  fontWeight: isSelected ? 700 : 500,
+                                }}
+                                onMouseEnter={(e) => {
+                                  if (!isSelected) e.currentTarget.style.background = isDark ? '#1C1C1C' : '#F4F4F5';
+                                }}
+                                onMouseLeave={(e) => {
+                                  if (!isSelected) e.currentTarget.style.background = 'transparent';
+                                }}
+                              >
+                                {renderFileTabIcon(f.name, isDark)}
+                                <span className="truncate">{f.name}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
                     <button
