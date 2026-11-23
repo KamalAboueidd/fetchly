@@ -1,4 +1,5 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
+import { executeInSandbox } from './sandboxedRunner';
 
 // Browser-based TypeScript & React JSX transpiler
 function transpileTypeScript(code: string): { js: string; error?: string; line?: number } {
@@ -32,9 +33,7 @@ function transpileTypeScript(code: string): { js: string; error?: string; line?:
     js = js.replace(/<[A-Za-z0-9_,\s]+>(?=\()/g, '');
 
     // Transform JSX simple elements: <h1 ...>...</h1> -> React.createElement
-    // If the code uses React JSX:
     if (/<[a-zA-Z0-9_]+[^>]*>[\s\S]*?<\/[a-zA-Z0-9_]+>|<[a-zA-Z0-9_]+[^>]*\/>/.test(js)) {
-      // JSX present
       js = js.replace(/<([a-zA-Z0-9_]+)([^>]*)>([\s\S]*?)<\/\1>/g, (_m, tag, _attrs, children) => {
         return `React.createElement("${tag}", null, "${children.trim()}")`;
       });
@@ -48,9 +47,9 @@ function transpileTypeScript(code: string): { js: string; error?: string; line?:
 
 export const tsRuntimeAdapter: RuntimeAdapter = {
   id: 'typescript-runtime',
-  name: 'TypeScript & React Engine',
+  name: 'TypeScript Sandbox Engine',
   supportedLanguages: ['typescript'],
-  executionTarget: 'browser-v8',
+  executionTarget: 'browser-sandbox',
 
   async execute(context: ExecutionContext): Promise<RuntimeResult> {
     const startTime = performance.now();
@@ -106,44 +105,12 @@ export const tsRuntimeAdapter: RuntimeAdapter = {
       return { success: true, durationMs: duration, previewSrcDoc: previewDoc };
     }
 
-    // Pure TS script execution
-    try {
-      const logs: { level: 'log' | 'info' | 'warn' | 'error'; message: string }[] = [];
-      const customConsole = {
-        log: (...args: any[]) => logs.push({ level: 'log', message: args.map((a) => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' ') }),
-        warn: (...args: any[]) => logs.push({ level: 'warn', message: args.map(String).join(' ') }),
-        error: (...args: any[]) => logs.push({ level: 'error', message: args.map((a) => (a && a.stack ? a.stack : String(a))).join(' ') }),
-        info: (...args: any[]) => logs.push({ level: 'info', message: args.map(String).join(' ') }),
-      };
-
-      const runner = new Function('console', js);
-      runner(customConsole);
-
-      logs.forEach((log) => context.onLog(log.level, log.message));
-
-      const duration = Math.round(performance.now() - startTime);
-      context.onStatusChange('success', `Compiled and executed in ${duration}ms (Exit 0)`);
-
-      return {
-        success: true,
-        durationMs: duration,
-      };
-    } catch (runtimeErr: any) {
-      const duration = Math.round(performance.now() - startTime);
-      const stack = runtimeErr.stack || '';
-      const stackMatch = stack.match(/<anonymous>:(\d+):(\d+)/) || stack.match(/eval:(\d+):(\d+)/);
-      const line = stackMatch ? Math.max(1, parseInt(stackMatch[1], 10) - 2) : 1;
-      const col = stackMatch ? parseInt(stackMatch[2], 10) : 1;
-
-      const errMsg = `${fileName}:${line}:${col}: ${runtimeErr.message || 'Execution error'}`;
-      context.onStatusChange('error', errMsg);
-      context.onLog('error', errMsg);
-      return {
-        success: false,
-        durationMs: duration,
-        error: runtimeErr.message,
-        errorLocation: { file: fileName, line, column: col },
-      };
-    }
+    // Pure TS script execution inside isolated sandbox with 5s watchdog
+    return executeInSandbox({
+      code: js,
+      fileName,
+      context,
+      startTime,
+    });
   },
 };

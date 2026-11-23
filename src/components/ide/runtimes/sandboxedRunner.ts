@@ -1,0 +1,255 @@
+import type { ExecutionContext, RuntimeResult } from './types';
+
+// Default watchdog timeout for browser script execution
+export const JS_EXECUTION_TIMEOUT_MS = 5000;
+
+export interface SandboxExecutionOptions {
+  code: string;
+  fileName: string;
+  context: ExecutionContext;
+  startTime: number;
+}
+
+/**
+ * Executes JavaScript code in an isolated sandboxed iframe.
+ * Sandbox attributes: allow-scripts ONLY.
+ * NO allow-same-origin (gives iframe origin "null", preventing access to parent cookies, localStorage, and DOM).
+ * NO allow-forms.
+ * NO allow-modals.
+ * NO allow-top-navigation.
+ * Watchdog terminates execution after JS_EXECUTION_TIMEOUT_MS (5s).
+ */
+export function executeInSandbox({
+  code,
+  fileName,
+  context,
+  startTime,
+}: SandboxExecutionOptions): Promise<RuntimeResult> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      resolve({
+        success: false,
+        durationMs: 0,
+        error: 'Execution environment does not support DOM window',
+      });
+      return;
+    }
+
+    const executionId = 'exec_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+    let settled = false;
+    let timeoutId: any = null;
+
+    // 1. Create sandboxed iframe
+    const iframe = document.createElement('iframe');
+    iframe.setAttribute('sandbox', 'allow-scripts');
+    iframe.style.display = 'none';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = 'none';
+
+    function cleanup() {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      window.removeEventListener('message', handleMessage);
+      try {
+        if (iframe.parentNode) {
+          iframe.parentNode.removeChild(iframe);
+        }
+      } catch {}
+    }
+
+    function handleMessage(event: MessageEvent) {
+      // Security Check 1: verify event source is strictly the iframe window we created
+      if (!iframe.contentWindow || event.source !== iframe.contentWindow) {
+        return;
+      }
+
+      // Security Check 2: treat origin 'null' as expected for sandboxed iframes without allow-same-origin
+      if (event.origin !== 'null' && event.origin !== window.location.origin) {
+        return;
+      }
+
+      const data = event.data;
+      if (!data || typeof data !== 'object' || data.execId !== executionId) {
+        return;
+      }
+
+      // Render strictly as text, never as HTML
+      if (data.type === 'FETCHLY_SANDBOX_LOG') {
+        const level = data.level === 'error' ? 'error' : data.level === 'warn' ? 'warn' : data.level === 'info' ? 'info' : 'log';
+        const rawMsg = data.message !== undefined && data.message !== null ? String(data.message) : '';
+        context.onLog(level, rawMsg);
+      } else if (data.type === 'FETCHLY_SANDBOX_DONE') {
+        if (settled) return;
+        settled = true;
+        cleanup();
+
+        const duration = Math.round(performance.now() - startTime);
+        if (data.success) {
+          context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
+          resolve({
+            success: true,
+            durationMs: duration,
+          });
+        } else {
+          const errMsg = data.error ? String(data.error) : 'Runtime execution error';
+          const line = typeof data.line === 'number' ? data.line : 1;
+          const col = typeof data.column === 'number' ? data.column : 1;
+          const formattedErr = `${fileName}:${line}:${col}: ${errMsg}`;
+          context.onStatusChange('error', formattedErr);
+          resolve({
+            success: false,
+            durationMs: duration,
+            error: errMsg,
+            errorLocation: { file: fileName, line, column: col },
+          });
+        }
+      }
+    }
+
+    window.addEventListener('message', handleMessage);
+
+    // Watchdog timer: terminate after timeout (default 5 seconds)
+    timeoutId = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+
+      const timeoutMsg = 'Stopped: the program ran longer than 5 seconds';
+      context.onStatusChange('error', timeoutMsg);
+      context.onLog('error', timeoutMsg);
+
+      resolve({
+        success: false,
+        durationMs: JS_EXECUTION_TIMEOUT_MS,
+        error: timeoutMsg,
+      });
+    }, JS_EXECUTION_TIMEOUT_MS);
+
+    // Prepare iframe HTML payload with text sanitization
+    const safeExecId = JSON.stringify(executionId);
+    const safeCode = JSON.stringify(code);
+
+    const htmlContent = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<script>
+(function() {
+  var execId = ${safeExecId};
+
+  function safePost(type, payload) {
+    payload.type = type;
+    payload.execId = execId;
+    try {
+      window.parent.postMessage(payload, '*');
+    } catch(e) {}
+  }
+
+  function formatArg(arg) {
+    if (arg === null) return 'null';
+    if (arg === undefined) return 'undefined';
+    if (typeof arg === 'object') {
+      try {
+        return JSON.stringify(arg, null, 2);
+      } catch(err) {
+        return String(arg);
+      }
+    }
+    return String(arg);
+  }
+
+  var customConsole = {
+    log: function() {
+      var args = Array.prototype.slice.call(arguments);
+      safePost('FETCHLY_SANDBOX_LOG', { level: 'log', message: args.map(formatArg).join(' ') });
+    },
+    info: function() {
+      var args = Array.prototype.slice.call(arguments);
+      safePost('FETCHLY_SANDBOX_LOG', { level: 'info', message: args.map(formatArg).join(' ') });
+    },
+    warn: function() {
+      var args = Array.prototype.slice.call(arguments);
+      safePost('FETCHLY_SANDBOX_LOG', { level: 'warn', message: args.map(formatArg).join(' ') });
+    },
+    error: function() {
+      var args = Array.prototype.slice.call(arguments);
+      safePost('FETCHLY_SANDBOX_LOG', { level: 'error', message: args.map(function(a) { return (a && a.stack) ? a.stack : formatArg(a); }).join(' ') });
+    }
+  };
+
+  window.console = customConsole;
+
+  window.onerror = function(msg, url, line, col, err) {
+    var text = (err && err.stack) ? err.stack : String(msg);
+    customConsole.error(text);
+    safePost('FETCHLY_SANDBOX_DONE', {
+      success: false,
+      error: String(msg),
+      line: line || 1,
+      column: col || 1
+    });
+    return true;
+  };
+
+  window.onunhandledrejection = function(e) {
+    var reason = e.reason;
+    var text = (reason && reason.stack) ? reason.stack : String(reason);
+    customConsole.error('Unhandled Promise Rejection: ' + text);
+    safePost('FETCHLY_SANDBOX_DONE', {
+      success: false,
+      error: (reason && reason.message) ? reason.message : 'Unhandled Promise Rejection',
+      line: 1,
+      column: 1
+    });
+  };
+
+  try {
+    var userFn = new Function('console', 'fetch', ${safeCode});
+    var returned = userFn(customConsole, window.fetch.bind(window));
+    if (returned && typeof returned.then === 'function') {
+      returned.then(function() {
+        safePost('FETCHLY_SANDBOX_DONE', { success: true });
+      }).catch(function(err) {
+        var text = (err && err.stack) ? err.stack : String(err);
+        customConsole.error(text);
+        safePost('FETCHLY_SANDBOX_DONE', {
+          success: false,
+          error: (err && err.message) ? err.message : String(err),
+          line: 1,
+          column: 1
+        });
+      });
+    } else {
+      safePost('FETCHLY_SANDBOX_DONE', { success: true });
+    }
+  } catch(syncErr) {
+    var text = (syncErr && syncErr.stack) ? syncErr.stack : String(syncErr);
+    customConsole.error(text);
+    var line = 1;
+    var col = 1;
+    if (syncErr.stack) {
+      var m = syncErr.stack.match(/<anonymous>:(\\d+):(\\d+)/) || syncErr.stack.match(/eval:(\\d+):(\\d+)/);
+      if (m) {
+        line = Math.max(1, parseInt(m[1], 10) - 2);
+        col = parseInt(m[2], 10) || 1;
+      }
+    }
+    safePost('FETCHLY_SANDBOX_DONE', {
+      success: false,
+      error: syncErr.message || String(syncErr),
+      line: line,
+      column: col
+    });
+  }
+})();
+<\\/script>
+</body>
+</html>`;
+
+    document.body.appendChild(iframe);
+    iframe.srcdoc = htmlContent;
+  });
+}

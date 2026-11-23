@@ -31,6 +31,8 @@ export interface IdeState {
   isWaitingForStdin: boolean;
   stdinPrompt: string;
   isApiLibraryOpen: boolean;
+  isSharedProjectNoticeVisible: boolean;
+  isRemoteRunConfirmOpen: boolean;
 }
 
 const defaultTemplate = IDE_TEMPLATES && IDE_TEMPLATES[0] ? IDE_TEMPLATES[0] : {
@@ -76,6 +78,8 @@ export const ideStore = proxy<IdeState>({
   isWaitingForStdin: false,
   stdinPrompt: '',
   isApiLibraryOpen: false,
+  isSharedProjectNoticeVisible: false,
+  isRemoteRunConfirmOpen: false,
 });
 
 let stdinResolver: ((val: string) => void) | null = null;
@@ -279,6 +283,14 @@ export const ideActions = {
   toggleApiLibrary(open?: boolean) {
     ideStore.isApiLibraryOpen = open !== undefined ? open : !ideStore.isApiLibraryOpen;
   },
+
+  dismissSharedNotice() {
+    ideStore.isSharedProjectNoticeVisible = false;
+  },
+
+  setRemoteRunConfirmOpen(open: boolean) {
+    ideStore.isRemoteRunConfirmOpen = open;
+  },
 };
 
 function decodeProjectState(encoded: string): any {
@@ -312,6 +324,7 @@ export function initWorkspacePersistence() {
       ideStore.openTabs = data.files.map((f: any) => f.id);
       if (data.templateId) ideStore.currentTemplateId = data.templateId;
       if (data.projectName) ideStore.projectName = data.projectName;
+      ideStore.isSharedProjectNoticeVisible = true;
       return;
     }
   }

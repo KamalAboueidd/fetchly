@@ -13,9 +13,9 @@ export { pythonRuntimeAdapter } from './pythonRuntime';
 
 export const serverCompilerAdapter: RuntimeAdapter = {
   id: 'server-compiler-runtime',
-  name: 'Fetchly Universal Compiler & Runtime Engine',
+  name: 'Fetchly Compiler & Syntax Check Engine',
   supportedLanguages: ['rust', 'go', 'cpp', 'c', 'csharp', 'java', 'php', 'ruby', 'dart'],
-  executionTarget: 'backend-runner',
+  executionTarget: 'compiler-runner',
 
   async execute(context: ExecutionContext): Promise<RuntimeResult> {
     return executeUniversalLanguage(context);

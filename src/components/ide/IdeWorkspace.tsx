@@ -105,6 +105,20 @@ export const IdeWorkspace: React.FC = () => {
   const isResizingExplorer = useRef(false);
   const isResizingPreview = useRef(false);
   const isResizingTerminal = useRef(false);
+  const remoteRunConfirmedRef = useRef(false);
+
+  const handleConfirmRemoteRun = () => {
+    remoteRunConfirmedRef.current = true;
+    ideActions.setRemoteRunConfirmOpen(false);
+    handleExecute();
+  };
+
+  const handleCancelRemoteRun = () => {
+    ideActions.setRemoteRunConfirmOpen(false);
+    ideStore.isRunning = false;
+    ideStore.runtimeStatus = 'idle';
+    ideStore.runtimeMessage = '';
+  };
 
   const handleExecute = async () => {
     // ALWAYS read from ideStore directly to avoid stale React closure!
@@ -117,6 +131,14 @@ export const IdeWorkspace: React.FC = () => {
     if (liveVal !== null && liveVal !== currentActiveFile.content) {
       currentActiveFile.content = liveVal;
       ideActions.updateContent(currentActiveFile.id, liveVal);
+    }
+
+    // For remote compiled languages (C, C++, Rust), ask for confirmation once per tab session
+    if (['c', 'cpp', 'rust'].includes(currentActiveFile.language)) {
+      if (!remoteRunConfirmedRef.current) {
+        ideActions.setRemoteRunConfirmOpen(true);
+        return;
+      }
     }
 
     // Clear previous logs on new execution for pristine output
@@ -207,14 +229,19 @@ export const IdeWorkspace: React.FC = () => {
   // Listen for iframe postMessage logs & runtime errors
   useEffect(() => {
     const handler = (e: MessageEvent) => {
+      // Security check: ignore untrusted origins or unknown messages
+      if (e.origin !== 'null' && e.origin !== window.location.origin) {
+        return;
+      }
       if (e.data && e.data.type === 'FETCHLY_IDE_LOG') {
-        ideActions.addLog(e.data.level || 'log', e.data.message);
+        const cleanMsg = String(e.data.message ?? '');
+        ideActions.addLog(e.data.level || 'log', cleanMsg);
         if (e.data.level === 'error') {
           ideStore.runtimeStatus = 'error';
-          ideStore.runtimeMessage = e.data.message;
+          ideStore.runtimeMessage = cleanMsg;
 
           // Extract line number if present
-          const lineMatch = e.data.message.match(/line\s+(\d+)(?::(\d+))?/i);
+          const lineMatch = cleanMsg.match(/line\s+(\d+)(?::(\d+))?/i);
           if (lineMatch) {
             const activeId = ideStore.activeFileId;
             const currentActiveFile = ideStore.files.find((f) => f.id === activeId);
@@ -223,7 +250,7 @@ export const IdeWorkspace: React.FC = () => {
                 {
                   line: parseInt(lineMatch[1], 10),
                   column: lineMatch[2] ? parseInt(lineMatch[2], 10) : 1,
-                  message: e.data.message,
+                  message: cleanMsg,
                   severity: 'error',
                 },
               ]);
@@ -305,6 +332,24 @@ export const IdeWorkspace: React.FC = () => {
         )}
 
         <div className="flex-1 flex flex-col overflow-hidden min-w-[280px]" style={{ background: bg }}>
+          {/* Shared Link Notice Banner */}
+          {snap.isSharedProjectNoticeVisible && (
+            <div className="px-4 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-xs flex items-center justify-between font-mono shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="font-bold uppercase tracking-wider text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200">Notice</span>
+                <span>This project came from a link. Read the code before running it.</span>
+              </div>
+              <button
+                type="button"
+                onClick={ideActions.dismissSharedNotice}
+                className="text-amber-400 hover:text-white transition-colors cursor-pointer text-xs p-1"
+                title="Dismiss notice"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* Tabs */}
           <div
             className="h-9 flex items-stretch justify-between overflow-x-auto no-scrollbar shrink-0"
@@ -501,6 +546,37 @@ export const IdeWorkspace: React.FC = () => {
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
       <ApiLibraryModal isOpen={snap.isApiLibraryOpen} onClose={() => ideActions.toggleApiLibrary(false)} />
+
+      {/* Remote Compiler Explorer Confirmation Dialog (Session-scoped in memory) */}
+      {snap.isRemoteRunConfirmOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0E0E0E] p-6 shadow-2xl text-white font-sans">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-2 h-2 rounded-full bg-[#F2481B]" />
+              <h3 className="font-bold text-sm tracking-tight">Remote Compilation Notice</h3>
+            </div>
+            <p className="text-xs text-zinc-300 leading-relaxed font-mono mb-6">
+              Running C, C++ and Rust sends your code to Compiler Explorer (godbolt.org). Other languages stay in your browser.
+            </p>
+            <div className="flex items-center justify-end gap-3 font-mono text-xs">
+              <button
+                type="button"
+                onClick={handleCancelRemoteRun}
+                className="px-4 py-2 rounded-xl border border-white/10 bg-[#161616] hover:bg-[#202020] text-zinc-300 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmRemoteRun}
+                className="px-4 py-2 rounded-xl bg-[#F2481B] hover:bg-[#d83a12] text-white font-bold transition-all cursor-pointer"
+              >
+                Run
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

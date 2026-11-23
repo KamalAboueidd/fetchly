@@ -9,6 +9,9 @@ export interface CompilerDiagnostic {
   severity: 'error' | 'warning';
 }
 
+// Client-side rate limit state: 1 remote compile per 3 seconds
+let lastRemoteCompileTimestamp = 0;
+
 // Strip ANSI escape color sequences from compiler output
 function stripAnsi(str: string): string {
   return str.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
@@ -21,7 +24,7 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
   // Strip string literals to inspect bare code syntax
   const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
 
-  // Check for invalid non-ASCII / unexpected symbols outside strings (e.g. Arabic words typed as code)
+  // Check for invalid non-ASCII / unexpected symbols outside strings
   if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
     for (let i = 0; i < lines.length; i++) {
       const lineWithoutStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
@@ -161,15 +164,18 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
     }
   }
 
-  // Semicolon checks for C-style languages (c, cpp, java, csharp, dart, php)
+  // Semicolon checks for C-style languages
   if (['c', 'cpp', 'java', 'csharp', 'dart', 'php'].includes(lang)) {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
-      if (!line || line.startsWith('//') || line.startsWith('/*') || line.startsWith('*') || line.startsWith('#')) continue;
-      if (line.endsWith('{') || line.endsWith('}') || line.endsWith(':') || line.endsWith(';') || line.endsWith(',')) continue;
+      if (!line) continue;
+      if (line.startsWith('//') || line.startsWith('#') || line.startsWith('/*') || line.endsWith('*/')) continue;
+      if (line.endsWith('{') || line.endsWith('}') || line.endsWith(':')) continue;
+      if (line.startsWith('#include') || line.startsWith('import ') || line.startsWith('using ') || line.startsWith('package ')) continue;
+      if (line.endsWith(';')) continue;
       if (/^(if|for|while|switch|catch)\s*\(/.test(line)) continue;
       if (/^(class|struct|namespace|enum|public|private|protected)\b/.test(line)) continue;
-      if (/^(\w+\s+)*\w+\s*\([^)]*\)\s*$/.test(line)) continue; // function signature
+      if (/^(\w+\s+)*\w+\s*\([^)]*\)\s*$/.test(line)) continue;
 
       return {
         file: fileName,
@@ -192,35 +198,69 @@ async function runWithGodboltCompiler(
   context: ExecutionContext,
   startTime: number,
   stdinVal: string
-): Promise<RuntimeResult | null> {
+): Promise<RuntimeResult> {
+  // Check client-side rate limit: 1 remote run per 3 seconds
+  const now = Date.now();
+  if (now - lastRemoteCompileTimestamp < 3000) {
+    const rateLimitMsg = 'Please wait 3 seconds between remote compile runs.';
+    context.onStatusChange('error', rateLimitMsg);
+    context.onLog('error', rateLimitMsg);
+    return {
+      success: false,
+      durationMs: 0,
+      error: rateLimitMsg,
+    };
+  }
+  lastRemoteCompileTimestamp = now;
+
   const compilerId = lang === 'rust' ? 'r1750' : 'g132';
   const userArgs = lang === 'c' ? '-x c' : '';
+  const calmUnavailableMsg = 'The compiler service is busy or unavailable. Try again in a moment.';
 
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
 
-    const res = await fetch(`https://godbolt.org/api/compiler/${compilerId}/compile`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        source: code,
-        options: {
-          userArguments: userArgs,
-          compilerOptions: { executorRequest: true },
-          executeParameters: { args: [], stdin: stdinVal || '' },
+    let res: Response;
+    try {
+      res = await fetch(`https://godbolt.org/api/compiler/${compilerId}/compile`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-      }),
-      signal: controller.signal,
-    });
+        body: JSON.stringify({
+          source: code,
+          options: {
+            userArguments: userArgs,
+            compilerOptions: { executorRequest: true },
+            executeParameters: { args: [], stdin: stdinVal || '' },
+          },
+        }),
+        signal: controller.signal,
+      });
+    } catch (networkOrTimeoutErr: any) {
+      clearTimeout(timeout);
+      context.onStatusChange('error', calmUnavailableMsg);
+      context.onLog('error', calmUnavailableMsg);
+      return {
+        success: false,
+        durationMs: Math.round(performance.now() - startTime),
+        error: calmUnavailableMsg,
+      };
+    }
 
     clearTimeout(timeout);
 
+    // Handle HTTP 429, 5xx, or non-200 responses calmly
     if (!res.ok) {
-      return null;
+      context.onStatusChange('error', calmUnavailableMsg);
+      context.onLog('error', calmUnavailableMsg);
+      return {
+        success: false,
+        durationMs: Math.round(performance.now() - startTime),
+        error: calmUnavailableMsg,
+      };
     }
 
     const data = await res.json();
@@ -292,8 +332,13 @@ async function runWithGodboltCompiler(
       durationMs: duration,
     };
   } catch (err: any) {
-    // Return null to allow fallback
-    return null;
+    context.onStatusChange('error', calmUnavailableMsg);
+    context.onLog('error', calmUnavailableMsg);
+    return {
+      success: false,
+      durationMs: Math.round(performance.now() - startTime),
+      error: calmUnavailableMsg,
+    };
   }
 }
 
@@ -303,8 +348,6 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
   const lang = context.entryFile.language;
   const code = context.entryFile.content;
   const fileName = context.entryFile.name;
-
-  context.onStatusChange('running', `Compiling ${lang.toUpperCase()} source...`);
 
   // Step 1: Pre-validation of syntax, brackets, and grammar
   const diagnostic = validateSourceSyntax(code, fileName, lang);
@@ -321,17 +364,17 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     };
   }
 
-  // Step 2: Handle interactive stdin if code requests input
-  let userStdinValue = '';
-  const needsInput = /scanf|std::cin|Scanner|Console\.ReadLine|stdin\.readLineSync|gets|fgets|input\(/.test(code);
-  if (needsInput) {
-    context.onLog('system', '[WAITING FOR INPUT] Program requires stdin...');
-    userStdinValue = await ideActions.requestStdin('Input:');
-  }
-
-  // Step 3: For C++, C, and Rust -> Run through real GCC / Rustc compiler engine
+  // Step 2: Handle C, C++, and Rust -> Remote Compiler Explorer
   if (lang === 'cpp' || lang === 'c' || lang === 'rust') {
-    const godboltResult = await runWithGodboltCompiler(
+    let userStdinValue = '';
+    const needsInput = /scanf|std::cin|gets|fgets/.test(code);
+    if (needsInput) {
+      context.onLog('system', '[WAITING FOR INPUT] Program requires stdin...');
+      userStdinValue = await ideActions.requestStdin('Input:');
+    }
+
+    context.onStatusChange('running', `Compiling ${lang.toUpperCase()} via Compiler Explorer...`);
+    return runWithGodboltCompiler(
       lang as 'cpp' | 'c' | 'rust',
       code,
       fileName,
@@ -339,177 +382,29 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
       startTime,
       userStdinValue
     );
-    if (godboltResult !== null) {
-      return godboltResult;
-    }
   }
 
-  // Step 4: Strict Transpilation & Execution for Go, Java, C#, PHP, Dart, Ruby
-  try {
-    const logs: string[] = [];
-    const printFn = (...args: any[]) => {
-      logs.push(args.map((a) => (typeof a === 'object' && a !== null ? JSON.stringify(a) : String(a))).join(' '));
-    };
-
-    let executableJs = '';
-
-    if (lang === 'go') {
-      const mainMatch = code.match(/func\s+main\s*\(\s*\)\s*\{([\s\S]*)\}/);
-      const body = mainMatch ? mainMatch[1] : '';
-      if (!body.trim()) {
-        const duration = Math.round(performance.now() - startTime);
-        context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
-        return { success: true, durationMs: duration };
-      }
-
-      // Check for illegal statements or undeclared variables in Go body
-      const bodyLines = body.split('\n');
-      for (let i = 0; i < bodyLines.length; i++) {
-        const bl = bodyLines[i].trim();
-        if (!bl || bl.startsWith('//')) continue;
-        if (!bl.includes('fmt.') && !bl.includes(':=') && !bl.includes('var ') && !bl.includes('return') && !bl.includes('if ') && !bl.includes('for ') && !bl.includes('//')) {
-          // If line is unknown statement (e.g. broken junk)
-          if (!bl.endsWith(')') && !bl.endsWith('}')) {
-            const duration = Math.round(performance.now() - startTime);
-            const err = `${fileName}:${i + 1}: undefined: ${bl}`;
-            context.onStatusChange('error', err);
-            context.onLog('error', err);
-            return { success: false, durationMs: duration, error: err, errorLocation: { file: fileName, line: i + 1 } };
-          }
-        }
-      }
-
-      executableJs = body
-        .replace(/fmt\.Println\s*\(/g, '__fetchly_print(')
-        .replace(/fmt\.Printf\s*\(\s*["']([^"']*)["']\s*,?/g, () => '__fetchly_print(')
-        .replace(/fmt\.Print\s*\(/g, '__fetchly_print(')
-        .replace(/var\s+([a-zA-Z0-9_]+)\s+[a-zA-Z0-9_]+\s*=/g, 'let $1 =')
-        .replace(/([a-zA-Z0-9_]+)\s*:=/g, 'let $1 =');
-    } else if (lang === 'rust') {
-      const mainMatch = code.match(/fn\s+main\s*\(\s*\)\s*\{([\s\S]*)\}/);
-      const body = mainMatch ? mainMatch[1] : code;
-      executableJs = body
-        .replace(/println!\s*\(\s*["']([^"']*)["']\s*(?:,\s*([^)]+))?\)/g, (_m, str, args) => {
-          if (!args) return `__fetchly_print(${JSON.stringify(str)});`;
-          const parts = args.split(',').map((a: string) => a.trim());
-          let res = str;
-          parts.forEach((p: string) => {
-            res = res.replace('{}', `\${${p}}`);
-            res = res.replace('{:?}', `\${JSON.stringify(${p})}`);
-          });
-          return `__fetchly_print(\`${res}\`);`;
-        })
-        .replace(/println!\s*\(/g, '__fetchly_print(')
-        .replace(/print!\s*\(/g, '__fetchly_print(')
-        .replace(/let\s+mut\s+/g, 'let ')
-        .replace(/let\s+/g, 'let ');
-    } else if (lang === 'cpp') {
-      const mainMatch = code.match(/int\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
-      let body = mainMatch ? mainMatch[1] : code;
-      body = body.replace(/(?:std::)?cout\s*<<\s*([^;]+);/g, (_m, stream) => {
-        const parts = stream.split('<<').map((s: string) => s.trim()).filter((s: string) => s !== 'std::endl' && s !== 'endl');
-        return `__fetchly_print(${parts.join(', ')});`;
-      });
-      if (userStdinValue) {
-        body = body.replace(/(?:std::)?cin\s*>>\s*([a-zA-Z0-9_]+);/g, `$1 = ${JSON.stringify(userStdinValue)};`);
-      }
-      executableJs = body
-        .replace(/(?:int|float|double|char|string|auto|bool|long)\s+([a-zA-Z0-9_]+)\s*=/g, 'let $1 =')
-        .replace(/return\s+0\s*;/g, '');
-    } else if (lang === 'c') {
-      const mainMatch = code.match(/int\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
-      let body = mainMatch ? mainMatch[1] : code;
-      body = body.replace(/printf\s*\(\s*["']([^"']*)["']\s*(?:,\s*([^)]+))?\);/g, (_m, str, args) => {
-        if (!args) return `__fetchly_print(${JSON.stringify(str.replace(/\\n/g, ''))});`;
-        const parts = args.split(',').map((a: string) => a.trim());
-        let res = str.replace(/\\n/g, '');
-        parts.forEach((p: string) => {
-          res = res.replace(/%[dsf]/, `\${${p}}`);
-        });
-        return `__fetchly_print(\`${res}\`);`;
-      });
-      if (userStdinValue) {
-        body = body.replace(/scanf\s*\([^,]+,\s*&?([a-zA-Z0-9_]+)\);/g, `$1 = ${JSON.stringify(userStdinValue)};`);
-      }
-      executableJs = body
-        .replace(/(?:int|float|double|char|long)\s+([a-zA-Z0-9_]+)\s*=/g, 'let $1 =')
-        .replace(/return\s+0\s*;/g, '');
-    } else if (lang === 'java') {
-      const mainMatch = code.match(/public\s+static\s+void\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
-      let body = mainMatch ? mainMatch[1] : code;
-      body = body
-        .replace(/System\.out\.println\s*\(/g, '__fetchly_print(')
-        .replace(/System\.out\.print\s*\(/g, '__fetchly_print(')
-        .replace(/System\.out\.printf\s*\(/g, '__fetchly_print(');
-      executableJs = body
-        .replace(/(?:int|double|float|boolean|String|char|var)\s+([a-zA-Z0-9_]+)\s*=/g, 'let $1 =')
-        .replace(/Scanner\s+[a-zA-Z0-9_]+\s*=\s*new\s+Scanner\([^)]*\);/g, '');
-    } else if (lang === 'csharp') {
-      const mainMatch = code.match(/static\s+void\s+Main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
-      let body = mainMatch ? mainMatch[1] : code;
-      body = body
-        .replace(/Console\.WriteLine\s*\(/g, '__fetchly_print(')
-        .replace(/Console\.Write\s*\(/g, '__fetchly_print(');
-      executableJs = body
-        .replace(/(?:int|double|float|bool|string|var)\s+([a-zA-Z0-9_]+)\s*=/g, 'let $1 =');
-    } else if (lang === 'dart') {
-      const mainMatch = code.match(/(?:void\s+)?main\s*\(\s*\)\s*\{([\s\S]*)\}/);
-      const body = mainMatch ? mainMatch[1] : code;
-      executableJs = body
-        .replace(/print\s*\(/g, '__fetchly_print(')
-        .replace(/final\s+/g, 'const ')
-        .replace(/var\s+/g, 'let ');
-    } else if (lang === 'php') {
-      executableJs = code
-        .replace(/<\?php/g, '')
-        .replace(/\?>/g, '')
-        .replace(/echo\s+([^;]+);/g, '__fetchly_print($1);')
-        .replace(/print\s+([^;]+);/g, '__fetchly_print($1);')
-        .replace(/var_dump\s*\(([^)]+)\);/g, '__fetchly_print($1);')
-        .replace(/\$([a-zA-Z0-9_]+)/g, '$1');
-    } else if (lang === 'ruby') {
-      const lines = code.split('\n');
-      const transformed: string[] = [];
-      for (const l of lines) {
-        const trimmed = l.trim();
-        if (trimmed.startsWith('puts ')) {
-          transformed.push(`__fetchly_print(${trimmed.slice(5)});`);
-        } else if (trimmed.startsWith('print ')) {
-          transformed.push(`__fetchly_print(${trimmed.slice(6)});`);
-        } else if (trimmed.startsWith('p ')) {
-          transformed.push(`__fetchly_print(${trimmed.slice(2)});`);
-        } else {
-          transformed.push(l);
-        }
-      }
-      executableJs = transformed.join('\n');
-    } else {
-      executableJs = code;
-    }
-
-    // Isolated Runner execution
-    const runner = new Function('__fetchly_print', '__stdin', executableJs);
-    runner(printFn, userStdinValue);
-
-    // Stream logs to console
-    logs.forEach((log) => context.onLog('log', log));
-
+  // Step 3: Simulated Languages (Go, Java, C#, PHP, Ruby, Dart)
+  // Per requirement (a): Disable Run and show syntax check notice. No fake simulation.
+  if (['go', 'java', 'csharp', 'php', 'ruby', 'dart'].includes(lang)) {
     const duration = Math.round(performance.now() - startTime);
-    context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
+    const noticeMsg = 'Syntax check only: this language is not executed in the browser';
+    context.onStatusChange('success', noticeMsg);
+    context.onLog('info', `Syntax check passed for ${fileName}. ${noticeMsg}.`);
     return {
       success: true,
       durationMs: duration,
     };
-  } catch (runtimeErr: any) {
-    const duration = Math.round(performance.now() - startTime);
-    const errText = `${fileName}: compilation/runtime error: ${runtimeErr.message}`;
-    context.onStatusChange('error', errText);
-    context.onLog('error', errText);
-    return {
-      success: false,
-      durationMs: duration,
-      error: errText,
-      errorLocation: { file: fileName, line: 1 },
-    };
   }
+
+  // Unsupported language
+  const duration = Math.round(performance.now() - startTime);
+  const unsuppMsg = `Cannot execute '${fileName}': No runtime available for language '${lang}'.`;
+  context.onStatusChange('error', unsuppMsg);
+  context.onLog('error', unsuppMsg);
+  return {
+    success: false,
+    durationMs: duration,
+    error: unsuppMsg,
+  };
 }

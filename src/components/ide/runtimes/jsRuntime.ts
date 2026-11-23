@@ -1,4 +1,5 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
+import { executeInSandbox } from './sandboxedRunner';
 
 function validateJsSyntax(code: string, fileName: string): { error: string; line: number; column?: number } | null {
   if (!code || !code.trim()) return null;
@@ -19,7 +20,7 @@ function validateJsSyntax(code: string, fileName: string): { error: string; line
     }
   }
 
-  // Check syntax
+  // Pre-validate syntax
   if (!/^\s*(import|export)\s+/m.test(code)) {
     try {
       new Function(code);
@@ -52,13 +53,13 @@ function validateJsSyntax(code: string, fileName: string): { error: string; line
 
 export const jsRuntimeAdapter: RuntimeAdapter = {
   id: 'javascript-runtime',
-  name: 'V8 JavaScript Engine',
+  name: 'Isolated Sandboxed JavaScript Engine',
   supportedLanguages: ['javascript'],
-  executionTarget: 'browser-v8',
+  executionTarget: 'browser-sandbox',
 
   async execute(context: ExecutionContext): Promise<RuntimeResult> {
     const startTime = performance.now();
-    context.onStatusChange('running', 'Executing JavaScript...');
+    context.onStatusChange('running', 'Executing JavaScript in sandbox...');
 
     const entryFile = context.entryFile;
     const code = entryFile.content;
@@ -78,69 +79,12 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       };
     }
 
-    // 2. Direct Execution & Console Capture
-    try {
-      const logs: { level: 'log' | 'info' | 'warn' | 'error'; message: string }[] = [];
-
-      const customConsole = {
-        log: (...args: any[]) => {
-          logs.push({
-            level: 'log',
-            message: args.map((a) => (typeof a === 'object' && a !== null ? JSON.stringify(a, null, 2) : String(a))).join(' '),
-          });
-        },
-        warn: (...args: any[]) => {
-          logs.push({
-            level: 'warn',
-            message: args.map(String).join(' '),
-          });
-        },
-        error: (...args: any[]) => {
-          logs.push({
-            level: 'error',
-            message: args.map((a) => (a && a.stack ? a.stack : String(a))).join(' '),
-          });
-        },
-        info: (...args: any[]) => {
-          logs.push({
-            level: 'info',
-            message: args.map(String).join(' '),
-          });
-        },
-      };
-
-      // Run code with injected custom console
-      const runner = new Function('console', code);
-      runner(customConsole);
-
-      // Push all captured logs
-      logs.forEach((log) => {
-        context.onLog(log.level, log.message);
-      });
-
-      const duration = Math.round(performance.now() - startTime);
-      context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
-
-      return {
-        success: true,
-        durationMs: duration,
-      };
-    } catch (runtimeErr: any) {
-      const duration = Math.round(performance.now() - startTime);
-      const stack = runtimeErr.stack || '';
-      const stackMatch = stack.match(/<anonymous>:(\d+):(\d+)/) || stack.match(/eval:(\d+):(\d+)/);
-      const line = stackMatch ? Math.max(1, parseInt(stackMatch[1], 10) - 2) : 1;
-      const col = stackMatch ? parseInt(stackMatch[2], 10) : 1;
-
-      const errMsg = `${entryFile.name}:${line}:${col}: ${runtimeErr.message || 'Runtime execution error'}`;
-      context.onStatusChange('error', errMsg);
-      context.onLog('error', errMsg);
-      return {
-        success: false,
-        durationMs: duration,
-        error: runtimeErr.message,
-        errorLocation: { file: entryFile.name, line, column: col },
-      };
-    }
+    // 2. Sandboxed Isolated Execution with 5s Watchdog
+    return executeInSandbox({
+      code,
+      fileName: entryFile.name,
+      context,
+      startTime,
+    });
   },
 };

@@ -77,7 +77,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ srcDoc, onRefresh })
       <div className="flex-1 overflow-auto p-2 sm:p-3 flex items-center justify-center ide-scrollbar" style={{ background: previewBg }}>
         {srcDoc ? (
           <div className={`transition-all duration-200 overflow-hidden ${getDeviceClass()}`}>
-            <iframe ref={iframeRef} srcDoc={srcDoc} title="Preview" sandbox="allow-scripts allow-modals" className="w-full h-full border-0 bg-white" />
+            <iframe ref={iframeRef} srcDoc={srcDoc} title="Preview" sandbox="allow-scripts" className="w-full h-full border-0 bg-white" />
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-4">
