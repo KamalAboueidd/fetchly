@@ -11,6 +11,8 @@ import { CommandPalette } from './CommandPalette';
 import { ShortcutsModal } from './ShortcutsModal';
 import { SettingsModal } from './SettingsModal';
 import { ShareModal } from './ShareModal';
+import { ApiLibraryModal } from './ApiLibraryModal';
+import { IdeFooter } from './IdeFooter';
 import { getRuntimeForLanguage } from './runtimes';
 import { X, Columns2, FileCode2, ChevronDown } from 'lucide-react';
 
@@ -491,10 +493,14 @@ export const IdeWorkspace: React.FC = () => {
 
       <TerminalPanel />
 
+      {/* Dedicated IDE Footer / Status Bar */}
+      <IdeFooter onOpenApiLibrary={() => ideActions.toggleApiLibrary(true)} />
+
       <CommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} mode={commandPaletteMode} />
       <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
+      <ApiLibraryModal isOpen={snap.isApiLibraryOpen} onClose={() => ideActions.toggleApiLibrary(false)} />
     </div>
   );
 };

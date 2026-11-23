@@ -1,0 +1,334 @@
+import React, { useState, useMemo } from 'react';
+import { useSnapshot } from 'valtio';
+import { X, Search, Sparkles, Plus, Play, ExternalLink, Code2, Check, ArrowRight } from 'lucide-react';
+import { ideStore, ideActions } from './store/ideStore';
+import apisRaw from '../../data/fetchly-apis.json';
+
+interface ApiLibraryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClose }) => {
+  const snap = useSnapshot(ideStore);
+  const isDark = snap.theme === 'dark';
+
+  const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedApiId, setSelectedApiId] = useState<string>(apisRaw[0]?.id || '');
+  const [targetLang, setTargetLang] = useState<'javascript' | 'python' | 'curl' | 'rust' | 'go'>('javascript');
+  const [copied, setCopied] = useState(false);
+
+  // Extract unique categories
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    apisRaw.forEach((a: any) => {
+      if (a.category) set.add(a.category);
+    });
+    return ['all', ...Array.from(set)];
+  }, []);
+
+  // Filtered APIs
+  const filteredApis = useMemo(() => {
+    return apisRaw.filter((api: any) => {
+      const matchCat = selectedCategory === 'all' || api.category === selectedCategory;
+      const matchQuery =
+        !query ||
+        api.name.toLowerCase().includes(query.toLowerCase()) ||
+        (api.description && api.description.toLowerCase().includes(query.toLowerCase())) ||
+        api.id.toLowerCase().includes(query.toLowerCase());
+      return matchCat && matchQuery;
+    });
+  }, [query, selectedCategory]);
+
+  const selectedApi = useMemo(() => {
+    return apisRaw.find((a: any) => a.id === selectedApiId) || filteredApis[0] || apisRaw[0];
+  }, [selectedApiId, filteredApis]);
+
+  if (!isOpen) return null;
+
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const sidebarBg = isDark ? '#0D0D0D' : '#F9F9FB';
+  const headerBg = isDark ? '#0D0D0D' : '#F8F8F8';
+  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const text = isDark ? '#FFFFFF' : '#18181B';
+  const textMuted = isDark ? '#A1A1AA' : '#71717A';
+  const cardBg = isDark ? '#141414' : '#F4F4F5';
+  const codeBg = isDark ? '#050505' : '#F8F8F8';
+
+  // Generate Snippets
+  const generateSnippet = (api: any, lang: string): string => {
+    const url = api.test_url || `https://${api.host || 'api.example.com'}/v1`;
+    switch (lang) {
+      case 'javascript':
+        return `// Fetchly API Request: ${api.name}\n// Docs: ${api.docs || url}\nasync function fetch${api.name.replace(/[^a-zA-Z0-9]/g, '')}() {\n  try {\n    console.log("Fetching ${api.name}...");\n    const response = await fetch("${url}");\n    if (!response.ok) throw new Error(\`HTTP error \${response.status}\`);\n    const data = await response.json();\n    console.log("API Response:", data);\n  } catch (err) {\n    console.error("Fetch failed:", err.message);\n  }\n}\n\nfetch${api.name.replace(/[^a-zA-Z0-9]/g, '')}();\n`;
+
+      case 'python':
+        return `# Fetchly API Request: ${api.name}\nimport urllib.request\nimport json\n\nurl = "${url}"\nprint(f"Connecting to {url}...")\ntry:\n    req = urllib.request.Request(url, headers={'User-Agent': 'Fetchly-IDE'})\n    with urllib.request.urlopen(req) as res:\n        data = json.loads(res.read().decode('utf-8'))\n        print(json.dumps(data, indent=2))\nexcept Exception as e:\n    print(f"Error fetching data: {e}")\n`;
+
+      case 'curl':
+        return `curl -X GET "${url}" \\\n  -H "Accept: application/json" \\\n  -H "User-Agent: Fetchly-IDE"`;
+
+      case 'rust':
+        return `// Rust Fetchly Request\n// Dependencies: reqwest, tokio, serde_json\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let res = reqwest::get("${url}")\n        .await?\n        .text()\n        .await?;\n    println!("{res}");\n    Ok(())\n}\n`;
+
+      case 'go':
+        return `// Go Fetchly Request\npackage main\n\nimport (\n    "fmt"\n    "io"\n    "net/http"\n)\n\nfunc main() {\n    resp, err := http.Get("${url}")\n    if err != nil {\n        fmt.Println("Error:", err)\n        return\n    }\n    defer resp.Body.Close()\n    body, _ := io.ReadAll(resp.Body)\n    fmt.Println(string(body))\n}\n`;
+
+      default:
+        return `fetch("${url}")\n  .then(res => res.json())\n  .then(console.log);\n`;
+    }
+  };
+
+  const snippet = generateSnippet(selectedApi, targetLang);
+
+  const handleInsertIntoEditor = () => {
+    const activeFile = snap.files.find((f) => f.id === snap.activeFileId);
+    if (activeFile) {
+      const updated = activeFile.content ? `${activeFile.content}\n\n${snippet}` : snippet;
+      ideActions.updateContent(activeFile.id, updated);
+      onClose();
+    }
+  };
+
+  const handleCreateAndRun = () => {
+    const extMap: Record<string, string> = {
+      javascript: 'js',
+      python: 'py',
+      curl: 'sh',
+      rust: 'rs',
+      go: 'go',
+    };
+    const ext = extMap[targetLang] || 'js';
+    const cleanId = selectedApi.id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 15);
+    const newFileName = `fetch-${cleanId}.${ext}`;
+
+    ideActions.createFile(newFileName, snippet);
+    onClose();
+    setTimeout(() => {
+      ideActions.triggerRun();
+    }, 250);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-4xl h-[600px] rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all"
+        style={{
+          background: bg,
+          border: `1px solid ${border}`,
+          color: text,
+          fontFamily: "'Inter Tight', system-ui, sans-serif",
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal Header */}
+        <div
+          className="h-12 px-5 flex items-center justify-between shrink-0"
+          style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
+        >
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-4 h-4 text-[#F2481B]" />
+            <div>
+              <span className="text-sm font-bold tracking-tight">Fetchly API Library</span>
+              <span className="text-[11px] ml-2 text-zinc-500 font-mono">230+ Verified Free Public APIs</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+            style={{ color: textMuted }}
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Modal Main Area: Left API list & search, Right snippet inspector */}
+        <div className="flex-1 flex overflow-hidden">
+          {/* Left: API Search & List */}
+          <div
+            className="w-80 flex flex-col shrink-0 border-r"
+            style={{ background: sidebarBg, borderColor: border }}
+          >
+            {/* Search Input */}
+            <div className="p-3 border-b" style={{ borderColor: border }}>
+              <div
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs"
+                style={{ background: cardBg, borderColor: border }}
+              >
+                <Search className="w-3.5 h-3.5 shrink-0" style={{ color: textMuted }} />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search 230+ APIs (weather, crypto, mock)..."
+                  className="w-full bg-transparent outline-none text-xs"
+                  style={{ color: text }}
+                />
+              </div>
+
+              {/* Category Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5">
+                {categories.slice(0, 10).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className="px-2 py-0.5 rounded text-[10px] font-mono capitalize shrink-0 transition-colors cursor-pointer"
+                    style={{
+                      background: selectedCategory === cat ? '#F2481B' : (isDark ? '#1C1C1C' : '#E4E4E7'),
+                      color: selectedCategory === cat ? '#FFFFFF' : textMuted,
+                      fontWeight: selectedCategory === cat ? 700 : 500,
+                    }}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* APIs Scroll list */}
+            <div className="flex-1 overflow-y-auto p-2 space-y-1 ide-scrollbar">
+              {filteredApis.length === 0 ? (
+                <div className="p-6 text-center text-xs" style={{ color: textMuted }}>
+                  No matching APIs found.
+                </div>
+              ) : (
+                filteredApis.map((api: any) => {
+                  const isSelected = selectedApi?.id === api.id;
+                  return (
+                    <div
+                      key={api.id}
+                      onClick={() => setSelectedApiId(api.id)}
+                      className="p-2.5 rounded-xl cursor-pointer transition-all"
+                      style={{
+                        background: isSelected ? (isDark ? '#1C1C1C' : '#FFFFFF') : 'transparent',
+                        border: isSelected ? `1px solid ${border}` : '1px solid transparent',
+                        boxShadow: isSelected ? '0 2px 8px rgba(0,0,0,0.15)' : 'none',
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-bold text-xs truncate" style={{ color: isSelected ? '#F2481B' : text }}>
+                          {api.name}
+                        </span>
+                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono uppercase bg-emerald-500/10 text-emerald-500 shrink-0">
+                          {api.auth === 'none' ? 'Free / No Key' : 'Free API'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] line-clamp-1 mt-0.5" style={{ color: textMuted }}>
+                        {api.description || api.note || 'Ready to fetch in sandbox'}
+                      </p>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          {/* Right: Code Generator & Action Panel */}
+          <div className="flex-1 flex flex-col overflow-hidden p-5" style={{ background: bg }}>
+            {selectedApi ? (
+              <div className="flex-1 flex flex-col overflow-hidden">
+                {/* API Details Banner */}
+                <div className="pb-3 border-b mb-3" style={{ borderColor: border }}>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h2 className="text-base font-bold tracking-tight" style={{ color: text }}>
+                        {selectedApi.name}
+                      </h2>
+                      <p className="text-xs mt-0.5 leading-relaxed" style={{ color: textMuted }}>
+                        {selectedApi.description || selectedApi.note}
+                      </p>
+                    </div>
+
+                    {selectedApi.docs && (
+                      <a
+                        href={selectedApi.docs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-[11px] text-[#F2481B] hover:underline shrink-0"
+                      >
+                        <span>Official Docs</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+
+                  {/* URL badge */}
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-[#F2481B]/10 text-[#F2481B]">
+                      {selectedApi.method || 'GET'}
+                    </span>
+                    <span className="text-[11px] font-mono truncate px-2 py-0.5 rounded border" style={{ borderColor: border, color: textMuted }}>
+                      {selectedApi.test_url || selectedApi.host}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Language Snippet Switcher */}
+                <div className="flex items-center justify-between pb-2">
+                  <div className="flex items-center gap-1">
+                    {(['javascript', 'python', 'curl', 'rust', 'go'] as const).map((lang) => (
+                      <button
+                        key={lang}
+                        type="button"
+                        onClick={() => setTargetLang(lang)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium capitalize transition-all cursor-pointer"
+                        style={{
+                          background: targetLang === lang ? '#F2481B' : (isDark ? '#141414' : '#F4F4F5'),
+                          color: targetLang === lang ? '#FFFFFF' : textMuted,
+                          fontWeight: targetLang === lang ? 700 : 500,
+                        }}
+                      >
+                        {lang === 'javascript' ? 'JavaScript (fetch)' : lang}
+                      </button>
+                    ))}
+                  </div>
+
+                  <span className="text-[10px] font-mono" style={{ color: textMuted }}>
+                    Ready to execute
+                  </span>
+                </div>
+
+                {/* Code Block */}
+                <div
+                  className="flex-1 rounded-xl p-3.5 font-mono text-xs overflow-auto ide-scrollbar border relative group"
+                  style={{ background: codeBg, borderColor: border, color: isDark ? '#E4E4E7' : '#18181B' }}
+                >
+                  <pre className="whitespace-pre leading-relaxed">{snippet}</pre>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-end gap-3 pt-4 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleInsertIntoEditor}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all border cursor-pointer hover:border-[#F2481B]"
+                    style={{ background: cardBg, borderColor: border, color: text }}
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#F2481B]" />
+                    <span>Insert into Active File</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCreateAndRun}
+                    className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold text-white transition-all bg-[#F2481B] hover:bg-[#d83a12] shadow-sm cursor-pointer active:scale-95"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Create File & Run Code</span>
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

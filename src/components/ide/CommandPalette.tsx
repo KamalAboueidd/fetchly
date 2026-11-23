@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { Search, FileCode2, Play, SquareTerminal, Eye, Layers, Settings, HelpCircle, X } from 'lucide-react';
+import { Search, FileCode2, Play, SquareTerminal, Eye, Layers, Settings, HelpCircle, X, Sparkles } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
 
@@ -77,6 +77,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       icon: <SquareTerminal className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.clearLogs();
+        onClose();
+      },
+    },
+    {
+      id: 'cmd-api-library',
+      label: 'Fetchly APIs: Browse 230+ Free APIs & Insert Code',
+      shortcut: '',
+      icon: <Sparkles className="w-4 h-4 text-[#F2481B]" />,
+      action: () => {
+        ideActions.toggleApiLibrary(true);
         onClose();
       },
     },

@@ -2,7 +2,7 @@ import React from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
-import { FolderTree, Eye, SquareTerminal } from 'lucide-react';
+import { FolderTree, Eye, SquareTerminal, Sparkles } from 'lucide-react';
 import type { SupportedLanguage } from './types';
 
 const OFFICIAL_LOGOS: Record<string, string> = {
@@ -130,6 +130,16 @@ export const ActivityBar: React.FC = () => {
           style={{ color: snap.layout.terminalVisible ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
         >
           <SquareTerminal className="w-[18px] h-[18px]" strokeWidth={1.5} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => ideActions.toggleApiLibrary(true)}
+          title="Fetchly API Library (230+ Free Public APIs)"
+          className="w-10 h-10 flex items-center justify-center transition-colors hover:text-[#F2481B]"
+          style={{ color: snap.isApiLibraryOpen ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
+        >
+          <Sparkles className="w-[18px] h-[18px]" strokeWidth={1.5} />
         </button>
       </div>
     </div>

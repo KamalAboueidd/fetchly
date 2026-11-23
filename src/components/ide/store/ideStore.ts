@@ -30,6 +30,7 @@ export interface IdeState {
   settings: IdeSettings;
   isWaitingForStdin: boolean;
   stdinPrompt: string;
+  isApiLibraryOpen: boolean;
 }
 
 const defaultTemplate = IDE_TEMPLATES && IDE_TEMPLATES[0] ? IDE_TEMPLATES[0] : {
@@ -74,6 +75,7 @@ export const ideStore = proxy<IdeState>({
   },
   isWaitingForStdin: false,
   stdinPrompt: '',
+  isApiLibraryOpen: false,
 });
 
 let stdinResolver: ((val: string) => void) | null = null;
@@ -272,6 +274,10 @@ export const ideActions = {
 
   updateSettings<K extends keyof IdeSettings>(key: K, value: IdeSettings[K]) {
     ideStore.settings[key] = value;
+  },
+
+  toggleApiLibrary(open?: boolean) {
+    ideStore.isApiLibraryOpen = open !== undefined ? open : !ideStore.isApiLibraryOpen;
   },
 };
 
