@@ -2,7 +2,7 @@ import React from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
-import { FolderTree, Eye, Terminal } from 'lucide-react';
+import { FolderTree, Eye, SquareTerminal } from 'lucide-react';
 import type { SupportedLanguage } from './types';
 
 const OFFICIAL_LOGOS: Record<string, string> = {
@@ -129,7 +129,7 @@ export const ActivityBar: React.FC = () => {
           className="w-10 h-10 flex items-center justify-center transition-colors"
           style={{ color: snap.layout.terminalVisible ? '#F2481B' : (isDark ? '#71717A' : '#999999') }}
         >
-          <Terminal className="w-[18px] h-[18px]" strokeWidth={1.5} />
+          <SquareTerminal className="w-[18px] h-[18px]" strokeWidth={1.5} />
         </button>
       </div>
     </div>

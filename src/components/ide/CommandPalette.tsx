@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { Search, FileCode2, Play, Terminal, Eye, Layers, Settings, HelpCircle, X } from 'lucide-react';
+import { Search, FileCode2, Play, SquareTerminal, Eye, Layers, Settings, HelpCircle, X } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import { IDE_TEMPLATES } from './templates';
 
@@ -44,7 +44,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-toggle-term',
       label: 'Toggle Integrated Terminal',
       shortcut: 'Ctrl+J',
-      icon: <Terminal className="w-4 h-4" style={{ color: textMuted }} />,
+      icon: <SquareTerminal className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.togglePanel('terminal');
         onClose();
@@ -74,7 +74,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       id: 'cmd-clear',
       label: 'Clear Terminal & Console Logs',
       shortcut: 'Ctrl+L',
-      icon: <Terminal className="w-4 h-4" style={{ color: textMuted }} />,
+      icon: <SquareTerminal className="w-4 h-4" style={{ color: textMuted }} />,
       action: () => {
         ideActions.clearLogs();
         onClose();

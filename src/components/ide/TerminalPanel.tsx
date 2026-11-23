@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSnapshot } from 'valtio';
-import { Terminal, Trash2, X, CheckCircle2, AlertCircle, Clock, CornerDownLeft } from 'lucide-react';
+import { SquareTerminal, Trash2, X, CheckCircle2, AlertCircle, Clock, CornerDownLeft } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 export const TerminalPanel: React.FC = () => {
@@ -43,7 +43,7 @@ export const TerminalPanel: React.FC = () => {
     >
       <div className="h-8 px-3 flex items-center justify-between shrink-0" style={{ background: headerBg, borderBottom: `1px solid ${border}` }}>
         <div className="flex items-center gap-2.5">
-          <Terminal className="w-3.5 h-3.5 text-[#F2481B]" strokeWidth={2} />
+          <SquareTerminal className="w-3.5 h-3.5 text-[#F2481B]" strokeWidth={1.75} />
           <span className="text-[11px] font-bold" style={{ color: textMuted, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
             Terminal
           </span>
