@@ -303,7 +303,6 @@ const currentYear = new Date().getFullYear();
         </nav>
       </div>
     </div>
-    </div>
 
     {/* Horizontal Links Bar: NO DOTS, clean generous spacing */}
     <div class="mt-14 pt-8 border-t border-[var(--footer-border)] flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 gap-y-3 text-center text-xs sm:text-sm font-bold text-[var(--footer-muted)]">
@@ -328,6 +327,16 @@ const currentYear = new Date().getFullYear();
       <div>
         &copy; {currentYear} Fetchly &middot; Not affiliated with the listed third-party APIs.
       </div>
+    </div>
+
+    {/* Giant artistic decorative wordmark "Fetchly": full display without clipping, aria-hidden, pointer-events-none */}
+    <div
+      class="w-full mt-10 sm:mt-14 flex items-center justify-center select-none pointer-events-none [font-size:clamp(80px,18vw,260px)]"
+      aria-hidden="true"
+    >
+      <span class="font-bold tracking-[-0.03em] leading-none text-[var(--footer-wordmark)] whitespace-nowrap block text-center select-none">
+        Fetchly
+      </span>
     </div>
   </div>
 </footer>
