@@ -213,7 +213,14 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
           style={{ borderColor: border, color: textMuted, background: isDark ? '#050505' : '#F9F9F9' }}
         >
           <span>Fetchly IDE</span>
-          <span>kamalaboueidd.site</span>
+          <a
+            href="https://kamalaboueidd.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#F2481B] transition-colors underline decoration-dotted underline-offset-2 cursor-pointer"
+          >
+            kamalaboueidd.site
+          </a>
         </div>
       </div>
     </>

@@ -74,15 +74,6 @@ export function executeInSandbox({
         return;
       }
 
-      // Verify origin or iframe source safely across all browsers (including iOS Safari)
-      try {
-        if (event.source && iframe.contentWindow && event.source !== iframe.contentWindow) {
-          return;
-        }
-      } catch (e) {
-        // Cross-origin restriction in certain mobile WebKit engines; data.execId uniquely verifies execution
-      }
-
       // Render strictly as text, never as HTML
       if (data.type === 'FETCHLY_SANDBOX_LOG') {
         const level = data.level === 'error' ? 'error' : data.level === 'warn' ? 'warn' : data.level === 'info' ? 'info' : 'log';
@@ -137,7 +128,7 @@ export function executeInSandbox({
 
     // Prepare iframe HTML payload with text sanitization
     const safeExecId = JSON.stringify(executionId);
-    const safeCode = JSON.stringify(code);
+    const safeCode = JSON.stringify(code).replace(/<\/script/gi, '<\\/script');
 
     const htmlContent = `<!DOCTYPE html>
 <html>
@@ -222,7 +213,7 @@ export function executeInSandbox({
       userFn = new Function('console', 'fetch', ${safeCode});
     }
 
-    var returned = userFn(customConsole, window.fetch.bind(window));
+    var returned = userFn(customConsole, window.fetch ? window.fetch.bind(window) : undefined);
     if (returned && typeof returned.then === 'function') {
       returned.then(function() {
         safePost('FETCHLY_SANDBOX_DONE', { success: true });
@@ -259,11 +250,11 @@ export function executeInSandbox({
     });
   }
 })();
-<\\/script>
+${'</' + 'script>'}
 </body>
 </html>`;
 
-    iframe.srcdoc = htmlContent;
     document.body.appendChild(iframe);
+    iframe.srcdoc = htmlContent;
   });
 }
