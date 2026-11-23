@@ -45,7 +45,7 @@ export const TerminalPanel: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <SquareTerminal className="w-3.5 h-3.5 text-[#F2481B]" strokeWidth={1.75} />
           <span className="text-[11px] font-bold" style={{ color: textMuted, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-            Terminal
+            Output
           </span>
 
           <div className="flex items-center gap-1.5 ml-2 text-[11px]" style={{ color: textMuted }}>
@@ -71,10 +71,10 @@ export const TerminalPanel: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          <button type="button" onClick={ideActions.clearLogs} title="Clear Console" className="p-1 transition-colors" style={{ color: textMuted }}>
+          <button type="button" onClick={ideActions.clearLogs} title="Clear Output" aria-label="Clear Output" className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer" style={{ color: textMuted }}>
             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
           </button>
-          <button type="button" onClick={() => ideActions.togglePanel('terminal')} title="Hide" className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer" style={{ color: textMuted }}>
+          <button type="button" onClick={() => ideActions.togglePanel('terminal')} title="Hide Output Panel" aria-label="Hide Output Panel" className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer" style={{ color: textMuted }}>
             <X className="w-3.5 h-3.5" strokeWidth={1.75} />
           </button>
         </div>
@@ -83,7 +83,7 @@ export const TerminalPanel: React.FC = () => {
       <div ref={scrollRef} className="flex-1 overflow-auto p-3 space-y-0.5 leading-relaxed ide-scrollbar">
         {snap.logs.length === 0 && !snap.isWaitingForStdin ? (
           <div className="py-2" style={{ color: textFaint, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-            Terminal ready. Click Run (Ctrl+Enter) to execute.
+            Output ready. Click Run (Ctrl+Enter) to execute.
           </div>
         ) : (
           snap.logs.map((log) => {

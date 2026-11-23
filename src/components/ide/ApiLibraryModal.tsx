@@ -131,16 +131,17 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
           style={{ background: headerBg, borderBottom: `1px solid ${border}` }}
         >
           <div className="flex items-center gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#F2481B]" />
+            <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain shrink-0" />
             <div>
               <span className="text-sm font-bold tracking-tight">Fetchly API Library</span>
-              <span className="text-[11px] ml-2 text-zinc-500 font-mono">230+ Verified Free Public APIs</span>
+              <span className="text-[11px] ml-2 text-zinc-500 font-mono">{apisRaw.length} Free Public APIs</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
             style={{ color: textMuted }}
           >

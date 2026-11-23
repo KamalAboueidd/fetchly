@@ -344,6 +344,7 @@ export const IdeWorkspace: React.FC = () => {
                 onClick={ideActions.dismissSharedNotice}
                 className="text-amber-400 hover:text-white transition-colors cursor-pointer text-xs p-1"
                 title="Dismiss notice"
+                aria-label="Dismiss notice"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -376,10 +377,16 @@ export const IdeWorkspace: React.FC = () => {
                   >
                     {renderFileTabIcon(file.name, isDark)}
                     <span>{file.name}</span>
+                    {['go', 'java', 'csharp', 'php', 'ruby', 'dart'].includes(file.language) && (
+                      <span className="text-[9px] px-1 py-0.2 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 font-mono">
+                        Syntax check only
+                      </span>
+                    )}
                     {snap.openTabs.length > 1 && (
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
+                        aria-label="Close tab"
                         className="ml-1 p-0.5 opacity-0 group-hover:opacity-100 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                         style={{ color: textMuted }}
                       >
@@ -397,7 +404,8 @@ export const IdeWorkspace: React.FC = () => {
                 type="button"
                 onClick={toggleSplitEditor}
                 title={splitFileId ? "Close Split Editor (Ctrl+\\)" : "Split Editor Right (Ctrl+\\)"}
-                className="p-1 rounded hover:bg-white/10 transition-colors"
+                aria-label={splitFileId ? "Close Split Editor (Ctrl+\\)" : "Split Editor Right (Ctrl+\\)"}
+                className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                 style={{ color: splitFileId ? '#F2481B' : textMuted }}
               >
                 <Columns2 className="w-3.5 h-3.5" />
@@ -494,6 +502,7 @@ export const IdeWorkspace: React.FC = () => {
                       type="button"
                       onClick={() => setSplitFileId(null)}
                       title="Close Split (Ctrl+\\)"
+                      aria-label="Close Split Editor"
                       className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
                       style={{ color: textMuted }}
                     >

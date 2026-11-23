@@ -28,7 +28,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
     { key: 'Ctrl + Shift + P', desc: 'Command Palette: trigger all actions' },
     { key: 'Ctrl + \\', desc: 'Split Editor Window side-by-side' },
     { key: 'Ctrl + B', desc: 'Toggle File Explorer sidebar' },
-    { key: 'Ctrl + J', desc: 'Toggle Integrated Terminal' },
+    { key: 'Ctrl + J', desc: 'Toggle Output Panel' },
     { key: 'Ctrl + F', desc: 'Find in active file' },
     { key: 'Ctrl + H', desc: 'Replace in active file' },
     { key: 'Ctrl + /', desc: 'Toggle comment on current line' },
@@ -56,6 +56,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
             style={{ color: textMuted }}
           >

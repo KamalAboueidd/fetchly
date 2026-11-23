@@ -95,7 +95,14 @@ export const FileExplorer: React.FC = () => {
     >
       <div className="h-9 px-3 flex items-center justify-between shrink-0" style={{ background: headerBg, borderBottom: `1px solid ${border}` }}>
         <span className="text-[11px] uppercase tracking-wider font-bold" style={{ color: textMuted }}>Files</span>
-        <button type="button" onClick={() => setIsCreatingFile(true)} title="New File" className="p-1 transition-colors" style={{ color: textMuted }}>
+        <button
+          type="button"
+          onClick={() => setIsCreatingFile(true)}
+          title="New File"
+          aria-label="New File"
+          className="p-1 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+          style={{ color: textMuted }}
+        >
           <Plus className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
       </div>
@@ -149,13 +156,32 @@ export const FileExplorer: React.FC = () => {
               <div className="flex items-center min-w-0">
                 {getFileIcon(file.name)}
                 <span className="truncate">{file.name}</span>
+                {['go', 'java', 'csharp', 'php', 'ruby', 'dart'].includes(file.language) && (
+                  <span className="ml-1.5 text-[9px] px-1 py-0.2 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 font-mono shrink-0">
+                    Syntax check only
+                  </span>
+                )}
               </div>
               <div className="hidden group-hover:flex items-center gap-1 shrink-0 ml-1">
-                <button type="button" onClick={(e) => { e.stopPropagation(); setEditingFileId(file.id); setRenameValue(file.name); }} title="Rename" className="p-0.5 transition-colors" style={{ color: textMuted }}>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setEditingFileId(file.id); setRenameValue(file.name); }}
+                  title="Rename File"
+                  aria-label="Rename File"
+                  className="p-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+                  style={{ color: textMuted }}
+                >
                   <Edit2 className="w-3 h-3" strokeWidth={1.75} />
                 </button>
                 {snap.files.length > 1 && (
-                  <button type="button" onClick={(e) => { e.stopPropagation(); ideActions.deleteFile(file.id); }} title="Delete" className="p-0.5 transition-colors" style={{ color: '#E06C75' }}>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); ideActions.deleteFile(file.id); }}
+                    title="Delete File"
+                    aria-label="Delete File"
+                    className="p-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#EF4444] cursor-pointer"
+                    style={{ color: '#E06C75' }}
+                  >
                     <Trash2 className="w-3 h-3" strokeWidth={1.75} />
                   </button>
                 )}
