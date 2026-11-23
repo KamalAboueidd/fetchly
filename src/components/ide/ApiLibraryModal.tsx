@@ -237,7 +237,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                         <span className="font-bold text-xs truncate" style={{ color: isSelected ? '#F2481B' : text }}>
                           {api.name}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono uppercase bg-emerald-500/10 text-emerald-500 shrink-0">
+                        <span className="text-[10px] font-mono uppercase text-emerald-400 shrink-0">
                           {api.auth === 'none' ? 'Free / No Key' : 'Free API'}
                         </span>
                       </div>
