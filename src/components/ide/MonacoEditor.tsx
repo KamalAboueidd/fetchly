@@ -43,10 +43,24 @@ export function clearMonacoModelMarkers(fileName?: string) {
   if (fileName) {
     const uri = monaco.Uri.parse(`file:///${fileName.replace(/^\//, '')}`);
     const model = monaco.editor.getModel(uri);
-    if (model) monaco.editor.setModelMarkers(model, 'compiler', []);
+    if (model) {
+      monaco.editor.setModelMarkers(model, 'compiler', []);
+      const lang = model.getLanguageId();
+      if (lang !== 'typescript' && lang !== 'javascript') {
+        monaco.editor.setModelMarkers(model, 'typescript', []);
+        monaco.editor.setModelMarkers(model, 'javascript', []);
+      }
+    }
   } else {
     const models = monaco.editor.getModels();
-    models.forEach((m: any) => monaco.editor.setModelMarkers(m, 'compiler', []));
+    models.forEach((m: any) => {
+      monaco.editor.setModelMarkers(m, 'compiler', []);
+      const lang = m.getLanguageId();
+      if (lang !== 'typescript' && lang !== 'javascript') {
+        monaco.editor.setModelMarkers(m, 'typescript', []);
+        monaco.editor.setModelMarkers(m, 'javascript', []);
+      }
+    });
   }
 }
 
@@ -224,6 +238,12 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
             model.setValue(file.content);
             isUpdatingFromProp.current = false;
           }
+        }
+
+        // Prevent TypeScript/JavaScript linter from attaching stray diagnostics to non-JS/TS files (e.g. C# using statements)
+        if (targetLang !== 'typescript' && targetLang !== 'javascript') {
+          monaco.editor.setModelMarkers(model, 'typescript', []);
+          monaco.editor.setModelMarkers(model, 'javascript', []);
         }
 
         if (!editorRef.current) {

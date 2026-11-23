@@ -308,9 +308,9 @@ export function registerMonacoLanguageIntelligence(monaco: any, getProjectFiles:
 
     const compilerOptions = {
       target: monaco.languages.typescript.ScriptTarget.ESNext,
-      allowNonTsExtensions: true,
+      allowNonTsExtensions: false,
       allowJs: true,
-      checkJs: true,
+      checkJs: false,
       moduleResolution: monaco.languages.typescript.ModuleResolutionKind.NodeJs,
       module: monaco.languages.typescript.ModuleKind.CommonJS,
       noEmit: true,
