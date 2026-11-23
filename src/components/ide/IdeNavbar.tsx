@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSnapshot } from 'valtio';
-import { Play, Download, Settings, Keyboard, Command, ArrowLeft } from 'lucide-react';
+import { Play, Download, Settings, Keyboard, Command, ArrowLeft, Sun, Moon } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 interface IdeNavbarProps {
@@ -17,6 +17,7 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
   onRun,
 }) => {
   const snap = useSnapshot(ideStore);
+  const isDark = snap.theme === 'dark';
 
   const handleExportZip = () => {
     const bundle: Record<string, string> = {};
@@ -29,77 +30,85 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
     a.href = url;
     a.download = `${snap.projectName.toLowerCase().replace(/\s+/g, '-')}-project.json`;
     a.click();
-    ideActions.addLog('system', `Exported ${snap.files.length} project files.`);
   };
 
   return (
     <header
-      className="h-[44px] px-3 sm:px-4 flex items-center justify-between border-b border-white/10 bg-[#060606] flex-shrink-0 select-none z-20 text-[#FFFFFF]"
-      style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+      className="h-[40px] px-3 flex items-center justify-between flex-shrink-0 select-none z-20"
+      style={{
+        background: isDark ? '#060606' : '#F5F5F5',
+        borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+        color: isDark ? '#FFFFFF' : '#1A1A1A',
+        fontFamily: "'Inter Tight', system-ui, sans-serif",
+      }}
     >
-      {/* Left: Brand Identity */}
-      <div className="flex items-center gap-3">
+      {/* Left: Brand */}
+      <div className="flex items-center gap-2.5">
         <a
           href="/"
-          className="inline-flex items-center gap-1.5 py-1 text-xs font-bold text-[#FFFFFF] hover:text-[#F2481B] transition-colors"
-          title="Return to Fetchly Directory"
+          className="inline-flex items-center gap-1.5 py-1 text-xs font-bold transition-colors"
+          title="Return to Fetchly"
+          style={{ color: isDark ? '#FFFFFF' : '#1A1A1A' }}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain" />
           <span className="tracking-tight font-bold">Fetchly</span>
         </a>
 
-        <span className="text-white/20 font-bold">/</span>
+        <span style={{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }} className="font-bold">/</span>
         <span className="text-xs font-bold text-[#F2481B]">IDE</span>
-
-        <div className="h-3.5 w-px bg-white/10 mx-1 hidden sm:block" />
-
-        {/* Project Name */}
-        <span className="hidden md:inline text-xs text-[#A1A1AA] font-medium">{snap.projectName}</span>
-
-        {/* Save / Sync Status */}
-        <div className="hidden lg:flex items-center gap-1.5 text-[11px] text-[#22C55E]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-          <span>Synced</span>
-        </div>
       </div>
 
-      {/* Center: Command Palette Trigger Button */}
+      {/* Center: Command Palette - Sleek borderless search pill */}
       <div className="hidden md:flex items-center">
         <button
           type="button"
           onClick={onOpenCommands}
-          className="flex items-center gap-2 px-3 py-1 bg-[#111111] border border-white/10 text-xs text-[#A1A1AA] hover:text-[#FFFFFF] hover:border-white/20 transition-all"
+          className="flex items-center gap-2 px-3 py-1 text-xs transition-colors"
+          style={{
+            background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
+            color: isDark ? '#71717A' : '#888888',
+          }}
         >
           <Command className="w-3 h-3 text-[#F2481B]" />
-          <span>Quick actions & files...</span>
-          <kbd className="text-[10px] bg-[#1C1C1C] px-1 py-0.5 border border-white/10 ml-2">
-            Ctrl+P
-          </kbd>
+          <span className="text-[11px]">Quick actions & files...</span>
+          <span className="text-[10px] opacity-60 ml-2 font-mono">Ctrl+P</span>
         </button>
       </div>
 
-      {/* Right: Actions */}
-      <div className="flex items-center gap-2">
+      {/* Right: Actions - Pure borderless outline icons */}
+      <div className="flex items-center gap-1">
         {/* Run Button */}
         <button
           type="button"
           onClick={onRun}
           title="Run Code (Ctrl+Enter)"
-          className="flex items-center gap-1.5 bg-[#F2481B] hover:bg-[#d83a12] text-[#FFFFFF] px-3.5 py-1 text-xs font-bold tracking-tight transition-all active:scale-95"
+          className="flex items-center gap-1.5 bg-[#F2481B] hover:bg-[#d83a12] text-[#FFFFFF] px-3 py-1 text-xs font-bold tracking-tight transition-all active:scale-95"
         >
           <Play className="w-3 h-3 fill-current" />
           <span>Run</span>
         </button>
 
-        <div className="h-3.5 w-px bg-white/10 mx-0.5 hidden sm:block" />
+        <div className="h-3 w-px mx-1 hidden sm:block" style={{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }} />
+
+        {/* Theme Toggle */}
+        <button
+          type="button"
+          onClick={ideActions.toggleTheme}
+          title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="p-1.5 transition-colors"
+          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
+        >
+          {isDark ? <Sun className="w-3.5 h-3.5" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
+        </button>
 
         {/* Export */}
         <button
           type="button"
           onClick={handleExportZip}
-          title="Export Project Files"
-          className="p-1.5 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+          title="Export Project"
+          className="p-1.5 transition-colors"
+          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
         </button>
@@ -109,7 +118,8 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
           type="button"
           onClick={onOpenShortcuts}
           title="Keyboard Shortcuts"
-          className="p-1.5 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+          className="p-1.5 transition-colors"
+          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           <Keyboard className="w-3.5 h-3.5" strokeWidth={1.75} />
         </button>
@@ -118,8 +128,9 @@ export const IdeNavbar: React.FC<IdeNavbarProps> = ({
         <button
           type="button"
           onClick={onOpenSettings}
-          title="Editor Settings"
-          className="p-1.5 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+          title="Settings"
+          className="p-1.5 transition-colors"
+          style={{ color: isDark ? '#A1A1AA' : '#6B6B6B' }}
         >
           <Settings className="w-3.5 h-3.5" strokeWidth={1.75} />
         </button>

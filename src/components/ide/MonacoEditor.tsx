@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSnapshot } from 'valtio';
+import { ideStore } from './store/ideStore';
 import type { ProjectFile, IdeSettings } from './types';
 
 interface MonacoEditorProps {
@@ -11,19 +13,14 @@ interface MonacoEditorProps {
 let monacoPromise: Promise<any> | null = null;
 
 function loadMonaco(): Promise<any> {
-  if ((window as any).monaco) {
-    return Promise.resolve((window as any).monaco);
-  }
+  if ((window as any).monaco) return Promise.resolve((window as any).monaco);
   if (monacoPromise) return monacoPromise;
 
   monacoPromise = new Promise((resolve, reject) => {
     const existingScript = document.getElementById('monaco-loader-script');
     if (existingScript) {
       const check = setInterval(() => {
-        if ((window as any).monaco) {
-          clearInterval(check);
-          resolve((window as any).monaco);
-        }
+        if ((window as any).monaco) { clearInterval(check); resolve((window as any).monaco); }
       }, 50);
       return;
     }
@@ -41,8 +38,9 @@ function loadMonaco(): Promise<any> {
 
       amdRequire(['vs/editor/editor.main'], () => {
         const monaco = (window as any).monaco;
-        // Register custom Fetchly Dark OLED theme
-        monaco.editor.defineTheme('fetchly-oled', {
+
+        // Dark OLED Theme
+        monaco.editor.defineTheme('fetchly-dark', {
           base: 'vs-dark',
           inherit: true,
           rules: [
@@ -79,6 +77,58 @@ function loadMonaco(): Promise<any> {
             'scrollbarSlider.activeBackground': '#ffffff35',
           },
         });
+
+        // Light Theme
+        monaco.editor.defineTheme('fetchly-light', {
+          base: 'vs',
+          inherit: true,
+          rules: [
+            { token: 'comment', foreground: '6A737D', fontStyle: 'italic' },
+            { token: 'keyword', foreground: 'D73A49', fontStyle: 'bold' },
+            { token: 'identifier', foreground: '24292E' },
+            { token: 'string', foreground: '032F62' },
+            { token: 'number', foreground: '005CC5' },
+            { token: 'delimiter', foreground: '586069' },
+            { token: 'type', foreground: 'E36209' },
+            { token: 'tag', foreground: '22863A', fontStyle: 'bold' },
+            { token: 'attribute.name', foreground: '6F42C1' },
+            { token: 'attribute.value', foreground: '032F62' },
+          ],
+          colors: {
+            'editor.background': '#FFFFFF',
+            'editor.foreground': '#24292E',
+            'editorCursor.foreground': '#F2481B',
+            'editor.lineHighlightBackground': '#F6F8FA',
+            'editorLineNumber.foreground': '#B0B0B0',
+            'editorLineNumber.activeForeground': '#24292E',
+            'editor.selectionBackground': '#F2481B22',
+            'editor.inactiveSelectionBackground': '#F2481B11',
+            'editorGutter.background': '#FFFFFF',
+            'editorIndentGuide.background': '#EEEEEE',
+            'editorIndentGuide.activeBackground': '#CCCCCC',
+            'editorBracketMatch.background': '#F2481B15',
+            'editorBracketMatch.border': '#F2481B',
+            'editorOverviewRuler.border': '#EEEEEE',
+            'minimap.background': '#FFFFFF',
+            'scrollbar.shadow': '#00000000',
+            'scrollbarSlider.background': '#00000015',
+            'scrollbarSlider.hoverBackground': '#00000025',
+            'scrollbarSlider.activeBackground': '#00000035',
+          },
+        });
+
+        // Enable full syntax validation and diagnostics
+        if (monaco.languages && monaco.languages.typescript) {
+          monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
+            noSemanticValidation: false,
+            noSyntaxValidation: false,
+          });
+          monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
+            noSemanticValidation: false,
+            noSyntaxValidation: false,
+          });
+        }
+
         resolve(monaco);
       });
     };
@@ -90,17 +140,17 @@ function loadMonaco(): Promise<any> {
   return monacoPromise;
 }
 
-export const MonacoEditor: React.FC<MonacoEditorProps> = ({
-  file,
-  onChange,
-  onRun,
-  settings,
-}) => {
+export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRun, settings }) => {
+  const snap = useSnapshot(ideStore);
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<any>(null);
   const isUpdatingFromProp = useRef(false);
   const [monacoLoaded, setMonacoLoaded] = useState(false);
 
+  const monacoTheme = snap.theme === 'dark' ? 'fetchly-dark' : 'fetchly-light';
+  const isDark = snap.theme === 'dark';
+
+  // Create / update editor
   useEffect(() => {
     let isCancelled = false;
 
@@ -112,7 +162,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
           const editor = monaco.editor.create(containerRef.current, {
             value: file.content,
             language: mapLanguageToMonaco(file.language),
-            theme: 'fetchly-oled',
+            theme: monacoTheme,
             fontSize: settings.fontSize,
             fontFamily: "'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace",
             fontLigatures: true,
@@ -134,8 +184,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
 
           editor.onDidChangeModelContent(() => {
             if (!isUpdatingFromProp.current) {
-              const val = editor.getValue();
-              onChange(val);
+              onChange(editor.getValue());
             }
           });
 
@@ -148,7 +197,6 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
         } else {
           const currentModel = editorRef.current.getModel();
           const targetLang = mapLanguageToMonaco(file.language);
-
           if (currentModel) {
             monaco.editor.setModelLanguage(currentModel, targetLang);
             if (currentModel.getValue() !== file.content) {
@@ -159,16 +207,19 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
           }
         }
       })
-      .catch((err) => {
-        console.warn('Monaco Editor load failed:', err);
-      });
+      .catch((err) => console.warn('Monaco load failed:', err));
 
-    return () => {
-      isCancelled = true;
-    };
+    return () => { isCancelled = true; };
   }, [file.id, file.language]);
 
-  // Handle settings changes
+  // Switch theme dynamically
+  useEffect(() => {
+    if (editorRef.current && (window as any).monaco) {
+      (window as any).monaco.editor.setTheme(monacoTheme);
+    }
+  }, [monacoTheme]);
+
+  // Settings updates
   useEffect(() => {
     if (editorRef.current) {
       editorRef.current.updateOptions({
@@ -180,7 +231,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
     }
   }, [settings]);
 
-  // Prop updates
+  // Prop content updates
   useEffect(() => {
     if (editorRef.current) {
       const currentVal = editorRef.current.getValue();
@@ -193,16 +244,17 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
   }, [file.content]);
 
   return (
-    <div className="w-full h-full relative overflow-hidden bg-[#080808]">
+    <div className="w-full h-full relative overflow-hidden" style={{ background: isDark ? '#080808' : '#FFFFFF' }}>
       <div ref={containerRef} className="w-full h-full" />
-
-      {/* Fallback & Loading */}
       {!monacoLoaded && (
-        <div className="absolute inset-0 flex flex-col p-4 text-[13px] bg-[#080808] text-[#52525B] space-y-2" style={{ fontFamily: "'Fira Code', monospace" }}>
+        <div
+          className="absolute inset-0 flex flex-col p-4 text-[13px] space-y-2"
+          style={{ background: isDark ? '#080808' : '#FFFFFF', color: isDark ? '#52525B' : '#B0B0B0', fontFamily: "'Fira Code', monospace" }}
+        >
           {file.content.split('\n').slice(0, 20).map((line, i) => (
             <div key={i} className="flex gap-4">
               <span className="w-6 text-right select-none opacity-40">{i + 1}</span>
-              <span className="text-[#a1a1aa] whitespace-pre">{line || ' '}</span>
+              <span className="whitespace-pre" style={{ color: isDark ? '#a1a1aa' : '#666666' }}>{line || ' '}</span>
             </div>
           ))}
         </div>
@@ -212,22 +264,10 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
 };
 
 function mapLanguageToMonaco(lang: string): string {
-  switch (lang) {
-    case 'javascript': return 'javascript';
-    case 'typescript': return 'typescript';
-    case 'html': return 'html';
-    case 'css': return 'css';
-    case 'json': return 'json';
-    case 'python': return 'python';
-    case 'rust': return 'rust';
-    case 'go': return 'go';
-    case 'cpp': return 'cpp';
-    case 'c': return 'c';
-    case 'csharp': return 'csharp';
-    case 'java': return 'java';
-    case 'php': return 'php';
-    case 'ruby': return 'ruby';
-    case 'dart': return 'dart';
-    default: return 'plaintext';
-  }
+  const map: Record<string, string> = {
+    javascript: 'javascript', typescript: 'typescript', html: 'html', css: 'css',
+    json: 'json', python: 'python', rust: 'rust', go: 'go', cpp: 'cpp', c: 'c',
+    csharp: 'csharp', java: 'java', php: 'php', ruby: 'ruby', dart: 'dart',
+  };
+  return map[lang] || 'plaintext';
 }

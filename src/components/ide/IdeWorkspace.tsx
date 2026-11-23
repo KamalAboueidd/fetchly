@@ -22,24 +22,27 @@ export const IdeWorkspace: React.FC = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const hasRunOnce = useRef(false);
 
-  // Active file resolution
-  const activeFile = snap.files.find((f) => f.id === snap.activeFileId) || snap.files[0];
+  const isDark = snap.theme === 'dark';
 
-  // Drag resizing state
   const isResizingExplorer = useRef(false);
   const isResizingPreview = useRef(false);
   const isResizingTerminal = useRef(false);
 
-  // Run execution handler
   const handleExecute = async () => {
-    if (!activeFile) return;
+    // ALWAYS read from ideStore directly to avoid stale React closure!
+    const activeId = ideStore.activeFileId;
+    const currentActiveFile = ideStore.files.find((f) => f.id === activeId) || ideStore.files[0];
+    if (!currentActiveFile) return;
 
     ideStore.isRunning = true;
-    const runtime = getRuntimeForLanguage(activeFile.language);
+    ideStore.logs = [];
+
+    const hasHtml = ideStore.files.some((f) => f.name.endsWith('.html'));
+    const runtime = getRuntimeForLanguage(currentActiveFile.language, hasHtml);
 
     const result = await runtime.execute({
-      files: JSON.parse(JSON.stringify(snap.files)),
-      entryFile: JSON.parse(JSON.stringify(activeFile)),
+      files: JSON.parse(JSON.stringify(ideStore.files)),
+      entryFile: JSON.parse(JSON.stringify(currentActiveFile)),
       onLog: (level, msg, timeMs) => {
         ideActions.addLog(level, msg, timeMs);
       },
@@ -49,13 +52,17 @@ export const IdeWorkspace: React.FC = () => {
       },
     });
 
-    if (result.previewSrcDoc) {
+    if (result.success && result.previewSrcDoc) {
       setSrcDoc(result.previewSrcDoc);
+    } else if (!result.success) {
+      ideStore.runtimeStatus = 'error';
+      ideStore.runtimeMessage = result.error || 'Execution failed';
     }
+
     ideStore.isRunning = false;
   };
 
-  // Trigger run on runTrigger change (skip initial mount)
+  // Run on trigger (skip initial mount)
   useEffect(() => {
     if (!hasRunOnce.current) {
       hasRunOnce.current = true;
@@ -64,75 +71,43 @@ export const IdeWorkspace: React.FC = () => {
     handleExecute();
   }, [snap.runTrigger]);
 
-  // Listen for iframe logs
+  // Listen for iframe postMessage logs & runtime errors
   useEffect(() => {
-    const handleMessage = (e: MessageEvent) => {
+    const handler = (e: MessageEvent) => {
       if (e.data && e.data.type === 'FETCHLY_IDE_LOG') {
         ideActions.addLog(e.data.level || 'log', e.data.message);
+        if (e.data.level === 'error') {
+          ideStore.runtimeStatus = 'error';
+          ideStore.runtimeMessage = e.data.message;
+        }
       }
     };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
+    window.addEventListener('message', handler);
+    return () => window.removeEventListener('message', handler);
   }, []);
 
-  // Global Keyboard Shortcuts
+  // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const isCtrlOrCmd = e.ctrlKey || e.metaKey;
-
-      if (isCtrlOrCmd && e.key === 'Enter') {
-        e.preventDefault();
-        ideActions.triggerRun();
-        return;
-      }
-      if (isCtrlOrCmd && e.key === 's') {
-        e.preventDefault();
-        ideActions.addLog('system', `Saved all files. Workspace in sync.`);
-        return;
-      }
-      if (isCtrlOrCmd && e.shiftKey && (e.key === 'P' || e.key === 'p')) {
-        e.preventDefault();
-        setCommandPaletteMode('commands');
-        setIsCommandPaletteOpen(true);
-        return;
-      }
-      if (isCtrlOrCmd && !e.shiftKey && (e.key === 'p' || e.key === 'P')) {
-        e.preventDefault();
-        setCommandPaletteMode('files');
-        setIsCommandPaletteOpen(true);
-        return;
-      }
-      if (isCtrlOrCmd && (e.key === 'b' || e.key === 'B')) {
-        e.preventDefault();
-        ideActions.togglePanel('explorer');
-        return;
-      }
-      if (isCtrlOrCmd && (e.key === 'j' || e.key === 'J')) {
-        e.preventDefault();
-        ideActions.togglePanel('terminal');
-        return;
-      }
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key === 'Enter') { e.preventDefault(); ideActions.triggerRun(); return; }
+      if (mod && e.key === 's') { e.preventDefault(); return; }
+      if (mod && e.shiftKey && (e.key === 'P' || e.key === 'p')) { e.preventDefault(); setCommandPaletteMode('commands'); setIsCommandPaletteOpen(true); return; }
+      if (mod && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); setCommandPaletteMode('files'); setIsCommandPaletteOpen(true); return; }
+      if (mod && (e.key === 'b' || e.key === 'B')) { e.preventDefault(); ideActions.togglePanel('explorer'); return; }
+      if (mod && (e.key === 'j' || e.key === 'J')) { e.preventDefault(); ideActions.togglePanel('terminal'); return; }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Mouse drag listeners for panel resize
+  // Panel resize drag
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (isResizingExplorer.current) {
-        const activityBarWidth = 48;
-        ideActions.setPanelSize('explorer', e.clientX - activityBarWidth);
-      }
-      if (isResizingPreview.current) {
-        ideActions.setPanelSize('preview', window.innerWidth - e.clientX);
-      }
-      if (isResizingTerminal.current) {
-        ideActions.setPanelSize('terminal', window.innerHeight - e.clientY);
-      }
+      if (isResizingExplorer.current) ideActions.setPanelSize('explorer', e.clientX - 48);
+      if (isResizingPreview.current) ideActions.setPanelSize('preview', window.innerWidth - e.clientX);
+      if (isResizingTerminal.current) ideActions.setPanelSize('terminal', window.innerHeight - e.clientY);
     };
-
     const handleMouseUp = () => {
       isResizingExplorer.current = false;
       isResizingPreview.current = false;
@@ -140,79 +115,75 @@ export const IdeWorkspace: React.FC = () => {
       document.body.style.cursor = 'default';
       document.body.style.userSelect = 'auto';
     };
-
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
+    return () => { window.removeEventListener('mousemove', handleMouseMove); window.removeEventListener('mouseup', handleMouseUp); };
   }, []);
 
+  const activeFile = snap.files.find((f) => f.id === snap.activeFileId) || snap.files[0];
+
+  // Theme colors
+  const bg = isDark ? '#080808' : '#FFFFFF';
+  const panelBg = isDark ? '#060606' : '#F5F5F5';
+  const border = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const text = isDark ? '#FFFFFF' : '#1A1A1A';
+  const textMuted = isDark ? '#A1A1AA' : '#6B6B6B';
+  const textFaint = isDark ? '#52525B' : '#999999';
+  const tabActiveBg = isDark ? '#080808' : '#FFFFFF';
+
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden select-none bg-[#080808] text-[#FFFFFF]">
-      {/* 1. Top Navbar */}
+    <div className="h-screen w-screen flex flex-col overflow-hidden select-none" style={{ background: bg, color: text }}>
       <IdeNavbar
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenShortcuts={() => setIsShortcutsOpen(true)}
-        onOpenCommands={() => {
-          setCommandPaletteMode('commands');
-          setIsCommandPaletteOpen(true);
-        }}
+        onOpenCommands={() => { setCommandPaletteMode('commands'); setIsCommandPaletteOpen(true); }}
         onRun={ideActions.triggerRun}
       />
 
-      {/* 2. Main Center Split (ActivityBar | Explorer | Editor | Preview) */}
       <div className="flex-1 flex overflow-hidden relative">
-        {/* Activity Bar (Language Selector + Panel Toggles) */}
         <ActivityBar />
 
-        {/* Left: File Explorer Sidebar */}
         {snap.layout.explorerVisible && <FileExplorer />}
 
-        {/* Resizer: Explorer */}
         {snap.layout.explorerVisible && (
           <div
-            onMouseDown={() => {
-              isResizingExplorer.current = true;
-              document.body.style.cursor = 'col-resize';
-              document.body.style.userSelect = 'none';
-            }}
-            className="w-1 hover:w-1.5 bg-transparent hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
-            title="Drag to resize Explorer"
+            onMouseDown={() => { isResizingExplorer.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
+            className="w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
+            style={{ background: 'transparent' }}
           />
         )}
 
-        {/* Center: Main Code Editor Panel with Explorer Tabs */}
-        <div className="flex-1 flex flex-col overflow-hidden bg-[#080808] min-w-[280px]">
-          {/* Tabs Bar */}
-          <div className="h-9 border-b border-white/10 bg-[#060606] flex items-stretch overflow-x-auto no-scrollbar shrink-0">
+        <div className="flex-1 flex flex-col overflow-hidden min-w-[280px]" style={{ background: bg }}>
+          {/* Tabs */}
+          <div
+            className="h-9 flex items-stretch overflow-x-auto no-scrollbar shrink-0"
+            style={{ background: panelBg, borderBottom: `1px solid ${border}` }}
+          >
             {snap.openTabs.map((tabId) => {
               const file = snap.files.find((f) => f.id === tabId);
               if (!file) return null;
               const isActive = snap.activeFileId === tabId;
-
               return (
                 <div
                   key={tabId}
                   onClick={() => ideActions.setActiveFile(tabId)}
-                  className={`group relative flex items-center px-3.5 h-full border-r border-white/10 transition-colors duration-150 text-xs tracking-tight cursor-pointer rounded-none ${
-                    isActive
-                      ? 'bg-[#080808] text-[#F2481B] border-b-2 border-b-[#F2481B] font-bold'
-                      : 'text-[#A1A1AA] hover:text-[#FFFFFF] bg-transparent font-medium'
-                  }`}
-                  style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}
+                  className="group relative flex items-center px-3.5 h-full transition-colors duration-150 text-xs tracking-tight cursor-pointer rounded-none"
+                  style={{
+                    background: isActive ? tabActiveBg : 'transparent',
+                    color: isActive ? '#F2481B' : textMuted,
+                    fontWeight: isActive ? 700 : 500,
+                    borderRight: `1px solid ${border}`,
+                    borderBottom: isActive ? '2px solid #F2481B' : '2px solid transparent',
+                    fontFamily: "'Inter Tight', system-ui, sans-serif",
+                  }}
                 >
                   <span>{file.name}</span>
-
                   {snap.openTabs.length > 1 && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        ideActions.closeTab(tabId);
-                      }}
-                      className="ml-2 p-0.5 opacity-0 group-hover:opacity-100 text-[#A1A1AA] hover:text-[#FFFFFF] transition-opacity"
+                      onClick={(e) => { e.stopPropagation(); ideActions.closeTab(tabId); }}
+                      className="ml-2 p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                      style={{ color: textMuted }}
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -222,7 +193,6 @@ export const IdeWorkspace: React.FC = () => {
             })}
           </div>
 
-          {/* Monaco Editor Container */}
           <div className="flex-1 overflow-hidden relative">
             {activeFile ? (
               <MonacoEditor
@@ -232,54 +202,37 @@ export const IdeWorkspace: React.FC = () => {
                 settings={snap.settings}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs text-[#52525B]" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
-                No file open. Select a file from the explorer.
+              <div className="w-full h-full flex items-center justify-center text-xs" style={{ color: textFaint, fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+                No file open
               </div>
             )}
           </div>
         </div>
 
-        {/* Resizer: Preview */}
         {snap.layout.previewVisible && (
           <div
-            onMouseDown={() => {
-              isResizingPreview.current = true;
-              document.body.style.cursor = 'col-resize';
-              document.body.style.userSelect = 'none';
-            }}
-            className="w-1 hover:w-1.5 bg-transparent hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
-            title="Drag to resize Preview"
+            onMouseDown={() => { isResizingPreview.current = true; document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none'; }}
+            className="w-1 hover:w-1.5 hover:bg-[#F2481B] cursor-col-resize z-30 transition-all select-none"
+            style={{ background: 'transparent' }}
           />
         )}
 
-        {/* Right: Live Preview Panel */}
         {snap.layout.previewVisible && (
           <PreviewPanel srcDoc={srcDoc} onRefresh={ideActions.triggerRun} />
         )}
       </div>
 
-      {/* Resizer: Terminal */}
       {snap.layout.terminalVisible && (
         <div
-          onMouseDown={() => {
-            isResizingTerminal.current = true;
-            document.body.style.cursor = 'row-resize';
-            document.body.style.userSelect = 'none';
-          }}
-          className="h-1 hover:h-1.5 bg-transparent hover:bg-[#F2481B] cursor-row-resize z-30 transition-all select-none"
-          title="Drag to resize Terminal"
+          onMouseDown={() => { isResizingTerminal.current = true; document.body.style.cursor = 'row-resize'; document.body.style.userSelect = 'none'; }}
+          className="h-1 hover:h-1.5 hover:bg-[#F2481B] cursor-row-resize z-30 transition-all select-none"
+          style={{ background: 'transparent' }}
         />
       )}
 
-      {/* 3. Bottom Terminal & Console Panel */}
       <TerminalPanel />
 
-      {/* Modals & Dialogs */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        mode={commandPaletteMode}
-      />
+      <CommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} mode={commandPaletteMode} />
       <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
     </div>

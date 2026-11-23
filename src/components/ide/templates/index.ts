@@ -2,9 +2,26 @@ import type { ProjectTemplate } from '../types';
 
 export const IDE_TEMPLATES: ProjectTemplate[] = [
   {
+    id: 'javascript-core',
+    name: 'JavaScript',
+    description: 'Pure JavaScript ES6+ execution environment',
+    category: 'Web',
+    mainLanguage: 'javascript',
+    defaultEntryFile: 'index.js',
+    files: [
+      {
+        id: 'file-index-js',
+        name: 'index.js',
+        path: '/index.js',
+        language: 'javascript',
+        content: `console.log("Hello in Fetchly App");`,
+      },
+    ],
+  },
+  {
     id: 'web-starter',
-    name: 'Web Sandbox',
-    description: 'HTML, CSS & JavaScript live sandbox',
+    name: 'Web (HTML/CSS/JS)',
+    description: 'HTML5, CSS3 & JavaScript live viewport sandbox',
     category: 'Web',
     mainLanguage: 'html',
     defaultEntryFile: 'index.html',
@@ -24,9 +41,9 @@ export const IDE_TEMPLATES: ProjectTemplate[] = [
 </head>
 <body>
   <h1>Hello from Fetchly App</h1>
-  <script src="script.js"><\/script>
+  <script src="script.js"></script>
 </body>
-</html>`
+</html>`,
       },
       {
         id: 'file-style-css',
@@ -52,16 +69,17 @@ body {
 h1 {
   font-size: 24px;
   font-weight: 700;
-}`
+  color: #F2481B;
+}`,
       },
       {
         id: 'file-script-js',
         name: 'script.js',
         path: '/script.js',
         language: 'javascript',
-        content: `console.log("Hello in Fetchly App");`
-      }
-    ]
+        content: `console.log("Hello in Fetchly App");`,
+      },
+    ],
   },
   {
     id: 'python-data',
@@ -76,9 +94,9 @@ h1 {
         name: 'main.py',
         path: '/main.py',
         language: 'python',
-        content: `print("Hello in Fetchly App")`
-      }
-    ]
+        content: `print("Hello in Fetchly App")`,
+      },
+    ],
   },
   {
     id: 'typescript-core',
@@ -93,9 +111,9 @@ h1 {
         name: 'index.ts',
         path: '/index.ts',
         language: 'typescript',
-        content: `console.log("Hello in Fetchly App");`
-      }
-    ]
+        content: `console.log("Hello in Fetchly App");`,
+      },
+    ],
   },
   {
     id: 'dart-flutter',
@@ -112,9 +130,9 @@ h1 {
         language: 'dart',
         content: `void main() {
   print("Hello in Fetchly App");
-}`
-      }
-    ]
+}`,
+      },
+    ],
   },
   {
     id: 'rust-basic',
@@ -131,9 +149,9 @@ h1 {
         language: 'rust',
         content: `fn main() {
     println!("Hello in Fetchly App");
-}`
-      }
-    ]
+}`,
+      },
+    ],
   },
   {
     id: 'go-service',
@@ -154,8 +172,8 @@ import "fmt"
 
 func main() {
 	fmt.Println("Hello in Fetchly App")
-}`
-      }
-    ]
-  }
+}`,
+      },
+    ],
+  },
 ];

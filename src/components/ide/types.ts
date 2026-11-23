@@ -27,6 +27,7 @@ export interface ProjectFile {
 }
 
 export type ProjectTemplateId =
+  | 'javascript-core'
   | 'web-starter'
   | 'react-tailwind'
   | 'typescript-core'

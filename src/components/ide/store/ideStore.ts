@@ -2,6 +2,8 @@ import { proxy } from 'valtio';
 import type { ProjectFile, ProjectTemplateId, ConsoleMessage, PreviewDevice, IdeSettings, SupportedLanguage } from '../types';
 import { IDE_TEMPLATES } from '../templates/index';
 
+export type IdeTheme = 'dark' | 'light';
+
 export interface IdeState {
   files: ProjectFile[];
   activeFileId: string;
@@ -15,6 +17,7 @@ export interface IdeState {
   logs: ConsoleMessage[];
   runtimeStatus: 'idle' | 'initializing' | 'running' | 'success' | 'error';
   runtimeMessage: string;
+  theme: IdeTheme;
   layout: {
     explorerVisible: boolean;
     previewVisible: boolean;
@@ -28,7 +31,7 @@ export interface IdeState {
 
 const defaultTemplate = IDE_TEMPLATES && IDE_TEMPLATES[0] ? IDE_TEMPLATES[0] : {
   id: 'web-starter' as ProjectTemplateId,
-  name: 'Vanilla Web Sandbox',
+  name: 'Web Sandbox',
   files: [],
 };
 
@@ -48,13 +51,14 @@ export const ideStore = proxy<IdeState>({
   previewDevice: 'desktop',
   logs: [],
   runtimeStatus: 'idle',
-  runtimeMessage: 'Runtime ready.',
+  runtimeMessage: '',
+  theme: 'dark',
   layout: {
     explorerVisible: true,
     previewVisible: true,
     terminalVisible: true,
-    explorerWidth: 230,
-    previewWidth: 460,
+    explorerWidth: 220,
+    previewWidth: 420,
     terminalHeight: 180,
   },
   settings: {
@@ -70,41 +74,22 @@ export const ideStore = proxy<IdeState>({
 function getLanguageFromExtension(name: string): SupportedLanguage {
   const ext = name.split('.').pop()?.toLowerCase();
   switch (ext) {
-    case 'js':
-    case 'mjs':
-      return 'javascript';
-    case 'ts':
-      return 'typescript';
-    case 'html':
-    case 'htm':
-      return 'html';
-    case 'css':
-      return 'css';
-    case 'json':
-      return 'json';
-    case 'py':
-      return 'python';
-    case 'dart':
-      return 'dart';
-    case 'rs':
-      return 'rust';
-    case 'go':
-      return 'go';
-    case 'cpp':
-    case 'cc':
-      return 'cpp';
-    case 'c':
-      return 'c';
-    case 'cs':
-      return 'csharp';
-    case 'java':
-      return 'java';
-    case 'php':
-      return 'php';
-    case 'rb':
-      return 'ruby';
-    default:
-      return 'javascript';
+    case 'js': case 'mjs': return 'javascript';
+    case 'ts': return 'typescript';
+    case 'html': case 'htm': return 'html';
+    case 'css': return 'css';
+    case 'json': return 'json';
+    case 'py': return 'python';
+    case 'dart': return 'dart';
+    case 'rs': return 'rust';
+    case 'go': return 'go';
+    case 'cpp': case 'cc': return 'cpp';
+    case 'c': return 'c';
+    case 'cs': return 'csharp';
+    case 'java': return 'java';
+    case 'php': return 'php';
+    case 'rb': return 'ruby';
+    default: return 'javascript';
   }
 }
 
@@ -192,8 +177,7 @@ export const ideActions = {
     ideStore.activeFileId = entry?.id || '';
     ideStore.logs = [];
     ideStore.runtimeStatus = 'idle';
-    ideStore.runtimeMessage = `Template "${template.name}" loaded.`;
-    ideStore.runTrigger++;
+    ideStore.runtimeMessage = '';
   },
 
   addLog(level: 'log' | 'info' | 'warn' | 'error' | 'system', message: string, timeMs?: number) {
@@ -204,7 +188,6 @@ export const ideActions = {
       timestamp: new Date().toLocaleTimeString(),
       executionTimeMs: timeMs,
     });
-    // Cap at 200 items
     if (ideStore.logs.length > 200) {
       ideStore.logs.splice(0, ideStore.logs.length - 200);
     }
@@ -220,6 +203,10 @@ export const ideActions = {
 
   setDevice(device: PreviewDevice) {
     ideStore.previewDevice = device;
+  },
+
+  toggleTheme() {
+    ideStore.theme = ideStore.theme === 'dark' ? 'light' : 'dark';
   },
 
   togglePanel(panel: 'explorer' | 'preview' | 'terminal') {
