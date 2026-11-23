@@ -18,7 +18,7 @@ const currentYear = new Date().getFullYear();
   class="relative w-full bg-[var(--footer-bg)] text-[var(--footer-text)] pt-16 sm:pt-20 pb-10 overflow-hidden select-none"
 >
   <div class="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
-    {/* Top Brand Strip */}
+    {/* Top Brand Strip: Logo + Brand Name alone (No badge) */}
     <div class="flex items-center gap-2.5 pb-8 mb-10 border-b border-[var(--footer-border)]">
       <img
         src="/favicon.png"
@@ -30,14 +30,11 @@ const currentYear = new Date().getFullYear();
       <span class="text-xl font-bold tracking-tight text-[var(--footer-text)]">
         Fetchly
       </span>
-      <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] ml-2">
-        Open API Workbench
-      </span>
     </div>
 
-    {/* Main Structured 4-Column Grid (Organized in 2 columns on mobile, 4 columns on desktop) */}
+    {/* Main 4-Column Grid: EXPLORE, PLATFORM, PROJECT, ABOUT */}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 sm:gap-x-10 gap-y-10">
-      {/* Column 1: Explore */}
+      {/* Column 1: EXPLORE */}
       <div>
         <nav aria-label="Explore" class="flex flex-col">
           <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
@@ -79,17 +76,16 @@ const currentYear = new Date().getFullYear();
             <li>
               <a
                 href="/guide"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 flex items-center gap-1.5"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                <span>Interactive Guide</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+                Interactive Guide
               </a>
             </li>
           </ul>
         </nav>
       </div>
 
-      {/* Column 2: Platform */}
+      {/* Column 2: PLATFORM */}
       <div>
         <nav aria-label="Platform" class="flex flex-col">
           <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
@@ -107,10 +103,9 @@ const currentYear = new Date().getFullYear();
             <li>
               <a
                 href="/status"
-                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150 flex items-center gap-1.5"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
-                <span>Status Dashboard</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-500" />
+                Status Dashboard
               </a>
             </li>
             <li>
@@ -141,7 +136,7 @@ const currentYear = new Date().getFullYear();
         </nav>
       </div>
 
-      {/* Column 3: Project */}
+      {/* Column 3: PROJECT */}
       <div>
         <nav aria-label="Project" class="flex flex-col">
           <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
@@ -200,7 +195,7 @@ const currentYear = new Date().getFullYear();
         </nav>
       </div>
 
-      {/* Column 4: About & Legal */}
+      {/* Column 4: ABOUT */}
       <div>
         <nav aria-label="About" class="flex flex-col">
           <h2 class="text-sm sm:text-base font-bold text-[var(--footer-text)] tracking-tight uppercase tracking-wider mb-4">
@@ -256,26 +251,17 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    {/* Horizontal Links Bar */}
-    <div class="mt-12 pt-6 border-t border-[var(--footer-border)] flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 text-center text-xs sm:text-sm font-bold text-[var(--footer-muted)]">
+    {/* Horizontal Links Bar: NO DOTS, clean generous spacing */}
+    <div class="mt-14 pt-8 border-t border-[var(--footer-border)] flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 gap-y-3 text-center text-xs sm:text-sm font-bold text-[var(--footer-muted)]">
       <a href="/terms" class="hover:text-[var(--footer-text)] transition-colors duration-150">Terms</a>
-      <span class="opacity-30">•</span>
       <a href="/privacy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Privacy</a>
-      <span class="opacity-30">•</span>
       <a href="/security" class="hover:text-[var(--footer-text)] transition-colors duration-150">Security</a>
-      <span class="opacity-30">•</span>
       <a href="/status" class="hover:text-[var(--footer-text)] transition-colors duration-150">Status</a>
-      <span class="opacity-30">•</span>
       <a href="/proxy" class="hover:text-[var(--footer-text)] transition-colors duration-150">Proxy</a>
-      <span class="opacity-30">•</span>
       <a href="/docs" class="hover:text-[var(--footer-text)] transition-colors duration-150">Docs</a>
-      <span class="opacity-30">•</span>
       <a href="/guide" class="hover:text-[var(--footer-text)] transition-colors duration-150">Guide</a>
-      <span class="opacity-30">•</span>
       <a href="/support/fetchly/donation" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
-      <span class="opacity-30">•</span>
       <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
-      <span class="opacity-30">•</span>
       <a href={cleanGithub} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
     </div>
 
