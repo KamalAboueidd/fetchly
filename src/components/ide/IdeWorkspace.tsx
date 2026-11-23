@@ -15,7 +15,7 @@ import { ShareModal } from './ShareModal';
 import { ApiLibraryModal } from './ApiLibraryModal';
 import { IdeFooter } from './IdeFooter';
 import { getRuntimeForLanguage } from './runtimes';
-import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen } from 'lucide-react';
+import { X, Columns2, FileCode2, ChevronDown, Sparkles, FolderOpen, Monitor } from 'lucide-react';
 
 const renderFileTabIcon = (fileName: string, isDark: boolean) => {
   const ext = fileName.split('.').pop()?.toLowerCase();
@@ -274,7 +274,7 @@ export const IdeWorkspace: React.FC = () => {
     };
     handleResize();
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      const dismissed = sessionStorage.getItem('fetchly_ide_mobile_notice_dismissed');
+      const dismissed = sessionStorage.getItem('fetchly_ide_desktop_hint_dismissed');
       if (!dismissed) {
         setShowMobileNotice(true);
       }
@@ -536,27 +536,6 @@ export const IdeWorkspace: React.FC = () => {
         )}
 
         <div className="flex-1 flex flex-col overflow-hidden min-w-0" style={{ background: bg }}>
-          {/* Mobile Screen Experience Notice (Dismissible) */}
-          {showMobileNotice && (
-            <div className="md:hidden px-3 py-1.5 bg-[#0A0A0A] border-b border-white/10 text-zinc-300 text-[11px] flex items-center justify-between font-mono shrink-0 select-none">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="font-bold text-[#F2481B] shrink-0">Tip:</span>
-                <span className="truncate">Best experienced on PC or tablet for full keyboard & screen space.</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowMobileNotice(false);
-                  sessionStorage.setItem('fetchly_ide_mobile_notice_dismissed', 'true');
-                }}
-                className="text-zinc-500 hover:text-white transition-colors cursor-pointer p-0.5 shrink-0 ml-2"
-                aria-label="Dismiss desktop recommendation"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-
           {/* Shared Link Notice Banner */}
           {snap.isSharedProjectNoticeVisible && (
             <div
@@ -836,6 +815,50 @@ export const IdeWorkspace: React.FC = () => {
                 Run
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── MOBILE DESKTOP RECOMMENDATION DIALOG (Identical to Compare & Explorer, Full-Screen Blur) ─── */}
+      {showMobileNotice && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ide-desktop-rec-title"
+        >
+          <div
+            className="fixed inset-0"
+            onClick={() => {
+              sessionStorage.setItem('fetchly_ide_desktop_hint_dismissed', '1');
+              setShowMobileNotice(false);
+            }}
+            aria-hidden="true"
+          />
+          <div className="relative w-full max-w-sm rounded-2xl border border-white/10 bg-[#0E0E0E] p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
+            {/* Monitor icon without any background box */}
+            <div className="text-[#F2481B] mb-3 flex items-center justify-center">
+              <Monitor size={30} />
+            </div>
+            <h3
+              id="ide-desktop-rec-title"
+              className="text-base font-bold text-white mb-2 font-sans tracking-tight"
+            >
+              Best Experienced on Desktop
+            </h3>
+            <p className="text-xs text-zinc-400 leading-relaxed mb-5 font-sans">
+              Writing code, debugging APIs, and running multi-file scripts side-by-side are best experienced on desktop screens.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.setItem('fetchly_ide_desktop_hint_dismissed', '1');
+                setShowMobileNotice(false);
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#F2481B] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer outline-none"
+            >
+              Got it, continue on mobile
+            </button>
           </div>
         </div>
       )}
