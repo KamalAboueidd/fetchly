@@ -7,8 +7,8 @@ import type { SupportedLanguage } from './types';
 
 // Crisp inline SVGs for all languages - perfectly visible on dark and light!
 function LanguageLogo({ lang, isActive, isDark }: { lang: SupportedLanguage; isActive: boolean; isDark: boolean }) {
-  const opacity = isActive ? 1 : isDark ? 0.45 : 0.55;
-  const filter = isActive ? 'none' : 'grayscale(100%)';
+  const opacity = isActive ? 1 : isDark ? 0.8 : 0.85;
+  const filter = 'none';
 
   switch (lang) {
     case 'javascript':
@@ -68,6 +68,42 @@ function LanguageLogo({ lang, isActive, isDark }: { lang: SupportedLanguage; isA
           </g>
         </svg>
       );
+    case 'cpp':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#00599C" d="M117.5 73.5h-8.9v8.9h-8.9v-8.9h-8.9v-8.9h8.9v-8.9h8.9v8.9h8.9v8.9zm-40-19.8c-3.7-6.4-9.3-11.7-16-15.1-6.7-3.4-14.3-4.8-21.8-3.9-7.5.8-14.7 3.9-20.4 8.7-5.8 4.9-9.8 11.4-11.6 18.7-1.8 7.3-1.2 15 1.7 22 2.9 6.9 7.8 12.8 14.1 16.8 6.3 4 13.7 6.1 21.2 5.9 7.5-.1 14.9-2.6 21-6.9l-8.9-14.2c-3.6 2.3-7.8 3.5-12.1 3.5-4.3 0-8.5-1.3-12.1-3.6-3.6-2.4-6.3-5.8-7.8-9.8-1.5-4-1.7-8.4-.6-12.6 1.1-4.1 3.4-7.8 6.7-10.5 3.3-2.7 7.4-4.3 11.7-4.6 4.3-.2 8.5.8 12.3 2.8 3.7 2 6.8 5 8.9 8.7l13.9-10.5z" />
+        </svg>
+      );
+    case 'c':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#A8B9CC" d="M117.5 74.5c-3.7 13.8-13.6 25-26.8 30.3-13.2 5.3-28.1 4.2-40.3-3-12.2-7.1-20.2-19.7-21.6-33.8-1.4-14.2 3.8-28.2 14.2-37.9 10.4-9.7 24.8-13.8 38.9-11 14.1 2.8 25.9 12.2 32 25.3l-18.7 9.8c-3.2-6.5-8.9-11.4-15.9-13.5-7-2.1-14.5-.8-20.5 3.6-6 4.3-9.9 11-10.7 18.4-.8 7.4 1.6 14.7 6.4 20.2 4.8 5.4 11.7 8.3 18.9 7.8 7.2-.5 13.8-4.4 17.9-10.4l19.7 11.1z" />
+        </svg>
+      );
+    case 'java':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#EA2D2E" d="M46.7 91.5c-9.1-1.2-14.7-6-13.8-11.8 1-6.1 8.5-9.6 19.3-9.1 11 .5 22.8 5.7 21.6 11.7-1.1 5.9-13.4 10.7-27.1 9.2zm37.8-16.7c7.5-2.2 12.1-5.9 11.7-9.5-.5-4.2-7.2-6.6-16.8-6.1-9.9.5-20.5 4.1-19.9 8.2.6 3.9 13.4 9.9 25 7.4zm-19.7-25.1c4.5-3.5 6.4-7.8 4.7-11.2-2.1-4.1-9.9-5.1-19.5-2.6-9.7 2.5-17.7 8.1-15.8 12 1.8 3.9 17.9 8.2 30.6 1.8z" />
+        </svg>
+      );
+    case 'csharp':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#239120" d="M64 8.7L13.7 37.8v58.2L64 125.1l50.3-29.1V37.8L64 8.7zm28.7 67.2l-3.2 8.7h-6.8l3.2-8.7h-7.7l-3.2 8.7h-6.8l3.2-8.7H41.5V59.9h12.8l2.9-7.9H44.4v-6.2h15.7l3.2-8.7h6.8l-3.2 8.7h7.7l3.2-8.7h6.8l-3.2 8.7H92v6.2H79.8l-2.9 7.9h12.8v6.3H76.9l-2.9 7.9h18.7v6.3zm-26.6-6.3l2.9-7.9h-7.7l-2.9 7.9h7.7z" />
+        </svg>
+      );
+    case 'php':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#777BB4" d="M64 24C28.7 24 0 41.9 0 64s28.7 40 64 40 64-17.9 64-40-28.7-40-64-40zm-27.8 55.4l4.2-21.8h8.5c5.3 0 9 1 10.9 2.9 2 1.9 2.5 4.8 1.5 8.7-1.1 5.3-3.9 9.1-8.5 11.2-3.4 1.6-8.2 2.3-14.3 2.3l-2.3-3.3zm25.5-3.3l5.5-28.7h9.6l-1.9 9.8c3.2-6.9 8.7-10.4 16.5-10.4 3.7 0 6.6.9 8.7 2.7 2.1 1.8 2.7 4.5 1.9 8.1l-3.5 18.5H89l3.2-16.7c.6-3-.2-4.9-2.3-5.6-1.5-.5-3.4-.4-5.6.4-2.6.9-4.8 2.5-6.6 4.7l-3.3 17.2h-9.7zm40.5 0l4.2-21.8h8.5c5.3 0 9 1 10.9 2.9 2 1.9 2.5 4.8 1.5 8.7-1.1 5.3-3.9 9.1-8.5 11.2-3.4 1.6-8.2 2.3-14.3 2.3l-2.3-3.3z" />
+        </svg>
+      );
+    case 'ruby':
+      return (
+        <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
+          <path fill="#CC342D" d="M125.7 87.7L88.9 124.5c-2.3 2.3-6.1 2.3-8.5 0L17.7 61.8c-2.3-2.3-2.3-6.1 0-8.5L54.5 16.5c2.3-2.3 6.1-2.3 8.5 0l62.7 62.7c2.4 2.3 2.4 6.2 0 8.5z" />
+        </svg>
+      );
     case 'go':
       return (
         <svg viewBox="0 0 128 128" className="w-5 h-5 transition-all" style={{ opacity, filter }}>
@@ -97,7 +133,7 @@ export const ActivityBar: React.FC = () => {
       }}
     >
       {/* Language/Template Selector Icons */}
-      <div className="flex flex-col items-center gap-1 w-full">
+      <div className="flex flex-col items-center gap-1 w-full overflow-y-auto no-scrollbar flex-1">
         {IDE_TEMPLATES.map((tpl) => {
           const isActive = snap.currentTemplateId === tpl.id;
 
@@ -131,9 +167,6 @@ export const ActivityBar: React.FC = () => {
           );
         })}
       </div>
-
-      {/* Spacer */}
-      <div className="flex-1" />
 
       {/* Bottom: Panel toggle icons */}
       <div

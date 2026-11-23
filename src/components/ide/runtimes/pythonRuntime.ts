@@ -1,4 +1,5 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
+import { ideActions } from '../store/ideStore';
 
 let pyodideInstance: any = null;
 let pyodideLoadingPromise: Promise<any> | null = null;
@@ -63,6 +64,17 @@ export const pythonRuntimeAdapter: RuntimeAdapter = {
         },
       });
 
+      // Handle interactive stdin if code uses input()
+      if (code.includes('input(')) {
+        context.onLog('system', '[WAITING FOR INPUT] Python input requested...');
+        const userInput = await ideActions.requestStdin('Python input:');
+        pyodide.setStdin({
+          stdin: () => {
+            return userInput + '\n';
+          },
+        });
+      }
+
       context.onStatusChange('running', 'Running Python code...');
       await pyodide.runPythonAsync(code);
 
@@ -76,12 +88,16 @@ export const pythonRuntimeAdapter: RuntimeAdapter = {
       };
     } catch (err: any) {
       const duration = Math.round(performance.now() - startTime);
+      const lineMatch = err.message.match(/line\s+(\d+)/i);
+      const line = lineMatch ? parseInt(lineMatch[1], 10) : 1;
+
       context.onStatusChange('error', 'Python Execution Error');
       context.onLog('error', `Traceback (most recent call last):\n${err.message}`);
       return {
         success: false,
         durationMs: duration,
         error: err.message,
+        errorLocation: { file: context.entryFile.name, line },
       };
     }
   },

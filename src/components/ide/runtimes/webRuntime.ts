@@ -2,6 +2,20 @@ import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 
 function validateJavaScript(code: string, fileName: string): string | null {
   if (!code || !code.trim()) return null;
+
+  // Check for Arabic or unexpected non-ASCII identifiers typed as code
+  const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+  if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
+    const lines = code.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const match = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""').match(/[\u0600-\u06FF]+/);
+      if (match) {
+        return `SyntaxError: Unexpected token '${match[0]}' (${fileName}:${i + 1}:${(match.index || 0) + 1})`;
+      }
+    }
+  }
+
+  // Syntax compilation check
   if (!/^\s*(import|export)\s+/m.test(code)) {
     try {
       new Function(code);
@@ -26,6 +40,15 @@ function validateJavaScript(code: string, fileName: string): string | null {
   return null;
 }
 
+function validateCss(css: string, fileName: string): string | null {
+  const opens = (css.match(/\{/g) || []).length;
+  const closes = (css.match(/\}/g) || []).length;
+  if (opens !== closes) {
+    return `CSS SyntaxError: Mismatched curly braces in ${fileName} (opened: ${opens}, closed: ${closes})`;
+  }
+  return null;
+}
+
 export const webRuntimeAdapter: RuntimeAdapter = {
   id: 'web-runtime',
   name: 'Browser Web Engine',
@@ -41,7 +64,18 @@ export const webRuntimeAdapter: RuntimeAdapter = {
       const cssFiles = context.files.filter((f) => f.name.endsWith('.css'));
       const jsFiles = context.files.filter((f) => f.name.endsWith('.js') || f.name.endsWith('.ts'));
 
-      // 1. Strict Syntax Pre-Validation
+      // 1. Strict Syntax Pre-Validation for CSS
+      for (const c of cssFiles) {
+        const cssErr = validateCss(c.content, c.name);
+        if (cssErr) {
+          const duration = Math.round(performance.now() - startTime);
+          context.onStatusChange('error', cssErr);
+          context.onLog('error', cssErr);
+          return { success: false, durationMs: duration, error: cssErr, errorLocation: { file: c.name, line: 1 } };
+        }
+      }
+
+      // 2. Strict Syntax Pre-Validation for JS
       for (const file of jsFiles) {
         const syntaxErr = validateJavaScript(file.content, file.name);
         if (syntaxErr) {
@@ -52,6 +86,7 @@ export const webRuntimeAdapter: RuntimeAdapter = {
             success: false,
             durationMs: duration,
             error: syntaxErr,
+            errorLocation: { file: file.name, line: 1 },
           };
         }
       }
@@ -60,7 +95,7 @@ export const webRuntimeAdapter: RuntimeAdapter = {
       const combinedJs = jsFiles.map((j) => j.content).join('\n\n');
       const safeJs = combinedJs.replace(/<\/script/gi, '<\\/script');
 
-      // Console & Error Interceptor
+      // Console & Error Interceptor injected into the frame
       const interceptor = [
         '(function(){',
         'var o=console.log,w=console.warn,e=console.error,i=console.info;',
@@ -73,11 +108,13 @@ export const webRuntimeAdapter: RuntimeAdapter = {
         'console.warn=function(){send("warn",arguments);w.apply(console,arguments)};',
         'console.error=function(){send("error",arguments);e.apply(console,arguments)};',
         'console.info=function(){send("info",arguments);i.apply(console,arguments)};',
-        'window.addEventListener("error",function(ev){',
-        'var m=(ev&&ev.message)?ev.message:"Script error";',
-        'if(ev&&ev.lineno)m+=" (line "+ev.lineno+(ev.colno?":"+ev.colno:"")+")";',
-        'send("error",[m]);',
-        '});',
+        'window.onerror=function(msg,url,line,col,err){',
+        'var fullMsg=msg;',
+        'if(err&&err.stack){fullMsg=err.stack;}',
+        'else if(line){fullMsg+=" (line "+line+(col?":"+col:"")+")";}',
+        'send("error",[fullMsg]);',
+        'return true;',
+        '};',
         'window.addEventListener("unhandledrejection",function(ev){',
         'var m=(ev&&ev.reason&&(ev.reason.message||ev.reason.stack))?ev.reason.message:String(ev.reason);',
         'send("error",["Unhandled Promise Rejection: "+m]);',
@@ -90,51 +127,47 @@ export const webRuntimeAdapter: RuntimeAdapter = {
       if (htmlFile) {
         let rawHtml = htmlFile.content;
 
-        // Strip any existing <script src="..."></script> tags so browser doesn't 404
+        // Strip any existing <script src="..."></script> tags to avoid 404
         rawHtml = rawHtml.replace(/<script\s+src\s*=\s*["'][^"']*["']\s*>\s*<\/script>/gi, '');
 
         if (rawHtml.includes('<html') || rawHtml.includes('<!DOCTYPE') || rawHtml.includes('<!doctype')) {
-          // Inject interceptor after <head>
           if (rawHtml.includes('<head>')) {
             rawHtml = rawHtml.replace('<head>', '<head><script>' + interceptor + '</scr' + 'ipt>');
           } else {
             rawHtml = rawHtml.replace(/<html[^>]*>/, '$&<head><script>' + interceptor + '</scr' + 'ipt></head>');
           }
 
-          // Inject CSS before </head>
           if (combinedCss) {
             rawHtml = rawHtml.replace('</head>', '<style>' + combinedCss + '</style></head>');
           }
 
-          // Inject safeJs inside <script> right before </body>
           if (safeJs) {
+            const wrappedScript = '<script>\ntry {\n' + safeJs + '\n} catch(err) { console.error(err.name + ": " + err.message); }\n</scr' + 'ipt>';
             if (rawHtml.includes('</body>')) {
-              rawHtml = rawHtml.replace('</body>', '<script>' + safeJs + '</scr' + 'ipt></body>');
+              rawHtml = rawHtml.replace('</body>', wrappedScript + '</body>');
             } else {
-              rawHtml += '<script>' + safeJs + '</scr' + 'ipt>';
+              rawHtml += wrappedScript;
             }
           }
 
           doc = rawHtml;
         } else {
-          // Fragment HTML
           doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><script>' + interceptor + '</scr' + 'ipt>'
             + (combinedCss ? '<style>' + combinedCss + '</style>' : '')
             + '</head><body>' + rawHtml
-            + (safeJs ? '<script>' + safeJs + '</scr' + 'ipt>' : '')
+            + (safeJs ? '<script>\ntry {\n' + safeJs + '\n} catch(err) { console.error(err.name + ": " + err.message); }\n</scr' + 'ipt>' : '')
             + '</body></html>';
         }
       } else {
-        // Pure JS fallback in webRuntime: DO NOT put JS in body as raw text!
         doc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><script>' + interceptor + '</scr' + 'ipt>'
           + (combinedCss ? '<style>' + combinedCss + '</style>' : '')
           + '</head><body>'
-          + (safeJs ? '<script>' + safeJs + '</scr' + 'ipt>' : '')
+          + (safeJs ? '<script>\ntry {\n' + safeJs + '\n} catch(err) { console.error(err.name + ": " + err.message); }\n</scr' + 'ipt>' : '')
           + '</body></html>';
       }
 
       const duration = Math.round(performance.now() - startTime);
-      context.onStatusChange('success', `Executed in ${duration}ms`);
+      context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
 
       return { success: true, durationMs: duration, previewSrcDoc: doc };
     } catch (err: any) {

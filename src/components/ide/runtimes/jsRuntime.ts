@@ -1,7 +1,25 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 
-function validateJsSyntax(code: string, fileName: string): string | null {
+function validateJsSyntax(code: string, fileName: string): { error: string; line: number; column?: number } | null {
   if (!code || !code.trim()) return null;
+
+  // Check for Arabic or unexpected non-ASCII tokens typed as code
+  const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+  if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
+    const lines = code.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const match = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""').match(/[\u0600-\u06FF]+/);
+      if (match) {
+        return {
+          error: `SyntaxError: Unexpected token '${match[0]}'`,
+          line: i + 1,
+          column: (match.index || 0) + 1,
+        };
+      }
+    }
+  }
+
+  // Check syntax
   if (!/^\s*(import|export)\s+/m.test(code)) {
     try {
       new Function(code);
@@ -16,11 +34,17 @@ function validateJsSyntax(code: string, fileName: string): string | null {
           const msg = e.message || '';
           if (!msg.includes('Unexpected end of input') && !msg.includes('missing )') && !msg.includes('missing }')) {
             failedLine = i;
-            return `SyntaxError: ${msg} (${fileName}:${failedLine})`;
+            return {
+              error: `SyntaxError: ${msg}`,
+              line: failedLine,
+            };
           }
         }
       }
-      return `SyntaxError: ${err.message || 'Invalid syntax'} (${fileName}:${failedLine})`;
+      return {
+        error: `SyntaxError: ${err.message || 'Invalid syntax'}`,
+        line: failedLine,
+      };
     }
   }
   return null;
@@ -40,15 +64,17 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
     const code = entryFile.content;
 
     // 1. Syntax Validation
-    const syntaxError = validateJsSyntax(code, entryFile.name);
-    if (syntaxError) {
+    const syntaxErr = validateJsSyntax(code, entryFile.name);
+    if (syntaxErr) {
       const duration = Math.round(performance.now() - startTime);
-      context.onStatusChange('error', syntaxError);
-      context.onLog('error', syntaxError);
+      const fullMsg = `${entryFile.name}:${syntaxErr.line}${syntaxErr.column ? `:${syntaxErr.column}` : ''}: ${syntaxErr.error}`;
+      context.onStatusChange('error', fullMsg);
+      context.onLog('error', fullMsg);
       return {
         success: false,
         durationMs: duration,
-        error: syntaxError,
+        error: fullMsg,
+        errorLocation: { file: entryFile.name, line: syntaxErr.line, column: syntaxErr.column },
       };
     }
 
@@ -95,7 +121,6 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       const duration = Math.round(performance.now() - startTime);
       context.onStatusChange('success', `Executed in ${duration}ms (Exit 0)`);
 
-      // Clean preview document that doesn't display raw code
       const previewDoc = `<!DOCTYPE html>
 <html>
 <head>
@@ -129,19 +154,8 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
       margin-bottom: 12px;
       font-family: monospace;
     }
-    h2 {
-      font-size: 15px;
-      color: #F4F4F5;
-      margin: 0 0 6px 0;
-      font-weight: 600;
-    }
-    p {
-      font-size: 12px;
-      color: #71717A;
-      margin: 0;
-      max-width: 320px;
-      line-height: 1.5;
-    }
+    h2 { font-size: 15px; color: #F4F4F5; margin: 0 0 6px 0; font-weight: 600; }
+    p { font-size: 12px; color: #71717A; margin: 0; max-width: 320px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -162,12 +176,13 @@ export const jsRuntimeAdapter: RuntimeAdapter = {
     } catch (runtimeErr: any) {
       const duration = Math.round(performance.now() - startTime);
       const errMsg = runtimeErr.stack || runtimeErr.message || 'Runtime execution error';
-      context.onStatusChange('error', runtimeErr.message || 'Runtime Error');
+      context.onStatusChange('error', `${entryFile.name}: ${runtimeErr.message}`);
       context.onLog('error', errMsg);
       return {
         success: false,
         durationMs: duration,
         error: runtimeErr.message,
+        errorLocation: { file: entryFile.name, line: 1 },
       };
     }
   },

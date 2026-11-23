@@ -4,7 +4,7 @@ import { ideStore, ideActions } from './store/ideStore';
 import { IdeNavbar } from './IdeNavbar';
 import { ActivityBar } from './ActivityBar';
 import { FileExplorer } from './FileExplorer';
-import { MonacoEditor } from './MonacoEditor';
+import { MonacoEditor, setMonacoModelMarkers, clearMonacoModelMarkers } from './MonacoEditor';
 import { PreviewPanel } from './PreviewPanel';
 import { TerminalPanel } from './TerminalPanel';
 import { CommandPalette } from './CommandPalette';
@@ -34,8 +34,12 @@ export const IdeWorkspace: React.FC = () => {
     const currentActiveFile = ideStore.files.find((f) => f.id === activeId) || ideStore.files[0];
     if (!currentActiveFile) return;
 
+    clearMonacoModelMarkers();
     ideStore.isRunning = true;
-    ideStore.logs = [];
+
+    if (ideStore.logs.length > 0) {
+      ideActions.addLog('system', `--- Execution: ${currentActiveFile.name} [${new Date().toLocaleTimeString()}] ---`);
+    }
 
     const hasHtml = ideStore.files.some((f) => f.name.endsWith('.html'));
     const runtime = getRuntimeForLanguage(currentActiveFile.language, hasHtml);
@@ -52,11 +56,24 @@ export const IdeWorkspace: React.FC = () => {
       },
     });
 
-    if (result.success && result.previewSrcDoc) {
-      setSrcDoc(result.previewSrcDoc);
-    } else if (!result.success) {
+    if (result.success) {
+      clearMonacoModelMarkers(currentActiveFile.name);
+      if (result.previewSrcDoc) {
+        setSrcDoc(result.previewSrcDoc);
+      }
+    } else {
       ideStore.runtimeStatus = 'error';
       ideStore.runtimeMessage = result.error || 'Execution failed';
+      if (result.errorLocation) {
+        setMonacoModelMarkers(result.errorLocation.file, [
+          {
+            line: result.errorLocation.line,
+            column: result.errorLocation.column,
+            message: result.error || 'Error',
+            severity: 'error',
+          },
+        ]);
+      }
     }
 
     ideStore.isRunning = false;
@@ -79,6 +96,23 @@ export const IdeWorkspace: React.FC = () => {
         if (e.data.level === 'error') {
           ideStore.runtimeStatus = 'error';
           ideStore.runtimeMessage = e.data.message;
+
+          // Extract line number if present
+          const lineMatch = e.data.message.match(/line\s+(\d+)(?::(\d+))?/i);
+          if (lineMatch) {
+            const activeId = ideStore.activeFileId;
+            const currentActiveFile = ideStore.files.find((f) => f.id === activeId);
+            if (currentActiveFile) {
+              setMonacoModelMarkers(currentActiveFile.name, [
+                {
+                  line: parseInt(lineMatch[1], 10),
+                  column: lineMatch[2] ? parseInt(lineMatch[2], 10) : 1,
+                  message: e.data.message,
+                  severity: 'error',
+                },
+              ]);
+            }
+          }
         }
       }
     };

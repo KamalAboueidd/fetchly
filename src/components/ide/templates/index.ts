@@ -176,4 +176,129 @@ func main() {
       },
     ],
   },
+  {
+    id: 'cpp-core',
+    name: 'C++',
+    description: 'C++ programming environment',
+    category: 'Systems',
+    mainLanguage: 'cpp',
+    defaultEntryFile: 'main.cpp',
+    files: [
+      {
+        id: 'file-main-cpp',
+        name: 'main.cpp',
+        path: '/main.cpp',
+        language: 'cpp',
+        content: `#include <iostream>
+
+int main() {
+    std::cout << "Hello in Fetchly App" << std::endl;
+    return 0;
+}`,
+      },
+    ],
+  },
+  {
+    id: 'c-core',
+    name: 'C',
+    description: 'C standard execution environment',
+    category: 'Systems',
+    mainLanguage: 'c',
+    defaultEntryFile: 'main.c',
+    files: [
+      {
+        id: 'file-main-c',
+        name: 'main.c',
+        path: '/main.c',
+        language: 'c',
+        content: `#include <stdio.h>
+
+int main() {
+    printf("Hello in Fetchly App\\n");
+    return 0;
+}`,
+      },
+    ],
+  },
+  {
+    id: 'java-core',
+    name: 'Java',
+    description: 'Java execution environment',
+    category: 'Backend',
+    mainLanguage: 'java',
+    defaultEntryFile: 'Main.java',
+    files: [
+      {
+        id: 'file-main-java',
+        name: 'Main.java',
+        path: '/Main.java',
+        language: 'java',
+        content: `public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello in Fetchly App");
+    }
+}`,
+      },
+    ],
+  },
+  {
+    id: 'csharp-core',
+    name: 'C#',
+    description: 'C# .NET execution environment',
+    category: 'Backend',
+    mainLanguage: 'csharp',
+    defaultEntryFile: 'Program.cs',
+    files: [
+      {
+        id: 'file-program-cs',
+        name: 'Program.cs',
+        path: '/Program.cs',
+        language: 'csharp',
+        content: `using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Hello in Fetchly App");
+    }
+}`,
+      },
+    ],
+  },
+  {
+    id: 'php-core',
+    name: 'PHP',
+    description: 'PHP execution environment',
+    category: 'Backend',
+    mainLanguage: 'php',
+    defaultEntryFile: 'index.php',
+    files: [
+      {
+        id: 'file-index-php',
+        name: 'index.php',
+        path: '/index.php',
+        language: 'php',
+        content: `<?php
+
+echo "Hello in Fetchly App\\n";
+`,
+      },
+    ],
+  },
+  {
+    id: 'ruby-core',
+    name: 'Ruby',
+    description: 'Ruby execution environment',
+    category: 'Backend',
+    mainLanguage: 'ruby',
+    defaultEntryFile: 'main.rb',
+    files: [
+      {
+        id: 'file-main-rb',
+        name: 'main.rb',
+        path: '/main.rb',
+        language: 'ruby',
+        content: `puts "Hello in Fetchly App"`,
+      },
+    ],
+  },
 ];

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore } from './store/ideStore';
 import type { ProjectFile, IdeSettings } from './types';
+import { registerMonacoLanguageIntelligence } from './intelligence/completionProviders';
 
 interface MonacoEditorProps {
   file: ProjectFile;
@@ -11,6 +12,43 @@ interface MonacoEditorProps {
 }
 
 let monacoPromise: Promise<any> | null = null;
+let activeEditorInstance: any = null;
+
+export function setMonacoModelMarkers(fileName: string, markers: Array<{ line: number; column?: number; message: string; severity?: 'error' | 'warning' }>) {
+  if (typeof window === 'undefined') return;
+  const monaco = (window as any).monaco;
+  if (!monaco) return;
+
+  const uri = monaco.Uri.parse(`file:///${fileName.replace(/^\//, '')}`);
+  const model = monaco.editor.getModel(uri);
+  if (!model) return;
+
+  const monacoMarkers = markers.map((m) => ({
+    startLineNumber: m.line,
+    startColumn: m.column || 1,
+    endLineNumber: m.line,
+    endColumn: m.column ? m.column + 10 : model.getLineMaxColumn(m.line),
+    message: m.message,
+    severity: m.severity === 'warning' ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error,
+  }));
+
+  monaco.editor.setModelMarkers(model, 'compiler', monacoMarkers);
+}
+
+export function clearMonacoModelMarkers(fileName?: string) {
+  if (typeof window === 'undefined') return;
+  const monaco = (window as any).monaco;
+  if (!monaco) return;
+
+  if (fileName) {
+    const uri = monaco.Uri.parse(`file:///${fileName.replace(/^\//, '')}`);
+    const model = monaco.editor.getModel(uri);
+    if (model) monaco.editor.setModelMarkers(model, 'compiler', []);
+  } else {
+    const models = monaco.editor.getModels();
+    models.forEach((m: any) => monaco.editor.setModelMarkers(m, 'compiler', []));
+  }
+}
 
 function loadMonaco(): Promise<any> {
   if ((window as any).monaco) return Promise.resolve((window as any).monaco);
@@ -117,6 +155,9 @@ function loadMonaco(): Promise<any> {
           },
         });
 
+        // Register multi-language autocomplete & hover intelligence
+        registerMonacoLanguageIntelligence(monaco, () => ideStore.files);
+
         // Enable full syntax validation and diagnostics
         if (monaco.languages && monaco.languages.typescript) {
           monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
@@ -150,7 +191,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
   const monacoTheme = snap.theme === 'dark' ? 'fetchly-dark' : 'fetchly-light';
   const isDark = snap.theme === 'dark';
 
-  // Create / update editor
+  // Create / switch editor model
   useEffect(() => {
     let isCancelled = false;
 
@@ -158,10 +199,25 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
       .then((monaco) => {
         if (isCancelled || !containerRef.current) return;
 
+        const targetLang = mapLanguageToMonaco(file.language);
+        const fileUri = monaco.Uri.parse(`file:///${file.name.replace(/^\//, '')}`);
+
+        // Get or create persistent model with URI
+        let model = monaco.editor.getModel(fileUri);
+        if (!model) {
+          model = monaco.editor.createModel(file.content, targetLang, fileUri);
+        } else {
+          monaco.editor.setModelLanguage(model, targetLang);
+          if (model.getValue() !== file.content) {
+            isUpdatingFromProp.current = true;
+            model.setValue(file.content);
+            isUpdatingFromProp.current = false;
+          }
+        }
+
         if (!editorRef.current) {
           const editor = monaco.editor.create(containerRef.current, {
-            value: file.content,
-            language: mapLanguageToMonaco(file.language),
+            model,
             theme: monacoTheme,
             fontSize: settings.fontSize,
             fontFamily: "'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace",
@@ -180,11 +236,29 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
             cursorSmoothCaretAnimation: 'on',
             lineHeight: 22,
             letterSpacing: 0.3,
+
+            // Intelligent typing autocomplete
+            quickSuggestions: { other: true, comments: true, strings: true },
+            suggestOnTriggerCharacters: true,
+            parameterHints: { enabled: true },
+            wordBasedSuggestions: 'allDocuments',
+            snippetSuggestions: 'top',
+            suggest: {
+              showWords: true,
+              showSnippets: true,
+              showFunctions: true,
+              showMethods: true,
+              showVariables: true,
+              showClasses: true,
+              showModules: true,
+              showProperties: true,
+            },
           });
 
           editor.onDidChangeModelContent(() => {
             if (!isUpdatingFromProp.current) {
-              onChange(editor.getValue());
+              const val = editor.getValue();
+              onChange(val);
             }
           });
 
@@ -193,24 +267,18 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({ file, onChange, onRu
           });
 
           editorRef.current = editor;
+          activeEditorInstance = editor;
           setMonacoLoaded(true);
         } else {
-          const currentModel = editorRef.current.getModel();
-          const targetLang = mapLanguageToMonaco(file.language);
-          if (currentModel) {
-            monaco.editor.setModelLanguage(currentModel, targetLang);
-            if (currentModel.getValue() !== file.content) {
-              isUpdatingFromProp.current = true;
-              currentModel.setValue(file.content);
-              isUpdatingFromProp.current = false;
-            }
+          if (editorRef.current.getModel() !== model) {
+            editorRef.current.setModel(model);
           }
         }
       })
       .catch((err) => console.warn('Monaco load failed:', err));
 
     return () => { isCancelled = true; };
-  }, [file.id, file.language]);
+  }, [file.id, file.name, file.language]);
 
   // Switch theme dynamically
   useEffect(() => {

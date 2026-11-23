@@ -1,6 +1,7 @@
 import { proxy } from 'valtio';
 import type { ProjectFile, ProjectTemplateId, ConsoleMessage, PreviewDevice, IdeSettings, SupportedLanguage } from '../types';
 import { IDE_TEMPLATES } from '../templates/index';
+import { detectLanguageFromFilename, detectLanguageFromContent } from '../intelligence/languageDetector';
 
 export type IdeTheme = 'dark' | 'light';
 
@@ -27,6 +28,8 @@ export interface IdeState {
     terminalHeight: number;
   };
   settings: IdeSettings;
+  isWaitingForStdin: boolean;
+  stdinPrompt: string;
 }
 
 const defaultTemplate = IDE_TEMPLATES && IDE_TEMPLATES[0] ? IDE_TEMPLATES[0] : {
@@ -69,28 +72,17 @@ export const ideStore = proxy<IdeState>({
     autoRun: false,
     formatOnSave: true,
   },
+  isWaitingForStdin: false,
+  stdinPrompt: '',
 });
 
-function getLanguageFromExtension(name: string): SupportedLanguage {
-  const ext = name.split('.').pop()?.toLowerCase();
-  switch (ext) {
-    case 'js': case 'mjs': return 'javascript';
-    case 'ts': return 'typescript';
-    case 'html': case 'htm': return 'html';
-    case 'css': return 'css';
-    case 'json': return 'json';
-    case 'py': return 'python';
-    case 'dart': return 'dart';
-    case 'rs': return 'rust';
-    case 'go': return 'go';
-    case 'cpp': case 'cc': return 'cpp';
-    case 'c': return 'c';
-    case 'cs': return 'csharp';
-    case 'java': return 'java';
-    case 'php': return 'php';
-    case 'rb': return 'ruby';
-    default: return 'javascript';
+let stdinResolver: ((val: string) => void) | null = null;
+
+function getLanguageFromExtension(name: string, content = ''): SupportedLanguage {
+  if (name.includes('.')) {
+    return detectLanguageFromFilename(name);
   }
+  return content ? detectLanguageFromContent(content) : 'javascript';
 }
 
 export const ideActions = {
@@ -154,7 +146,52 @@ export const ideActions = {
     if (file) {
       file.name = trimmed;
       file.path = `/${trimmed}`;
-      file.language = getLanguageFromExtension(trimmed);
+      file.language = getLanguageFromExtension(trimmed, file.content);
+    }
+  },
+
+  setFileLanguage(id: string, lang: SupportedLanguage) {
+    const file = ideStore.files.find((f) => f.id === id);
+    if (file) {
+      file.language = lang;
+    }
+  },
+
+  detectAndSetLanguage(id: string) {
+    const file = ideStore.files.find((f) => f.id === id);
+    if (file) {
+      const detected = file.name.includes('.')
+        ? detectLanguageFromFilename(file.name)
+        : detectLanguageFromContent(file.content);
+      file.language = detected;
+    }
+  },
+
+  requestStdin(promptText = ''): Promise<string> {
+    return new Promise((resolve) => {
+      stdinResolver = resolve;
+      ideStore.isWaitingForStdin = true;
+      ideStore.stdinPrompt = promptText;
+    });
+  },
+
+  submitStdin(value: string) {
+    if (stdinResolver) {
+      const resolver = stdinResolver;
+      stdinResolver = null;
+      ideStore.isWaitingForStdin = false;
+      ideStore.stdinPrompt = '';
+      resolver(value);
+    }
+  },
+
+  cancelStdin() {
+    if (stdinResolver) {
+      const resolver = stdinResolver;
+      stdinResolver = null;
+      ideStore.isWaitingForStdin = false;
+      ideStore.stdinPrompt = '';
+      resolver('');
     }
   },
 

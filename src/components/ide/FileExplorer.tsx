@@ -40,6 +40,12 @@ export const FileExplorer: React.FC = () => {
       case 'dart': return <span className={`${base} text-[#0175C2]`}>DT</span>;
       case 'rs': return <span className={`${base} text-[#DEA584]`}>RS</span>;
       case 'go': return <span className={`${base} text-[#00ADD8]`}>GO</span>;
+      case 'cpp': case 'cc': case 'cxx': case 'hpp': case 'h': return <span className={`${base} text-[#00599C]`}>C++</span>;
+      case 'c': return <span className={`${base} text-[#A8B9CC]`}>C</span>;
+      case 'java': return <span className={`${base} text-[#EA2D2E]`}>JV</span>;
+      case 'cs': return <span className={`${base} text-[#239120]`}>C#</span>;
+      case 'php': return <span className={`${base} text-[#777BB4]`}>PHP</span>;
+      case 'rb': return <span className={`${base} text-[#CC342D]`}>RB</span>;
       case 'json': return <span className={`${base}`} style={{ color: isDark ? '#98C379' : '#22863A' }}>{'{}'}</span>;
       default: return <FileCode2 className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} style={{ color: isDark ? '#A1A1AA' : '#999' }} />;
     }

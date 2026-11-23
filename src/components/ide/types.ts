@@ -35,7 +35,13 @@ export type ProjectTemplateId =
   | 'javascript-algo'
   | 'dart-flutter'
   | 'rust-basic'
-  | 'go-service';
+  | 'go-service'
+  | 'cpp-core'
+  | 'c-core'
+  | 'java-core'
+  | 'csharp-core'
+  | 'php-core'
+  | 'ruby-core';
 
 export interface ProjectTemplate {
   id: ProjectTemplateId;
