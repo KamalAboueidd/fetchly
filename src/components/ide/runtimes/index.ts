@@ -23,6 +23,26 @@ export const serverCompilerAdapter: RuntimeAdapter = {
 };
 
 export function getRuntimeForLanguage(lang: SupportedLanguage, hasHtmlFile = false): RuntimeAdapter {
+  if (lang === 'plaintext') {
+    return {
+      id: 'unsupported-runtime',
+      name: 'Unsupported Runtime',
+      supportedLanguages: ['plaintext'],
+      executionTarget: 'browser-iframe',
+      async execute({ entryFile }: ExecutionContext): Promise<RuntimeResult> {
+        return {
+          success: false,
+          logs: [{
+            id: 'err',
+            level: 'error',
+            message: `Cannot execute '${entryFile.name}': Unsupported file extension.`,
+            timestamp: new Date().toLocaleTimeString(),
+          }],
+          error: `Cannot execute '${entryFile.name}': Unsupported file extension.`,
+        };
+      },
+    };
+  }
   if (lang === 'python') {
     return pythonRuntimeAdapter;
   }

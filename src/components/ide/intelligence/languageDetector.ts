@@ -23,6 +23,7 @@ export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
   { id: 'dart', name: 'Dart', extensions: ['dart'], monacoId: 'dart' },
   { id: 'php', name: 'PHP', extensions: ['php', 'phtml'], monacoId: 'php' },
   { id: 'ruby', name: 'Ruby', extensions: ['rb'], monacoId: 'ruby' },
+  { id: 'plaintext', name: 'Plain Text', extensions: ['txt'], monacoId: 'plaintext' },
 ];
 
 export function detectLanguageFromFilename(filename: string): SupportedLanguage {
@@ -35,7 +36,7 @@ export function detectLanguageFromFilename(filename: string): SupportedLanguage 
       }
     }
   }
-  return 'javascript';
+  return 'plaintext';
 }
 
 export function detectLanguageFromContent(content: string): SupportedLanguage {
@@ -55,5 +56,5 @@ export function detectLanguageFromContent(content: string): SupportedLanguage {
   if (/^(\s*void\s+main\s*\(|\s*import\s+'package:)/m.test(trimmed)) return 'dart';
   if (/^(\s*def\s+[a-zA-Z0-9_]+\s*\(|\s*import\s+[a-zA-Z0-9_]+|\s*from\s+[a-zA-Z0-9_]+\s+import)/m.test(trimmed)) return 'python';
 
-  return 'javascript';
+  return 'plaintext';
 }

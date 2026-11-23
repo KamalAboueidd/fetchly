@@ -13,7 +13,8 @@ export type SupportedLanguage =
   | 'csharp'
   | 'java'
   | 'php'
-  | 'ruby';
+  | 'ruby'
+  | 'plaintext';
 
 export interface ProjectFile {
   id: string;

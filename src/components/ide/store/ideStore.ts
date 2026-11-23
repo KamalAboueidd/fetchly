@@ -82,7 +82,7 @@ function getLanguageFromExtension(name: string, content = ''): SupportedLanguage
   if (name.includes('.')) {
     return detectLanguageFromFilename(name);
   }
-  return content ? detectLanguageFromContent(content) : 'javascript';
+  return content ? detectLanguageFromContent(content) : 'plaintext';
 }
 
 export const ideActions = {

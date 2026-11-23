@@ -108,11 +108,38 @@ export const IdeWorkspace: React.FC = () => {
     // Clear previous logs on new execution for pristine output
     ideActions.clearLogs();
     clearMonacoModelMarkers();
+
+    // Validate file extension and language
+    const parts = currentActiveFile.name.split('.');
+    const ext = parts.length > 1 ? parts.pop()?.toLowerCase() : '';
+    const hasHtml = ideStore.files.some((f) => f.name.endsWith('.html'));
+
+    if (currentActiveFile.language === 'plaintext' || !ext) {
+      ideStore.isRunning = false;
+      ideStore.runtimeStatus = 'error';
+      ideStore.runtimeMessage = `Cannot execute file with extension '.${ext || 'none'}'`;
+      ideActions.addLog(
+        'error',
+        `Error: Cannot execute '${currentActiveFile.name}'. Unsupported or unrecognized file extension (.${ext || 'none'}). Please use a valid programming language extension (e.g., .js, .ts, .py, .cpp, .c, .rs, .go, .java, .cs, .php, .rb, .html).`
+      );
+      return;
+    }
+
+    if ((currentActiveFile.language === 'json' || currentActiveFile.language === 'css') && !hasHtml) {
+      ideStore.isRunning = false;
+      ideStore.runtimeStatus = 'error';
+      ideStore.runtimeMessage = `Cannot execute ${currentActiveFile.language.toUpperCase()} directly`;
+      ideActions.addLog(
+        'error',
+        `Error: Cannot execute '${currentActiveFile.name}' directly. Data and styling files (.${ext}) require an HTML entry point or application script to run.`
+      );
+      return;
+    }
+
     ideStore.isRunning = true;
     ideStore.runtimeStatus = 'running';
     ideStore.runtimeMessage = `Compiling & running ${currentActiveFile.name}...`;
 
-    const hasHtml = ideStore.files.some((f) => f.name.endsWith('.html'));
     const runtime = getRuntimeForLanguage(currentActiveFile.language, hasHtml);
 
     const result = await runtime.execute({
