@@ -20,8 +20,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ srcDoc, onRefresh })
   };
 
   const getDeviceWidthClass = () => {
-    if (snap.previewDevice === 'mobile') return 'max-w-[375px] h-[667px] border border-white/10 shadow-2xl';
-    if (snap.previewDevice === 'tablet') return 'max-w-[768px] h-[92%] border border-white/10 shadow-xl';
+    if (snap.previewDevice === 'mobile') return 'max-w-[375px] h-[667px] border border-white/10';
+    if (snap.previewDevice === 'tablet') return 'max-w-[768px] h-[92%] border border-white/10';
     return 'w-full h-full';
   };
 
@@ -32,19 +32,18 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ srcDoc, onRefresh })
       }`}
       style={!isFullscreen ? { width: `${snap.layout.previewWidth}px` } : undefined}
     >
-      {/* Preview Header Toolbar */}
-      <div className="h-9 px-3 flex items-center justify-between border-b border-white/10 bg-[#0A0A0A] shrink-0">
+      {/* Preview Header */}
+      <div className="h-9 px-3 flex items-center justify-between border-b border-white/10 bg-[#0A0A0A] shrink-0" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-          <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#A1A1AA]">
-            Preview
+          <span className="text-[11px] uppercase tracking-wider font-bold text-[#A1A1AA]">
+            Live Sandbox Viewport
           </span>
-          <span className="text-[10px] font-mono text-[#52525B]">
+          <span className="text-[10px] text-[#52525B]">
             {snap.previewDevice === 'mobile' ? '375px' : snap.previewDevice === 'tablet' ? '768px' : '100%'}
           </span>
         </div>
 
-        {/* Viewport switchers & Actions — clean outline icons */}
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -111,16 +110,30 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ srcDoc, onRefresh })
       </div>
 
       {/* Frame Container */}
-      <div className="flex-1 overflow-auto p-2 sm:p-3 flex items-center justify-center bg-[#080808] ide-scrollbar">
-        <div className={`transition-all duration-200 overflow-hidden ${getDeviceWidthClass()}`}>
-          <iframe
-            ref={iframeRef}
-            srcDoc={srcDoc}
-            title="Sandbox Live Preview"
-            sandbox="allow-scripts allow-modals"
-            className="w-full h-full border-0 bg-white"
-          />
-        </div>
+      <div className="flex-1 overflow-auto p-2 sm:p-3 flex items-center justify-center bg-[#0A0A0A] ide-scrollbar">
+        {srcDoc ? (
+          <div className={`transition-all duration-200 overflow-hidden ${getDeviceWidthClass()}`}>
+            <iframe
+              ref={iframeRef}
+              srcDoc={srcDoc}
+              title="Sandbox Live Preview"
+              sandbox="allow-scripts allow-modals"
+              className="w-full h-full border-0 bg-white"
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-4 text-[#3A3A3A]">
+            <img
+              src="/fetchly-arrow-logo.png"
+              alt=""
+              className="w-16 h-16 object-contain opacity-[0.08] select-none"
+              draggable={false}
+            />
+            <span className="text-xs" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+              Click Run to preview your code
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

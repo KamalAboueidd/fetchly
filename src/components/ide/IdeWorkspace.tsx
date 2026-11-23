@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
 import { ideStore, ideActions } from './store/ideStore';
 import { IdeNavbar } from './IdeNavbar';
+import { ActivityBar } from './ActivityBar';
 import { FileExplorer } from './FileExplorer';
 import { MonacoEditor } from './MonacoEditor';
 import { PreviewPanel } from './PreviewPanel';
@@ -19,6 +20,7 @@ export const IdeWorkspace: React.FC = () => {
   const [commandPaletteMode, setCommandPaletteMode] = useState<'commands' | 'files'>('commands');
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const hasRunOnce = useRef(false);
 
   // Active file resolution
   const activeFile = snap.files.find((f) => f.id === snap.activeFileId) || snap.files[0];
@@ -53,8 +55,12 @@ export const IdeWorkspace: React.FC = () => {
     ideStore.isRunning = false;
   };
 
-  // Trigger run on runTrigger change
+  // Trigger run on runTrigger change (skip initial mount)
   useEffect(() => {
+    if (!hasRunOnce.current) {
+      hasRunOnce.current = true;
+      return;
+    }
     handleExecute();
   }, [snap.runTrigger]);
 
@@ -74,44 +80,33 @@ export const IdeWorkspace: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isCtrlOrCmd = e.ctrlKey || e.metaKey;
 
-      // Ctrl + Enter: Run
       if (isCtrlOrCmd && e.key === 'Enter') {
         e.preventDefault();
         ideActions.triggerRun();
         return;
       }
-
-      // Ctrl + S: Save
       if (isCtrlOrCmd && e.key === 's') {
         e.preventDefault();
         ideActions.addLog('system', `Saved all files. Workspace in sync.`);
         return;
       }
-
-      // Ctrl + Shift + P: Command Palette
       if (isCtrlOrCmd && e.shiftKey && (e.key === 'P' || e.key === 'p')) {
         e.preventDefault();
         setCommandPaletteMode('commands');
         setIsCommandPaletteOpen(true);
         return;
       }
-
-      // Ctrl + P: Quick Open Files
       if (isCtrlOrCmd && !e.shiftKey && (e.key === 'p' || e.key === 'P')) {
         e.preventDefault();
         setCommandPaletteMode('files');
         setIsCommandPaletteOpen(true);
         return;
       }
-
-      // Ctrl + B: Toggle Explorer
       if (isCtrlOrCmd && (e.key === 'b' || e.key === 'B')) {
         e.preventDefault();
         ideActions.togglePanel('explorer');
         return;
       }
-
-      // Ctrl + J: Toggle Terminal
       if (isCtrlOrCmd && (e.key === 'j' || e.key === 'J')) {
         e.preventDefault();
         ideActions.togglePanel('terminal');
@@ -127,7 +122,8 @@ export const IdeWorkspace: React.FC = () => {
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (isResizingExplorer.current) {
-        ideActions.setPanelSize('explorer', e.clientX);
+        const activityBarWidth = 48;
+        ideActions.setPanelSize('explorer', e.clientX - activityBarWidth);
       }
       if (isResizingPreview.current) {
         ideActions.setPanelSize('preview', window.innerWidth - e.clientX);
@@ -166,8 +162,11 @@ export const IdeWorkspace: React.FC = () => {
         onRun={ideActions.triggerRun}
       />
 
-      {/* 2. Main Center Split (Explorer | Editor | Preview) */}
+      {/* 2. Main Center Split (ActivityBar | Explorer | Editor | Preview) */}
       <div className="flex-1 flex overflow-hidden relative">
+        {/* Activity Bar (Language Selector + Panel Toggles) */}
+        <ActivityBar />
+
         {/* Left: File Explorer Sidebar */}
         {snap.layout.explorerVisible && <FileExplorer />}
 
@@ -186,7 +185,7 @@ export const IdeWorkspace: React.FC = () => {
 
         {/* Center: Main Code Editor Panel with Explorer Tabs */}
         <div className="flex-1 flex flex-col overflow-hidden bg-[#080808] min-w-[280px]">
-          {/* Tabs Bar matching ExplorerTabs exactly */}
+          {/* Tabs Bar */}
           <div className="h-9 border-b border-white/10 bg-[#060606] flex items-stretch overflow-x-auto no-scrollbar shrink-0">
             {snap.openTabs.map((tabId) => {
               const file = snap.files.find((f) => f.id === tabId);
@@ -197,11 +196,12 @@ export const IdeWorkspace: React.FC = () => {
                 <div
                   key={tabId}
                   onClick={() => ideActions.setActiveFile(tabId)}
-                  className={`group relative flex items-center px-3.5 h-full border-r border-white/10 transition-colors duration-150 text-xs font-mono tracking-tight cursor-pointer rounded-none ${
+                  className={`group relative flex items-center px-3.5 h-full border-r border-white/10 transition-colors duration-150 text-xs tracking-tight cursor-pointer rounded-none ${
                     isActive
                       ? 'bg-[#080808] text-[#F2481B] border-b-2 border-b-[#F2481B] font-bold'
                       : 'text-[#A1A1AA] hover:text-[#FFFFFF] bg-transparent font-medium'
                   }`}
+                  style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}
                 >
                   <span>{file.name}</span>
 
@@ -232,7 +232,7 @@ export const IdeWorkspace: React.FC = () => {
                 settings={snap.settings}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#52525B]">
+              <div className="w-full h-full flex items-center justify-center text-xs text-[#52525B]" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
                 No file open. Select a file from the explorer.
               </div>
             )}

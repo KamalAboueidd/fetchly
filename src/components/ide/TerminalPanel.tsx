@@ -1,27 +1,38 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
 import { Terminal, Trash2, X, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 
 export const TerminalPanel: React.FC = () => {
   const snap = useSnapshot(ideStore);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to bottom when new logs appear
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [snap.logs.length]);
 
   if (!snap.layout.terminalVisible) return null;
 
   return (
     <div
-      className="border-t border-white/10 bg-[#080808] flex flex-col shrink-0 select-none font-mono text-xs"
-      style={{ height: `${snap.layout.terminalHeight}px` }}
+      className="border-t border-white/10 bg-[#080808] flex flex-col shrink-0 select-none text-xs"
+      style={{ height: `${snap.layout.terminalHeight}px`, fontFamily: "'Fira Code', 'JetBrains Mono', monospace" }}
     >
       {/* Titlebar */}
       <div className="h-8 border-b border-white/10 bg-[#0A0A0A] px-3 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
           <Terminal className="w-3.5 h-3.5 text-[#F2481B]" strokeWidth={2} />
-          <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#A1A1AA]">
-            Terminal & Console
+          <span className="text-[11px] uppercase tracking-wider font-bold text-[#A1A1AA]" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+            Sandbox Console
+          </span>
+          <span className="text-[10px] text-[#52525B]" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
+            {snap.logs.length} items
           </span>
 
-          {/* Status Indicator */}
+          {/* Status */}
           <div className="flex items-center gap-1.5 ml-2 text-[11px] text-[#A1A1AA]">
             {snap.runtimeStatus === 'running' && (
               <span className="flex items-center gap-1 text-[#F2481B]">
@@ -41,13 +52,9 @@ export const TerminalPanel: React.FC = () => {
                 <span>{snap.runtimeMessage}</span>
               </span>
             )}
-            {snap.runtimeStatus === 'idle' && (
-              <span className="text-[#52525B]">{snap.runtimeMessage}</span>
-            )}
           </div>
         </div>
 
-        {/* Action buttons */}
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -69,9 +76,9 @@ export const TerminalPanel: React.FC = () => {
       </div>
 
       {/* Output Stream */}
-      <div className="flex-1 overflow-auto p-3 space-y-1 font-mono text-[12px] leading-relaxed ide-scrollbar">
+      <div ref={scrollRef} className="flex-1 overflow-auto p-3 space-y-0.5 leading-relaxed ide-scrollbar">
         {snap.logs.length === 0 ? (
-          <div className="text-[#52525B] py-2">
+          <div className="text-[#52525B] py-2" style={{ fontFamily: "'Inter Tight', system-ui, sans-serif" }}>
             Terminal ready. Click Run (Ctrl+Enter) to execute your program.
           </div>
         ) : (
@@ -83,7 +90,7 @@ export const TerminalPanel: React.FC = () => {
             return (
               <div
                 key={log.id}
-                className={`flex items-start gap-2 py-0.5 px-1.5 rounded-none ${
+                className={`flex items-start gap-2 py-0.5 px-1.5 ${
                   isError
                     ? 'text-[#E06C75] bg-red-950/20'
                     : isWarn
@@ -93,25 +100,25 @@ export const TerminalPanel: React.FC = () => {
                     : 'text-[#FFFFFF]'
                 }`}
               >
-                <span className="text-[10px] text-[#52525B] shrink-0 font-mono">
+                <span className="text-[10px] text-[#52525B] shrink-0">
                   {log.timestamp}
                 </span>
 
                 <span
-                  className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1 shrink-0 ${
+                  className={`text-[9px] font-bold uppercase tracking-wider px-1 shrink-0 ${
                     isError
-                      ? 'text-[#E06C75] border border-[#E06C75]/40'
+                      ? 'text-[#E06C75] border border-[#E06C75]/30'
                       : isWarn
-                      ? 'text-[#E5C07B] border border-[#E5C07B]/40'
+                      ? 'text-[#E5C07B] border border-[#E5C07B]/30'
                       : isSystem
-                      ? 'text-[#61AFEF] border border-[#61AFEF]/40'
+                      ? 'text-[#61AFEF] border border-[#61AFEF]/30'
                       : 'text-[#A1A1AA] border border-white/10'
                   }`}
                 >
                   {log.level}
                 </span>
 
-                <pre className="flex-1 whitespace-pre-wrap break-all font-mono">
+                <pre className="flex-1 whitespace-pre-wrap break-all">
                   {log.message}
                 </pre>
 

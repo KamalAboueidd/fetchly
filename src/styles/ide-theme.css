@@ -1,23 +1,26 @@
 /* Fetchly Developer IDE Design System Tokens */
 
+/* Load Fira Code for the editor */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
 :root,
 .ide-dark {
-  --ide-bg: #080808;                       /* Ultra dark near-black */
-  --ide-panel: #060606;                    /* Header & tab bar */
-  --ide-surface: #111111;                  /* Subtle charcoal */
-  --ide-surface-2: #171717;                /* Elevated items */
-  --ide-border: rgba(255, 255, 255, 0.10); /* Ultra-thin crisp divider */
-  --ide-gutter: #080808;                   /* Line numbers pitch black */
-  --ide-gutter-text: #52525B;              /* Line numbers muted */
-  --ide-text: #FFFFFF;                     /* High-contrast pure white */
-  --ide-text-muted: #A1A1AA;               /* Secondary crisp gray */
-  --ide-accent: #F2481B;                   /* Fetchly brand orange */
+  --ide-bg: #080808;
+  --ide-panel: #060606;
+  --ide-surface: #111111;
+  --ide-surface-2: #171717;
+  --ide-border: rgba(255, 255, 255, 0.10);
+  --ide-gutter: #080808;
+  --ide-gutter-text: #52525B;
+  --ide-text: #FFFFFF;
+  --ide-text-muted: #A1A1AA;
+  --ide-accent: #F2481B;
 }
 
-/* Custom Sleek Scrollbar matching Explorer dark-scroll */
+/* Custom Sleek Scrollbar */
 .ide-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
 }
 .ide-scrollbar::-webkit-scrollbar {
   width: 5px;
@@ -27,11 +30,20 @@
   background: transparent;
 }
 .ide-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
 }
 .ide-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hide default scrollbar for tab bars */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes shimmer {

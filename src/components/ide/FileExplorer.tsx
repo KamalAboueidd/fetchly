@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useSnapshot } from 'valtio';
-import { File, Folder, FolderOpen, Plus, Trash2, Edit2, ChevronRight, ChevronDown, FileCode2 } from 'lucide-react';
+import { Plus, Trash2, Edit2, FileCode2 } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
-import type { ProjectFile } from './types';
 
 export const FileExplorer: React.FC = () => {
   const snap = useSnapshot(ideStore);
@@ -30,24 +29,28 @@ export const FileExplorer: React.FC = () => {
 
   const getFileIcon = (fileName: string) => {
     const ext = fileName.split('.').pop()?.toLowerCase();
+    const base = 'text-[10px] font-bold mr-1.5 leading-none';
     switch (ext) {
       case 'html':
-        return <span className="text-[#E06C75] text-xs font-mono font-bold mr-1.5">&lt;/&gt;</span>;
+        return <span className={`${base} text-[#E06C75]`}>&lt;/&gt;</span>;
       case 'css':
-        return <span className="text-[#61AFEF] text-xs font-mono font-bold mr-1.5">#</span>;
+        return <span className={`${base} text-[#61AFEF]`}>#</span>;
       case 'js':
+      case 'mjs':
+        return <span className={`${base} text-[#E5C07B]`}>JS</span>;
       case 'ts':
-        return <span className="text-[#E5C07B] text-xs font-mono font-bold mr-1.5">JS</span>;
+      case 'tsx':
+        return <span className={`${base} text-[#3178C6]`}>TS</span>;
       case 'py':
-        return <span className="text-[#61AFEF] text-xs font-mono font-bold mr-1.5">PY</span>;
+        return <span className={`${base} text-[#3572A5]`}>PY</span>;
       case 'dart':
-        return <span className="text-[#00B4AB] text-xs font-mono font-bold mr-1.5">DT</span>;
+        return <span className={`${base} text-[#00B4AB]`}>DT</span>;
       case 'rs':
-        return <span className="text-[#D19A66] text-xs font-mono font-bold mr-1.5">RS</span>;
+        return <span className={`${base} text-[#D19A66]`}>RS</span>;
       case 'go':
-        return <span className="text-[#00ADD8] text-xs font-mono font-bold mr-1.5">GO</span>;
+        return <span className={`${base} text-[#00ADD8]`}>GO</span>;
       case 'json':
-        return <span className="text-[#98C379] text-xs font-mono font-bold mr-1.5">{}</span>;
+        return <span className={`${base} text-[#98C379]`}>{'{}'}</span>;
       default:
         return <FileCode2 className="w-3.5 h-3.5 text-[#A1A1AA] mr-1.5" strokeWidth={1.75} />;
     }
@@ -56,25 +59,21 @@ export const FileExplorer: React.FC = () => {
   return (
     <aside
       className="h-full flex flex-col select-none border-r border-white/10 bg-[#080808] text-[#FFFFFF]"
-      style={{ width: `${snap.layout.explorerWidth}px` }}
+      style={{ width: `${snap.layout.explorerWidth}px`, fontFamily: "'Inter Tight', system-ui, sans-serif" }}
     >
       {/* Explorer Header */}
       <div className="h-9 px-3 flex items-center justify-between border-b border-white/10 bg-[#0A0A0A] shrink-0">
-        <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#A1A1AA]">
+        <span className="text-[11px] uppercase tracking-wider font-bold text-[#A1A1AA]">
           Files
         </span>
-
-        {/* Action icons — NO background containers */}
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setIsCreatingFile(true)}
-            title="New File"
-            className="p-1 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" strokeWidth={2} />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsCreatingFile(true)}
+          title="New File"
+          className="p-1 text-[#A1A1AA] hover:text-[#FFFFFF] transition-colors"
+        >
+          <Plus className="w-3.5 h-3.5" strokeWidth={2} />
+        </button>
       </div>
 
       {/* New File Inline Input */}
@@ -87,7 +86,8 @@ export const FileExplorer: React.FC = () => {
             onChange={(e) => setNewFileName(e.target.value)}
             onBlur={() => setIsCreatingFile(false)}
             placeholder="filename.ext"
-            className="w-full bg-[#080808] border border-[#F2481B] text-xs font-mono text-[#FFFFFF] px-2 py-1 outline-none"
+            className="w-full bg-[#080808] border border-[#F2481B] text-xs text-[#FFFFFF] px-2 py-1 outline-none"
+            style={{ fontFamily: "'Fira Code', monospace" }}
           />
         </form>
       )}
@@ -111,7 +111,8 @@ export const FileExplorer: React.FC = () => {
                   value={renameValue}
                   onChange={(e) => setRenameValue(e.target.value)}
                   onBlur={() => setEditingFileId(null)}
-                  className="w-full bg-[#080808] border border-[#F2481B] text-xs font-mono text-[#FFFFFF] px-1.5 py-0.5 outline-none"
+                  className="w-full bg-[#080808] border border-[#F2481B] text-xs text-[#FFFFFF] px-1.5 py-0.5 outline-none"
+                  style={{ fontFamily: "'Fira Code', monospace" }}
                 />
               </form>
             );
@@ -121,10 +122,10 @@ export const FileExplorer: React.FC = () => {
             <div
               key={file.id}
               onClick={() => ideActions.setActiveFile(file.id)}
-              className={`group flex items-center justify-between px-3 py-1.5 cursor-pointer text-xs font-mono transition-colors ${
+              className={`group flex items-center justify-between px-3 py-1.5 cursor-pointer text-xs transition-colors ${
                 isActive
-                  ? 'bg-[#171717] text-[#FFFFFF] font-bold border-l-2 border-[#F2481B]'
-                  : 'text-[#A1A1AA] hover:bg-[#111111] hover:text-[#FFFFFF]'
+                  ? 'bg-[#141414] text-[#FFFFFF] font-bold border-l-2 border-[#F2481B]'
+                  : 'text-[#A1A1AA] hover:bg-[#0E0E0E] hover:text-[#FFFFFF]'
               }`}
             >
               <div className="flex items-center min-w-0">
@@ -132,7 +133,6 @@ export const FileExplorer: React.FC = () => {
                 <span className="truncate">{file.name}</span>
               </div>
 
-              {/* Action buttons on hover — purely outline without backgrounds */}
               <div className="hidden group-hover:flex items-center gap-1 shrink-0 ml-1">
                 <button
                   type="button"

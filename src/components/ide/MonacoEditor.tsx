@@ -73,6 +73,10 @@ function loadMonaco(): Promise<any> {
             'editorBracketMatch.border': '#F2481B',
             'editorOverviewRuler.border': '#171717',
             'minimap.background': '#080808',
+            'scrollbar.shadow': '#00000000',
+            'scrollbarSlider.background': '#ffffff15',
+            'scrollbarSlider.hoverBackground': '#ffffff25',
+            'scrollbarSlider.activeBackground': '#ffffff35',
           },
         });
         resolve(monaco);
@@ -110,7 +114,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
             language: mapLanguageToMonaco(file.language),
             theme: 'fetchly-oled',
             fontSize: settings.fontSize,
-            fontFamily: "'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace",
+            fontFamily: "'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace",
             fontLigatures: true,
             tabSize: settings.tabSize,
             minimap: { enabled: settings.minimap },
@@ -120,13 +124,14 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
             smoothScrolling: true,
             automaticLayout: true,
             scrollBeyondLastLine: false,
-            padding: { top: 12, bottom: 12 },
+            padding: { top: 14, bottom: 14 },
             renderLineHighlight: 'all',
             cursorBlinking: 'smooth',
             cursorSmoothCaretAnimation: 'on',
+            lineHeight: 22,
+            letterSpacing: 0.3,
           });
 
-          // Change event
           editor.onDidChangeModelContent(() => {
             if (!isUpdatingFromProp.current) {
               const val = editor.getValue();
@@ -134,7 +139,6 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
             }
           });
 
-          // Ctrl+Enter shortcut to Run
           editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
             onRun();
           });
@@ -142,7 +146,6 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
           editorRef.current = editor;
           setMonacoLoaded(true);
         } else {
-          // Switch model / file
           const currentModel = editorRef.current.getModel();
           const targetLang = mapLanguageToMonaco(file.language);
 
@@ -157,7 +160,7 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
         }
       })
       .catch((err) => {
-        console.warn('Monaco Editor load failed, falling back to textarea editor:', err);
+        console.warn('Monaco Editor load failed:', err);
       });
 
     return () => {
@@ -193,9 +196,9 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
     <div className="w-full h-full relative overflow-hidden bg-[#080808]">
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Fallback & Loading Shimmer */}
+      {/* Fallback & Loading */}
       {!monacoLoaded && (
-        <div className="absolute inset-0 flex flex-col p-4 font-mono text-[13px] bg-[#080808] text-[#52525B] space-y-2">
+        <div className="absolute inset-0 flex flex-col p-4 text-[13px] bg-[#080808] text-[#52525B] space-y-2" style={{ fontFamily: "'Fira Code', monospace" }}>
           {file.content.split('\n').slice(0, 20).map((line, i) => (
             <div key={i} className="flex gap-4">
               <span className="w-6 text-right select-none opacity-40">{i + 1}</span>
@@ -210,37 +213,21 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
 
 function mapLanguageToMonaco(lang: string): string {
   switch (lang) {
-    case 'javascript':
-      return 'javascript';
-    case 'typescript':
-      return 'typescript';
-    case 'html':
-      return 'html';
-    case 'css':
-      return 'css';
-    case 'json':
-      return 'json';
-    case 'python':
-      return 'python';
-    case 'rust':
-      return 'rust';
-    case 'go':
-      return 'go';
-    case 'cpp':
-      return 'cpp';
-    case 'c':
-      return 'c';
-    case 'csharp':
-      return 'csharp';
-    case 'java':
-      return 'java';
-    case 'php':
-      return 'php';
-    case 'ruby':
-      return 'ruby';
-    case 'dart':
-      return 'dart';
-    default:
-      return 'plaintext';
+    case 'javascript': return 'javascript';
+    case 'typescript': return 'typescript';
+    case 'html': return 'html';
+    case 'css': return 'css';
+    case 'json': return 'json';
+    case 'python': return 'python';
+    case 'rust': return 'rust';
+    case 'go': return 'go';
+    case 'cpp': return 'cpp';
+    case 'c': return 'c';
+    case 'csharp': return 'csharp';
+    case 'java': return 'java';
+    case 'php': return 'php';
+    case 'ruby': return 'ruby';
+    case 'dart': return 'dart';
+    default: return 'plaintext';
   }
 }
