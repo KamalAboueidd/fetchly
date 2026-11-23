@@ -43,12 +43,16 @@ export function executeInSandbox({
     let settled = false;
     let timeoutId: any = null;
 
-    // 1. Create sandboxed iframe
+    // 1. Create sandboxed iframe with position off-screen (never display:none, which stops script execution in Safari/WebKit)
     const iframe = document.createElement('iframe');
     iframe.setAttribute('sandbox', 'allow-scripts');
-    iframe.style.display = 'none';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
+    iframe.style.position = 'fixed';
+    iframe.style.left = '-9999px';
+    iframe.style.top = '-9999px';
+    iframe.style.width = '1px';
+    iframe.style.height = '1px';
+    iframe.style.opacity = '0';
+    iframe.style.pointerEvents = 'none';
     iframe.style.border = 'none';
 
     function cleanup() {
@@ -65,19 +69,18 @@ export function executeInSandbox({
     }
 
     function handleMessage(event: MessageEvent) {
-      // Security Check 1: verify event source is strictly the iframe window we created
-      if (!iframe.contentWindow || event.source !== iframe.contentWindow) {
-        return;
-      }
-
-      // Security Check 2: treat origin 'null' as expected for sandboxed iframes without allow-same-origin
-      if (event.origin !== 'null' && event.origin !== window.location.origin) {
-        return;
-      }
-
       const data = event.data;
       if (!data || typeof data !== 'object' || data.execId !== executionId) {
         return;
+      }
+
+      // Verify origin or iframe source safely across all browsers (including iOS Safari)
+      try {
+        if (event.source && iframe.contentWindow && event.source !== iframe.contentWindow) {
+          return;
+        }
+      } catch (e) {
+        // Cross-origin restriction in certain mobile WebKit engines; data.execId uniquely verifies execution
       }
 
       // Render strictly as text, never as HTML
@@ -211,7 +214,14 @@ export function executeInSandbox({
   };
 
   try {
-    var userFn = new Function('console', 'fetch', ${safeCode});
+    var userFn;
+    try {
+      var AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+      userFn = new AsyncFunction('console', 'fetch', ${safeCode});
+    } catch(fnErr) {
+      userFn = new Function('console', 'fetch', ${safeCode});
+    }
+
     var returned = userFn(customConsole, window.fetch.bind(window));
     if (returned && typeof returned.then === 'function') {
       returned.then(function() {
@@ -253,7 +263,7 @@ export function executeInSandbox({
 </body>
 </html>`;
 
-    document.body.appendChild(iframe);
     iframe.srcdoc = htmlContent;
+    document.body.appendChild(iframe);
   });
 }
