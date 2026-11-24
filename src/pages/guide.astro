@@ -80,7 +80,7 @@ const faqSchema = {
           Complete Platform Guide
         </span>
 
-        <h1 class="mt-3 text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.75rem] font-black tracking-[-0.035em] text-[var(--text)] leading-[1.06] max-w-[22ch]">
+        <h1 class="mt-3 text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[22ch]">
           Everything Fetchly can do — and how to use it.
         </h1>
 
@@ -100,8 +100,8 @@ const faqSchema = {
           <span><strong class="text-[var(--text)] font-black">7</strong> Core workflows</span>
         </div>
 
-        {/* Section jump links */}
-        <nav aria-label="Guide sections" class="mt-9 flex flex-wrap gap-2">
+        {/* Section jump links — clean inline editorial navigation */}
+        <nav aria-label="Guide sections" class="mt-9 pt-6 border-t border-[var(--border)] flex flex-wrap gap-x-6 gap-y-2.5">
           {[
             { href: '#explorer', label: '01. Explorer' },
             { href: '#try-it', label: '02. Live Runner' },
@@ -114,7 +114,7 @@ const faqSchema = {
           ].map((item) => (
             <a
               href={item.href}
-              class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+              class="text-xs sm:text-sm font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-150"
             >
               {item.label}
             </a>
@@ -137,7 +137,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">01</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Explorer</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Find any public API in seconds.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -165,8 +165,12 @@ const faqSchema = {
               ))}
             </ol>
 
-            <a href={EXPLORER_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
-              Open Explorer
+            <a
+              href={EXPLORER_PAGE}
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open Explorer</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
             </a>
           </div>
 
@@ -207,7 +211,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">02</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Live API Runner</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Run a real API request from your browser — instantly.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -233,6 +237,14 @@ const faqSchema = {
                 </li>
               ))}
             </ol>
+
+            <a
+              href={EXPLORER_PAGE}
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Try a live request in Explorer</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -252,7 +264,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">03</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Collections</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Pre-built API stacks for your project type.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -275,8 +287,12 @@ const faqSchema = {
               ))}
             </div>
 
-            <a href={COLLECTIONS_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
-              Browse Collections
+            <a
+              href={COLLECTIONS_PAGE}
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Browse Collections</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
             </a>
           </div>
 
@@ -317,7 +333,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">04</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Compare</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Pick the right API before you write a single line.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -333,18 +349,19 @@ const faqSchema = {
                 { label: 'Free tier limits', desc: 'Hard quotas and free allowances shown clearly.' },
                 { label: 'Try It support', desc: 'Verify which APIs can be tested live inside Fetchly.' },
               ].map((row) => (
-                <div class="flex gap-3 py-3 border-b border-[var(--border)] last:border-0 items-baseline">
-                  <span class="flex-shrink-0 w-2 h-2 rounded-full bg-[var(--accent)]"></span>
-                  <div>
-                    <strong class="text-sm font-bold text-[var(--text)]">{row.label}: </strong>
-                    <span class="text-sm text-[var(--text-muted)] font-medium">{row.desc}</span>
-                  </div>
+                <div class="py-3 border-b border-[var(--border)] last:border-0">
+                  <strong class="text-sm font-bold text-[var(--text)]">{row.label}: </strong>
+                  <span class="text-sm text-[var(--text-muted)] font-medium">{row.desc}</span>
                 </div>
               ))}
             </div>
 
-            <a href={COMPARE_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
-              Open Compare
+            <a
+              href={COMPARE_PAGE}
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open Compare</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
             </a>
           </div>
         </div>
@@ -365,7 +382,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">05</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">IDE</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Write and run code that actually hits the API.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -390,8 +407,12 @@ const faqSchema = {
               ))}
             </div>
 
-            <a href="/ide" class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
-              Open IDE
+            <a
+              href="/ide"
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open IDE</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
             </a>
           </div>
 
@@ -432,7 +453,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">06</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Status & Health</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Know if an API is actually up before you rely on it.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -454,8 +475,12 @@ const faqSchema = {
               ))}
             </div>
 
-            <a href="/status" class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
-              View Status Board
+            <a
+              href="/status"
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">View Status Board</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
             </a>
           </div>
         </div>
@@ -476,7 +501,7 @@ const faqSchema = {
               <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">07</span>
               <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">CORS Explained</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
               Why some APIs get blocked in the browser — and how Fetchly solves it.
             </h2>
             <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
@@ -486,20 +511,37 @@ const faqSchema = {
             </p>
 
             <div class="mt-7 flex flex-col gap-4">
-              <div class="p-4 rounded-xl border border-red-200 bg-red-50/70">
-                <p class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1.5">Common browser error</p>
-                <code class="text-xs font-mono text-red-700 leading-relaxed break-all">
-                  Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource...
-                </code>
+              <div class="rounded-xl border border-[var(--code-border)] bg-[var(--code-bg)] overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-[var(--code-border)]">
+                  <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--code-muted)]">
+                    Browser Console Error
+                  </span>
+                </div>
+                <div class="p-4">
+                  <code class="block text-[13px] font-mono text-[#FF8A80] leading-relaxed break-words">
+                    Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource.
+                  </code>
+                </div>
               </div>
-              <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/70">
-                <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1.5">How Fetchly helps</p>
-                <p class="text-sm text-emerald-900 font-medium leading-relaxed">
-                  Every API is tagged <strong>CORS Ready</strong> or <strong>Requires Proxy</strong>.
+
+              <div class="p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                <span class="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text)] mb-2">
+                  How Fetchly Solves This
+                </span>
+                <p class="text-sm sm:text-[15px] text-[var(--text-muted)] font-medium leading-relaxed">
+                  Every API is tagged <strong class="text-[var(--text)]">CORS Ready</strong> or <strong class="text-[var(--text)]">Requires Proxy</strong>.
                   Filter by CORS Ready to pick endpoints that work directly from frontend JavaScript with zero backend proxy needed.
                 </p>
               </div>
             </div>
+
+            <a
+              href={EXPLORER_PAGE}
+              class="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Explore CORS-Ready APIs</span>
+              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            </a>
           </div>
 
           {/* Illustration */}
@@ -524,7 +566,7 @@ const faqSchema = {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div class="lg:col-span-4">
             <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">FAQ</span>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)]">
+            <h2 class="mt-3 text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)]">
               Common questions.
             </h2>
           </div>
@@ -552,7 +594,7 @@ const faqSchema = {
     <section class="py-16 sm:py-24">
       <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         <img src="/favicon.svg" alt="Fetchly" width="40" height="40" class="w-10 h-10 mb-5 select-none opacity-90" />
-        <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] max-w-[22ch] leading-tight">
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] max-w-[22ch] leading-tight">
           Start building with real data right now.
         </h2>
         <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed max-w-[42ch]">
