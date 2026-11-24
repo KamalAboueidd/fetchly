@@ -11,22 +11,14 @@ const LANGUAGE_DISPLAY_NAMES: Record<string, string> = {
   javascript: 'JavaScript',
   typescript: 'TypeScript',
   python: 'Python',
-  rust: 'Rust',
-  go: 'Go',
   cpp: 'C++',
   c: 'C',
-  csharp: 'C#',
   java: 'Java',
-  php: 'PHP',
-  ruby: 'Ruby',
-  dart: 'Dart',
   html: 'HTML',
   css: 'CSS',
   json: 'JSON',
   plaintext: 'Plain Text',
 };
-
-const SYNTAX_CHECK_ONLY_LANGUAGES = ['csharp', 'php', 'ruby', 'dart'];
 
 export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
   const snap = useSnapshot(ideStore);
@@ -35,7 +27,6 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
   const activeFile = snap.files.find((f) => f.id === snap.activeFileId) || snap.files[0];
   const langKey = activeFile?.language || 'javascript';
   const langName = LANGUAGE_DISPLAY_NAMES[langKey] || (langKey.charAt(0).toUpperCase() + langKey.slice(1));
-  const isSyntaxCheckOnly = SYNTAX_CHECK_ONLY_LANGUAGES.includes(langKey);
 
   const status = snap.runtimeStatus;
   const isRunning = status === 'running';
@@ -88,7 +79,7 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
           ) : isSuccess ? (
             <span className="flex items-center gap-1 text-[#22C55E]">
               <CheckCircle2 className="w-3 h-3 shrink-0" />
-              <span className="text-[10px]">{isSyntaxCheckOnly ? 'Syntax OK' : 'Success'}</span>
+              <span className="text-[10px]">Success</span>
             </span>
           ) : (
             <span className="flex items-center gap-1 text-zinc-500">
@@ -135,15 +126,10 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
 
       {/* Right side: Language Name, Syntax Check Tag, UTF-8, Powered by */}
       <div className="flex items-center gap-2.5 text-[10px] shrink-0">
-        {/* Active Language with exact capitalization and syntax-check tag */}
+        {/* Active Language with exact capitalization */}
         <div className="flex items-center gap-1">
           <Code2 className="w-3 h-3" style={{ color: textMuted }} />
           <span>{langName}</span>
-          {isSyntaxCheckOnly && (
-            <span className="hidden sm:inline text-[9px] px-1 py-0.2 rounded bg-zinc-500/10 text-zinc-400 border border-zinc-500/20 font-mono">
-              Syntax check only
-            </span>
-          )}
         </div>
 
         {/* Tab Size & Encoding (desktop only >= lg) */}

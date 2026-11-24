@@ -357,7 +357,7 @@ export const IdeWorkspace: React.FC = () => {
       ideStore.runtimeMessage = `Cannot execute file with extension '.${ext || 'none'}'`;
       ideActions.addLog(
         'error',
-        `Error: Cannot execute '${currentActiveFile.name}'. Unsupported or unrecognized file extension (.${ext || 'none'}). Please use a valid programming language extension (e.g., .js, .ts, .py, .cpp, .c, .rs, .go, .java, .cs, .php, .rb, .html).`
+        `Error: Cannot execute '${currentActiveFile.name}'. Unsupported file extension (.${ext || 'none'}). Supported executable languages: JavaScript (.js), TypeScript (.ts), Python (.py), C/C++ (.cpp, .c), Java (.java), HTML (.html).`
       );
       return;
     }

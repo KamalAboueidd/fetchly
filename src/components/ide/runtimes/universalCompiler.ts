@@ -166,18 +166,7 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
   }
 
   // Check required entry points
-  if (lang === 'go') {
-    if (!code.includes('package main')) {
-      return { file: fileName, line: 1, column: 1, message: "package clause missing: expected 'package main'", severity: 'error' };
-    }
-    if (!code.includes('func main()')) {
-      return { file: fileName, line: 1, column: 1, message: 'undefined: main (function main is undeclared in the main package)', severity: 'error' };
-    }
-  } else if (lang === 'rust') {
-    if (!code.includes('fn main()')) {
-      return { file: fileName, line: 1, column: 1, message: "error[E0601]: `main` function not found in crate", severity: 'error' };
-    }
-  } else if (lang === 'cpp' || lang === 'c') {
+  if (lang === 'cpp' || lang === 'c') {
     if (!code.includes('main(')) {
       return { file: fileName, line: 1, column: 1, message: "undefined reference to `main' (ld error: entry point missing)", severity: 'error' };
     }
@@ -185,18 +174,10 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
     if (!code.includes('main(')) {
       return { file: fileName, line: 1, column: 1, message: 'Error: Main method not found in class (public static void main(String[] args))', severity: 'error' };
     }
-  } else if (lang === 'csharp') {
-    if (!code.includes('Main(') && !code.includes('Console.')) {
-      return { file: fileName, line: 1, column: 1, message: "error CS5001: Program does not contain a static 'Main' method", severity: 'error' };
-    }
-  } else if (lang === 'dart') {
-    if (!code.includes('main()')) {
-      return { file: fileName, line: 1, column: 1, message: "Error: No 'main' method found in executable", severity: 'error' };
-    }
   }
 
-  // Semicolon checks for C-style languages
-  if (['c', 'cpp', 'java', 'csharp', 'dart', 'php'].includes(lang)) {
+  // Semicolon checks for C-style compiled languages
+  if (['c', 'cpp', 'java'].includes(lang)) {
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
       if (!line) continue;
@@ -445,24 +426,16 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     );
   }
 
-  // Step 3: Simulated Languages (C#, PHP, Ruby, Dart)
-  // Disable Run and show syntax check notice. No fake simulation.
-  if (['csharp', 'php', 'ruby', 'dart'].includes(lang)) {
-    const duration = Math.round(performance.now() - startTime);
-    const noticeMsg = 'Syntax check only: this language is not executed in the browser';
-    context.onStatusChange('success', noticeMsg);
-    context.onLog('info', `Syntax check passed for ${fileName}. ${noticeMsg}.`);
-    return {
-      success: true,
-      durationMs: duration,
-    };
-  }
-
-  // Unsupported language
+  // Unsupported language (only real executable runtimes are allowed)
   const duration = Math.round(performance.now() - startTime);
-  const unsuppMsg = `Cannot execute '${fileName}': No runtime available for language '${lang}'.`;
+  const unsuppMsg = `Cannot execute '${fileName}': No active execution runtime for language '${lang}'.`;
   context.onStatusChange('error', unsuppMsg);
   context.onLog('error', unsuppMsg);
+  return {
+    success: false,
+    durationMs: duration,
+    error: unsuppMsg,
+  };
   return {
     success: false,
     durationMs: duration,

@@ -116,25 +116,6 @@ h1 {
     ],
   },
   {
-    id: 'dart-flutter',
-    name: 'Dart',
-    description: 'Dart language sandbox',
-    category: 'Mobile',
-    mainLanguage: 'dart',
-    defaultEntryFile: 'main.dart',
-    files: [
-      {
-        id: 'file-main-dart',
-        name: 'main.dart',
-        path: '/main.dart',
-        language: 'dart',
-        content: `void main() {
-  print("Hello in Fetchly App");
-}`,
-      },
-    ],
-  },
-  {
     id: 'cpp-core',
     name: 'C++',
     description: 'C++ programming environment',
@@ -196,66 +177,6 @@ int main() {
         System.out.println("Hello in Fetchly App");
     }
 }`,
-      },
-    ],
-  },
-  {
-    id: 'csharp-core',
-    name: 'C#',
-    description: 'C# .NET execution environment',
-    category: 'Backend',
-    mainLanguage: 'csharp',
-    defaultEntryFile: 'Program.cs',
-    files: [
-      {
-        id: 'file-program-cs',
-        name: 'Program.cs',
-        path: '/Program.cs',
-        language: 'csharp',
-        content: `using System;
-
-class Program {
-    static void Main() {
-        Console.WriteLine("Hello in Fetchly App");
-    }
-}`,
-      },
-    ],
-  },
-  {
-    id: 'php-core',
-    name: 'PHP',
-    description: 'PHP execution environment',
-    category: 'Backend',
-    mainLanguage: 'php',
-    defaultEntryFile: 'index.php',
-    files: [
-      {
-        id: 'file-index-php',
-        name: 'index.php',
-        path: '/index.php',
-        language: 'php',
-        content: `<?php
-
-echo "Hello in Fetchly App\\n";
-`,
-      },
-    ],
-  },
-  {
-    id: 'ruby-core',
-    name: 'Ruby',
-    description: 'Ruby execution environment',
-    category: 'Backend',
-    mainLanguage: 'ruby',
-    defaultEntryFile: 'main.rb',
-    files: [
-      {
-        id: 'file-main-rb',
-        name: 'main.rb',
-        path: '/main.rb',
-        language: 'ruby',
-        content: `puts "Hello in Fetchly App"`,
       },
     ],
   },
