@@ -122,8 +122,17 @@ const IdeEmptyState: React.FC<{
       ext: 'cpp',
       defaultFile: 'main.cpp',
       icon: '/icons/languages/cpp.svg',
-      desc: 'Remote compiled execution',
+      desc: 'GCC 13.2 remote compiler',
       template: `// Fetchly Sandbox - C++ Remote Compiler\n#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++ in Fetchly IDE!" << std::endl;\n    return 0;\n}\n`,
+    },
+    {
+      id: 'java',
+      name: 'Java',
+      ext: 'java',
+      defaultFile: 'Main.java',
+      icon: '/icons/languages/java.svg',
+      desc: 'JDK 21 LTS remote compiler',
+      template: `// Fetchly Sandbox - Java JDK 21\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Java in Fetchly IDE!");\n    }\n}\n`,
     },
   ];
 
@@ -323,8 +332,8 @@ export const IdeWorkspace: React.FC = () => {
       ideActions.updateContent(currentActiveFile.id, liveVal);
     }
 
-    // For remote compiled languages (C, C++, Rust), ask for confirmation once per tab session
-    if (['c', 'cpp', 'rust'].includes(currentActiveFile.language)) {
+    // For remote compiled languages (C, C++, Java), ask for confirmation once per tab session
+    if (['c', 'cpp', 'java'].includes(currentActiveFile.language)) {
       if (!remoteRunConfirmedRef.current) {
         ideActions.setRemoteRunConfirmOpen(true);
         return;

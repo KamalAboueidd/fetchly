@@ -26,7 +26,7 @@ const LANGUAGE_DISPLAY_NAMES: Record<string, string> = {
   plaintext: 'Plain Text',
 };
 
-const SYNTAX_CHECK_ONLY_LANGUAGES = ['go', 'java', 'csharp', 'php', 'ruby', 'dart'];
+const SYNTAX_CHECK_ONLY_LANGUAGES = ['csharp', 'php', 'ruby', 'dart'];
 
 export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
   const snap = useSnapshot(ideStore);

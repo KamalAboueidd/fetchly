@@ -135,48 +135,6 @@ h1 {
     ],
   },
   {
-    id: 'rust-basic',
-    name: 'Rust',
-    description: 'Rust programming sandbox',
-    category: 'Systems',
-    mainLanguage: 'rust',
-    defaultEntryFile: 'main.rs',
-    files: [
-      {
-        id: 'file-main-rs',
-        name: 'main.rs',
-        path: '/main.rs',
-        language: 'rust',
-        content: `fn main() {
-    println!("Hello in Fetchly App");
-}`,
-      },
-    ],
-  },
-  {
-    id: 'go-service',
-    name: 'Go',
-    description: 'Go programming sandbox',
-    category: 'Backend',
-    mainLanguage: 'go',
-    defaultEntryFile: 'main.go',
-    files: [
-      {
-        id: 'file-main-go',
-        name: 'main.go',
-        path: '/main.go',
-        language: 'go',
-        content: `package main
-
-import "fmt"
-
-func main() {
-	fmt.Println("Hello in Fetchly App")
-}`,
-      },
-    ],
-  },
-  {
     id: 'cpp-core',
     name: 'C++',
     description: 'C++ programming environment',

@@ -221,9 +221,9 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
   return null;
 }
 
-// 2. Real Godbolt Compiler API Runner for C, C++, and Rust
+// 2. Real Godbolt Compiler API Runner for C, C++, and Java
 async function runWithGodboltCompiler(
-  lang: 'cpp' | 'c' | 'rust',
+  lang: 'cpp' | 'c' | 'java',
   code: string,
   fileName: string,
   context: ExecutionContext,
@@ -244,9 +244,16 @@ async function runWithGodboltCompiler(
   }
   lastRemoteCompileTimestamp = now;
 
-  const compilerId = lang === 'rust' ? 'r1750' : 'g132';
+  const compilerId = lang === 'java' ? 'java2102' : 'g132';
   const userArgs = lang === 'c' ? '-x c' : '';
   const calmUnavailableMsg = 'The compiler service is busy or unavailable. Try again in a moment.';
+
+  // In Godbolt, Java source is placed into example.java.
+  // To allow standard classes like 'public class Main' without file-naming errors,
+  // transform top-level 'public class' to 'class'.
+  const processedCode = lang === 'java'
+    ? code.replace(/\bpublic\s+class\s+(\w+)/g, 'class $1')
+    : code;
 
   try {
     const controller = new AbortController();
@@ -261,7 +268,7 @@ async function runWithGodboltCompiler(
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          source: code,
+          source: processedCode,
           options: {
             userArguments: userArgs,
             compilerOptions: { executorRequest: true },
@@ -416,10 +423,12 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     };
   }
 
-  // Step 2: Handle C, C++, and Rust -> Remote Compiler Explorer
-  if (lang === 'cpp' || lang === 'c' || lang === 'rust') {
+  // Step 2: Handle C, C++, and Java -> Remote Compiler Explorer
+  if (lang === 'cpp' || lang === 'c' || lang === 'java') {
     let userStdinValue = '';
-    const needsInput = /scanf|std::cin|gets|fgets/.test(code);
+    const needsInput = lang === 'java'
+      ? /Scanner|System\.in|BufferedReader/.test(code)
+      : /scanf|std::cin|gets|fgets/.test(code);
     if (needsInput) {
       context.onLog('system', '[WAITING FOR INPUT] Program requires stdin...');
       userStdinValue = await ideActions.requestStdin('Input:');
@@ -427,7 +436,7 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
 
     context.onStatusChange('running', `Compiling ${lang.toUpperCase()} via Compiler Explorer...`);
     return runWithGodboltCompiler(
-      lang as 'cpp' | 'c' | 'rust',
+      lang as 'cpp' | 'c' | 'java',
       code,
       fileName,
       context,
@@ -436,9 +445,9 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
     );
   }
 
-  // Step 3: Simulated Languages (Go, Java, C#, PHP, Ruby, Dart)
-  // Per requirement (a): Disable Run and show syntax check notice. No fake simulation.
-  if (['go', 'java', 'csharp', 'php', 'ruby', 'dart'].includes(lang)) {
+  // Step 3: Simulated Languages (C#, PHP, Ruby, Dart)
+  // Disable Run and show syntax check notice. No fake simulation.
+  if (['csharp', 'php', 'ruby', 'dart'].includes(lang)) {
     const duration = Math.round(performance.now() - startTime);
     const noticeMsg = 'Syntax check only: this language is not executed in the browser';
     context.onStatusChange('success', noticeMsg);
