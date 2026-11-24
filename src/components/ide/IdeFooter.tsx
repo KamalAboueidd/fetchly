@@ -150,8 +150,8 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
         <span className="hidden lg:inline">&bull; Spaces: {snap.settings.tabSize}</span>
         <span className="hidden lg:inline">&bull; UTF-8</span>
 
-        {/* Powered by Kamal Abou Eid (tablet/desktop >= sm) */}
-        <div className="hidden sm:flex items-center gap-1">
+        {/* Powered by Kamal Abou Eid (mobile only < sm, hidden on desktop/tablet) */}
+        <div className="flex sm:hidden items-center gap-1">
           <div className="h-2.5 w-px mr-1" style={{ background: border }} />
           <a
             href="https://kamalaboueidd.site"

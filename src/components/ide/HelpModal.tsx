@@ -219,7 +219,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             href="https://kamalaboueidd.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="sm:hidden hover:text-[#F2481B] transition-colors underline decoration-dotted underline-offset-2 cursor-pointer"
+            className="hidden max-sm:inline sm:hidden hover:text-[#F2481B] transition-colors underline decoration-dotted underline-offset-2 cursor-pointer"
           >
             kamalaboueidd.site
           </a>

@@ -134,6 +134,37 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
     };
   }
 
+  // Check for invalid scope tokens (e.g., :::, ::::, ::;) in C/C++
+  if (lang === 'cpp' || lang === 'c') {
+    for (let i = 0; i < lines.length; i++) {
+      const lineWithoutStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+      const trimmed = lineWithoutStr.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('/*')) continue;
+
+      const multiColonMatch = lineWithoutStr.match(/:{3,}/);
+      if (multiColonMatch && multiColonMatch.index !== undefined) {
+        return {
+          file: fileName,
+          line: i + 1,
+          column: multiColonMatch.index + 1,
+          message: `error: expected unqualified-id before '${multiColonMatch[0]}' token`,
+          severity: 'error',
+        };
+      }
+
+      const colonSemiMatch = lineWithoutStr.match(/::;/);
+      if (colonSemiMatch && colonSemiMatch.index !== undefined) {
+        return {
+          file: fileName,
+          line: i + 1,
+          column: colonSemiMatch.index + 1,
+          message: `error: expected unqualified-id before ';' token`,
+          severity: 'error',
+        };
+      }
+    }
+  }
+
   // Check required entry points
   if (lang === 'go') {
     if (!code.includes('package main')) {
@@ -199,10 +230,10 @@ async function runWithGodboltCompiler(
   startTime: number,
   stdinVal: string
 ): Promise<RuntimeResult> {
-  // Check client-side rate limit: 1 remote run per 3 seconds
+  // Check client-side rate limit: 1 remote run per 1.5 seconds
   const now = Date.now();
-  if (now - lastRemoteCompileTimestamp < 3000) {
-    const rateLimitMsg = 'Please wait 3 seconds between remote compile runs.';
+  if (now - lastRemoteCompileTimestamp < 1500) {
+    const rateLimitMsg = 'Please wait 1.5 seconds between remote compile runs.';
     context.onStatusChange('error', rateLimitMsg);
     context.onLog('error', rateLimitMsg);
     return {
@@ -266,31 +297,51 @@ async function runWithGodboltCompiler(
     const data = await res.json();
     const duration = Math.round(performance.now() - startTime);
 
+    // Check if compilation failed via buildResult, code === -1, or error strings in stderr
+    const buildResultErrors = Array.isArray(data.buildResult?.stderr) ? data.buildResult.stderr : [];
+    const directStderrErrors = Array.isArray(data.stderr) ? data.stderr : [];
+    const hasCompilerError =
+      (data.buildResult && data.buildResult.code !== 0) ||
+      data.code === -1 ||
+      buildResultErrors.some((err: any) => /error:/i.test(err.text || '')) ||
+      directStderrErrors.some((err: any) => /build failed|error:/i.test(err.text || ''));
+
     // Case 1: Compilation Failed
-    if (data.buildResult && data.buildResult.code !== 0) {
-      const rawErrors = data.buildResult.stderr || [];
+    if (hasCompilerError) {
+      const rawErrors = buildResultErrors.length > 0 ? buildResultErrors : directStderrErrors;
       let firstErrorLine = 1;
       let firstErrorCol = 1;
       let errorSummary = 'Compilation failed';
+      let errorIdentified = false;
 
       rawErrors.forEach((errObj: any) => {
         const clean = stripAnsi(errObj.text || '').trim();
         if (clean) {
           context.onLog('error', clean);
-          if (errObj.tag && errObj.tag.line) {
-            firstErrorLine = errObj.tag.line;
-            firstErrorCol = errObj.tag.column || 1;
-            errorSummary = errObj.tag.text || clean;
-          } else {
-            const match = clean.match(/<source>:(\d+):(\d+):\s*(error:.*)/i);
-            if (match) {
-              firstErrorLine = parseInt(match[1], 10);
-              firstErrorCol = parseInt(match[2], 10);
-              errorSummary = match[3];
+          if (!errorIdentified) {
+            if (errObj.tag && errObj.tag.line) {
+              firstErrorLine = errObj.tag.line;
+              firstErrorCol = errObj.tag.column || 1;
+              errorSummary = errObj.tag.text || clean;
+              errorIdentified = true;
+            } else {
+              const match = clean.match(/(?:<source>|main\.\w+):(\d+):(\d+):\s*(error:.*)/i);
+              if (match) {
+                firstErrorLine = parseInt(match[1], 10);
+                firstErrorCol = parseInt(match[2], 10);
+                errorSummary = match[3];
+                errorIdentified = true;
+              }
             }
           }
         }
       });
+
+      // If no detailed message matched, pick the first meaningful line
+      if (!errorIdentified && rawErrors.length > 0) {
+        const firstClean = stripAnsi(rawErrors[0].text || '').trim();
+        if (firstClean) errorSummary = firstClean;
+      }
 
       context.onStatusChange('error', errorSummary);
       return {
@@ -315,7 +366,8 @@ async function runWithGodboltCompiler(
       if (clean) context.onLog('error', clean);
     });
 
-    if (data.code !== undefined && data.code !== 0 && data.code !== -1) {
+    // Check runtime process exit code (any non-zero code is an execution error)
+    if (data.code !== undefined && data.code !== 0) {
       const err = `Process exited with error code ${data.code}`;
       context.onStatusChange('error', err);
       return {

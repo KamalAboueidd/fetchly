@@ -282,10 +282,15 @@ export const IdeWorkspace: React.FC = () => {
   const isResizingExplorer = useRef(false);
   const isResizingPreview = useRef(false);
   const isResizingTerminal = useRef(false);
-  const remoteRunConfirmedRef = useRef(false);
+  const remoteRunConfirmedRef = useRef(
+    typeof window !== 'undefined' && sessionStorage.getItem('fetchly_remote_confirmed') === 'true'
+  );
 
   const handleConfirmRemoteRun = () => {
     remoteRunConfirmedRef.current = true;
+    try {
+      sessionStorage.setItem('fetchly_remote_confirmed', 'true');
+    } catch {}
     ideActions.setRemoteRunConfirmOpen(false);
     handleExecute();
   };
