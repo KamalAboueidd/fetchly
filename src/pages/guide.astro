@@ -3,372 +3,542 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
 import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import { Image } from 'astro:assets';
-import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../config';
+import { EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../config';
 
-// Images — using existing verified assets
-import step1Img from '../assets/step1.webp';
-import step2Img from '../assets/step2.webp';
-import step3Img from '../assets/step3.webp';
-import step4Img from '../assets/step4.webp';
-import corsImg from '../assets/cors-architecture.jpg';
-import architectureImg from '../assets/about-architecture.webp';
+// Generated brand-matched illustrations from src/assets/Guide/Guideee/
+import explorerImg from '../assets/Guide/Guideee/لوحة تحكم بست بطاقات وأيقونات حديثة.webp';
+import tryItImg from '../assets/Guide/Guideee/واجهة برمجة حديثة_ طلب واستجابة.webp';
+import collectionsImg from '../assets/Guide/Guideee/شبكة تقنية ثلاثية الأبعاد بشعار F.webp';
+import compareImg from '../assets/Guide/Guideee/مقارنة الخيارات بتصميم ثلاثي الأبعاد.webp';
+import ideImg from '../assets/Guide/Guideee/واجهة محرر أكواد ثلاثية الأبعاد.webp';
+import statusImg from '../assets/Guide/Guideee/لوحة مراقبة الشبكات الآمنة.webp';
+import corsImg from '../assets/Guide/Guideee/تدفق أمان الويب إلى الخادم.webp';
 
-// Data
-import {
-  GUIDE_FAQS,
-  QUICK_START_STEPS,
-  GUIDE_FEATURES,
-  COMMON_MISTAKES,
-  JOURNEY_STAGES,
-} from '../data/guideData';
-
-// JSON-LD Schemas
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: GUIDE_FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
+// JSON-LD HowTo schema
 const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to Integrate a Public API with Fetchly in 2 Minutes',
+  name: 'How to Use Fetchly — Full Platform Guide',
   description:
-    'A quick 4-step workflow to discover, test live, copy production code, and ship public APIs with verified CORS.',
-  step: QUICK_START_STEPS.map((s) => ({
-    '@type': 'HowToStep',
-    position: s.step,
-    name: s.title,
-    text: s.description,
-  })),
+    'Step-by-step guide to every Fetchly feature: Explorer, Live API Runner, Collections, Compare, IDE, Status, CORS checking, and code snippets.',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Open the Explorer', text: 'Search and filter 230+ verified public APIs by category, auth type, and CORS status.' },
+    { '@type': 'HowToStep', position: 2, name: 'Run a live request', text: 'Hit Try It to execute a real HTTP request directly from your browser with zero setup.' },
+    { '@type': 'HowToStep', position: 3, name: 'Browse Collections', text: 'Pick a curated API stack that matches your project archetype.' },
+    { '@type': 'HowToStep', position: 4, name: 'Compare APIs', text: 'View side-by-side feature comparisons between similar endpoints.' },
+    { '@type': 'HowToStep', position: 5, name: 'Test in the Fetchly IDE', text: 'Write and execute JavaScript, Python, C++, or Java directly in the browser.' },
+  ],
 };
 
-const stepImages = [step1Img, step2Img, step3Img, step4Img];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Is Fetchly completely free to use?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Fetchly is an open directory and developer workbench with no paywalls or user tracking. All cataloged APIs have free tiers or zero-key accessibility.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do I need an account or sign-in?',
+      acceptedAnswer: { '@type': 'Answer', text: 'No. Zero sign-up friction. Search, test, compare, and copy code immediately without an account.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'How are CORS statuses verified?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Automated background edge workers probe every cataloged endpoint on regular intervals, logging real HTTP status and header compliance.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I suggest a new API?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Submit a GitHub issue or pull request with endpoint metadata and test URLs.' },
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Fetchly Guide — From Idea to a Working API Call in Two Minutes | دليل فيتشلي"
-  description="Master public API integration with zero friction. Live API runner, CORS lifecycle explanation, interactive multi-language code snippets, and common architectural mistake fixes."
-  keywords="fetchly guide, دليل فيتشلي, public api guide, how to use free apis, api cors explained, api explorer tutorial, fetchly docs"
+  title="Fetchly Guide — How to Use Every Feature | دليل فيتشلي الكامل"
+  description="Complete walkthrough of every Fetchly feature: Explorer, live API runner, Collections, Compare, IDE, CORS checking, and production code snippets. Zero account needed."
+  keywords="fetchly guide, how to use fetchly, fetchly tutorial, api explorer guide, fetchly collections, fetchly compare, fetchly ide, cors check, free api guide"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <Navbar client:load />
 
   <main id="main-content" class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
 
-    {/* ─── HERO ─────────────────────────────────────────────────────────── */}
-    <section class="border-b border-[var(--border)] pt-24 sm:pt-32 pb-16 sm:pb-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* ─────────────────────────────────────────────────────────────────────
+        HERO
+    ───────────────────────────────────────────────────────────────────── */}
+    <section class="border-b border-[var(--border)] pt-24 sm:pt-32 pb-16 sm:pb-20">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+          Complete Platform Guide
+        </span>
+
+        <h1 class="mt-3 text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.75rem] font-black tracking-[-0.035em] text-[var(--text)] leading-[1.06] max-w-[22ch]">
+          Everything Fetchly can do — and how to use it.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[54ch]">
+          Fetchly is a <strong>free, open API directory and developer workbench</strong>. No account, no setup,
+          no CORS surprises. This guide walks through every feature so you can ship real API integrations faster.
+        </p>
+
+        {/* Stats */}
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-mono font-bold text-[var(--text-muted)]">
+          <span><strong class="text-[var(--text)] font-black">230+</strong> Verified APIs</span>
+          <span class="text-[var(--border)] select-none">·</span>
+          <span><strong class="text-[var(--accent)] font-black">Zero</strong> Sign-up</span>
+          <span class="text-[var(--border)] select-none">·</span>
+          <span><strong class="text-[var(--text)] font-black">100%</strong> Free tier access</span>
+          <span class="text-[var(--border)] select-none">·</span>
+          <span><strong class="text-[var(--text)] font-black">7</strong> Core workflows</span>
+        </div>
+
+        {/* Section jump links */}
+        <nav aria-label="Guide sections" class="mt-9 flex flex-wrap gap-2">
+          {[
+            { href: '#explorer', label: '01. Explorer' },
+            { href: '#try-it', label: '02. Live Runner' },
+            { href: '#collections', label: '03. Collections' },
+            { href: '#compare', label: '04. Compare' },
+            { href: '#ide', label: '05. IDE' },
+            { href: '#status', label: '06. Status' },
+            { href: '#cors', label: '07. CORS' },
+            { href: '#faq', label: 'FAQ' },
+          ].map((item) => (
+            <a
+              href={item.href}
+              class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 01 — EXPLORER
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="explorer" class="border-b border-[var(--border)] py-16 sm:py-24">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-          {/* Left: Text */}
+          {/* Text */}
           <div class="lg:col-span-6">
-            <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-              Developer Guide
-            </span>
-            <h1 class="mt-3 text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.05]">
-              From idea to a working API call in two minutes.
-            </h1>
-            <p class="mt-5 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed max-w-[42ch]">
-              <strong>Fetchly</strong> removes every blocker between you and a live API response —
-              verified CORS, zero keys required, production-ready code snippets, and real health data
-              on every endpoint.
-            </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a
-                href={EXPLORER_PAGE}
-                class="inline-flex items-center justify-center h-10 sm:h-11 px-5 sm:px-6 rounded-[12px] bg-[#111111] text-white text-sm font-semibold tracking-[-0.01em] hover:bg-[#2a2a2a] transition-colors duration-150"
-              >
-                Open Live Explorer
-              </a>
-              <a
-                href={COLLECTIONS_PAGE}
-                class="inline-flex items-center justify-center h-10 sm:h-11 px-5 sm:px-6 rounded-[12px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-sm font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150"
-              >
-                Browse Collections
-              </a>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">01</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Explorer</span>
             </div>
-
-            {/* Stats row */}
-            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-mono font-semibold text-[var(--text-muted)]">
-              <span><strong class="text-[var(--text)] font-black">230+</strong> APIs cataloged</span>
-              <span class="text-[var(--border)]">·</span>
-              <span><strong class="text-[var(--accent)] font-black">100%</strong> Free tier access</span>
-              <span class="text-[var(--border)]">·</span>
-              <span><strong class="text-[var(--text)] font-black">Zero</strong> sign-up required</span>
-            </div>
-          </div>
-
-          {/* Right: Architecture image */}
-          <div class="lg:col-span-6 flex justify-center lg:justify-end">
-            <div class="w-full max-w-[520px] select-none">
-              <Image
-                src={architectureImg}
-                alt="Fetchly API Architecture — Browser to Server Flow"
-                class="w-full h-auto object-contain rounded-2xl"
-                loading="eager"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* ─── QUICK START ──────────────────────────────────────────────────── */}
-    <section id="quick-start" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="mb-10 sm:mb-14">
-          <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-            Quick Start
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
-            Four steps to your first live API response.
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed max-w-[52ch]">
-            No account, no API key, no config. Open the Explorer, pick an endpoint, run it, and copy the generated code.
-          </p>
-        </div>
-
-        {/* Steps grid */}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-          {QUICK_START_STEPS.map((step, idx) => (
-            <div class="group flex flex-col gap-5 p-0">
-              {/* Step image */}
-              <div class="relative w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                <Image
-                  src={stepImages[idx]}
-                  alt={step.title}
-                  class="w-full h-auto object-cover"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                />
-              </div>
-
-              {/* Step meta */}
-              <div>
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-xs font-black flex items-center justify-center select-none">
-                    {step.step}
-                  </span>
-                  <h3 class="text-base sm:text-lg font-bold text-[var(--text)] tracking-tight">
-                    {step.title}
-                  </h3>
-                </div>
-                <p class="text-sm sm:text-base text-[var(--text)] leading-relaxed font-medium pl-10">
-                  {step.description}
-                </p>
-
-                {/* Callout tags */}
-                {step.callouts && step.callouts.length > 0 && (
-                  <div class="mt-3 pl-10 flex flex-wrap gap-2">
-                    {step.callouts.map((c) => (
-                      <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]">
-                        {c.label}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ─── CORS & REQUEST JOURNEY ───────────────────────────────────────── */}
-    <section id="cors-explained" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-
-          {/* Left: Text content */}
-          <div class="lg:col-span-5">
-            <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-              CORS Explained
-            </span>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
-              How an API request travels from your browser to the server.
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Find any public API in seconds.
             </h2>
-            <p class="mt-4 text-base text-[var(--text)] font-medium leading-relaxed">
-              <strong>Cross-Origin Resource Sharing (CORS)</strong> is the security layer every browser enforces
-              before letting your JavaScript read a response from a different domain. Fetchly audits every
-              listed API against this standard so you never hit a silent wall.
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              The <strong>Explorer</strong> is your main workspace. It lists every API Fetchly has verified —
+              with <strong>live health indicators</strong>, <strong>CORS status</strong>, auth requirements, and category filters.
+              Just describe what you need and narrow results down immediately.
             </p>
 
-            {/* Journey stages list */}
-            <ol class="mt-8 flex flex-col gap-5">
-              {JOURNEY_STAGES.map((stage) => (
+            <ol class="mt-7 flex flex-col gap-4">
+              {[
+                { n: '1', t: 'Open the Explorer', d: 'Go to fetchly.dev/explorer. No account needed — the full catalog loads instantly.' },
+                { n: '2', t: 'Search or filter', d: 'Type a keyword (weather, images, finance…) or filter by category, auth type, and CORS-ready status.' },
+                { n: '3', t: 'Read the API card', d: 'Each card displays the base URL, auth type, rate limits, CORS status, and live health in one glance.' },
+                { n: '4', t: 'Open the detail page', d: 'Click any API to view endpoints, parameters, response schemas, and copy-ready code.' },
+              ].map((s) => (
                 <li class="flex gap-4">
-                  <span class="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] text-xs font-black flex items-center justify-center select-none">
-                    {stage.step}
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-xs font-black flex items-center justify-center select-none mt-0.5">
+                    {s.n}
                   </span>
                   <div>
-                    <p class="text-sm font-bold text-[var(--text)]">{stage.title}</p>
-                    <p class="mt-0.5 text-sm text-[var(--text-muted)] leading-relaxed font-medium">{stage.description}</p>
+                    <p class="text-sm font-bold text-[var(--text)]">{s.t}</p>
+                    <p class="mt-0.5 text-sm text-[var(--text-muted)] font-medium leading-relaxed">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <a href={EXPLORER_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
+              Open Explorer
+            </a>
+          </div>
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+            <Image
+              src={explorerImg}
+              alt="Fetchly Explorer — grid of verified public API cards with live status indicators"
+              class="w-full h-auto object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 02 — LIVE API RUNNER (Try It)
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="try-it" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 order-2 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
+            <Image
+              src={tryItImg}
+              alt="Fetchly Live API Runner — send a GET request and inspect the live 200 OK JSON response"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Text */}
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">02</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Live API Runner</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Run a real API request from your browser — instantly.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              Every Explorer API page includes a <strong>Try It</strong> runner. Press it and Fetchly executes a real
+              HTTP request to the provider's server and renders the live JSON response — no Postman, no terminal, no setup.
+            </p>
+
+            <ol class="mt-7 flex flex-col gap-4">
+              {[
+                { n: '1', t: 'Pick an endpoint', d: 'Open any API in the Explorer and choose the endpoint you want to test.' },
+                { n: '2', t: 'Press Try It', d: 'Fetchly builds the request URL, sets headers, and dispatches the call to the live server.' },
+                { n: '3', t: 'Inspect the 200 OK payload', d: 'See the real HTTP status code, latency in ms, and formatted JSON response immediately.' },
+                { n: '4', t: 'Copy production code', d: 'Switch between JavaScript, Python, cURL, or other languages and paste directly into your app.' },
+              ].map((step) => (
+                <li class="flex gap-4">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white text-xs font-black flex items-center justify-center select-none mt-0.5">
+                    {step.n}
+                  </span>
+                  <div>
+                    <p class="text-sm font-bold text-[var(--text)]">{step.t}</p>
+                    <p class="mt-0.5 text-sm text-[var(--text-muted)] font-medium leading-relaxed">{step.d}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
+        </div>
+      </div>
+    </section>
 
-          {/* Right: CORS architecture image */}
-          <div class="lg:col-span-7 flex items-start justify-center lg:justify-end">
-            <div class="w-full max-w-[600px] select-none">
-              <Image
-                src={corsImg}
-                alt="CORS Architecture — Browser Pre-flight to Server Response"
-                class="w-full h-auto object-contain rounded-xl border border-[var(--border)]"
-                loading="lazy"
-              />
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 03 — COLLECTIONS
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="collections" class="border-b border-[var(--border)] py-16 sm:py-24">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          {/* Text */}
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">03</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Collections</span>
             </div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Pre-built API stacks for your project type.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              Instead of hunting for individual endpoints, <strong>Collections</strong> group verified APIs by what
+              you're building. Pick an archetype and get a complete starter stack ready to integrate.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { label: 'Web & Mobile Apps', desc: 'CORS-ready endpoints for React, Next.js, Flutter, and Vue.' },
+                { label: 'Booking & Travel', desc: 'Maps, weather, geocoding, and astronomical time data.' },
+                { label: 'E-Commerce', desc: 'Product catalogs, carts, payment sandboxes, and exchange rates.' },
+                { label: 'Portfolio & Showcase', desc: 'NASA imagery, GitHub metrics, and global datasets.' },
+                { label: 'AI & Chatbots', desc: 'Language tools, knowledge bases, and dictionary APIs.' },
+              ].map((col) => (
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                  <p class="text-sm font-bold text-[var(--text)]">{col.label}</p>
+                  <p class="mt-1 text-xs text-[var(--text-muted)] font-medium leading-relaxed">{col.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <a href={COLLECTIONS_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
+              Browse Collections
+            </a>
+          </div>
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+            <Image
+              src={collectionsImg}
+              alt="Fetchly Collections — 5 curated API stacks connected to the Fetchly hub"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
     </section>
 
-    {/* ─── PLATFORM FEATURES ────────────────────────────────────────────── */}
-    <section id="features" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 04 — COMPARE
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="compare" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="mb-10 sm:mb-14">
-          <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-            Platform Features
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
-            Everything you need. Nothing you don't.
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed max-w-[52ch]">
-            Fetchly is purpose-built for <strong>frontend engineers and indie builders</strong> who need live, working API data — immediately.
-          </p>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--border)]">
-          {GUIDE_FEATURES.map((feature, idx) => (
-            <div class="bg-[var(--bg)] p-6 sm:p-8 flex flex-col gap-3">
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-mono font-bold text-[var(--text-muted)] select-none">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <h3 class="text-sm sm:text-base font-bold text-[var(--text)] tracking-tight">
-                  {feature.title}
-                </h3>
-              </div>
-              <p class="text-sm text-[var(--text)] leading-relaxed font-medium">
-                {feature.description}
-              </p>
-              {feature.badge && (
-                <span class="self-start mt-1 inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]">
-                  {feature.badge}
-                </span>
-              )}
+          {/* Illustration */}
+          <div class="lg:col-span-6 order-2 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
+            <Image
+              src={compareImg}
+              alt="Fetchly Compare — side-by-side comparison of APIs by rate limits, CORS, and auth"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Text */}
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">04</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Compare</span>
             </div>
-          ))}
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Pick the right API before you write a single line.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              The <strong>Compare</strong> tool puts similar APIs side-by-side so you can evaluate trade-offs
+              without reading five separate documentation sites.
+            </p>
+
+            <div class="mt-7 flex flex-col">
+              {[
+                { label: 'Rate limits', desc: 'Requests per minute or day compared upfront.' },
+                { label: 'Auth type', desc: 'No-key, API key, or OAuth — zero surprises.' },
+                { label: 'CORS ready', desc: 'See which endpoints work directly from browser JavaScript.' },
+                { label: 'Free tier limits', desc: 'Hard quotas and free allowances shown clearly.' },
+                { label: 'Try It support', desc: 'Verify which APIs can be tested live inside Fetchly.' },
+              ].map((row) => (
+                <div class="flex gap-3 py-3 border-b border-[var(--border)] last:border-0 items-baseline">
+                  <span class="flex-shrink-0 w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+                  <div>
+                    <strong class="text-sm font-bold text-[var(--text)]">{row.label}: </strong>
+                    <span class="text-sm text-[var(--text-muted)] font-medium">{row.desc}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <a href={COMPARE_PAGE} class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
+              Open Compare
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    {/* ─── COMMON MISTAKES ──────────────────────────────────────────────── */}
-    <section id="common-mistakes" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 05 — IDE
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="ide" class="border-b border-[var(--border)] py-16 sm:py-24">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="mb-10 sm:mb-14">
-          <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-            Common Mistakes
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
-            Mistakes every API developer makes once.
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed max-w-[52ch]">
-            These four patterns cause 90% of API integration bugs. Here's the wrong approach and the right fix, side by side.
-          </p>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-        <div class="flex flex-col gap-10 sm:gap-14">
-          {COMMON_MISTAKES.map((mistake, idx) => (
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
-
-              {/* Mistake header */}
-              <div class="lg:col-span-12 flex items-start gap-4">
-                <span class="flex-shrink-0 text-2xl sm:text-3xl font-black text-[var(--border)] select-none font-mono leading-none mt-1">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 class="text-lg sm:text-xl font-bold text-[var(--text)] tracking-tight">{mistake.title}</h3>
-                  <p class="mt-1.5 text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed max-w-[62ch]">
-                    {mistake.explanation}
-                  </p>
-                </div>
-              </div>
-
-              {/* Bad code */}
-              <div class="lg:col-span-6">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></span>
-                  <span class="text-xs font-bold uppercase tracking-wider text-red-500">
-                    {mistake.badLabel}
-                  </span>
-                </div>
-                <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                  <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-[var(--text)] leading-relaxed whitespace-pre"><code>{mistake.badCode.replace(/\/\/ ❌[^\n]*/g, (m) => m.replace('❌', '✗'))}</code></pre>
-                </div>
-              </div>
-
-              {/* Good code */}
-              <div class="lg:col-span-6">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
-                    {mistake.goodLabel}
-                  </span>
-                </div>
-                <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                  <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-[var(--text)] leading-relaxed whitespace-pre"><code>{mistake.goodCode.replace(/\/\/ ✅[^\n]*/g, (m) => m.replace('✅', '✓'))}</code></pre>
-                </div>
-              </div>
+          {/* Text */}
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">05</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">IDE</span>
             </div>
-          ))}
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Write and run code that actually hits the API.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              The <strong>Fetchly IDE</strong> is an online code editor with real execution. Write JavaScript, Python,
+              C++, or Java — and run it against live endpoints with zero local setup.
+            </p>
+
+            <div class="mt-7 flex flex-col gap-5">
+              {[
+                { label: 'JavaScript & TypeScript', desc: 'Native fetch() support. Write async requests and inspect parsed JSON output immediately.' },
+                { label: 'Python', desc: 'Python 3 runtime ready for API requests, data parsing, and quick scripting.' },
+                { label: 'C++ & Java', desc: 'Real GCC and JDK 21 compilation — accurate compiler errors, stdin support, and live execution.' },
+                { label: 'Zero local setup', desc: 'No terminal, package manager, or local toolchain required. Open and run.' },
+              ].map((item) => (
+                <div class="flex gap-4">
+                  <span class="flex-shrink-0 w-1 self-stretch rounded-full bg-[var(--accent)]"></span>
+                  <div>
+                    <p class="text-sm font-bold text-[var(--text)]">{item.label}</p>
+                    <p class="mt-0.5 text-sm text-[var(--text-muted)] font-medium leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <a href="/ide" class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
+              Open IDE
+            </a>
+          </div>
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+            <Image
+              src={ideImg}
+              alt="Fetchly IDE — dark code editor running JavaScript, Python, and C++ in the browser"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
 
-    {/* ─── FAQ ──────────────────────────────────────────────────────────── */}
-    <section id="faq" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 06 — STATUS & HEALTH
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="status" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 order-2 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
+            <Image
+              src={statusImg}
+              alt="Fetchly Status — automated edge workers probing APIs for uptime, latency, and CORS"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Text */}
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">06</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">Status & Health</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Know if an API is actually up before you rely on it.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              Every API in the catalog is <strong>automatically probed</strong> on a schedule. Fetchly's edge workers
+              send real HTTP requests and log status codes, latency, and CORS header compliance.
+            </p>
+
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { label: 'Live HTTP status', desc: 'Real response codes logged at probe time — 200, 429, 500, or timeout.' },
+                { label: 'Latency tracking', desc: 'Edge round-trip time in milliseconds so you pick fast providers.' },
+                { label: 'CORS verification', desc: 'Access-Control-Allow-Origin headers checked on every probe.' },
+                { label: 'Uptime history', desc: 'Historical availability visible per endpoint.' },
+              ].map((item) => (
+                <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                  <p class="text-sm font-bold text-[var(--text)]">{item.label}</p>
+                  <p class="mt-1 text-xs text-[var(--text-muted)] font-medium leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <a href="/status" class="mt-7 inline-flex items-center h-10 px-5 rounded-[10px] bg-[#111111] text-white text-sm font-semibold hover:bg-[#2a2a2a] transition-colors">
+              View Status Board
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─────────────────────────────────────────────────────────────────────
+        FEATURE 07 — CORS EXPLAINED
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="cors" class="border-b border-[var(--border)] py-16 sm:py-24">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          {/* Text */}
+          <div class="lg:col-span-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">07</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">CORS Explained</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] leading-tight">
+              Why some APIs get blocked in the browser — and how Fetchly solves it.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+              <strong>CORS (Cross-Origin Resource Sharing)</strong> is a browser security check. When your frontend calls
+              an external domain, the browser checks if that server allows cross-origin access. Without the right headers,
+              the browser blocks the response.
+            </p>
+
+            <div class="mt-7 flex flex-col gap-4">
+              <div class="p-4 rounded-xl border border-red-200 bg-red-50/70">
+                <p class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1.5">Common browser error</p>
+                <code class="text-xs font-mono text-red-700 leading-relaxed break-all">
+                  Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource...
+                </code>
+              </div>
+              <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/70">
+                <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1.5">How Fetchly helps</p>
+                <p class="text-sm text-emerald-900 font-medium leading-relaxed">
+                  Every API is tagged <strong>CORS Ready</strong> or <strong>Requires Proxy</strong>.
+                  Filter by CORS Ready to pick endpoints that work directly from frontend JavaScript with zero backend proxy needed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Illustration */}
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+            <Image
+              src={corsImg}
+              alt="CORS architecture — browser request passing security check to reach the API server"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─────────────────────────────────────────────────────────────────────
+        FAQ
+    ───────────────────────────────────────────────────────────────────── */}
+    <section id="faq" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-
-          {/* Left: label + heading */}
           <div class="lg:col-span-4">
-            <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-              FAQ
-            </span>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
-              Frequently asked questions.
+            <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">FAQ</span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)]">
+              Common questions.
             </h2>
-            <p class="mt-4 text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-              Everything you need to know about using Fetchly as a developer.
-            </p>
           </div>
-
-          {/* Right: Q&A list */}
           <div class="lg:col-span-8 flex flex-col divide-y divide-[var(--border)]">
-            {GUIDE_FAQS.map((faq) => (
-              <div class="py-6 sm:py-7 first:pt-0 last:pb-0">
-                <h3 class="text-sm sm:text-base font-bold text-[var(--text)] leading-snug">
-                  {faq.question}
-                </h3>
-                <p class="mt-3 text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-                  {faq.answer}
-                </p>
+            {[
+              { q: 'Is Fetchly completely free?', a: 'Yes. Fetchly is an open directory and developer workbench with no paywalls, no tracking, and no account requirement. Every cataloged API has a free tier or is entirely keyless.' },
+              { q: 'Do I need to sign up or create an account?', a: 'No. Zero sign-up friction. Open the Explorer, run requests, copy code, compare APIs, and use the IDE — all without an account.' },
+              { q: 'How is the CORS and health data verified?', a: 'Automated edge workers running on Cloudflare probe every endpoint on a regular schedule. They record real HTTP status codes, response latency, and check the Access-Control-Allow-Origin header directly.' },
+              { q: 'Can I submit a new API to the catalog?', a: 'Yes. Fetchly is community-maintained on GitHub. Open an issue or pull request with endpoint metadata and test URLs.' },
+              { q: 'What makes Fetchly different from RapidAPI or Postman?', a: 'RapidAPI requires billing accounts. Postman is a local desktop client. Fetchly is a frictionless browser-first directory focused on free, public, frontend-ready endpoints with real live health data.' },
+            ].map((faq) => (
+              <div class="py-6 first:pt-0 last:pb-0">
+                <h3 class="text-sm sm:text-base font-bold text-[var(--text)]">{faq.q}</h3>
+                <p class="mt-2.5 text-sm sm:text-base text-[var(--text-muted)] font-medium leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -376,35 +546,27 @@ const stepImages = [step1Img, step2Img, step3Img, step4Img];
       </div>
     </section>
 
-    {/* ─── CTA ──────────────────────────────────────────────────────────── */}
+    {/* ─────────────────────────────────────────────────────────────────────
+        FINAL CTA
+    ───────────────────────────────────────────────────────────────────── */}
     <section class="py-16 sm:py-24">
-      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        <img
-          src="/favicon.svg"
-          alt="Fetchly"
-          width="40"
-          height="40"
-          class="w-10 h-10 object-contain mb-5 select-none opacity-90"
-        />
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)] max-w-[22ch] leading-tight">
-          Ready to build with real, live API data?
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <img src="/favicon.svg" alt="Fetchly" width="40" height="40" class="w-10 h-10 mb-5 select-none opacity-90" />
+        <h2 class="text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[var(--text)] max-w-[22ch] leading-tight">
+          Start building with real data right now.
         </h2>
-        <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed max-w-[42ch]">
-          Open the Explorer, pick any of the 230+ verified endpoints, and have production-ready code
-          running in your project within minutes.
+        <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed max-w-[42ch]">
+          Every tool is live, free, and needs zero setup. Pick an API, run it, and ship.
         </p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <a
-            href={EXPLORER_PAGE}
-            class="inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-[12px] bg-[#111111] text-white text-sm font-semibold tracking-[-0.01em] hover:bg-[#2a2a2a] transition-colors duration-150"
-          >
-            Open Live Explorer
+          <a href={EXPLORER_PAGE} class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[#111111] text-white text-sm font-bold hover:bg-[#2a2a2a] transition-colors">
+            Open Explorer
           </a>
-          <a
-            href={COLLECTIONS_PAGE}
-            class="inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-[12px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-sm font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150"
-          >
+          <a href={COLLECTIONS_PAGE} class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:bg-[var(--surface-2)] transition-colors">
             Browse Collections
+          </a>
+          <a href="/ide" class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:bg-[var(--surface-2)] transition-colors">
+            Open IDE
           </a>
         </div>
       </div>
