@@ -6,13 +6,13 @@ export async function getSharedHighlighter(): Promise<Highlighter> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
       themes: ['vitesse-dark'],
-      langs: ['yaml', 'bash', 'javascript', 'tsx', 'dart', 'json'],
+      langs: ['yaml', 'bash', 'javascript', 'typescript', 'tsx', 'dart', 'json'],
       engine: createJavaScriptRegexEngine(),
     }).catch(async (err) => {
       console.warn('[Shiki] JavaScriptRegexEngine fallback to standard engine:', err);
       return createHighlighter({
         themes: ['vitesse-dark'],
-        langs: ['yaml', 'bash', 'javascript', 'tsx', 'dart', 'json'],
+        langs: ['yaml', 'bash', 'javascript', 'typescript', 'tsx', 'dart', 'json'],
       });
     });
   }
