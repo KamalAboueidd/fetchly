@@ -95,6 +95,12 @@ function getLanguageFromExtension(name: string, content = ''): SupportedLanguage
 
 export const ideActions = {
   setActiveFile(id: string) {
+    const prevFile = ideStore.files.find((f) => f.id === ideStore.activeFileId);
+    const nextFile = ideStore.files.find((f) => f.id === id);
+    if (prevFile && nextFile && prevFile.language !== nextFile.language) {
+      ideStore.logs = [];
+      ideStore.runtimeStatus = 'idle';
+    }
     ideStore.activeFileId = id;
     if (!ideStore.openTabs.includes(id)) {
       ideStore.openTabs.push(id);
@@ -123,11 +129,17 @@ export const ideActions = {
   createFile(name: string, content = '') {
     const trimmed = name.trim();
     if (!trimmed) return;
+    const lang = getLanguageFromExtension(trimmed);
+    const prevFile = ideStore.files.find((f) => f.id === ideStore.activeFileId);
+    if (prevFile && prevFile.language !== lang) {
+      ideStore.logs = [];
+      ideStore.runtimeStatus = 'idle';
+    }
     const newFile: ProjectFile = {
       id: `file-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       name: trimmed,
       path: `/${trimmed}`,
-      language: getLanguageFromExtension(trimmed),
+      language: lang,
       content,
     };
     ideStore.files.push(newFile);

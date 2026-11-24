@@ -4,7 +4,7 @@ import { CheckCircle2, AlertCircle, BookOpen, ExternalLink, Code2 } from 'lucide
 import { ideStore } from './store/ideStore';
 
 interface IdeFooterProps {
-  onOpenApiLibrary: () => void;
+  onOpenApiLibrary?: () => void;
 }
 
 const LANGUAGE_DISPLAY_NAMES: Record<string, string> = {
@@ -98,20 +98,21 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
           )}
         </div>
 
-        {/* Fetchly APIs Library Button (desktop only >= md) */}
+        {/* Fetchly APIs Explorer Link (desktop only >= md) */}
         <div className="hidden md:flex items-center gap-2">
           <div className="h-2.5 w-px" style={{ background: border }} />
-          <button
-            type="button"
-            onClick={onOpenApiLibrary}
-            title="Browse Free Public APIs and insert fetch code"
-            aria-label="Browse Free Public APIs and insert fetch code"
-            className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer"
+          <a
+            href="/explorer"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Browse 230+ Free Public APIs in Explorer"
+            aria-label="Browse 230+ Free Public APIs in Explorer"
+            className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer no-underline"
             style={{ color: textPrimary }}
           >
             <img src="/favicon.svg" alt="Fetchly" className="w-3.5 h-3.5 object-contain shrink-0" />
-            <span className="text-[10px] font-semibold">Fetchly APIs</span>
-          </button>
+            <span className="text-[10px] font-semibold">230+ APIs</span>
+          </a>
         </div>
 
         {/* IDE Reference Docs Link (desktop only >= md) */}

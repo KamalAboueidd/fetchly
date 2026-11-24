@@ -82,11 +82,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'cmd-api-library',
-      label: 'Fetchly APIs: Browse Free APIs & Insert Code',
+      label: 'Browse 230+ Free Public APIs (API Explorer)',
       shortcut: '',
       icon: <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain shrink-0" />,
       action: () => {
-        ideActions.toggleApiLibrary(true);
+        window.open('/explorer', '_blank');
         onClose();
       },
     },

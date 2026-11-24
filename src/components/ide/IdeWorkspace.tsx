@@ -66,7 +66,7 @@ const renderFileTabIcon = (fileName: string, isDark: boolean) => {
 const IdeEmptyState: React.FC<{
   isDark: boolean;
   onOpenExplorer: () => void;
-  onOpenApiLibrary: () => void;
+  onOpenApiLibrary?: () => void;
 }> = ({ isDark, onOpenExplorer, onOpenApiLibrary }) => {
   const snap = useSnapshot(ideStore);
 
@@ -128,6 +128,7 @@ const IdeEmptyState: React.FC<{
   ];
 
   const handlePickLanguage = (lang: typeof starterLanguages[0]) => {
+    ideActions.clearLogs();
     const existing = snap.files.find((f) => f.name.endsWith(`.${lang.ext}`));
     if (existing) {
       ideActions.setActiveFile(existing.id);
@@ -189,14 +190,16 @@ const IdeEmptyState: React.FC<{
 
       {/* Secondary Quick Action Links - No border, no background */}
       <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
-        <button
-          type="button"
-          onClick={onOpenApiLibrary}
-          className={`flex items-center gap-1.5 px-3 py-1.5 font-semibold transition-colors cursor-pointer bg-transparent border-0 ${isDark ? 'text-zinc-400 hover:text-[#F2481B]' : 'text-zinc-600 hover:text-[#F2481B]'}`}
+        <a
+          href="/explorer"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Browse 230+ free public APIs in Explorer"
+          className={`flex items-center gap-1.5 px-3 py-1.5 font-semibold transition-colors cursor-pointer bg-transparent border-0 no-underline ${isDark ? 'text-zinc-400 hover:text-[#F2481B]' : 'text-zinc-600 hover:text-[#F2481B]'}`}
         >
           <Globe className="w-3.5 h-3.5 text-[#F2481B]" />
           <span>Browse 230+ APIs</span>
-        </button>
+        </a>
 
         <button
           type="button"

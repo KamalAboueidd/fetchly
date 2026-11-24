@@ -143,14 +143,13 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
           {/* Divider */}
           <div className="h-px mx-4" style={{ background: border }} />
 
-          {/* Item 3: Fetchly API Library */}
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              ideActions.toggleApiLibrary(true);
-            }}
-            className="w-full flex items-start gap-3 px-4 py-3 transition-colors group text-left cursor-pointer"
+          {/* Item 3: API Explorer Directory */}
+          <a
+            href="/explorer"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="w-full flex items-start gap-3 px-4 py-3 transition-colors group text-left cursor-pointer no-underline"
             style={{ background: 'transparent' }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
@@ -163,17 +162,20 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
                 <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
-                  Fetchly API Library
+                  Browse 230+ APIs
                 </span>
-                <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
-                  Code
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
+                    Explorer
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-zinc-500 group-hover:text-[#F2481B] transition-colors" />
+                </div>
               </div>
               <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
-                Insert ready-to-run API snippets directly.
+                Explore 230+ free public APIs in the Explorer directory with live documentation.
               </p>
             </div>
-          </button>
+          </a>
 
           {/* Divider */}
           <div className="h-px mx-4" style={{ background: border }} />
