@@ -14,9 +14,87 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Converts HTML <table>...</table> blocks and common inline HTML tags
+ * outside fenced code blocks into clean Markdown so raw HTML tags never leak into chat.
+ */
+export function normalizeHtmlToMarkdown(raw) {
+  if (!raw) return '';
+
+  // Split by fenced code blocks so we never touch HTML inside ```...```
+  const segments = raw.split(/(```[\s\S]*?```)/g);
+
+  return segments
+    .map((seg, idx) => {
+      // Odd indices are fenced code blocks
+      if (idx % 2 === 1) return seg;
+
+      let text = seg;
+
+      const convertTableHtml = (tableHtml) => {
+        const rows = [];
+        const trMatches = tableHtml.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+
+        trMatches.forEach((tr) => {
+          const cells = [];
+          const cellRegex = /<(th|td)[^>]*>([\s\S]*?)<\/\1>/gi;
+          let m;
+          while ((m = cellRegex.exec(tr)) !== null) {
+            const cellText = m[2]
+              .replace(/<br\s*\/?>/gi, ' ')
+              .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+              .replace(/<(strong|b)[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
+              .replace(/<(em|i)[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*')
+              .replace(/<[^>]+>/g, '')
+              .replace(/\|/g, '\\|')
+              .replace(/\s+/g, ' ')
+              .trim();
+            cells.push(cellText);
+          }
+          if (cells.length > 0) {
+            rows.push(cells);
+          }
+        });
+
+        if (rows.length === 0) return '';
+
+        const colCount = Math.max(...rows.map((r) => r.length));
+        const padRow = (r) => {
+          const padded = [...r];
+          while (padded.length < colCount) padded.push('');
+          return `| ${padded.join(' | ')} |`;
+        };
+
+        const mdLines = [];
+        mdLines.push(padRow(rows[0]));
+        mdLines.push(`| ${Array(colCount).fill('---').join(' | ')} |`);
+        for (let r = 1; r < rows.length; r++) {
+          mdLines.push(padRow(rows[r]));
+        }
+        return `\n${mdLines.join('\n')}\n`;
+      };
+
+      // Convert complete <table>...</table> and in-progress streaming <table>...
+      text = text.replace(/<table[\s\S]*?<\/table>/gi, convertTableHtml);
+      text = text.replace(/<table[\s\S]*$/gi, convertTableHtml);
+
+      // Clean common inline HTML tags outside code blocks
+      text = text
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+        .replace(/<(strong|b)[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
+        .replace(/<(em|i)[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*');
+
+      return text;
+    })
+    .join('');
+}
+
 export function renderInlineMarkdown(raw) {
   if (!raw) return '';
-  let s = escapeHtml(raw);
+  // Normalize <br> inside table cells or inline text before escaping
+  const preCleaned = raw.replace(/<br\s*\/?>/gi, ' ');
+  let s = escapeHtml(preCleaned);
 
   // Inline code: `code`
   s = s.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text)] font-mono text-[11px]">$1</code>');
@@ -43,7 +121,7 @@ export function renderInlineMarkdown(raw) {
 }
 
 export function renderMarkdownToHtml(rawText) {
-  const clean = stripEmoji(rawText || '');
+  const clean = normalizeHtmlToMarkdown(stripEmoji(rawText || ''));
   const lines = clean.split('\n');
   const out = [];
 
@@ -63,14 +141,14 @@ export function renderMarkdownToHtml(rawText) {
 
   const closeTable = () => {
     if (inTable && tableRows.length > 0) {
-      let tHtml = '<div class="overflow-x-auto my-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/30 shadow-sm dark-scroll"><table class="w-full text-xs text-left border-collapse">';
+      let tHtml = '<div class="overflow-x-auto my-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm dark-scroll"><table class="w-full text-xs text-start border-collapse">';
       tableRows.forEach((row, idx) => {
         const isHeader = idx === 0;
         const rowBg = isHeader ? 'bg-[var(--surface-2)] font-semibold' : (idx % 2 === 0 ? 'bg-[var(--surface-2)]/20' : 'bg-transparent');
         tHtml += `<tr class="${rowBg}">`;
-        row.forEach(cell => {
+        row.forEach((cell) => {
           const tag = isHeader ? 'th' : 'td';
-          tHtml += `<${tag} class="border border-[var(--border)] p-1.5">${renderInlineMarkdown(cell.trim())}</${tag}>`;
+          tHtml += `<${tag} class="border-b border-[var(--border)] px-3 py-2 text-start align-top">${renderInlineMarkdown(cell.trim())}</${tag}>`;
         });
         tHtml += '</tr>';
       });
@@ -120,7 +198,7 @@ export function renderMarkdownToHtml(rawText) {
       closeList();
       const cleanLine = trimmed.replace(/^\|/, '').replace(/\|$/, '');
       const cells = cleanLine.split('|');
-      if (cells.every(c => /^[\s\-:]+$/.test(c))) {
+      if (cells.every((c) => /^[\s\-:]+$/.test(c))) {
         inTable = true;
         continue;
       }

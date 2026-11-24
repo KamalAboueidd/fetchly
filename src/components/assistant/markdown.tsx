@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { stripEmoji, renderInlineMarkdown } from './markdownUtils.js';
+import { stripEmoji, renderInlineMarkdown, normalizeHtmlToMarkdown } from './markdownUtils.js';
 
 export { stripEmoji, renderInlineMarkdown };
 
@@ -52,8 +52,51 @@ const CodeBlock: React.FC<{ code: string; language: string }> = ({ code, languag
   );
 };
 
+const TableBlock: React.FC<{ rows: string[][] }> = ({ rows }) => {
+  if (rows.length === 0) return null;
+  const [header, ...body] = rows;
+
+  return (
+    <div className="my-3 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm dark-scroll">
+      <table className="w-full text-xs border-collapse text-start">
+        <thead>
+          <tr className="bg-[var(--surface-2)]">
+            {header.map((cell, idx) => (
+              <th
+                key={idx}
+                dir="auto"
+                className="px-3 py-2 font-semibold text-[var(--text)] border-b border-[var(--border)] text-start whitespace-nowrap"
+                dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(cell.trim()) }}
+              />
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, rIdx) => (
+            <tr
+              key={rIdx}
+              className={`border-b border-[var(--border)] last:border-b-0 ${rIdx % 2 === 1 ? 'bg-[var(--surface-2)]/30' : ''}`}
+            >
+              {row.map((cell, cIdx) => (
+                <td
+                  key={cIdx}
+                  dir="auto"
+                  className="px-3 py-2 text-[var(--text)] align-top leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(cell.trim()) }}
+                />
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+const isSeparatorRow = (cells: string[]) => cells.length > 0 && cells.every((c) => /^[\s\-:]+$/.test(c));
+
 export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
-  const clean = stripEmoji(content || '');
+  const clean = normalizeHtmlToMarkdown(stripEmoji(content || ''));
   const lines = clean.split('\n');
   const elements: React.ReactNode[] = [];
 
@@ -61,13 +104,52 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
   let codeLang = '';
   let codeLines: string[] = [];
 
+  let inTable = false;
+  let tableRows: string[][] = [];
+
+  let listType: 'ul' | 'ol' | null = null;
+  let listItems: string[] = [];
+
+  const flushTable = (keyPrefix: string) => {
+    if (inTable && tableRows.length > 0) {
+      elements.push(<TableBlock key={`table-${keyPrefix}`} rows={tableRows} />);
+    }
+    inTable = false;
+    tableRows = [];
+  };
+
+  const flushList = (keyPrefix: string) => {
+    if (listType && listItems.length > 0) {
+      const ListTag = listType;
+      elements.push(
+        <ListTag
+          key={`list-${keyPrefix}`}
+          className={`${listType === 'ul' ? 'list-disc' : 'list-decimal'} list-inside space-y-1 my-1.5 text-xs text-[var(--text)] leading-[1.7]`}
+        >
+          {listItems.map((item, idx) => (
+            <li
+              key={idx}
+              dir="auto"
+              dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(item) }}
+            />
+          ))}
+        </ListTag>
+      );
+    }
+    listType = null;
+    listItems = [];
+  };
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const trimmed = line.trim();
 
-    if (line.trim().startsWith('```')) {
+    if (trimmed.startsWith('```')) {
+      flushTable(`pre-${i}`);
+      flushList(`pre-${i}`);
       if (!inCode) {
         inCode = true;
-        codeLang = line.trim().slice(3).trim();
+        codeLang = trimmed.slice(3).trim();
         codeLines = [];
       } else {
         inCode = false;
@@ -87,36 +169,90 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
       continue;
     }
 
-    if (line.trim().length === 0) {
+    // Markdown table detection (standard `| a | b |` or `a | b` followed by `--- | ---`)
+    const nextLineTrimmed = (lines[i + 1] || '').trim();
+    const looksLikeHeaderWithoutOuterPipes =
+      !inTable &&
+      trimmed.includes('|') &&
+      nextLineTrimmed.includes('|') &&
+      isSeparatorRow(nextLineTrimmed.replace(/^\|/, '').replace(/\|$/, '').split('|'));
+
+    const isTableLine =
+      (trimmed.startsWith('|') && trimmed.includes('|', 1)) ||
+      (inTable && trimmed.includes('|')) ||
+      looksLikeHeaderWithoutOuterPipes;
+
+    if (isTableLine) {
+      flushList(`tbl-${i}`);
+      const cleanLine = trimmed.replace(/^\|/, '').replace(/\|$/, '');
+      const cells = cleanLine.split('|');
+      if (isSeparatorRow(cells)) {
+        inTable = true;
+        continue;
+      }
+      inTable = true;
+      tableRows.push(cells);
+      continue;
+    } else if (inTable) {
+      flushTable(`${i}`);
+    }
+
+    if (trimmed.length === 0) {
+      flushList(`empty-${i}`);
       continue;
     }
 
-    const html = renderInlineMarkdown(line);
+    // Unordered list
+    const ulMatch = line.match(/^\s*[-*]\s+(.+)$/);
+    if (ulMatch) {
+      if (listType !== 'ul') {
+        flushList(`ul-${i}`);
+        listType = 'ul';
+      }
+      listItems.push(ulMatch[1]);
+      continue;
+    }
+
+    // Ordered list
+    const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
+    if (olMatch) {
+      if (listType !== 'ol') {
+        flushList(`ol-${i}`);
+        listType = 'ol';
+      }
+      listItems.push(olMatch[1]);
+      continue;
+    }
+
+    flushList(`p-${i}`);
 
     if (/^#{1,4}\s+/.test(line)) {
+      const headingText = line.replace(/^#{1,4}\s+/, '');
       elements.push(
         <h3
           key={`h-${i}`}
           dir="auto"
           className="text-sm font-bold text-[var(--text)] mt-2.5 mb-1"
-          dangerouslySetInnerHTML={{ __html: html.replace(/^#{1,4}\s+/, '') }}
+          dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(headingText) }}
         />
       );
       continue;
     }
 
     if (line.startsWith('>')) {
+      const quoteText = line.replace(/^>\s?/, '');
       elements.push(
         <blockquote
           key={`bq-${i}`}
           dir="auto"
           className="border-l-2 border-[var(--border)] pl-3 my-2 text-[var(--text-muted)] italic text-xs"
-          dangerouslySetInnerHTML={{ __html: html.replace(/^>\s?/, '') }}
+          dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(quoteText) }}
         />
       );
       continue;
     }
 
+    const html = renderInlineMarkdown(line);
     elements.push(
       <p
         key={`p-${i}`}
@@ -130,6 +266,20 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
       />
     );
   }
+
+  // Handle unclosed streaming code block gracefully
+  if (inCode && codeLines.length > 0) {
+    elements.push(
+      <CodeBlock
+        key="code-stream"
+        code={codeLines.join('\n')}
+        language={codeLang}
+      />
+    );
+  }
+
+  flushTable('end');
+  flushList('end');
 
   return <div className="space-y-1 w-full">{elements}</div>;
 };
