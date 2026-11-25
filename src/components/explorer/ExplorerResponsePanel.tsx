@@ -21,7 +21,9 @@ export interface LiveResponse {
   sizeBytes: number;
   body: string;
   isError: boolean;
-  errorType?: 'network' | 'timeout' | 'http';
+  errorType?: 'network' | 'timeout' | 'http' | 'validation';
+  isHtml?: boolean;
+  contentType?: string;
   headers?: Record<string, string>;
   urlRequested: string;
   isProxy?: boolean;
@@ -34,6 +36,7 @@ interface ResponsePanelProps {
   isLoading: boolean;
   onClear: () => void;
   onSendViaProxy?: () => void;
+  onResetUrl?: () => void;
 }
 
 export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
@@ -42,10 +45,12 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   isLoading,
   onClear,
   onSendViaProxy,
+  onResetUrl,
 }) => {
   const [activeTab, setActiveTab] = useState<'body' | 'headers'>('body');
   const [copied, setCopied] = useState(false);
   const [copiedCurl, setCopiedCurl] = useState(false);
+  const [showRawHtml, setShowRawHtml] = useState(false);
 
   if (!isLoading && !response) {
     return null;
@@ -81,8 +86,23 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   const isSuccess = response && response.status && response.status >= 200 && response.status < 300;
   const isTimeout = response?.errorType === 'timeout';
   const isNetworkFail = response?.errorType === 'network';
+  const isValidationFail = response?.errorType === 'validation';
+  const isHttpError = response?.errorType === 'http';
+  const isHtmlResponse = Boolean(response?.isHtml);
   const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
   const showProxyButton = PROXY_READY && isAuthNone && !response?.isProxy && (isTimeout || isNetworkFail);
+
+  const getHttpErrorHint = (status: number | null): string => {
+    if (!status) return '';
+    if (status === 400) return 'Bad Request — Check your query parameters or request syntax.';
+    if (status === 401) return 'Unauthorized — This endpoint requires a valid API key or authentication token.';
+    if (status === 403) return 'Forbidden — Access denied by the API server (missing key, invalid origin, or blocked).';
+    if (status === 404) return 'Not Found — This route does not exist on the host. Check the path or reset to the verified URL.';
+    if (status === 405) return 'Method Not Allowed — This endpoint does not support this HTTP method.';
+    if (status === 429) return 'Rate Limit Exceeded — Too many requests sent. Wait a moment before retrying.';
+    if (status >= 500) return 'Upstream Server Error — The API provider encountered an internal error.';
+    return `Request returned HTTP ${status}.`;
+  };
 
   return (
     <div className="rounded-lg border border-[var(--exp-border)] bg-[var(--exp-bg)] overflow-hidden space-y-0 transition-all duration-150">
@@ -342,10 +362,79 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               </div>
             )}
 
+            {/* If Invalid URL / Validation error */}
+            {isValidationFail && (
+              <div className="mb-4 py-2 text-xs font-sans space-y-2 select-none">
+                <div className="flex items-center gap-2 font-semibold text-[var(--syn-number)]">
+                  <AlertTriangle size={15} aria-hidden="true" />
+                  <span>Invalid request URL</span>
+                </div>
+                <p className="text-[var(--exp-text)] leading-relaxed">
+                  {response.body}
+                </p>
+                {onResetUrl && (
+                  <button
+                    type="button"
+                    onClick={onResetUrl}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--exp-accent)] hover:underline cursor-pointer"
+                  >
+                    <RotateCcw size={12} aria-hidden="true" />
+                    <span>Reset to default endpoint</span>
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* If HTTP error (4xx / 5xx) or HTML returned instead of JSON */}
+            {(isHttpError || isHtmlResponse) && (
+              <div className="mb-3 pb-3 border-b border-[var(--exp-border)] text-xs font-sans space-y-2 select-none">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 font-semibold text-[var(--syn-number)]">
+                    <AlertTriangle size={15} aria-hidden="true" />
+                    <span>
+                      {isHtmlResponse
+                        ? `Endpoint returned HTML instead of JSON${response.status ? ` (HTTP ${response.status})` : ''}`
+                        : `HTTP ${response.status} ${response.statusText}`}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {isHtmlResponse && (
+                      <button
+                        type="button"
+                        onClick={() => setShowRawHtml((v) => !v)}
+                        className="text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors cursor-pointer"
+                      >
+                        {showRawHtml ? 'Hide raw HTML' : 'Show raw HTML'}
+                      </button>
+                    )}
+                    {onResetUrl && (
+                      <button
+                        type="button"
+                        onClick={onResetUrl}
+                        className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-accent)] hover:underline cursor-pointer"
+                      >
+                        <RotateCcw size={11} aria-hidden="true" />
+                        <span>Reset URL</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <p className="text-[var(--exp-muted)] leading-relaxed">
+                  {isHttpError
+                    ? getHttpErrorHint(response.status)
+                    : 'The endpoint returned a web page rather than an API JSON payload.'}
+                </p>
+              </div>
+            )}
+
             {activeTab === 'body' ? (
-              <pre className="text-[var(--exp-text)] whitespace-pre-wrap leading-relaxed">
-                {response.body || '(Empty response body)'}
-              </pre>
+              isValidationFail ? null : isHtmlResponse && !showRawHtml ? null : (
+                <pre className="text-[var(--exp-text)] whitespace-pre-wrap break-words leading-relaxed">
+                  {response.body.length > 150000
+                    ? `${response.body.slice(0, 150000)}\n\n... [Truncated for display — ${Math.round(response.sizeBytes / 1024)} KB total. Use Copy to copy full response]`
+                    : response.body || '(Empty response body)'}
+                </pre>
+              )
             ) : (
               <div className="space-y-1 text-xs">
                 {response.headers && Object.keys(response.headers).length > 0 ? (
