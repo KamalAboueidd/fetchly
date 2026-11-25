@@ -982,9 +982,7 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
     api.note?.trim() ||
     `${api.name} provides structured ${api.category.toLowerCase()} data ready for direct integration.`;
 
-  const defaultExamples: ExampleQuery[] = api.test_url
-    ? [{ label: 'Primary Endpoint', query: api.test_url, description: `Default verified GET request for ${api.name}` }]
-    : [];
+  const defaultExamples: ExampleQuery[] = [];
 
   const mergeParams = (defaults: ApiParameter[]): ApiParameter[] => {
     if (extractedParams.length === 0) return defaults;

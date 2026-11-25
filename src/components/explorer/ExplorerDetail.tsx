@@ -458,7 +458,7 @@ const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
   }
   const cleanDomain = domain.replace(/^www\./i, '').trim();
   const faviconUrl = cleanDomain
-    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=64`
+    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`
     : '';
 
   const initials = api.name
@@ -469,19 +469,19 @@ const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
     .join('') || api.name.slice(0, 2).toUpperCase();
 
   return (
-    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex items-center justify-center flex-shrink-0 overflow-hidden select-none">
+    <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center flex-shrink-0 select-none">
       {faviconUrl && !imgFailed ? (
         <img
           src={faviconUrl}
           alt=""
-          width={24}
-          height={24}
+          width={28}
+          height={28}
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="w-5 h-5 sm:w-6 sm:h-6 object-contain rounded-sm"
+          className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-md"
         />
       ) : (
-        <span className="text-xs font-mono font-bold text-[var(--exp-accent)] tracking-tight">
+        <span className="text-sm font-mono font-black text-[var(--exp-accent)] tracking-tight">
           {initials}
         </span>
       )}
