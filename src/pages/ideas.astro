@@ -1,0 +1,555 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import { Image } from 'astro:assets';
+import apisRaw from '../data/fetchly-apis.json';
+import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../config';
+
+// Temporary brand-matched visuals (ready to swap with generated ideas/* images)
+import collectionsImg from '../assets/Guide/Guideee/شبكة تقنية ثلاثية الأبعاد بشعار F.webp';
+import explorerImg from '../assets/Guide/Guideee/لوحة تحكم بست بطاقات وأيقونات حديثة.webp';
+import tryItImg from '../assets/Guide/Guideee/واجهة برمجة حديثة_ طلب واستجابة.webp';
+import ideImg from '../assets/Guide/Guideee/واجهة محرر أكواد ثلاثية الأبعاد.webp';
+import statusImg from '../assets/Guide/Guideee/لوحة مراقبة الشبكات الآمنة.webp';
+import compareImg from '../assets/Guide/Guideee/مقارنة الخيارات بتصميم ثلاثي الأبعاد.webp';
+
+const apis = apisRaw as Array<{ id: string; name: string; category: string; collections?: string[] }>;
+const totalApis = apis.length;
+
+const countByCategories = (cats: string[]) =>
+  apis.filter((a) => cats.includes(a.category)).length;
+
+const countByCollection = (colId: string) =>
+  apis.filter((a) => Array.isArray(a.collections) && a.collections.includes(colId)).length;
+
+const collectionTracks = [
+  {
+    num: '01',
+    id: 'web-mobile',
+    tag: 'Web & Mobile Apps',
+    count: countByCollection('flutter'),
+    title: 'Build your first full frontend or mobile app.',
+    summary:
+      'Stuck staring at an empty React, Next.js, or Flutter project? Start here. These APIs require zero keys, work directly in the browser, and give you instant JSON feeds for cards, profiles, and lists.',
+    builds: [
+      'A social feed & user profile clone with pagination and search',
+      'A multi-screen Flutter catalog app with pull-to-refresh and detail views',
+      'An offline-ready dashboard that caches responses in localStorage',
+    ],
+    practice: 'fetch(), loading skeletons, pagination (limit & skip), and empty/error UI states.',
+    apis: [
+      { id: 'dummyjson', name: 'DummyJSON' },
+      { id: 'jsonplaceholder', name: 'JSONPlaceholder' },
+      { id: 'randomuser', name: 'Random User' },
+      { id: 'pokeapi', name: 'PokéAPI' },
+    ],
+    img: explorerImg,
+    alt: 'Web and Mobile API stack illustration',
+  },
+  {
+    num: '02',
+    id: 'booking-travel',
+    tag: 'Booking & Travel',
+    count: countByCollection('booking'),
+    title: 'Create live weather, maps, and trip planners.',
+    summary:
+      'Combine location lookup, live weather forecasts, and timezone data to build travel tools that feel alive — without paying for enterprise map or weather keys.',
+    builds: [
+      'A city weather & 7-day forecast dashboard with sunrise/sunset times',
+      'A country explorer showing flags, currencies, timezones, and coordinates',
+      'A trip itinerary planner that converts local times across destinations',
+    ],
+    practice: 'Chaining two API calls (city -> coordinates -> forecast), query parameters, and date formatting.',
+    apis: [
+      { id: 'open-meteo', name: 'Open-Meteo' },
+      { id: 'rest-countries', name: 'REST Countries' },
+      { id: 'sunrise-sunset', name: 'Sunrise-Sunset' },
+      { id: 'world-time-api', name: 'WorldTimeAPI' },
+    ],
+    img: collectionsImg,
+    alt: 'Booking and Travel API stack illustration',
+  },
+  {
+    num: '03',
+    id: 'ecommerce',
+    tag: 'E-Commerce',
+    count: countByCollection('ecommerce'),
+    title: 'Ship a complete storefront with real checkout math.',
+    summary:
+      'Practice building real product grids, category filters, shopping carts, and live multi-currency price conversion without setting up a database first.',
+    builds: [
+      'A full store with category filtering, price sorting, and cart persistence',
+      'A multi-currency checkout widget converting USD, EUR, EGP, and GBP live',
+      'A product comparison view with ratings, stock status, and mock orders',
+    ],
+    practice: 'State management (cart add/remove), URL query filters, and decimal currency calculations.',
+    apis: [
+      { id: 'fakestoreapi', name: 'Fake Store API' },
+      { id: 'platzi-fake-store', name: 'Platzi Fake Store' },
+      { id: 'frankfurter', name: 'Frankfurter' },
+      { id: 'dummyjson-carts', name: 'DummyJSON Carts' },
+    ],
+    img: compareImg,
+    alt: 'E-Commerce API stack illustration',
+  },
+  {
+    num: '04',
+    id: 'portfolio',
+    tag: 'Portfolio & Showcase',
+    count: countByCollection('portfolio'),
+    title: 'Stand out with live telemetry, space, and art data.',
+    summary:
+      'Skip generic to-do lists on your resume. Pull live GitHub stats, NASA daily imagery, museum collections, and crypto charts to make your portfolio projects unforgettable.',
+    builds: [
+      'A developer portfolio showing live GitHub repos, stars, and activity',
+      'A daily NASA astronomy & ISS live-position tracker',
+      'A virtual museum gallery powered by The Met or Art Institute of Chicago',
+    ],
+    practice: 'Data visualization, image lazy-loading, caching static feeds, and clean responsive grids.',
+    apis: [
+      { id: 'github-rest', name: 'GitHub REST' },
+      { id: 'nasa-apod', name: 'NASA APOD' },
+      { id: 'met-museum', name: 'The Met Collection' },
+      { id: 'wheretheiss', name: 'Where The ISS At' },
+    ],
+    img: statusImg,
+    alt: 'Portfolio and Showcase API stack illustration',
+  },
+  {
+    num: '05',
+    id: 'ai-chatbots',
+    tag: 'AI & Knowledge Tools',
+    count: countByCollection('ai-chatbot'),
+    title: 'Build smart assistants, dictionaries, and search tools.',
+    summary:
+      'Pair language models, word associations, and open knowledge bases to build study companions, flashcard apps, and instant answer tools.',
+    builds: [
+      'A vocabulary & pronunciation flashcard app with IPA audio playback',
+      'A smart study search bar combining Wikipedia summaries and DuckDuckGo answers',
+      'An AI prompt & image generator playground using open inference endpoints',
+    ],
+    practice: 'Debounced search inputs, handling 404 "not found" queries gracefully, and audio/markdown rendering.',
+    apis: [
+      { id: 'dictionaryapi', name: 'Free Dictionary API' },
+      { id: 'datamuse', name: 'Datamuse Words' },
+      { id: 'wikipedia-rest', name: 'Wikipedia REST' },
+      { id: 'huggingface-hub', name: 'Hugging Face Hub' },
+    ],
+    img: tryItImg,
+    alt: 'AI and Knowledge API stack illustration',
+  },
+];
+
+const categoryGroups = [
+  {
+    name: 'Dev Tools, Network & Security',
+    categories: ['Dev Tools', 'Network', 'Security', 'Database'],
+    count: countByCategories(['Dev Tools', 'Network', 'Security', 'Database']),
+    buildIdeas: [
+      'IP & geolocation diagnostic card for your own app',
+      'npm package & GitHub release monitor dashboard',
+      'Password breach checker using k-anonymity hashes',
+    ],
+    practice: 'HTTP headers, status codes (200/404/429), and rate-limit handling.',
+    examples: [
+      { id: 'httpbin', name: 'httpbin' },
+      { id: 'ipwho-is', name: 'ipwho.is' },
+      { id: 'pwned-passwords', name: 'Have I Been Pwned' },
+      { id: 'npm-registry', name: 'npm Registry' },
+    ],
+  },
+  {
+    name: 'Finance & Crypto',
+    categories: ['Finance', 'Crypto'],
+    count: countByCategories(['Finance', 'Crypto']),
+    buildIdeas: [
+      'Live currency converter with historical rate charts',
+      'Crypto watchlist with 24h price change indicators',
+      'Invoice calculator with live FX conversion',
+    ],
+    practice: 'Polling intervals, number formatting, and safe decimal math.',
+    examples: [
+      { id: 'frankfurter', name: 'Frankfurter' },
+      { id: 'open-er-api', name: 'ExchangeRate-API' },
+      { id: 'stripe-test', name: 'Stripe Test' },
+    ],
+  },
+  {
+    name: 'Geography, Weather & Time',
+    categories: ['Geography', 'Maps & Geo', 'Location', 'Weather', 'Time', 'Calendar'],
+    count: countByCategories(['Geography', 'Maps & Geo', 'Location', 'Weather', 'Time', 'Calendar']),
+    buildIdeas: [
+      'Global clock & timezone meeting planner',
+      'Weather widget synced to user city search',
+      'Country quiz game with capitals, flags, and populations',
+    ],
+    practice: 'Query parameter encoding, coordinate math, and Intl date formatting.',
+    examples: [
+      { id: 'open-meteo', name: 'Open-Meteo' },
+      { id: 'countries-now', name: 'CountriesNow' },
+      { id: 'world-time-api', name: 'WorldTimeAPI' },
+    ],
+  },
+  {
+    name: 'AI, Search & Language',
+    categories: ['AI & ML', 'Search & AI', 'Language', 'Knowledge', 'Reference'],
+    count: countByCategories(['AI & ML', 'Search & AI', 'Language', 'Knowledge', 'Reference']),
+    buildIdeas: [
+      'Instant dictionary & thesaurus browser extension',
+      'Topic research helper pulling Wikipedia + DuckDuckGo cards',
+      'Text-to-image or word-rhyme creative writing tool',
+    ],
+    practice: 'Debouncing keystrokes (300ms), handling empty search states, and TypeScript models.',
+    examples: [
+      { id: 'dictionaryapi', name: 'Free Dictionary API' },
+      { id: 'duckduckgo-instant', name: 'DuckDuckGo Instant' },
+      { id: 'pollinations-ai', name: 'Pollinations AI' },
+    ],
+  },
+  {
+    name: 'Games, Anime & Entertainment',
+    categories: ['Games', 'Games & Fun', 'Anime', 'Entertainment'],
+    count: countByCategories(['Games', 'Games & Fun', 'Anime', 'Entertainment']),
+    buildIdeas: [
+      'Timed trivia quiz app with score tracking',
+      'Anime & TV show discovery app with watchlist',
+      'Pokédex or Deck of Cards browser game',
+    ],
+    practice: 'Decoding HTML entities, shuffling arrays, and multi-page routing.',
+    examples: [
+      { id: 'opentdb', name: 'Open Trivia DB' },
+      { id: 'jikan', name: 'Jikan (MyAnimeList)' },
+      { id: 'tvmaze', name: 'TVMaze' },
+      { id: 'deck-of-cards', name: 'Deck of Cards' },
+    ],
+  },
+  {
+    name: 'Science, Space & Arabic / Islamic',
+    categories: ['Science', 'Space', 'Arabic & Islamic'],
+    count: countByCategories(['Science', 'Space', 'Arabic & Islamic']),
+    buildIdeas: [
+      'Daily prayer times & Hijri calendar widget',
+      'Quran reader with audio recitation & translations',
+      'Live earthquake or SpaceX launch tracker',
+    ],
+    practice: 'RTL/LTR text rendering, audio players, and nested JSON traversal.',
+    examples: [
+      { id: 'aladhan', name: 'Aladhan Prayer Times' },
+      { id: 'quran-api', name: 'Quran.com API' },
+      { id: 'spacex-api', name: 'SpaceX REST' },
+      { id: 'usgs-earthquakes', name: 'USGS Earthquakes' },
+    ],
+  },
+  {
+    name: 'Media, Design, Books & Food',
+    categories: ['Images & Media', 'Design', 'Music & Audio', 'Art & Culture', 'Books', 'Food & Drink'],
+    count: countByCategories(['Images & Media', 'Design', 'Music & Audio', 'Art & Culture', 'Books', 'Food & Drink']),
+    buildIdeas: [
+      'Color palette & avatar generator for designers',
+      'Recipe finder with ingredient checklist',
+      'Open Library book search & reading tracker',
+    ],
+    practice: 'Rendering dynamic SVG/images, search filtering, and audio previews.',
+    examples: [
+      { id: 'the-color-api', name: 'The Color API' },
+      { id: 'dicebear-avatars', name: 'DiceBear Avatars' },
+      { id: 'themealdb', name: 'TheMealDB' },
+      { id: 'open-library', name: 'Open Library' },
+    ],
+  },
+  {
+    name: 'Mock Data, News, Animals & Productivity',
+    categories: ['Mock Data', 'News & Media', 'Animals', 'Productivity', 'Data', 'E-Commerce'],
+    count: countByCategories(['Mock Data', 'News & Media', 'Animals', 'Productivity', 'Data', 'E-Commerce']),
+    buildIdeas: [
+      'Tech news aggregator reading Hacker News & Lobste.rs',
+      'Full CRUD UI prototype against JSONPlaceholder',
+      'Random pet photo widget for onboarding empty states',
+    ],
+    practice: 'GET/POST/PUT/DELETE workflows, optimistic UI updates, and CORS handling.',
+    examples: [
+      { id: 'hacker-news', name: 'Hacker News API' },
+      { id: 'jsonplaceholder', name: 'JSONPlaceholder' },
+      { id: 'dog-ceo', name: 'Dog CEO' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="What Can You Build? — API Project Ideas & Practice Guide | Fetchly"
+  description="Don't know what to build? Explore real project ideas, practice exercises, and ready-to-run APIs across every Fetchly collection and category."
+  keywords="api project ideas, what to build with apis, practice apis, public api projects, fetchly collections ideas, frontend portfolio projects"
+>
+  <Navbar client:load />
+
+  <main id="main-content" class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+
+    {/* ─── HERO ─────────────────────────────────────────────────────────── */}
+    <section class="border-b border-[var(--border)] pt-24 sm:pt-32 pb-16 sm:pb-20">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-y-0 lg:gap-x-16 items-center">
+          <div class="contents lg:block lg:col-span-6">
+            <div class="order-1">
+              <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+                Build & Practice Ideas
+              </span>
+              <h1 class="mt-3 text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[20ch]">
+                Not sure what to build? Start with an API.
+              </h1>
+              <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[48ch]">
+                Knowing how <strong>fetch()</strong> works is easy — finding a real project to practice on is the hard part.
+                Pick a <strong>Collection</strong> or <strong>Category</strong> below to see exactly what you can build,
+                what skills you'll practice, and which live APIs to use right now.
+              </p>
+            </div>
+
+            <div class="order-3">
+              <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-mono font-bold text-[var(--text-muted)]">
+                <span><strong class="text-[var(--text)] font-black">{totalApis}</strong> Live APIs</span>
+                <span class="text-[var(--border)] select-none">·</span>
+                <span><strong class="text-[var(--accent)] font-black">5</strong> Project Stacks</span>
+                <span class="text-[var(--border)] select-none">·</span>
+                <span><strong class="text-[var(--text)] font-black">36</strong> Categories Covered</span>
+              </div>
+
+              <nav aria-label="Page sections" class="mt-8 flex flex-wrap gap-2">
+                <a
+                  href="#collections-ideas"
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                >
+                  By Collection
+                </a>
+                <a
+                  href="#categories-ideas"
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                >
+                  By Category
+                </a>
+                <a
+                  href={EXPLORER_PAGE}
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                >
+                  Open Explorer
+                </a>
+              </nav>
+            </div>
+          </div>
+
+          <div class="order-2 lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+            <Image
+              src={ideImg}
+              alt="Build real projects with Fetchly APIs"
+              class="w-full h-auto object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─── PART 1: BY COLLECTION ────────────────────────────────────────── */}
+    <div id="collections-ideas">
+      {collectionTracks.map((track, idx) => {
+        const isEven = idx % 2 === 1;
+        return (
+          <section
+            id={track.id}
+            class={`border-b border-[var(--border)] py-16 sm:py-24 ${isEven ? 'bg-[var(--surface)]' : ''}`}
+          >
+            <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
+
+                {/* Text */}
+                <div class={`contents lg:block lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div class="order-1">
+                    <div class="flex items-center gap-3 mb-4">
+                      <span class="text-xs font-mono font-black text-[var(--text-muted)] select-none">{track.num}</span>
+                      <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+                        {track.tag} · {track.count} APIs
+                      </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
+                      {track.title}
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+                      {track.summary}
+                    </p>
+                  </div>
+
+                  <div class="order-3">
+                    <div class="lg:mt-7 space-y-5">
+                      <div>
+                        <p class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
+                          What you can build
+                        </p>
+                        <ul class="space-y-2 text-sm text-[var(--text)] font-medium leading-relaxed">
+                          {track.builds.map((b) => (
+                            <li class="py-1.5 border-b border-[var(--border)] last:border-0">{b}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <p class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                          What you'll practice
+                        </p>
+                        <p class="text-sm text-[var(--text)] font-medium leading-relaxed">
+                          {track.practice}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                          Try these APIs right now
+                        </p>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2">
+                          {track.apis.map((api) => (
+                            <a
+                              href={`/explorer/${api.id}`}
+                              class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+                            >
+                              <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">
+                                {api.name}
+                              </span>
+                              <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Illustration */}
+                <div class={`order-2 lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'} rounded-2xl overflow-hidden border border-[var(--border)] ${isEven ? 'bg-[var(--bg)]' : 'bg-[var(--surface)]'} select-none`}>
+                  <Image
+                    src={track.img}
+                    alt={track.alt}
+                    class="w-full h-auto object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    {/* ─── PART 2: BY CATEGORY ──────────────────────────────────────────── */}
+    <section id="categories-ideas" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-10 sm:mb-14 max-w-[56ch]">
+          <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+            Every Category Explained
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] leading-tight">
+            What you can build from every API category.
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+            Pick any domain below to see concrete mini-projects, the core developer skill it teaches,
+            and direct links to working endpoints in the Explorer.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {categoryGroups.map((group) => (
+            <div class="p-6 sm:p-7 rounded-2xl border border-[var(--border)] bg-[var(--bg)] flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="text-lg sm:text-xl font-bold text-[var(--text)] tracking-tight">
+                    {group.name}
+                  </h3>
+                  <span class="text-xs font-mono font-bold text-[var(--accent)] shrink-0">
+                    {group.count} APIs
+                  </span>
+                </div>
+
+                <p class="text-xs font-mono text-[var(--text-muted)]">
+                  {group.categories.join(' · ')}
+                </p>
+
+                <div>
+                  <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                    Project Ideas
+                  </p>
+                  <ul class="space-y-1.5 text-sm text-[var(--text)] font-medium leading-relaxed">
+                    {group.buildIdeas.map((idea) => (
+                      <li class="py-1 border-b border-[var(--border)]/60 last:border-0">{idea}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                    Core Skill Practiced
+                  </p>
+                  <p class="text-xs sm:text-sm text-[var(--text-muted)] font-medium leading-relaxed">
+                    {group.practice}
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-x-4 gap-y-2">
+                {group.examples.map((ex) => (
+                  <a
+                    href={`/explorer/${ex.id}`}
+                    class="group inline-flex items-center gap-1 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">
+                      {ex.name}
+                    </span>
+                    <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* ─── FINAL CTA ────────────────────────────────────────────────────── */}
+    <section class="py-16 sm:py-24">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <img src="/favicon.svg" alt="Fetchly" width="40" height="40" class="w-10 h-10 mb-5 select-none opacity-90" />
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)] max-w-[22ch] leading-tight">
+          Pick one idea and run your first request.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed max-w-[44ch]">
+          Every API listed here is free to test in the Explorer — zero sign-up, zero keys required to start.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-6">
+          <a
+            href={EXPLORER_PAGE}
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open Explorer</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+          </a>
+          <a
+            href={COLLECTIONS_PAGE}
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Browse Collections</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+          </a>
+          <a
+            href="/ide"
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open IDE</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <FooterMinimal />
+</Layout>
