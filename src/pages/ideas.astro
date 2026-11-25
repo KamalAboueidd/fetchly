@@ -6,13 +6,13 @@ import { Image } from 'astro:assets';
 import apisRaw from '../data/fetchly-apis.json';
 import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../config';
 
-// Temporary brand-matched visuals (ready to swap with generated ideas/* images)
-import collectionsImg from '../assets/Guide/Guideee/شبكة تقنية ثلاثية الأبعاد بشعار F.webp';
-import explorerImg from '../assets/Guide/Guideee/لوحة تحكم بست بطاقات وأيقونات حديثة.webp';
-import tryItImg from '../assets/Guide/Guideee/واجهة برمجة حديثة_ طلب واستجابة.webp';
-import ideImg from '../assets/Guide/Guideee/واجهة محرر أكواد ثلاثية الأبعاد.webp';
-import statusImg from '../assets/Guide/Guideee/لوحة مراقبة الشبكات الآمنة.webp';
-import compareImg from '../assets/Guide/Guideee/مقارنة الخيارات بتصميم ثلاثي الأبعاد.webp';
+// Brand-matched 3D illustrations from src/assets/Idea/
+import heroImg from '../assets/Idea/منصة تقنية متصلة بتصميم ثلاثي الأبعاد.webp';
+import webMobileImg from '../assets/Idea/تدفق مزامنة البيانات بين الأجهزة.webp';
+import bookingTravelImg from '../assets/Idea/شبكة البيانات البرتقالية ثلاثية الأبعاد.webp';
+import ecommerceImg from '../assets/Idea/متجر إلكتروني ودفع ناجح.webp';
+import portfolioImg from '../assets/Idea/لوحة تقنية ثلاثية الأبعاد بعُقد برتقالية.webp';
+import aiKnowledgeImg from '../assets/Idea/واجهة بحث ومعرفة متصلة.webp';
 
 const apis = apisRaw as Array<{ id: string; name: string; category: string; collections?: string[] }>;
 const totalApis = apis.length;
@@ -44,7 +44,7 @@ const collectionTracks = [
       { id: 'randomuser', name: 'Random User' },
       { id: 'pokeapi', name: 'PokéAPI' },
     ],
-    img: explorerImg,
+    img: webMobileImg,
     alt: 'Web and Mobile API stack illustration',
   },
   {
@@ -67,7 +67,7 @@ const collectionTracks = [
       { id: 'sunrise-sunset', name: 'Sunrise-Sunset' },
       { id: 'world-time-api', name: 'WorldTimeAPI' },
     ],
-    img: collectionsImg,
+    img: bookingTravelImg,
     alt: 'Booking and Travel API stack illustration',
   },
   {
@@ -90,7 +90,7 @@ const collectionTracks = [
       { id: 'frankfurter', name: 'Frankfurter' },
       { id: 'dummyjson-carts', name: 'DummyJSON Carts' },
     ],
-    img: compareImg,
+    img: ecommerceImg,
     alt: 'E-Commerce API stack illustration',
   },
   {
@@ -113,7 +113,7 @@ const collectionTracks = [
       { id: 'met-museum', name: 'The Met Collection' },
       { id: 'wheretheiss', name: 'Where The ISS At' },
     ],
-    img: statusImg,
+    img: portfolioImg,
     alt: 'Portfolio and Showcase API stack illustration',
   },
   {
@@ -136,7 +136,7 @@ const collectionTracks = [
       { id: 'wikipedia-rest', name: 'Wikipedia REST' },
       { id: 'huggingface-hub', name: 'Hugging Face Hub' },
     ],
-    img: tryItImg,
+    img: aiKnowledgeImg,
     alt: 'AI and Knowledge API stack illustration',
   },
 ];
@@ -340,7 +340,7 @@ const categoryGroups = [
 
           <div class="order-2 lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
             <Image
-              src={ideImg}
+              src={heroImg}
               alt="Build real projects with Fetchly APIs"
               class="w-full h-auto object-cover"
               loading="eager"
