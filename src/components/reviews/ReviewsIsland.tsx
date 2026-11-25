@@ -316,9 +316,9 @@ export const ReviewsIsland: React.FC = () => {
                 </div>
 
                 {error && (
-                  <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 text-xs">
+                  <p className="text-red-500 text-xs">
                     {error}
-                  </div>
+                  </p>
                 )}
 
                 {/* Star rating selector (White initially, colors upon hover/select) */}
