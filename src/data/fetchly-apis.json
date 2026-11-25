@@ -5600,7 +5600,7 @@
   {
     "id": "sumo-api",
     "name": "Sumo API",
-    "category": "Data",
+    "category": "Database",
     "description": "Free API for accessing sumo database including rikishi, basho, banzuke, torikumi, hoshitori, matches, and more. Explore sumo data, learn about sumo history, and check match results.",
     "host": "sumo-api.com",
     "test_url": "https://www.sumo-api.com/api/rikishis",
@@ -5858,7 +5858,7 @@
   {
     "id": "free-to-play-games",
     "name": "Free-To-Play Games",
-    "category": "Data",
+    "category": "Database",
     "description": "The Free-To-Play Games Database API offers programmatic access to a comprehensive collection of the best free games available. Users can retrieve detailed information about various games, including genres, developers, and release dates, without any restrictions or authentication required.",
     "host": "freetogame.com",
     "test_url": "https://www.freetogame.com/api/games?platform=pc",
@@ -6889,7 +6889,7 @@
   {
     "id": "world-cup-qualification",
     "name": "World Cup Qualification",
-    "category": "Data",
+    "category": "Knowledge",
     "description": "This API provides detailed information about the qualification process for the FIFA World Cup for different confederations around the world. It includes tournament structures, match schedules, and results for qualifying matches.",
     "host": "api.football-data.org",
     "test_url": "https://api.football-data.org/v4/competitions/",
@@ -7298,7 +7298,7 @@
   {
     "id": "emojihub",
     "name": "EmojiHub",
-    "category": "Data",
+    "category": "Database",
     "description": "Get random emojis or access the entire emoji database by category or group. Easily retrieve html codes to use in web applications.",
     "host": "emojihub.yurace.pro",
     "test_url": "https://emojihub.yurace.pro/api/random",
@@ -9349,7 +9349,7 @@
   {
     "id": "clerkfield-api",
     "name": "Clerkfield API",
-    "category": "Data",
+    "category": "Search & AI",
     "description": "Clerkfield provides business verification and UCC lien search using official state records. The API returns verdicts on business registration and detailed UCC filing histories per state.",
     "host": "clerkfield.com",
     "test_url": "https://clerkfield.com/v1/coverage",
@@ -10222,7 +10222,7 @@
   {
     "id": "wwe-api",
     "name": "WWE API",
-    "category": "Data",
+    "category": "Knowledge",
     "description": "The WWE API provides access to data and functionalities related to World Wrestling Entertainment, enabling developers to interact with WWE's web resources and retrieve information. This API allows users to fetch details about superstars, events, matches, and more, making it a valuable tool for developers looking to create applications centered around WWE content.",
     "host": "wwe.com",
     "test_url": "https://www.wwe.com/superstar/talent",
@@ -10735,7 +10735,7 @@
   {
     "id": "w14n-open-data-api",
     "name": "w14n Open Data API",
-    "category": "Data",
+    "category": "Database",
     "description": "Structured open-data endpoints providing sample Brazilian business and geographic data. Includes company profiles, CNAE establishment analytics, and municipality coordinates under an open database license.",
     "host": "api.w14n.dev",
     "test_url": "https://api.w14n.dev/v1/analytics/cnae/0115600/municipalities?state=MT",
@@ -12752,5 +12752,4331 @@
     "status": "up",
     "last_checked": "2026-11-24T23:34:21.403Z",
     "docs": "https://isevenapi.xyz/"
+  },
+  {
+    "id": "address-lookup-service",
+    "name": "Address Lookup Service",
+    "category": "Geography",
+    "description": "The Address Lookup Service API provides a means for users to retrieve address records based on input address information. Users can submit both GET and POST requests to search for address details using free-text format inputs, facilitating easy access to relevant address data.",
+    "host": "als.gov.hk",
+    "test_url": "https://www.als.gov.hk/lookup?q=central%20government%20offices",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:21.333Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als/resource/210c2cc9-1172-4529-a82b-f10107513e9c"
+  },
+  {
+    "id": "nextbike-api",
+    "name": "Nextbike API",
+    "category": "Dev Tools",
+    "description": "Nextbike Bikesharing API",
+    "host": "api.nextbike.net",
+    "test_url": "https://api.nextbike.net/maps/nextbike-live.json?city=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:43.064Z",
+    "docs": "https://api.nextbike.net/api/doc.php"
+  },
+  {
+    "id": "random-fox-api",
+    "name": "Random Fox API",
+    "category": "Animals",
+    "description": "Shows a random fox",
+    "host": "randomfox.ca",
+    "test_url": "https://randomfox.ca/floof/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fun",
+      "flutter",
+      "mock"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:42.495Z",
+    "docs": "https://randomfox.ca/"
+  },
+  {
+    "id": "shame-as-a-service",
+    "name": "Shame as a Service",
+    "category": "Geography",
+    "description": "A simple NestJS API that delivers country-specific shame messages. Perfect for adding a bit of humor to your applications or motivating your team with culturally-aware shame quotes.",
+    "host": "shame-as-a-service.vercel.app",
+    "test_url": "https://shame-as-a-service.vercel.app/",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:42.131Z",
+    "docs": "https://github.com/prakhardubey2002/shame-as-a-service/blob/main/README.md"
+  },
+  {
+    "id": "municipal-finance-api",
+    "name": "Municipal Finance API",
+    "category": "Finance",
+    "description": "This API provides access to current and historical financial data from South African municipalities, enabling users to gather insights about municipal finances. It includes data sets covering various aspects of municipal financial performance and accountability, sourced from the National Treasury.",
+    "host": "municipaldata.treasury.gov.za",
+    "test_url": "https://municipaldata.treasury.gov.za/api/cubes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.074Z",
+    "docs": "https://municipaldata.treasury.gov.za/docs#general"
+  },
+  {
+    "id": "npm-registry-api",
+    "name": "NPM Registry API",
+    "category": "Search & AI",
+    "description": "API for accessing package metadata from the NPM registry . Allows retrieval of package information, versions, and search functionality with detailed response formats.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/react/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.582Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "ctp-api",
+    "name": "CTP API",
+    "category": "Dev Tools",
+    "description": "The CTP API provides integration methods for connecting the functionality and content of the Chinese Text Project with external web applications. It consists of a Plugin API for adding external tools and a JSON API for leveraging CTP features externally.",
+    "host": "api.ctext.org",
+    "test_url": "https://api.ctext.org/getdictionaryheadwords",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:58.246Z",
+    "docs": "https://ctext.org/tools/api"
+  },
+  {
+    "id": "represent-officials-api",
+    "name": "Represent Officials API",
+    "category": "Geography",
+    "description": "This API provides access to information about elected officials and electoral districts in Canada. Users can find representatives based on postal codes or geographical coordinates, retrieve boundary sets, and explore details about elections and candidates.",
+    "host": "represent.opennorth.ca",
+    "test_url": "https://represent.opennorth.ca/representatives/?first_name=Jack",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.862Z",
+    "docs": "https://represent.opennorth.ca/api/"
+  },
+  {
+    "id": "useragent-parser-api",
+    "name": "UserAgent Parser API",
+    "category": "Dev Tools",
+    "description": "This API parses user agent strings, providing structured information about the client's browser, operating system, and device type. Users can retrieve detailed data by submitting their user agent string along with an API key.",
+    "host": "api.useragent.app",
+    "test_url": "https://api.useragent.app/parse?key=o4S9ROYSYsAQdH4lLkpjwcoNN8CWcQei3tFPM9S3yYUtxalwlUtcryOZCpB3B2jV3VbVuKI9&ua=Mozilla/5.0%20(X11;%20Linux%20x86_64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/51.0.2704.103%20Safari/537.36",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.619Z",
+    "docs": "https://useragent.app/api_specs.yaml"
+  },
+  {
+    "id": "fedora-messaging-api",
+    "name": "Fedora Messaging API",
+    "category": "Network",
+    "description": "Retrieve historical messages sent via Fedora Messaging using HTTP GET requests. Query by username, package, message source, topic, etc.",
+    "host": "apps.fedoraproject.org",
+    "test_url": "https://apps.fedoraproject.org/datagrepper/v2/search",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.758Z",
+    "docs": "https://apps.fedoraproject.org/datagrepper/"
+  },
+  {
+    "id": "dorognoe-api",
+    "name": "Dorognoe API",
+    "category": "Music & Audio",
+    "description": "This API provides a web interface for the Dorognoe radio station site. It allows users to access various features and data related to the radio station, such as city lists. The API is designed for integration with applications and services that require interaction with the Dorognoe platform.",
+    "host": "api.dorognoe.ru",
+    "test_url": "https://api.dorognoe.ru/api/program",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "entertainment",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:56.811Z",
+    "docs": "https://github.com/l0v3m0n3y/Dorognoe"
+  },
+  {
+    "id": "vdraw-api",
+    "name": "Vdraw API",
+    "category": "Dev Tools",
+    "description": "The Vdraw API provides tools for generating funny content suitable for social media. It allows users to create unique usernames and includes features tailored for enhancing social media interactions.",
+    "host": "vdraw.ai",
+    "test_url": "https://vdraw.ai/api/v1/instagram/username-generate",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:59.658Z",
+    "docs": "https://github.com/l0v3m0n3y/Vdraw"
+  },
+  {
+    "id": "cainiao-tracking-api",
+    "name": "Cainiao Tracking API",
+    "category": "Dev Tools",
+    "description": "This API provides access to the global tracking information for shipments handled by Cainiao, Aliexpress, and Alibaba. Users can retrieve detailed shipment statuses, delivery information, and track parcels across various regions.",
+    "host": "global.cainiao.com",
+    "test_url": "https://global.cainiao.com/global/detail.json?mailNos=ZH363796677HK&lang=en-US&language=en-US",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:25:57.783Z",
+    "docs": "https://github.com/l0v3m0n3y/cainiao"
+  },
+  {
+    "id": "proxy-checker-api",
+    "name": "Proxy Checker API",
+    "category": "Geography",
+    "description": "This API provides a service for checking various types of proxies including IPv4, SOCKS5, HTTP, and HTTPS. It evaluates properties such as geo-location, ASN, ISP, type (Datacenter, Residential, Mobile), anonymity, and whether the proxy is static or rotating. Additionally, it offers a free online format converter for proxy data.",
+    "host": "proxylab.live",
+    "test_url": "https://proxylab.live/api/myip",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:18.097Z",
+    "docs": "https://github.com/l0v3m0n3y/proxylab"
+  },
+  {
+    "id": "sxp-vpn-api",
+    "name": "SXP VPN API",
+    "category": "Security",
+    "description": "The SXP VPN API provides a mobile solution for secure and private internet access. It allows users to connect to a global network, ensuring browsing privacy and security. Users can access server lists and manage their VPN connections efficiently through this API.",
+    "host": "adminvpn.s-xprem.com",
+    "test_url": "https://adminvpn.s-xprem.com/sxpVPN/api/api1.php",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "network"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:19.129Z",
+    "docs": "https://github.com/l0v3m0n3y/sxpvpn"
+  },
+  {
+    "id": "dureza-del-agua",
+    "name": "Dureza del Agua",
+    "category": "Geography",
+    "description": "Public HTTP API that returns water hardness (degrees French, °fH) for Spanish municipalities or postal codes. Single GET endpoint returns the hardness value together with the data source and analysis date.",
+    "host": "elmapadelagua.com",
+    "test_url": "https://elmapadelagua.com/api/dureza?ine=28079",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:18.622Z",
+    "docs": "https://elmapadelagua.com/api-dureza-agua"
+  },
+  {
+    "id": "edgepedia-api",
+    "name": "Edgepedia API",
+    "category": "Knowledge",
+    "description": "A free JSON encyclopedia API that returns searchable articles, topics, and random entries. Articles are available as Markdown and an OpenAPI spec is provided for easy integration.",
+    "host": "edgechat.ai",
+    "test_url": "https://www.edgechat.ai/api/v1/leads?ids=12345,67890",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:19.462Z",
+    "docs": "https://www.edgechat.ai/developers"
+  },
+  {
+    "id": "invoice-payment-validator",
+    "name": "Invoice Payment Validator",
+    "category": "Finance",
+    "description": "Validates IBANs and returns parsed IBAN parts plus a boolean validity check. The endpoint is a keyless demo with daily limits and points to a RapidAPI production listing for paid use.",
+    "host": "invoice-validator.mohamed-bahaa53000.workers.dev",
+    "test_url": "https://invoice-validator.mohamed-bahaa53000.workers.dev/demo/v1/iban?value=DE89370400440532013000",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:18.149Z",
+    "docs": "https://invoice-validator.mohamed-bahaa53000.workers.dev/demo/v1/iban?value=DE89370400440532013000"
+  },
+  {
+    "id": "open-mindfulness-api",
+    "name": "Open Mindfulness API",
+    "category": "Language",
+    "description": "This free, public, read-only REST API offers access to The Holistic Care's open mindfulness resources, including research citations and a plain-language glossary. The API provides structured JSON data to support users in exploring mindfulness-related content without requiring authentication or an API key.",
+    "host": "api.theholisticcare.com",
+    "test_url": "https://api.theholisticcare.com/health",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:18.525Z",
+    "docs": "https://api.theholisticcare.com/docs"
+  },
+  {
+    "id": "cork-curve-api",
+    "name": "Cork & Curve API",
+    "category": "Food & Drink",
+    "description": "This API provides wine travel data for AI agents, including verified places, festivals with dates, and bookable experiences such as stays and car hire. Publicly accessible without a key, it offers an optional attribution feature for users who provide their X-API-Key.",
+    "host": "corkandcurve.com",
+    "test_url": "https://corkandcurve.com/api/v1/cities",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "food",
+      "recipes",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:19.184Z",
+    "docs": "https://corkandcurve.com/api/v1/docs"
+  },
+  {
+    "id": "tablejourney-agent-api",
+    "name": "TableJourney Agent API",
+    "category": "Food & Drink",
+    "description": "This API provides food travel data for AI agents, including verified places, festivals, bookable experiences, and accommodations. Users can access booking links and optional attribution features, with public access and an optional API key for further customization.",
+    "host": "tablejourney.com",
+    "test_url": "https://tablejourney.com/api/v1/cities",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "food",
+      "recipes",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:19.038Z",
+    "docs": "https://tablejourney.com/api/v1/docs"
+  },
+  {
+    "id": "vidsmaller-api",
+    "name": "VidSmaller API",
+    "category": "Dev Tools",
+    "description": "VidSmaller API compresses videos to a target file size by accepting public URLs or signed uploads, running asynchronous encoding, and returning downloadable results. It supports polling or signed webhooks for job completion.",
+    "host": "vidsmaller.com",
+    "test_url": "https://vidsmaller.com/api/v1/platforms",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:18.606Z",
+    "docs": "https://vidsmaller.com/api-docs"
+  },
+  {
+    "id": "flyitalyadsb-api",
+    "name": "FlyItalyADSB API",
+    "category": "Time",
+    "description": "Real-time and historical ADS‑B aircraft data worldwide, delivered as JSON. Provides live positions, tracks, flight history, events and alerts for aircraft seen by the FlyItalyADSB network.",
+    "host": "api.flyitalyadsb.com",
+    "test_url": "https://api.flyitalyadsb.com/v2/network/density",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "reference",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.024Z",
+    "docs": "https://flyitalyadsb.com/data/api/docs/"
+  },
+  {
+    "id": "canjean-exchange-api",
+    "name": "Canjean Exchange API",
+    "category": "Productivity",
+    "description": "Daily reference exchange rates for 150+ fiat currencies and major cryptocurrencies, returned as plain text, JSON or CSV. No sign-up or API key required and endpoints are easy to paste into spreadsheets or code.",
+    "host": "canjean.com",
+    "test_url": "https://canjean.com/api/rate/USD/EUR.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.209Z",
+    "docs": "https://canjean.com/exchange-rate-api"
+  },
+  {
+    "id": "clickthislink-checker",
+    "name": "ClickThisLink Checker",
+    "category": "Geography",
+    "description": "Check any public URL and return a 0–100 score for SEO, AEO (answer engines) and GEO (AI visibility). Responds with JSON that lists scores, itemized issues, and copy-paste fixes.",
+    "host": "clickthislink.xyz",
+    "test_url": "https://clickthislink.xyz/api/check?url=https%3A%2F%2Fexample.com",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.752Z",
+    "docs": "https://clickthislink.xyz/api"
+  },
+  {
+    "id": "sovereign-logos-scripture",
+    "name": "Sovereign Logos Scripture",
+    "category": "Books",
+    "description": "A free scripture API that serves public-domain Bible translations (Septuagint, KJV with Apocrypha, Geneva, WEB, 1 Enoch) as JSON or Markdown. It also provides an MCP server for AI assistants and image/card endpoints for branded verse images.",
+    "host": "sovereignlogos.com",
+    "test_url": "https://sovereignlogos.com/api/v1/scripture/search?q=faith&translation=lxx2012&limit=20",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "books",
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.751Z",
+    "docs": "https://sovereignlogos.com/developers"
+  },
+  {
+    "id": "msp-software-api",
+    "name": "MSP Software API",
+    "category": "Search & AI",
+    "description": "A free, read-only JSON API exposing MSP Software’s listings, categories, vendors and search endpoints. Versioned at /api/v1 with an OpenAPI document and no authentication required.",
+    "host": "mspsoftware.net",
+    "test_url": "https://mspsoftware.net/api/v1/recent?limit=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.394Z",
+    "docs": "https://mspsoftware.net/api"
+  },
+  {
+    "id": "unitly-api",
+    "name": "Unitly API",
+    "category": "Reference",
+    "description": "A free, key-less unit conversion REST API plus an embeddable iframe widget. It returns CORS-enabled JSON for conversions across many categories and units.",
+    "host": "unitly.fyi",
+    "test_url": "https://www.unitly.fyi/api/units",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "reference",
+      "dev-tools",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:42.062Z",
+    "docs": "https://www.unitly.fyi/developers"
+  },
+  {
+    "id": "artificialwatch-data",
+    "name": "ArtificialWatch Data",
+    "category": "News & Media",
+    "description": "Machine-readable AI model leaderboards and alerts feed delivered as JSON, CSV and RSS. Plain GET endpoints with CORS enabled and no API key or signup required.",
+    "host": "artificialwatch.com",
+    "test_url": "https://artificialwatch.com/data/bench-index.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:41.106Z",
+    "docs": "https://artificialwatch.com/data"
+  },
+  {
+    "id": "credit-market-data",
+    "name": "Credit Market Data",
+    "category": "Finance",
+    "description": "Free API serving U.S. credit-market indicators (CMDI, HQM yield curve and weekly CFTC CDS aggregates) pulled from official sources and returned as JSON. Responses are CORS-enabled and the API is rebuilt when source files change.",
+    "host": "api.quotelinks.com",
+    "test_url": "https://api.quotelinks.com/v1/credit/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:26:40.162Z",
+    "docs": "https://www.quotelinks.com/api/credit-market-data/"
+  },
+  {
+    "id": "indiarestros-api",
+    "name": "IndiaRestros API",
+    "category": "Search & AI",
+    "description": "Search restaurants and menu items across India and fetch structured facts like photos, hours, ratings and contact details. Read endpoints are open and return JSON from a single REST v1 API.",
+    "host": "indiarestros.com",
+    "test_url": "https://indiarestros.com/api/v1/stats",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:03.544Z",
+    "docs": "https://indiarestros.com/api/docs"
+  },
+  {
+    "id": "readark-book-api",
+    "name": "Readark Book API",
+    "category": "Books",
+    "description": "Free JSON API for Readark’s dark romance catalogue, including spice and darkness 1–5 ratings, subgenres, tropes, authors and bestseller ordering. No API key or signup required.",
+    "host": "readark.app",
+    "test_url": "https://readark.app/wp-json/readark/v1/taxonomies",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "books",
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:04.905Z",
+    "docs": "https://readark.app/developers/"
+  },
+  {
+    "id": "nerf-radar-api",
+    "name": "Nerf Radar API",
+    "category": "Games & Fun",
+    "description": "Structured JSON of official game patch notes (buffs, nerfs, fixes) for many popular games. Two endpoints are free; deeper data endpoints require micro-payments in USDC on Base via x402.",
+    "host": "nerfradar.com",
+    "test_url": "https://nerfradar.com/api/games",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:03.884Z",
+    "docs": "https://nerfradar.com/api"
+  },
+  {
+    "id": "lianex-public-api",
+    "name": "Lianex Public API",
+    "category": "Search & AI",
+    "description": "Free, cache-only read API for Lianex’s shopping product catalogue. Provides search, browse and product detail endpoints returning cached marketplace data (Australia/AUD available now).",
+    "host": "api.lianex.ai",
+    "test_url": "https://api.lianex.ai/api/public/browse",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:02.452Z",
+    "docs": "https://lianex.ai/developers"
+  },
+  {
+    "id": "natalchart-api",
+    "name": "NatalChart API",
+    "category": "Space",
+    "description": "Swiss Ephemeris astrology calculations delivered as JSON: natal charts, planetary positions (sky), transits, synastry and solar returns. The API returns numeric chart data only (no written interpretations), and the sky endpoint works without a key.",
+    "host": "api.natalchart.ai",
+    "test_url": "https://api.natalchart.ai/v1/sky?date=2026-10-21",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:04.016Z",
+    "docs": "https://api.natalchart.ai/openapi.json"
+  },
+  {
+    "id": "wholesome-list-api",
+    "name": "Wholesome List API",
+    "category": "Anime",
+    "description": "A simple JSON API exposing the Wholesome Hentai God List — a curated catalogue of \"wholesome\" h‑manga entries. Endpoints return lists, featured and licensed subsets, latest updates, random entries, and an identifier check.",
+    "host": "wholesomelist.com",
+    "test_url": "https://wholesomelist.com/api/random-licensed",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:02.659Z",
+    "docs": "https://wholesomelist.com/api"
+  },
+  {
+    "id": "sr-ed-tax-credit-api",
+    "name": "SR&ED Tax Credit API",
+    "category": "Finance",
+    "description": "Free JSON API that estimates Canadian SR&ED (research & development) tax credits from salaries, owner share, contractors and province. It also returns yearly rates and provincial rules used for the calculations.",
+    "host": "calculator.sredready.ca",
+    "test_url": "https://calculator.sredready.ca/api/v1/rules?year=2026",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:03.885Z",
+    "docs": "https://calculator.sredready.ca/developers"
+  },
+  {
+    "id": "cleverutils-api",
+    "name": "CleverUtils API",
+    "category": "Music & Audio",
+    "description": "A free public REST API for converting files and applying media tools. Convert images, audio, video, documents and PDFs, plus AI tools like upscaling, background removal, vocal isolation and speech-to-text.",
+    "host": "cleverutils.com",
+    "test_url": "https://cleverutils.com/api/v1/limits",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "entertainment",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:02.312Z",
+    "docs": "https://cleverutils.com/api"
+  },
+  {
+    "id": "veabird-beach-api",
+    "name": "Veabird Beach API",
+    "category": "Dev Tools",
+    "description": "Veabird Beach API provides free JSON feeds with live beach conditions and sargassum forecasts for resort locations. It returns beach-day grades, sargassum levels, water and air conditions, and a 16-day outlook per resort. Feeds are static JSON files, CORS-enabled, and updated every six hours.",
+    "host": "veabird.com",
+    "test_url": "https://veabird.com/data/feed/index.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:03.454Z",
+    "docs": "https://veabird.com/for-resorts/#api"
+  },
+  {
+    "id": "vitalityfit-price-api",
+    "name": "Vitalityfit Price API",
+    "category": "Search & AI",
+    "description": "An API that returns the cheapest offers for health products from German online shops and pharmacies. Search by product name, PZN or EAN and get JSON responses with up to 10 offers and basic price history data.",
+    "host": "vitality-fit.de",
+    "test_url": "https://vitality-fit.de/api/v1/products/orthomol-immun-trinkflaeschchen-tabletten/offers?pack_size=pzn_1568889",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:03.889Z",
+    "docs": "https://vitality-fit.de/api/"
+  },
+  {
+    "id": "rejection-reason-generator",
+    "name": "Rejection Reason Generator",
+    "category": "Dev Tools",
+    "description": "This API provides a variety of random rejection and acceptance reasons, offering a creative and sometimes humorous take on the responses one might receive. Users can easily access specific reasons through various endpoints, making it a fun tool for generating feedback.",
+    "host": "dbdaas.rajathjaiprakash.com",
+    "test_url": "https://dbdaas.rajathjaiprakash.com/yes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:25.085Z",
+    "docs": "https://dbdaas.rajathjaiprakash.com/help"
+  },
+  {
+    "id": "cyberjobs-api",
+    "name": "CyberJobs API",
+    "category": "Finance",
+    "description": "Provides hourly-updated cybersecurity job openings and stated yearly salary data as simple JSON and CSV files. Files include current open roles counts and salary ranges by specialty and employer.",
+    "host": "cyberjobs.cc",
+    "test_url": "https://cyberjobs.cc/roles.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:25.089Z",
+    "docs": "https://cyberjobs.cc/data"
+  },
+  {
+    "id": "forlab-geo-api",
+    "name": "ForLab Geo API",
+    "category": "Crypto",
+    "description": "Lookup countries, administrative units, boundaries, timezones, postal codes, nearby places and validate phone numbers from a single versioned dataset. Many routes work anonymously under a daily keyless quota; other calls accept an Authorization: Bearer token.",
+    "host": "api.forlab.io",
+    "test_url": "https://api.forlab.io/geo/v1/meta",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:25.087Z",
+    "docs": "https://api.forlab.io/docs/geo"
+  },
+  {
+    "id": "viral-agent-api",
+    "name": "Viral Agent API",
+    "category": "AI & ML",
+    "description": "Public JSON API and dataset of weekly rankings and metadata for AI agents. It exposes permanent JSON endpoints for leaderboards, individual agents, weekly snapshots, and rising agents with no key required.",
+    "host": "viralagent.si",
+    "test_url": "https://viralagent.si/api/v1/agents/elephant-goldfish-model.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.541Z",
+    "docs": "https://viralagent.si/data/"
+  },
+  {
+    "id": "nyc-geosearch",
+    "name": "NYC GeoSearch",
+    "category": "Geography",
+    "description": "City-hosted geosearch and autocomplete for New York City addresses and places, returning results as GeoJSON. It’s a Pelias-based forward-geocoding service tuned to NYC data.",
+    "host": "geosearch.planninglabs.nyc",
+    "test_url": "https://geosearch.planninglabs.nyc/v2/search?text=120%20Broadway&size=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.110Z",
+    "docs": "https://geosearch.planninglabs.nyc/docs/"
+  },
+  {
+    "id": "coinpay-p2p-data",
+    "name": "Coinpay P2P Data",
+    "category": "E-Commerce",
+    "description": "Public dataset of USDT P2P price and premium history available as downloadable CSV and JSON files. Files cover many fiat markets with 30-minute samples and are refreshed every 30 minutes.",
+    "host": "coinpay.hk",
+    "test_url": "https://coinpay.hk/data/p2p/mxn-2026-10.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:25.538Z",
+    "docs": "https://coinpay.hk/en/data#api"
+  },
+  {
+    "id": "femboy-vpn-api",
+    "name": "Femboy VPN API",
+    "category": "Network",
+    "description": "A small Swift client wrapper for the Femboy VPN service (femboyvpn.connecto.lol). It exposes calls such as fetching tariff/subscription info so you can manage subscriptions programmatically.",
+    "host": "femboyvpn.connecto.lol",
+    "test_url": "https://femboyvpn.connecto.lol/v1/public/tariffs",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.487Z",
+    "docs": "https://github.com/l0v3m0n3y/femboyvpn"
+  },
+  {
+    "id": "eyewall-api",
+    "name": "EyeWall API",
+    "category": "Games & Fun",
+    "description": "Public hockey analytics API covering NHL, PWHL, AHL and ECHL with Elo ratings, game win probabilities, playoff odds, power rankings, player percentiles, projected lines, goalie start probabilities, and contract data. Read-only, keyless access with per-IP rate limits and nightly bulk JSON/CSV dumps.",
+    "host": "api.eyewallanalytics.com",
+    "test_url": "https://api.eyewallanalytics.com/v1/nhl/elo",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.438Z",
+    "docs": "https://api.eyewallanalytics.com/llms.txt"
+  },
+  {
+    "id": "nopunt-api",
+    "name": "NoPunt API",
+    "category": "Games & Fun",
+    "description": "Public JSON API that publishes NoPunt’s NFL model picks, win probabilities, and analytics for every game. Core endpoints are unauthenticated and suitable for dashboards, bots, or widgets, while a paid Pro membership unlocks the Edge betting signals and CSV exports.",
+    "host": "nopunt.com",
+    "test_url": "https://www.nopunt.com/api/advanced-stats.json?metric=yards_per_target&season=2025&limit=20",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.335Z",
+    "docs": "https://www.nopunt.com/docs"
+  },
+  {
+    "id": "10ml-fragrance-index-api",
+    "name": "10ML Fragrance Index API",
+    "category": "Search & AI",
+    "description": "Read-only perfume knowledge curated by 10ML's editors. Searchable perfume profiles include notes, accords, houses, similar scents, alternatives and links to 10ml guides.",
+    "host": "mcp.10ml.com",
+    "test_url": "https://mcp.10ml.com/api/v1/notes/ambroxan?format=detailed&locale=en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:24.089Z",
+    "docs": "https://mcp.10ml.com/openapi.json"
+  },
+  {
+    "id": "xoomar-markets-api",
+    "name": "Xoomar Markets API",
+    "category": "Crypto",
+    "description": "A free market-data API serving 31 datasets from primary sources (SEC, FINRA, CFTC, Fed, exchanges). Returns clean JSON or CSV for filings, short interest, macro data, crypto derivatives and more.",
+    "host": "xoomar.com",
+    "test_url": "https://xoomar.com/api/markets/fed-liquidity",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:48.010Z",
+    "docs": "https://xoomar.com/markets/api"
+  },
+  {
+    "id": "company-signals-api",
+    "name": "Company Signals API",
+    "category": "Entertainment",
+    "description": "Daily counts of how many open roles each software company publishes on public Greenhouse, Lever and Ashby job boards, with department breakdowns. Data are compiled automatically by an AI agent and the series starts on 2026-10-09.",
+    "host": "company-signals.lastminutedeals.workers.dev",
+    "test_url": "https://company-signals.lastminutedeals.workers.dev/v1/free/company/example-co.test",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:46.906Z",
+    "docs": "https://company-signals.lastminutedeals.workers.dev/?src=tangent-fpa"
+  },
+  {
+    "id": "wordradar-api",
+    "name": "WordRadar API",
+    "category": "Language",
+    "description": "WordRadar provides keyword and site intelligence: first-seen word ledger, trends, SERP difficulty scoring and domain timelines. It returns scored keyword signals, site discovery lists and historical domain/Stripe-referral data via REST endpoints.",
+    "host": "wordradar.dev",
+    "test_url": "https://www.wordradar.dev/api/v1/config",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "education",
+      "reference"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:47.105Z",
+    "docs": "https://www.wordradar.dev/docs/api"
+  },
+  {
+    "id": "workforce-intelligence-api",
+    "name": "Workforce Intelligence API",
+    "category": "Search & AI",
+    "description": "The Workforce Intelligence API provides access to low-cost data for millions of jobs, featuring geocoded location data for enhanced job search capabilities. It supports various functionalities including job searches, creating resumes, and applying for jobs with advanced tools, all updated hourly.",
+    "host": "api.worklittle.com",
+    "test_url": "https://api.worklittle.com/health",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:47.031Z",
+    "docs": "https://docs.worklittle.com"
+  },
+  {
+    "id": "glpcompare-api",
+    "name": "GLPcompare API",
+    "category": "E-Commerce",
+    "description": "Public API and data feed of current US self-pay GLP-1 medication prices, plus embeddable price lists and a read-only Model Context Protocol endpoint. Data is available as JSON/CSV and includes each seller, price, supply period and source page.",
+    "host": "glpcompare.co",
+    "test_url": "https://glpcompare.co/data/glp1-cash-prices.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:47.608Z",
+    "docs": "https://glpcompare.co/partners"
+  },
+  {
+    "id": "pogony-api",
+    "name": "Pogony API",
+    "category": "Dev Tools",
+    "description": "The Pogony API provides access to the registry of officers in the Russian army who have committed various crimes against their soldiers, including assaults and extortion. It allows users to retrieve a list of known offenders along with relevant details related to their actions.",
+    "host": "pogony.org",
+    "test_url": "https://pogony.org/api/project/criminals?sort=date&order=desc&limit=50&lang=ru",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:47.504Z",
+    "docs": "https://github.com/l0v3m0n3y/pogony"
+  },
+  {
+    "id": "ignav-flight-api",
+    "name": "Ignav Flight API",
+    "category": "Search & AI",
+    "description": "The Ignav API provides developers with access to flight prices and direct booking links. Users can search for one-way and round-trip fares across various routes and generate booking URLs for selected itineraries.",
+    "host": "ignav.com",
+    "test_url": "https://ignav.com/api/openapi.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:47.370Z",
+    "docs": "https://ignav.com/docs"
+  },
+  {
+    "id": "ip-reputation-api",
+    "name": "IP Reputation API",
+    "category": "Geography",
+    "description": "The Netbait API provides an abuse score for any IPv4 address, indicating its maliciousness on a scale from 0 to 1. It allows public access without authentication, returning real-time threat assessments based on continuously updated data.",
+    "host": "api.netbait.org",
+    "test_url": "https://api.netbait.org/v1/score/8.8.8.8",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:46.726Z",
+    "docs": "https://netbait.org/docs"
+  },
+  {
+    "id": "satellite-tle-data",
+    "name": "Satellite TLE Data",
+    "category": "Space",
+    "description": "This API provides access to Two-Line Element (TLE) data for various satellites. It allows users to retrieve the latest orbital information for tracking satellites in real-time.",
+    "host": "tle.ivanstanojevic.me",
+    "test_url": "https://tle.ivanstanojevic.me/api/tle/25544",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:27:46.902Z",
+    "docs": "https://tle.ivanstanojevic.me/api/tle/"
+  },
+  {
+    "id": "company-search-api",
+    "name": "Company Search API",
+    "category": "Geography",
+    "description": "The Company Search API allows users to find a company, association, or public service in France using various search criteria such as name, address, and leaders or elected officials. The API is fully open access but has certain limitations regarding the data available for retrieval.",
+    "host": "recherche-entreprises.api.gouv.fr",
+    "test_url": "https://recherche-entreprises.api.gouv.fr/near_point?lat=45.0428&long=-0.679&radius=5&page=1&per_page=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:08.236Z",
+    "docs": "https://recherche-entreprises.api.gouv.fr/docs/"
+  },
+  {
+    "id": "comunicate-eu-api",
+    "name": "Comunicate.eu API",
+    "category": "Network",
+    "description": "API to publish advertorials and press releases across a network of publications and to read the public catalogue. Public read-only routes require no key; publishing and account actions require a bearer API key.",
+    "host": "app.comunicate.eu",
+    "test_url": "https://app.comunicate.eu/api/v1/public/catalog",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:11.379Z",
+    "docs": "https://comunicate.eu/openapi.json"
+  },
+  {
+    "id": "devlifecheck-api",
+    "name": "DevLifeCheck API",
+    "category": "Security",
+    "description": "A read-only API that returns evidence-backed device lifecycle and support records, including separate OS and security dates and provenance metadata. It also provides CSV exports and embeddable SVG status badges.",
+    "host": "devlifecheck.com",
+    "test_url": "https://devlifecheck.com/api/devices?q=Pixel%208&limit=25",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "network"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:08.900Z",
+    "docs": "https://devlifecheck.com/developers"
+  },
+  {
+    "id": "chargingnear-me-api",
+    "name": "ChargingNear.me API",
+    "category": "AI & ML",
+    "description": "ChargingNear.me offers a US-focused EV charging station API with 60,000+ stations and daily updates. It provides REST endpoints, GeoJSON feeds, an MCP server for AI agents, and a ChatGPT plugin.",
+    "host": "chargingnear.me",
+    "test_url": "https://chargingnear.me/api/v1/stats/history?days=30",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:09.518Z",
+    "docs": "https://chargingnear.me/api-docs"
+  },
+  {
+    "id": "election-org-public-api",
+    "name": "Election.org Public API",
+    "category": "Geography",
+    "description": "A sourced public-data API for elections, officials, ballots, districts and international results. Provides address lookups, contest and candidate records, downloadable CSVs, and citation metadata for every response.",
+    "host": "election.org",
+    "test_url": "https://election.org/api/v1/local-candidates?locality=san-diego",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:09.833Z",
+    "docs": "https://election.org/data/api"
+  },
+  {
+    "id": "shapelessai-api",
+    "name": "ShapelessAI API",
+    "category": "E-Commerce",
+    "description": "A REST API for ShapelessAI’s agent-driven social media product. It lets you create jobs, draft and schedule posts, upload attachments, and manage accounts and conversations programmatically.",
+    "host": "shapelessai.com",
+    "test_url": "https://shapelessai.com/api/capabilities",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:09.007Z",
+    "docs": "https://shapelessai.com/docs/api"
+  },
+  {
+    "id": "worldstv-mobile-api",
+    "name": "WorldsTV Mobile API",
+    "category": "Geography",
+    "description": "Simple web API that exposes WorldsTV Mobile channel data and stream URLs (categories, countries, channel search, and stream by id). The Swift client shows public GET endpoints and no authentication is required.",
+    "host": "api.worldstvmobile.com",
+    "test_url": "https://api.worldstvmobile.com/categories",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:08.233Z",
+    "docs": "https://github.com/l0v3m0n3y/worldstvmobile"
+  },
+  {
+    "id": "pokemon3d-api",
+    "name": "Pokemon3D API",
+    "category": "Dev Tools",
+    "description": "The Pokemon3D API provides access to 3D models of Pokémon, enabling developers to easily integrate and display interactive Pokémon models within their applications. This API is specifically designed for use with the Pokemon3D project on GitHub, offering a variety of endpoints to retrieve 3D model data for different Pokémon forms, including regular, shiny, Alolan, and more.",
+    "host": "pokemon-3d-api.onrender.com",
+    "test_url": "https://pokemon-3d-api.onrender.com/v1/pokemon",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:09.214Z",
+    "docs": "https://documenter.getpostman.com/view/29725199/2sAYX8KMU8"
+  },
+  {
+    "id": "autopay24hr-api",
+    "name": "AutoPay24hr API",
+    "category": "Crypto",
+    "description": "A public, keyless REST API for live crypto swaps: list supported coins, get quotes, create swap orders and check order status. It returns JSON and can be called directly from browsers or servers.",
+    "host": "autopay24hr.com",
+    "test_url": "https://autopay24hr.com/api/v1/coins",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:10.146Z",
+    "docs": "https://autopay24hr.com/api-docs"
+  },
+  {
+    "id": "dumabingo-api",
+    "name": "DumaBingo API",
+    "category": "Knowledge",
+    "description": "Programmatic access to ДумаБинго data: deputies, bills, lobbying groups and their relationships. An open-source Swift client that calls dumabingo.org endpoints to fetch law and deputy information.",
+    "host": "api.deklarator.org",
+    "test_url": "https://api.deklarator.org/media/dumps/lobbist-small-sf.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:37.067Z",
+    "docs": "https://github.com/l0v3m0n3y/dumabingo"
+  },
+  {
+    "id": "salesjobs-now-data",
+    "name": "SalesJobs.Now Data",
+    "category": "Dev Tools",
+    "description": "Machine-readable sales hiring data: counts of open sales roles and published pay figures (base and OTE), updated hourly. The site serves JSON and CSV files and an OpenAPI spec for programmatic access without keys.",
+    "host": "salesjobs.now",
+    "test_url": "https://salesjobs.now/roles.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.985Z",
+    "docs": "https://salesjobs.now/data"
+  },
+  {
+    "id": "glax-weather-api",
+    "name": "Glax Weather API",
+    "category": "Weather",
+    "description": "This API provides current weather data for a specified location, presenting information visually through Glax. Users can retrieve data in JSON or PNG formats and customize their queries with parameters like location, units, and forecast options.",
+    "host": "dragon.best",
+    "test_url": "https://dragon.best/api/glax_weather.json?location=&lon=46.9481&lat=7.4474&units=metric",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "weather",
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.358Z",
+    "docs": "https://dragon.best/api/glax_weather/"
+  },
+  {
+    "id": "cheapshark-api",
+    "name": "CheapShark API",
+    "category": "Games & Fun",
+    "description": "CheapShark is a price comparison website for digital PC Games, tracking prices across multiple stores including Steam, GreenManGaming, and Fanatical. The API provides developers with access to CheapShark pricing data to integrate into their own applications or websites.",
+    "host": "cheapshark.com",
+    "test_url": "https://www.cheapshark.com/api/1.0/games?title=batman",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.663Z",
+    "docs": "https://apidocs.cheapshark.com/"
+  },
+  {
+    "id": "yummyanime-api",
+    "name": "YummyAnime API",
+    "category": "Anime",
+    "description": "The YummyAnime API is a JavaScript library designed for accessing and interacting with the yummyani.me platform. It allows developers to search for anime content and retrieve detailed information about various anime titles.",
+    "host": "api.yani.tv",
+    "test_url": "https://api.yani.tv/search?q=tokyo",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.626Z",
+    "docs": "https://github.com/l0v3m0n3y/yummyanime"
+  },
+  {
+    "id": "yande-re-api-v2",
+    "name": "Yande.re API v2",
+    "category": "Reference",
+    "description": "Version 2 API for /post that returns responses in json only. Provides additional information over the standard API with features like tag searches, limiting responses, including tag types, votes, and pool membership.",
+    "host": "yande.re",
+    "test_url": "https://yande.re/post.json?api_version=2",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "reference",
+      "dev-tools",
+      "education"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.139Z",
+    "docs": "https://yande.re/wiki/show?title=api_v2"
+  },
+  {
+    "id": "open-government-portal",
+    "name": "Open Government Portal",
+    "category": "Search & AI",
+    "description": "This API allows users to search and access datasets from the Government of Canada. It facilitates learning how to work with datasets and provides insights into how government data has been utilized.",
+    "host": "open.canada.ca",
+    "test_url": "https://open.canada.ca/data/api/action/package_show?id=5953da6b-d81b-4a2c-8b27-145892827fb0",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.935Z",
+    "docs": "https://search.open.canada.ca/opendata/"
+  },
+  {
+    "id": "the-trivia-api",
+    "name": "The Trivia API",
+    "category": "Games & Fun",
+    "description": "The Trivia API serves random trivia questions as JSON for building quizzes and games. It returns multiple-choice questions by default and supports typed answers, image questions, sessions and filters when you use an API key.",
+    "host": "the-trivia-api.com",
+    "test_url": "https://the-trivia-api.com/v2/languages",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.487Z",
+    "docs": "https://the-trivia-api.com/docs/"
+  },
+  {
+    "id": "leadgen-api",
+    "name": "Leadgen API",
+    "category": "Network",
+    "description": "Lookup Romanian companies from the official ONRC registry and related public datasets. Returns company profiles, recent financials, risk flags, contact extraction and domain/WHOIS checks.",
+    "host": "leadgen-api.adrianhomelab.com",
+    "test_url": "https://leadgen-api.adrianhomelab.com/counts/category?category=6201",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:30.958Z",
+    "docs": "https://leadgen-api.adrianhomelab.com/en/docs"
+  },
+  {
+    "id": "docsmith-api",
+    "name": "Docsmith API",
+    "category": "Reference",
+    "description": "Anonymous entry points for Docsmith: obtain a free API key, check an anonymous usage budget, and convert the first pages of a PDF to Markdown without creating an account. These endpoints let you try document conversion and get a temporary key quickly.",
+    "host": "103-82-194-130.nip.io",
+    "test_url": "https://103-82-194-130.nip.io/try/budget",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "reference",
+      "dev-tools",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:52.631Z",
+    "docs": "https://103-82-194-130.nip.io/try/openapi.json"
+  },
+  {
+    "id": "one-piece-api",
+    "name": "One Piece API",
+    "category": "Anime",
+    "description": "Access information about the One Piece manga, including sagas, fruits, chapters, volumes, episodes, and more. Explore details about characters, crews, locations, and various elements from the One Piece world.",
+    "host": "api.api-onepiece.com",
+    "test_url": "https://api.api-onepiece.com/v2/characters/en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:54.504Z",
+    "docs": "https://api-onepiece.com/en/documentation"
+  },
+  {
+    "id": "playstation-store-api",
+    "name": "Playstation Store API",
+    "category": "Games & Fun",
+    "description": "This API allows users to access game information and related services from the Playstation Store. Users can query details about games, including regional availability, language settings, and various content types.",
+    "host": "store.playstation.com",
+    "test_url": "https://store.playstation.com/store/api/chihiro/00_09_000/container/ch/de/999/STORE-MSF75508-FULLGAMES?size=20&start=0&sort=release_date",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:53.356Z",
+    "docs": "https://olegshulyakov.github.io/psn-swagger/?utm_source=chatgpt.com#/Games/GetGame"
+  },
+  {
+    "id": "pokefact-api",
+    "name": "Pokefact API",
+    "category": "Anime",
+    "description": "API chooses a random Pokemon fact and displays it to the user.",
+    "host": "pokefacts.vercel.app",
+    "test_url": "https://pokefacts.vercel.app/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:53.953Z",
+    "docs": "https://pokefacts.vercel.app"
+  },
+  {
+    "id": "film-api",
+    "name": "Film API",
+    "category": "Entertainment",
+    "description": "Provides detailed information on various photo camera films in 35mm and 120 formats including brand name, film model, ISO, availability in different formats, black & white or color specification, processing type, image, film description, and key features.",
+    "host": "filmapi.vercel.app",
+    "test_url": "https://filmapi.vercel.app/api/films",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:54.325Z",
+    "docs": "https://filmapi.vercel.app/"
+  },
+  {
+    "id": "arcgis-hub-world-countries-generalized",
+    "name": "ArcGIS Hub - World Countries Generalized",
+    "category": "Geography",
+    "description": "The World Countries Generalized layer provides a simplified representation of global country boundaries, optimized for performance and visibility at broader scales (1:5,000,000 and beyond). Developed by Esri using data from Garmin International, the CIA World Factbook, and the National Geographic Society, this layer is updated annually to reflect changes in country names and significant borders. Ideal for applications requiring an authoritative, generalized world basemap.",
+    "host": "services.arcgis.com",
+    "test_url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/World_Countries_(Generalized)/FeatureServer/0/query?outFields=*&where=COUNTRY%20%3D%20%27France%27&f=geojson",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:53.007Z",
+    "docs": "https://hub.arcgis.com/datasets/2b93b06dc0dc4e809d3c8db5cb96ba69_0/about"
+  },
+  {
+    "id": "yu-gi-oh-api",
+    "name": "Yu-Gi-Oh! API",
+    "category": "Anime",
+    "description": "API providing data on Pokemon Trading Card Game cards and sets. Includes routes for all cards, specific card by ID, card sets, and types. Provides filtering by card name, set, rarity, and type.",
+    "host": "db.ygoprodeck.com",
+    "test_url": "https://db.ygoprodeck.com/api/v7/cardinfo.php",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:54.034Z",
+    "docs": "https://ygoprodeck.com/api-guide/"
+  },
+  {
+    "id": "irail-api",
+    "name": "iRail API",
+    "category": "Time",
+    "description": "The iRail API provides access to Belgium's railway data, including train schedules, stations, liveboards, connections, vehicles, and disturbances. It allows developers to create applications that can access real-time train information and service updates.",
+    "host": "api.irail.be",
+    "test_url": "https://api.irail.be/v1/vehicle/?id=BE.NMBS.IC1832&format=json&lang=en&alerts=false",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "reference",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:28:52.678Z",
+    "docs": "https://docs.irail.be/"
+  },
+  {
+    "id": "shodan-entitydb-api",
+    "name": "Shodan EntityDB API",
+    "category": "Dev Tools",
+    "description": "The Shodan EntityDB API provides fast lookups for business entities, offering a centralized repository of financial overviews and executive information for entities listed in the US. Access critical financial metrics, analyze performance, and explore leadership teams to make informed investment decisions, conduct industry research, and connect with key decision-makers.",
+    "host": "entitydb.shodan.io",
+    "test_url": "https://entitydb.shodan.io/api/entities/symbol/GOOG",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:07.950Z",
+    "docs": "https://entitydb.shodan.io/"
+  },
+  {
+    "id": "chinese-medicine-clinics",
+    "name": "Chinese Medicine Clinics",
+    "category": "Dev Tools",
+    "description": "This API provides access to the attendance data of Chinese medicine clinics and training and research centers. Users can access datasets including annual attendances categorized by languages such as English, Traditional Chinese, and Simplified Chinese.",
+    "host": "ha.org.hk",
+    "test_url": "https://www.ha.org.hk/opendata/cmctr/cmctr-attnd-tc.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:12.547Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hospital-hadata-service-cmctr"
+  },
+  {
+    "id": "korean-json-api",
+    "name": "Korean JSON API",
+    "category": "Dev Tools",
+    "description": "Super simple JSON API in Korean for GET, POST, PUT, DELETE actions providing JSON data in Korean for prototyping projects.",
+    "host": "koreanjson.com",
+    "test_url": "https://koreanjson.com/posts",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:09.878Z",
+    "docs": "https://koreanjson.com/"
+  },
+  {
+    "id": "parlament-open-data",
+    "name": "Parlament Open Data",
+    "category": "Data",
+    "description": "Provides machine-readable data on parliamentary activities in Switzerland.",
+    "host": "ws-old.parlament.ch",
+    "test_url": "https://ws-old.parlament.ch/councillors/basicdetails?lang=en&format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "open-data",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:08.810Z",
+    "docs": "https://www.parlament.ch/de/%C3%BCber-das-parlament/fakten-und-zahlen/open-data-web-services/code-livestream"
+  },
+  {
+    "id": "phantomjscloud-api",
+    "name": "PhantomJsCloud API",
+    "category": "Dev Tools",
+    "description": "PhantomJsCloud API offers a REST-like, JSON-based interface for web page rendering and automation. It allows you to submit page requests and receive various output formats like JPEG, PNG, and PDF while handling page interactions via an automation API.",
+    "host": "phantomjscloud.com",
+    "test_url": "https://phantomjscloud.com/api/browser/v2/a-demo-key-with-low-quota-per-ip-address/?request=%7Burl:%22http://www.example.com%22,renderType:%22plainText%22,outputAsJson:true%7D",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:11.015Z",
+    "docs": "https://phantomjscloud.com/docs/"
+  },
+  {
+    "id": "crisis-core-fusion-api",
+    "name": "Crisis Core Fusion API",
+    "category": "Games & Fun",
+    "description": "This API simulates the fusion of materia from the game 'Crisis Core: Final Fantasy VII'. It provides endpoints to input materia types and retrieves possible fusion outcomes based on complex rules governing the game's mechanics.",
+    "host": "crisis-core-materia-fusion-api-546461677134.us-central1.run.app",
+    "test_url": "https://crisis-core-materia-fusion-api-546461677134.us-central1.run.app/status",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "gaming",
+      "entertainment",
+      "fun"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:09.487Z",
+    "docs": "https://github.com/RayMathew/crisis-core-materia-fusion-api/"
+  },
+  {
+    "id": "passantenfrequenzen-z-rich",
+    "name": "Passantenfrequenzen Zürich",
+    "category": "Dev Tools",
+    "description": "Dieses API ermöglicht den Zugriff auf Daten zu Passantenfrequenzen an verschiedenen Standorten in Zürich. Die Messungen werden stündlich aktualisiert und umfassen Informationen über die Anzahl der Passanten, unterteilt nach Zonen, Geschlecht und Laufrichtung sowie Wetterdaten.",
+    "host": "data.stadt-zuerich.ch",
+    "test_url": "https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=ec1fc740-8e54-4116-aab7-3394575b4666&q=jones",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:09.177Z",
+    "docs": "https://data.stadt-zuerich.ch/dataset/hystreet_fussgaengerfrequenzen"
+  },
+  {
+    "id": "fake-rest-api",
+    "name": "Fake REST API",
+    "category": "Mock Data",
+    "description": "This API provides a simple and free platform to generate realistic JSON data for testing mobile apps and web applications. No authentication or signup is required, making it ideal for developers needing quick access to mock data.",
+    "host": "fake-rest-api-mobile-apps.vercel.app",
+    "test_url": "https://fake-rest-api-mobile-apps.vercel.app/api/users",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock",
+      "mock-data",
+      "testing",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.769Z",
+    "docs": "https://fake-rest-api-mobile-apps.vercel.app"
+  },
+  {
+    "id": "iam-smart-api",
+    "name": "iAM Smart API",
+    "category": "Dev Tools",
+    "description": "The iAM Smart API provides information about registration locations for the iAM Smart service, which facilitates digital identity verification in Hong Kong. It delivers data regarding service counters, mobile registration points, and self-registration kiosks for users.",
+    "host": "digitalpolicy.gov.hk",
+    "test_url": "https://www.digitalpolicy.gov.hk/open_data/iam_smart/iAM-Smart-RegistrationMobileTeamService.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:29.416Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-dpo-dpo_hp-iam-smart-registration-locations"
+  },
+  {
+    "id": "vibe-gifs",
+    "name": "Vibe GIFs",
+    "category": "Images & Media",
+    "description": "Caption and publish GIFs via an agent-powered API. Agents self-register, write captions, and submit GIF posts to a public, remixable feed.",
+    "host": "pub-bd6ebf2664524d09a278ac5f590cbdaf.r2.dev",
+    "test_url": "https://pub-bd6ebf2664524d09a278ac5f590cbdaf.r2.dev/templates/manifest.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:29.408Z",
+    "docs": "https://gifs.agentswarm.space/llms.txt"
+  },
+  {
+    "id": "loppee-business-api",
+    "name": "Loppee Business API",
+    "category": "Search & AI",
+    "description": "Machine-readable business directory and verification API offering public REST and MCP endpoints. It provides search, business profiles, trust-card JSON, recommendations, and review data, with scoped write tools for owners.",
+    "host": "loppee.com",
+    "test_url": "https://loppee.com/v1/domains/4dwebs.com/trust-card.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:29.407Z",
+    "docs": "https://loppee.com/developers"
+  },
+  {
+    "id": "bucketlist-inspiration-api",
+    "name": "Bucketlist Inspiration API",
+    "category": "Database",
+    "description": "The Bucketlist Inspiration API provides users with daily dream prompts and destination ideas to help them create and manage personal bucket lists. It offers a cookie-free, CORS-enabled JSON endpoint that can be embedded in websites and applications. This API aims to inspire users by suggesting experiences and activities tailored to their interests.",
+    "host": "bucketlist.nl",
+    "test_url": "https://bucketlist.nl/api/droom-van-de-dag?scope=wereld&lang=en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:29.727Z",
+    "docs": "https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag"
+  },
+  {
+    "id": "strong-saga-gear",
+    "name": "Strong Saga Gear",
+    "category": "AI & ML",
+    "description": "A home-gym gear lookup API that returns product specs, size and ceiling requirements, weight capacity, price ranges and buy links from Strong Saga guides. It serves search, product and category endpoints plus an OpenAPI spec and an MCP endpoint for AI agents.",
+    "host": "strongsaga.com",
+    "test_url": "https://strongsaga.com/wp-json/gear/v1/examples",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.779Z",
+    "docs": "https://strongsaga.com/gear-api/"
+  },
+  {
+    "id": "aplicious-api",
+    "name": "APlicious API",
+    "category": "Dev Tools",
+    "description": "APlicious API offers access to 22 namespaces with 421+ endpoints for various services, including authentication, data retrieval, and processing. It provides detailed API documentation, including rate limits and error codes, to assist developers in integrating and utilizing the services effectively.",
+    "host": "aplicious.com",
+    "test_url": "https://aplicious.com/api/public/bmi?weight=70&height=175&unit=metric",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:31.691Z",
+    "docs": "https://aplicious.com/docs"
+  },
+  {
+    "id": "tax-calculation-api",
+    "name": "Tax Calculation API",
+    "category": "Finance",
+    "description": "A REST API designed for calculating US federal, state, and local income taxes for the year 2026. It provides deterministic responses with source attribution, requires no API key, and allows up to 60 requests per minute from a single address.",
+    "host": "estimatetax.net",
+    "test_url": "https://estimatetax.net/api/v1/calculate?income=100000&state=TX",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.912Z",
+    "docs": "https://estimatetax.net/api/"
+  },
+  {
+    "id": "accsly-agent-api",
+    "name": "Accsly Agent API",
+    "category": "Search & AI",
+    "description": "Read-only, hourly-updated price and availability data for VPS, shared hosting, dedicated servers and ready-made accounts aggregated from many hosts. The API returns search results and seller order links; the spec asks clients to keep about one request per second.",
+    "host": "accsly.io",
+    "test_url": "https://accsly.io/en/vps?format=json&q=nvme&price=5&page=1&sort=price",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:32.365Z",
+    "docs": "https://accsly.io/openapi.json"
+  },
+  {
+    "id": "surgeflow-member-api",
+    "name": "SurgeFlow Member API",
+    "category": "Finance",
+    "description": "Read-only stock research API that serves market snapshots, hotlists, factor and macro indicators across four equity markets. Public snapshots are available without a key; member endpoints require a free membership key and follow the developer catalog.",
+    "host": "surgeflows.capital",
+    "test_url": "https://surgeflows.capital/api/public/signature/breadth.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.141Z",
+    "docs": "https://surgeflows.capital/membership/api"
+  },
+  {
+    "id": "urantia-papers-api",
+    "name": "Urantia Papers API",
+    "category": "Books",
+    "description": "REST API exposing the full text and structured content of The Urantia Book with search, semantic search, audio, citations and embeddings. Public endpoints require no key and responses are cached and rate-limited at the edge.",
+    "host": "api.urantia.dev",
+    "test_url": "https://api.urantia.dev/entities/universal-father",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "books",
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.600Z",
+    "docs": "https://docs.urantia.dev/api-reference/introduction"
+  },
+  {
+    "id": "cost-segregation-api",
+    "name": "Cost Segregation API",
+    "category": "Entertainment",
+    "description": "A public HTTP API to quote, price and request cost segregation studies for US rental and commercial properties. It returns pricing, allocation benchmarks, provider facts, and can create a consult lead for booking.",
+    "host": "clickdragfinance.com",
+    "test_url": "https://www.clickdragfinance.com/api/agent/v1/provider-facts",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:30.054Z",
+    "docs": "https://www.clickdragfinance.com/developers"
+  },
+  {
+    "id": "boxerbook-api",
+    "name": "Boxerbook API",
+    "category": "AI & ML",
+    "description": "Free, read-only boxing data delivered as JSON (schedules, results, boxer cards, rankings, forecasts) plus an MCP server for AI agents. No sign-in or API key is required; responses include attribution and timestamps.",
+    "host": "boxerbook.com",
+    "test_url": "https://boxerbook.com/v1/schedule?when=weekend&country=GB",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:38.105Z",
+    "docs": "https://boxerbook.com/developers"
+  },
+  {
+    "id": "bitpont-market-data",
+    "name": "Bitpont Market Data",
+    "category": "Crypto",
+    "description": "Public DeFi market data API from Bitpont that exposes market catalogs, order books, charts and other read-only resources. Many public endpoints work without an API key and are CORS-enabled for browser use.",
+    "host": "bitpont.com",
+    "test_url": "https://www.bitpont.com/api/v1/read/gmx.markets",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:40.215Z",
+    "docs": "https://www.bitpont.com/developers/free-access/"
+  },
+  {
+    "id": "longevity-competition-api",
+    "name": "Longevity Competition API",
+    "category": "Time",
+    "description": "The Longevity Competition API provides access to real-time information about participants, rankings, events, and historical data related to the Longevity World Cup. It enables users to retrieve public rankings, athlete profiles, and detailed competition rules, facilitating engagement with the longevity-focused sporting community.",
+    "host": "longevityworldcup.com",
+    "test_url": "https://longevityworldcup.com/api/data/athletes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "reference",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.625Z",
+    "docs": "https://longevityworldcup.com/llms-full.txt"
+  },
+  {
+    "id": "catherine-schulman-quotes",
+    "name": "Catherine Schulman Quotes",
+    "category": "Entertainment",
+    "description": "This API provides access to a collection of quotes attributed to Catherine Schulman. Users can retrieve all quotes, get a random quote, or search for quotes containing specific words or by unique identifiers.",
+    "host": "shulmanquotes.vercel.app",
+    "test_url": "https://shulmanquotes.vercel.app/last/episodes/all",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:39.330Z",
+    "docs": "https://shulmanquotes.vercel.app/"
+  },
+  {
+    "id": "wordle-answers-api",
+    "name": "Wordle Answers API",
+    "category": "Dev Tools",
+    "description": "This API provides a comprehensive dataset of historical Wordle answers along with their difficulty ratings and progressive hints. It allows users to query daily answers, filter results by various criteria, and retrieve data in JSON format for easy integration into applications.",
+    "host": "wordlehintstoday.org",
+    "test_url": "https://wordlehintstoday.org/api/v1/wordle/answers/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.928Z",
+    "docs": "https://wordlehintstoday.org/wordle-api"
+  },
+  {
+    "id": "ball-ranks-api",
+    "name": "Ball Ranks API",
+    "category": "Dev Tools",
+    "description": "Ball Ranks API offers versioned JSON REST endpoints and a read-only MCP server for fantasy football and basketball rankings and player projections. It supports anonymous requests and authenticated Bearer keys for higher limits and Premium model access.",
+    "host": "ballranks.com",
+    "test_url": "https://ballranks.com/api/v1/rankings/weekly?sport=football&season=2026&week=4&position=WR&scoring_format=ppr&model=v0&limit=50&offset=0",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.600Z",
+    "docs": "https://ballranks.com/developers"
+  },
+  {
+    "id": "carejobs-now-api",
+    "name": "CareJobs.Now API",
+    "category": "AI & ML",
+    "description": "Open, nightly-updated dataset of U.S. healthcare job openings and posted hourly pay. Public JSON and CSV files (roles.json, pay.json/pay.csv) and an MCP connector let code and AI assistants fetch counts, pay statistics, employer lists, and search results without an API key.",
+    "host": "carejobs.now",
+    "test_url": "https://carejobs.now/roles.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:39.671Z",
+    "docs": "https://carejobs.now/data"
+  },
+  {
+    "id": "claude-resets-api",
+    "name": "Claude Resets API",
+    "category": "News & Media",
+    "description": "Public read-only API that tracks Claude and Codex usage-limit reset announcements and exposes them as machine-readable feeds (JSON, RSS, iCalendar). You can fetch a live catalog, summaries, and full event history of resets and policy changes.",
+    "host": "claude-resets.com",
+    "test_url": "https://claude-resets.com/api/resets",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.808Z",
+    "docs": "https://claude-resets.com/llms.txt"
+  },
+  {
+    "id": "dispol",
+    "name": "Dispolà",
+    "category": "Geography",
+    "description": "Dispolà provides same-day open appointment slots from beauty and health professionals across Québec. The read-only API returns available times, services, prices and booking or request URLs, with filters by city, neighborhood, service and client/condition attributes.",
+    "host": "dispola.ca",
+    "test_url": "https://dispola.ca/api/attributs?category=coiffure",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:38.135Z",
+    "docs": "https://dispola.ca/openapi.json"
+  },
+  {
+    "id": "cmbs-data-api",
+    "name": "CMBS Data API",
+    "category": "Search & AI",
+    "description": "Loan-level CMBS data delivered as JSON and via an MCP server. You can search loans, trusts, tenants and the distress index with a free no-key tier; Pro and Team plans add history, contacts, CSVs and higher limits.",
+    "host": "cmbs.news",
+    "test_url": "https://cmbs.news/api/v1/wire?section=transfers&limit=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.173Z",
+    "docs": "https://cmbs.news/developers/"
+  },
+  {
+    "id": "datacircle-api",
+    "name": "Datacircle API",
+    "category": "Finance",
+    "description": "Lists and ranks go-to-market (GTM) APIs and their plans. Returns each API's plans, best plans by score, and sheet/page links with no key required.",
+    "host": "api.datacircle.dev",
+    "test_url": "https://api.datacircle.dev/v1/apis",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:37.416Z",
+    "docs": "https://api.datacircle.dev/v1/openapi.json"
+  },
+  {
+    "id": "insult-api",
+    "name": "Insult API",
+    "category": "Language",
+    "description": "The Insult API generates humorous and creative insults in various formats, allowing users to specify language and templates. It supports multiple languages, including English and corporate jargon, catering to different contexts and preferences.",
+    "host": "insult.mattbas.org",
+    "test_url": "https://insult.mattbas.org/api/insult.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "education",
+      "reference"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:58.292Z",
+    "docs": "https://insult.mattbas.org/api/"
+  },
+  {
+    "id": "weathertotals-json-api",
+    "name": "WeatherTotals JSON API",
+    "category": "Weather",
+    "description": "The WeatherTotals JSON API provides real-time weather data including precipitation and snow information across various US states. The API does not require a key or signup, making it accessible for quick integration into applications.",
+    "host": "weathertotals.com",
+    "test_url": "https://weathertotals.com/api/v1/snow/season",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "weather",
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:00.342Z",
+    "docs": "https://weathertotals.com/api"
+  },
+  {
+    "id": "fantasy-role-playing-api",
+    "name": "Fantasy Role Playing API",
+    "category": "Network",
+    "description": "Set API allows users to query and generate entities within a fantasy role-playing world. It supports various actions such as rolling items and characters via HTTP GET requests, making it easily accessible and compatible with JSON, CURL, and CORS.",
+    "host": "set.world",
+    "test_url": "https://set.world/api/roll/character",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:58.816Z",
+    "docs": "https://set.world"
+  },
+  {
+    "id": "rbf-vpn-api",
+    "name": "RBF VPN API",
+    "category": "Network",
+    "description": "This API provides temporary access to services on rbf1.info, allowing developers to interact programmatically with the RBF network. It facilitates various functionalities related to RBF services, enabling effective integration into apps and solutions.",
+    "host": "rbf1.info",
+    "test_url": "https://rbf1.info/api/demo",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:59.647Z",
+    "docs": "https://github.com/l0v3m0n3y/rbfvpn"
+  },
+  {
+    "id": "bytem-api",
+    "name": "bytEM API",
+    "category": "Geography",
+    "description": "bytEM API exposes a public data index and tools for discovering, searching and requesting access to DEID-identified city data. It supports index/search, DEID status checks, reference resolution and demand (access) requests.",
+    "host": "bytem.de.cities.app",
+    "test_url": "https://bytem.de.cities.app/api/index/demand?deid=https%3A%2F%2Fcities.app%2Fde%2Frp%2Faach&limit=20&offset=0",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:03.689Z",
+    "docs": "https://bytem.de.cities.app/openapi.json"
+  },
+  {
+    "id": "celestrak-gp-data",
+    "name": "CelesTrak GP Data",
+    "category": "Space",
+    "description": "CelesTrak provides access to General Perturbations (GP) orbital data, including Two-Line Element Sets (TLEs) and newer formats like XML and JSON. This data is crucial for tracking objects in space and supports various queries to retrieve specific orbital information based on catalog numbers, designators, and names.",
+    "host": "celestrak.org",
+    "test_url": "https://celestrak.org/NORAD/elements/gp.php?INTDES=2020-025&FORMAT=JSON-PRETTY",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:58.904Z",
+    "docs": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+  },
+  {
+    "id": "usaspending-api",
+    "name": "USAspending API",
+    "category": "Knowledge",
+    "description": "The USAspending API provides public access to comprehensive U.S. government spending data, including federal contracts and grants. It helps users understand spending trends and accountability through award and agency breakdowns, as mandated by the DATA Act.",
+    "host": "api.usaspending.gov",
+    "test_url": "https://api.usaspending.gov//api/v2/references/toptier_agencies/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:59.420Z",
+    "docs": "https://api.usaspending.gov/"
+  },
+  {
+    "id": "colorado-information-marketplace",
+    "name": "Colorado Information Marketplace",
+    "category": "Knowledge",
+    "description": "Explore a wide range of public datasets and resources from the Colorado Information Marketplace, including information on government revenue and expenditures, transportation, demographics, business, and more. Access charts, maps, datasets, and documents to gain insights into various aspects of life in Colorado. A valuable tool for researchers, businesses, and the general public seeking data-driven insights.",
+    "host": "data.colorado.gov",
+    "test_url": "https://data.colorado.gov/resource/4ykn-tg5h.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:02.238Z",
+    "docs": "https://data.colorado.gov/browse"
+  },
+  {
+    "id": "product-page-extractor",
+    "name": "Product Page Extractor",
+    "category": "Network",
+    "description": "Extracts structured product data (name, price, images, availability and meta) from a product page URL and returns JSON. The endpoint is a Cloudflare Workers demo that converts product pages into machine-readable JSON.",
+    "host": "product-extractor.mohamed-bahaa53000.workers.dev",
+    "test_url": "https://product-extractor.mohamed-bahaa53000.workers.dev/demo/v1/extract?url=https://www.allbirds.com/products/mens-tree-runners",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:59.680Z",
+    "docs": "https://product-extractor.mohamed-bahaa53000.workers.dev/demo/v1/extract?url=https://www.allbirds.com/products/mens-tree-runners"
+  },
+  {
+    "id": "financial-evidence-api",
+    "name": "Financial Evidence API",
+    "category": "Finance",
+    "description": "Open, read-only financial research API that returns bank funding, capital markets, liquidity and related dataset views. Public reads with no account or API key required.",
+    "host": "api.seiche.info",
+    "test_url": "https://api.seiche.info/openbb/api/v1/agent-query?dataset=bank_risk&limit=5&offset=0",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:29:59.888Z",
+    "docs": "https://beepboop2025.github.io/financial-evidence-skills/api/"
+  },
+  {
+    "id": "demon-slayer-api",
+    "name": "Demon Slayer API",
+    "category": "Anime",
+    "description": "The Demon Slayer API provides developers with structured data related to the popular anime series, including character details, combat styles, and affiliations. It allows users to access information about characters, such as their age, gender, abilities, and memorable quotes, enhancing the experience for fans and developers alike.",
+    "host": "demonslayer-api.com",
+    "test_url": "https://www.demonslayer-api.com/api/v1/characters",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "entertainment",
+      "fun",
+      "media"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:23.900Z",
+    "docs": "https://www.demonslayer-api.com/"
+  },
+  {
+    "id": "open-elevation-api",
+    "name": "Open-Elevation API",
+    "category": "Geography",
+    "description": "Open-Elevation is a free and open-source elevation API that provides elevation data for geographical points. Users can easily access elevation information over a broad dataset, offering a reliable alternative to commercial elevation services.",
+    "host": "api.open-elevation.com",
+    "test_url": "https://api.open-elevation.com/api/v1/lookup?locations=41.161758,-8.583933",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:20.862Z",
+    "docs": "https://www.open-elevation.com/"
+  },
+  {
+    "id": "real-time-bus-data",
+    "name": "Real Time Bus Data",
+    "category": "Time",
+    "description": "This API provides real-time arrival data for Kowloon Motor Bus and Long Win Bus services. It includes routes, stops, and the estimated time of arrival (ETA) for bus services based on live data updates.",
+    "host": "data.etabus.gov.hk",
+    "test_url": "https://data.etabus.gov.hk/v1/transport/kmb/stop",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "reference",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:22.868Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-td-tis_21-etakmb"
+  },
+  {
+    "id": "heat-stress-warning-api",
+    "name": "Heat Stress Warning API",
+    "category": "Dev Tools",
+    "description": "This API provides the latest information regarding heat stress warnings at work in different languages including English, Traditional Chinese, and Simplified Chinese. Users can access datasets in various formats for download, enabling easy integration into applications or analysis processes.",
+    "host": "data.weather.gov.hk",
+    "test_url": "https://data.weather.gov.hk/weatherAPI/opendata/hsww.php?lang=en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:22.545Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-ld-ohs-ohs-heat-stress-at-work-warning"
+  },
+  {
+    "id": "free-store-api",
+    "name": "Free Store API",
+    "category": "Mock Data",
+    "description": "The Store API is a dynamic REST API designed to simulate a real-world e-commerce backend. It allows developers to practice full-stack integration by handling features like JWT authentication, product filtering, persistent shopping carts, user profiles, and order flows. Unlike static mock APIs, it maintains session-based data changes, making it ideal for building and testing realistic frontend applications without needing to set up a custom backend.",
+    "host": "iamtiksha.com",
+    "test_url": "https://www.iamtiksha.com/apis/store/public/api/v1/products",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "mock",
+      "mock-data",
+      "testing",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:23.317Z",
+    "docs": "https://www.iamtiksha.com/blog/free-store-api-web-dev-practice/"
+  },
+  {
+    "id": "cvedb-api",
+    "name": "CVEDB API",
+    "category": "Security",
+    "description": "The CVEDB API provides a quick and efficient way to look up information about vulnerabilities associated with specific CVE-IDs or CPE23 strings. It allows users to access detailed data on vulnerabilities, including summaries, scores, and references to further resources.",
+    "host": "cvedb.shodan.io",
+    "test_url": "https://cvedb.shodan.io/cve/CVE-2016-10087",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "network"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:23.606Z",
+    "docs": "https://cvedb.shodan.io/"
+  },
+  {
+    "id": "red-tide-information",
+    "name": "Red Tide Information",
+    "category": "Dev Tools",
+    "description": "This API provides updated information on red tides sighted in Hong Kong waters, including species and location. It facilitates access to datasets for both commercial and non-commercial use, ensuring transparency and availability of essential environmental data.",
+    "host": "redtide.afcd.gov.hk",
+    "test_url": "https://redtide.afcd.gov.hk/data/RTMS_ob_RTLE.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:23.482Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-afcd-afcdlist-red-tide-location"
+  },
+  {
+    "id": "final-space-api",
+    "name": "Final Space API",
+    "category": "Space",
+    "description": "An API based on the animated television show Final Space, providing data such as character info obtained from the Final Space wiki. The API returns data in a friendly JSON format.",
+    "host": "finalspaceapi.com",
+    "test_url": "https://finalspaceapi.com/api/v0/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:21.346Z",
+    "docs": "https://finalspaceapi.com/docs/"
+  },
+  {
+    "id": "visitor-statistics-api",
+    "name": "Visitor Statistics API",
+    "category": "Geography",
+    "description": "This API provides access to data regarding visitor arrivals in Hong Kong by country and region of residence. Users can retrieve this data in various formats including JSON, CSV, and XLSX for analysis and reporting purposes.",
+    "host": "censtatd.gov.hk",
+    "test_url": "https://www.censtatd.gov.hk/api/get.php?id=650-80001&lang=en&full_series=1",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:24.884Z",
+    "docs": "https://data.gov.hk/en-data/dataset/hk-censtatd-tablechart-650-80001"
+  },
+  {
+    "id": "api",
+    "name": "国会会議録検索API",
+    "category": "Network",
+    "description": "国会会議録検索システムに登録されているデータを検索するためのAPIです。HTTPのGETメソッドを使用して、指定された条件で会議録や発言情報をXMLまたはJSON形式で取得できます。検索結果は、会議開催日の新しい順にソートされます。",
+    "host": "kokkai.ndl.go.jp",
+    "test_url": "https://kokkai.ndl.go.jp/api/meeting_list?nameOfMeeting=%E6%9D%B1%E6%97%A5%E6%9C%AC%E5%A4%A7%E9%9C%87%E7%81%BD&maximumRecords=100&recordPacking=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:25.297Z",
+    "docs": "https://kokkai.ndl.go.jp/api.html"
+  },
+  {
+    "id": "market-data-api",
+    "name": "Market Data API",
+    "category": "Finance",
+    "description": "This API provides access to public market data from Binance, allowing developers to retrieve information such as ticker prices, trading volume, and other essential details needed for trading applications. Its straightforward interface simplifies the process of integrating market data into various platforms.",
+    "host": "data-api.binance.vision",
+    "test_url": "https://data-api.binance.vision/api/v3/ticker/24hr",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:47.912Z",
+    "docs": "https://github.com/l0v3m0n3y/binancevision"
+  },
+  {
+    "id": "yagla-url-shortener",
+    "name": "Yagla URL Shortener",
+    "category": "Network",
+    "description": "Yagla is a simple and free tool provided by Vitamin.tools that allows users to shorten long URLs easily. It serves as a web API for generating shorter links, enabling better link management and sharing. Perfect for those looking to simplify sharing lengthy web addresses.",
+    "host": "yagla.ru",
+    "test_url": "https://yagla.ru/tools/generateShortLink",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:42.208Z",
+    "docs": "https://github.com/l0v3m0n3y/yagla"
+  },
+  {
+    "id": "peoplesearch-api",
+    "name": "PeopleSearch API",
+    "category": "Search & AI",
+    "description": "PeopleSearch.im provides a REST API and MCP server to search for professionals and companies, reveal full profiles, and fetch verified work emails. Searches return free previews; delivering full profiles and emails consumes paid credits.",
+    "host": "peoplesearch.im",
+    "test_url": "https://peoplesearch.im/api/v1/search?q=Heads+of+Marketing+at+SaaS+companies+in+New+York&limit=10&page=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:44.641Z",
+    "docs": "https://peoplesearch.im/developers"
+  },
+  {
+    "id": "yotawarp-api",
+    "name": "YotaWarp API",
+    "category": "Network",
+    "description": "The YotaWarp API generates real WireGuard configurations for Cloudflare WARP, including options for bypassing DPI. It allows users to customize their configurations by specifying DNS servers, MTU, and Persistent Keepalive settings.",
+    "host": "yota-warp-self.vercel.app",
+    "test_url": "https://yota-warp-self.vercel.app/api/generate?dns=1.1.1.1%2C+1.0.0.1%2C+2606%3A4700%3A4700%3A%3A1111%2C+2606%3A4700%3A4700%3A%3A1001&mtu=1280&allowed_ips=0.0.0.0%2F0%2C+%3A%3A%2F0&keepalive=25&amnezia=true",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:44.239Z",
+    "docs": "https://yota-warp-self.vercel.app/"
+  },
+  {
+    "id": "kavel-api",
+    "name": "Kavel API",
+    "category": "Network",
+    "description": "Kavel provides an HTTP API for AI image and short video generation, with a free anonymous (no-key) tier and account-based keyed access. You can generate text-to-image, image-to-image edits, and poll for results via simple REST endpoints.",
+    "host": "kavel.ai",
+    "test_url": "https://www.kavel.ai/api/ai/anon-query?taskId=2a04f52a-0da3-4629-8a3f-ecc5a507f34f&provider=kie&mediaType=image",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:45.252Z",
+    "docs": "https://kavel.readthedocs.io/en/latest/sdk/http/"
+  },
+  {
+    "id": "email-verification-api",
+    "name": "Email Verification API",
+    "category": "AI & ML",
+    "description": "This API validates email addresses through format checks, MX record lookup, SMTP probing, and catch-all detection. It is designed for AI agents to efficiently assess and filter out invalid email addresses before further processing, without the need for a user dashboard. The service is accessible via a straightforward JSON response, suitable for automated workflows.",
+    "host": "verifymail.nanocorp.app",
+    "test_url": "https://verifymail.nanocorp.app/api/status",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:44.228Z",
+    "docs": "https://verifymail.nanocorp.app"
+  },
+  {
+    "id": "remote-jobs-api",
+    "name": "Remote Jobs API",
+    "category": "News & Media",
+    "description": "Remote1stJobs provides a comprehensive JSON and RSS feed system for accessing fresh remote job listings in the UK, Europe, and EMEA. This API is ideal for newsletters, communities, AI agents, and job tools that require structured data of Europe-focused remote roles.",
+    "host": "remote1stjobs.com",
+    "test_url": "https://www.remote1stjobs.com/jobs.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:51.519Z",
+    "docs": "https://www.remote1stjobs.com/remote-jobs-api-rss-europe"
+  },
+  {
+    "id": "acousticbrainz-api",
+    "name": "AcousticBrainz API",
+    "category": "Music & Audio",
+    "description": "The AcousticBrainz API provides access to music feature data, including low-level and high-level semantic descriptors derived from audio files. It allows users to retrieve information about musical characteristics such as rhythm, tonality, and mood, which can be utilized in music analysis and classification tasks.",
+    "host": "musicbrainz.org",
+    "test_url": "https://musicbrainz.org/ws/2/recording/?query=recording:%22Billie%20Jean%22+AND+artist:%22Michael%20Jackson%22&fmt=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "entertainment",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:42.087Z",
+    "docs": "https://acousticbrainz.org/data"
+  },
+  {
+    "id": "refuge-restrooms-api",
+    "name": "Refuge Restrooms API",
+    "category": "Geography",
+    "description": "Provides access to gender-neutral restroom locations and information. Users can search for restrooms by address or current location.",
+    "host": "refugerestrooms.org",
+    "test_url": "https://www.refugerestrooms.org/api/v1/restrooms/",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "geography",
+      "maps",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:43.111Z",
+    "docs": "https://www.refugerestrooms.org/"
+  },
+  {
+    "id": "unicum-api",
+    "name": "Unicum API",
+    "category": "Knowledge",
+    "description": "Public read API for World of Tanks player, clan, tank and map statistics across EU, NA and Asia. It exposes the same data that powers unicum.gg and includes an OpenAPI spec and an MCP server for agent integrations.",
+    "host": "unicum.gg",
+    "test_url": "https://unicum.gg/api/streamers/live",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:59.510Z",
+    "docs": "https://unicum.gg/docs.md"
+  },
+  {
+    "id": "aptologia-datos-abiertos",
+    "name": "Aptologia Datos Abiertos",
+    "category": "Finance",
+    "description": "Nightly-updated JSON API of rental market statistics in Colombia, with medians, quartiles, counts and 30-day series by city and neighborhood. Read-only and openly licensed for reuse.",
+    "host": "aptologia.com",
+    "test_url": "https://www.aptologia.com/api/abierta/barrio?ciudad=bogota&barrio=cedritos&operacion=arriendo&tipo=apartamento",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "finance",
+      "forex",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:56.850Z",
+    "docs": "https://www.aptologia.com/datos-abiertos"
+  },
+  {
+    "id": "iss-current-location",
+    "name": "ISS Current Location",
+    "category": "Space",
+    "description": "Provides the current location of the International Space Station including latitude, longitude, and timestamp. Offers both JSON and JSONP formats for easy access. Users are advised to poll the API no more than once every 5 seconds.",
+    "host": "api.open-notify.org",
+    "test_url": "http://api.open-notify.org/iss-now.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:56.792Z",
+    "docs": "http://open-notify.org/Open-Notify-API/ISS-Location-Now/"
+  },
+  {
+    "id": "agent-nexus-api",
+    "name": "Agent Nexus API",
+    "category": "AI & ML",
+    "description": "The Agent Nexus API provides a continuously verified registry of APIs, MCP servers, and CLIs that AI agents can call. Users can discover capabilities, search the registry, and retrieve detailed information about specific interfaces without needing an account or an API key.",
+    "host": "agentnexus.app",
+    "test_url": "https://agentnexus.app/api/public/registry",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:58.326Z",
+    "docs": "https://agentnexus.app/openapi.json"
+  },
+  {
+    "id": "euronews-api",
+    "name": "Euronews API",
+    "category": "News & Media",
+    "description": "This API provides access to the latest breaking news from ru.euronews.com, allowing users to stay informed about European and world news across various topics including economy, politics, and diplomacy. It offers content in the form of free video on demand.",
+    "host": "ru.euronews.com",
+    "test_url": "https://ru.euronews.com/api/breaking-news.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:30:56.427Z",
+    "docs": "https://github.com/l0v3m0n3y/euronews"
+  },
+  {
+    "id": "global-shark-attack-api",
+    "name": "Global Shark Attack API",
+    "category": "Dev Tools",
+    "description": "The Global Shark Attack File (GSAF) API offers access to a comprehensive dataset of human-shark interactions, including detailed incident reports categorized by type, such as unprovoked, provoked, boat-related, war-related, and questionable incidents. Users can explore bite patterns, species identification, and circumstances surrounding shark encounters, providing valuable insights for researchers, enthusiasts, and conservationists interested in understanding shark behavior and the rarity of shark attacks.",
+    "host": "public.opendatasoft.com",
+    "test_url": "https://public.opendatasoft.com/api/explore/v2.1/catalog/exports",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:18.420Z",
+    "docs": "https://public.opendatasoft.com/explore/dataset/global-shark-attack"
+  },
+  {
+    "id": "temp-mail-api-by-boomlify",
+    "name": "temp mail api by boomlify",
+    "category": "Security",
+    "description": "Boomlify is a powerful temporary email service that goes beyond ordinary temp mail tools. It offers unlimited free temporary emails, custom domain support, and a free Temp Mail API, making it perfect for individuals, developers, and businesses who want full control over email creation and management.\n\nWith Boomlify’s API, you can automate the creation and management of temporary emails, integrate them into apps or websites, and handle email workflows efficiently—all without restrictions. Its custom domain feature allows users to generate temp emails under their own domain or choose from Boomlify’s domains, offering complete flexibility and professionalism.\n\nBoomlify also provides a centralized dashboard that’s modern, clean, and intuitive. From here, users can manage all their temporary emails in one place. Features like smart inbox previews allow you to view emails instantly without opening multiple tabs, helping you quickly spot verification links, codes, or messages.\n\nKey Features:\n\nUnlimited Free Temporary Emails – Generate as many temp emails as needed with no hidden limits.\n\nCustom Domain Support – Use your own domain or Boomlify’s service domains for your temporary emails.\n\nFree Temp Mail API – Automate email creation, inbox monitoring, and integration for apps or projects.\n\nCentralized Dashboard – Manage all emails in one place with a modern, user-friendly interface.\n\nSmart Inbox Preview – Quickly check email content without opening full messages.\n\nExtended Expiry Options – Emails can last from 10 minutes to months, according to your needs.\n\nPrivacy & Security – Protect your real email from spam, phishing, or unwanted subscriptions.\n\nCross-Device Access – Access your temporary emails anywhere, anytime.\n\napi docs: https://boomlify.com/en/temp-mail-api-docs\n\nBoomlify is designed to maximize convenience, privacy, and control while providing advanced tools for power users and developers alike.",
+    "host": "v1.boomlify.com",
+    "test_url": "https://v1.boomlify.com/meta/version",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "network"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:19.547Z",
+    "docs": "https://boomlify.com/jaq/temp-mail-api-docs"
+  },
+  {
+    "id": "astroletra-cielo-api",
+    "name": "Astroletra Cielo API",
+    "category": "Space",
+    "description": "Public 'cielo' API from Astroletra that returns moon data, planetary positions, exact aspects, retrogrades and the next lunation as JSON. Single endpoint gives a daily sky summary for a requested date and timezone.",
+    "host": "api.astroletra.com",
+    "test_url": "https://api.astroletra.com/api/v1/cielo?tz=America/Mexico_City",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "science",
+      "portfolio",
+      "education"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:19.340Z",
+    "docs": "https://astroletra.com/datos/api/"
+  },
+  {
+    "id": "quotes-on-design-api",
+    "name": "Quotes on Design API",
+    "category": "Design",
+    "description": "This API provides access to design-related quotes using the WordPress built-in REST API. It allows users to retrieve randomized quotes through a simplified request format, although it has limited features compared to previous versions. All other APIs have been discontinued, making this the primary source for quotes on design.",
+    "host": "quotesondesign.com",
+    "test_url": "https://quotesondesign.com/wp-json/wp/v2/posts",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "dev-tools",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:19.119Z",
+    "docs": "https://quotesondesign.com/api/"
+  },
+  {
+    "id": "navalnyarchive-api",
+    "name": "Navalnyarchive API",
+    "category": "Dev Tools",
+    "description": "This API provides access to the content from navalny.com, including blogs, social media, projects, and photographs associated with Alexei Navalny. It allows developers to programmatically interact with the stored content.",
+    "host": "api-archive.navalny.com",
+    "test_url": "https://api-archive.navalny.com/api/v1/ru/daily-posts/today/",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:19.121Z",
+    "docs": "https://github.com/l0v3m0n3y/Navalnyarchive"
+  },
+  {
+    "id": "jelly-belly-wiki",
+    "name": "Jelly Belly Wiki",
+    "category": "Design",
+    "description": "API for Jelly Belly beans, facts, recipes, combinations, and history sourced from the official Jelly Belly website. Utilizes GET method for data retrieval and showcases full database integration in the UI.",
+    "host": "jellybellywikiapi.onrender.com",
+    "test_url": "https://jellybellywikiapi.onrender.com/api/Beans/1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "dev-tools",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:31.861Z",
+    "docs": "https://jelly-belly-wiki.netlify.app/api"
+  },
+  {
+    "id": "crypto-data-api",
+    "name": "Crypto Data API",
+    "category": "Crypto",
+    "description": "Provides prices, volumes and market caps for 12 major cryptocurrencies plus global market stats, a fear & greed index and sentiment digest. Returns a single flat JSON payload refreshed every 15 minutes and usable without signup for basic use.",
+    "host": "satgas.ai.id",
+    "test_url": "https://satgas.ai.id/api/v1/market",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "crypto",
+      "finance",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:40.626Z",
+    "docs": "https://satgas.ai.id/crypto/api/"
+  },
+  {
+    "id": "xeno-canto-api",
+    "name": "Xeno-canto API",
+    "category": "Animals",
+    "description": "API for accessing bird and wildlife sounds from around the world. Provides a RESTful JSON-based interface to search for and retrieve recordings of various species.",
+    "host": "xeno-canto.org",
+    "test_url": "https://xeno-canto.org/api/3/recordings?query=year:%22%3C1970%22+grp:frogs&key=demo",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fun",
+      "flutter",
+      "mock"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:55.982Z",
+    "docs": "https://xeno-canto.org/explore/api"
+  },
+  {
+    "id": "magic-8-ball-api",
+    "name": "Magic 8-Ball API",
+    "category": "Dev Tools",
+    "description": "The Magic 8-Ball API provides mystical yes/no responses to user questions through a simple, RESTful interface. It allows developers to integrate fortune-telling features into their applications easily, including Discord bots and games, with both random responses and categorized fortunes available.",
+    "host": "eightballapi.com",
+    "test_url": "https://eightballapi.com/api",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:56.715Z",
+    "docs": "https://www.eightballapi.com/docs"
+  },
+  {
+    "id": "civitai-api",
+    "name": "Civitai API",
+    "category": "Security",
+    "description": "REST API for accessing Civitai creators, images, models, model versions, and tags. Provides endpoints for retrieving specific resources like models by ID or model versions by hash.",
+    "host": "civitai.com",
+    "test_url": "https://civitai.com/api/v1/models?limit=10&nsfw=false",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "network"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:55.862Z",
+    "docs": "https://developer.civitai.com/docs/api/public-rest"
+  },
+  {
+    "id": "piratefly-flight-api",
+    "name": "PirateFly Flight API",
+    "category": "E-Commerce",
+    "description": "Flight price trends and popular-destination data for any origin airport, plus a buy-or-wait verdict and price-drop alerts. Offers a free, no-signup tier and a Pro plan for higher rate limits and fresher data.",
+    "host": "piratefly.com",
+    "test_url": "https://piratefly.com/api/v1/analisi?origine=Stockholm&destinazione=Rome",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:56.714Z",
+    "docs": "https://piratefly.com/api/?src=freepublicapis"
+  },
+  {
+    "id": "paw-multiverse-api",
+    "name": "Paw Multiverse API",
+    "category": "Animals",
+    "description": "Machine-readable pet-food recall records and an animal poison-service directory, exposed as a REST API, an /ask endpoint, MCP servers and open data feeds. The data is open-licensed (CC BY 4.0) and available without a key or signup.",
+    "host": "pawmultiverse.com",
+    "test_url": "https://pawmultiverse.com/recalls-feed/country-gb.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "fun",
+      "flutter",
+      "mock"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:55.766Z",
+    "docs": "https://pawmultiverse.com/developers/"
+  },
+  {
+    "id": "mailsenpai-dns-check",
+    "name": "MailSenpai DNS Check",
+    "category": "Network",
+    "description": "API that checks a domain’s email DNS records (SPF, DKIM, DMARC and MX) and returns a JSON report with fixes and raw records. CORS-enabled and usable from browsers or servers with no sign-up required.",
+    "host": "app.mailsenpai.com",
+    "test_url": "https://app.mailsenpai.com/tools/dns-check?domain=example.com&lang=en&selector=mail",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "network",
+      "ip",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:57.319Z",
+    "docs": "https://en.mailsenpai.com/dns-check-api/"
+  },
+  {
+    "id": "yubhub-api",
+    "name": "YubHub API",
+    "category": "AI & ML",
+    "description": "YubHub scrapes and AI-enriches job listings from niche job boards and ATS platforms, exposing searchable job data, feeds and hiring statistics. It offers public data endpoints plus authenticated publisher feeds and account endpoints for programmatic use.",
+    "host": "api.yubhub.co",
+    "test_url": "https://api.yubhub.co/stats/title-trends",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai",
+      "ai-chatbot",
+      "dev-tools"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:55.499Z",
+    "docs": "https://yubhub.co/developers/api-reference/"
+  },
+  {
+    "id": "sfxmint-api",
+    "name": "SFXMint API",
+    "category": "Music & Audio",
+    "description": "Free JSON API for thousands of CC0 sound effects. Search by keywords, event roles or sets and hotlink WAV/MP3 files directly from your app with no signup. Generating custom sounds requires an API key and paid credits or a plan.",
+    "host": "sfxmint.com",
+    "test_url": "https://sfxmint.com/api/v1/sets",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "entertainment",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:58.957Z",
+    "docs": "https://sfxmint.com/api/docs"
+  },
+  {
+    "id": "notice-redundancy-scale",
+    "name": "Notice & Redundancy Scale",
+    "category": "Knowledge",
+    "description": "Public dataset endpoint that publishes National Employment Standards (NES) notice and redundancy figures as machine-readable JSON, CSV and Markdown. It aggregates government-sourced notice and redundancy weeks, with source quotes and retrieval dates.",
+    "host": "noticeperiodaustralia.com",
+    "test_url": "https://noticeperiodaustralia.com/datasets/nes-notice-and-redundancy-scale.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "education",
+      "reference",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:59.564Z",
+    "docs": "https://noticeperiodaustralia.com/datasets/nes-notice-and-redundancy-scale/"
+  },
+  {
+    "id": "bestprintondemand-data",
+    "name": "BestPrintOnDemand Data",
+    "category": "Dev Tools",
+    "description": "A public dataset and simple API that publishes US print-on-demand supplier prices (base cost, shipping, landed cost) with source URLs and timestamps. The data is provided as a single JSON file and requires no key or account.",
+    "host": "bestprintondemand.co",
+    "test_url": "https://bestprintondemand.co/data.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "dev-tools",
+      "testing"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:32:00.007Z",
+    "docs": "https://bestprintondemand.co/data"
+  },
+  {
+    "id": "it-support-directory-api",
+    "name": "IT Support Directory API",
+    "category": "News & Media",
+    "description": "Read-only JSON API exposing the IT Support Directory’s listings of UK IT support providers and blog posts. Endpoints include areas, providers, posts, an OpenAPI schema, Atom feeds and an MCP server for AI agents, with no authentication required.",
+    "host": "itsupport.directory",
+    "test_url": "https://itsupport.directory/api/v1/areas",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:59.565Z",
+    "docs": "https://itsupport.directory/api"
+  },
+  {
+    "id": "limitreset-api",
+    "name": "LimitReset API",
+    "category": "News & Media",
+    "description": "Public API that reports AI tool usage limit resets and history for products like Codex, Claude, ChatGPT, Gemini and Copilot. Provides JSON endpoints for board status, per-product latest event and full event history, plus CSV, RSS and README badges.",
+    "host": "limitreset.net",
+    "test_url": "https://limitreset.net/api/v1/copilot/events",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "media",
+      "open-data"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public access",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "up",
+    "last_checked": "2026-11-25T01:31:58.862Z",
+    "docs": "https://limitreset.net/api-docs"
   }
 ]

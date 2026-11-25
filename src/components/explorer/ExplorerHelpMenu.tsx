@@ -268,7 +268,7 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
-                Know a great free or public API? Open an issue on GitHub to add it to Fetchly's 530+ library.
+                Know a great free or public API? Open an issue on GitHub to add it to Fetchly's 690+ library.
               </p>
               <div className="pl-5.5 pt-1">
                 <a
