@@ -200,7 +200,9 @@ export async function* mockStreamGenerator(messages, locale = 'en') {
     text.includes('kam api') ||
     text.includes('كم api') ||
     text.includes('كم عدد') ||
-    text.includes('كام api');
+    text.includes('كام api') ||
+    text.includes('عدد ال') ||
+    text.includes('كام واحد');
 
   if (isStatsQuery) {
     yield {
@@ -422,10 +424,33 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
 \`\`\`
 
 `;
+  } else if (
+    text.includes('تاني') ||
+    text.includes('what else') ||
+    text.includes('features') ||
+    text.includes('مميزات') ||
+    text.includes('بيعمل ايه') ||
+    text.includes('بتعمل ايه') ||
+    text.includes('صفحات') ||
+    text.includes('ide') ||
+    text.includes('compiler') ||
+    text.includes('ideas') ||
+    text.includes('compare') ||
+    text.includes('guide') ||
+    text.includes('status')
+  ) {
+    const stats = executeTool('catalog_stats');
+    answer = locale === 'ar'
+      ? `تقدر تستخدم في Fetchly الأدوات والصفحات دي كلها مجاناً بدون تسجيل:\n\n1. **API Explorer (/explorer):** تصفح واختبر ${stats.total_apis} API لايف في المتصفح مع توليد كود JS و cURL و Python و Flutter وموديلات TypeScript و Dart و Zod.\n2. **Online IDE (/code/compiler/ide):** محرر كود أونلاين بيشغّل JavaScript و TypeScript و Python (WASM) و C++ و Java.\n3. **Collections (/collections):** 5 تجميعات جاهزة للمشاريع مع تصدير Postman.\n4. **Project Ideas (/ideas):** أفكار مشاريع حقيقية للتدريب على كل Category و Collection.\n5. **Compare (/compare):** مقارنة الـ APIs جنباً إلى جنب.\n6. **Guide (/guide) & Status (/status) & Proxy (/proxy):** شرح كامل وحالة الـ APIs وبروكسي CORS.`
+      : `Here is everything available in Fetchly with zero sign-up:\n\n1. **API Explorer (/explorer):** Browse and test ${stats.total_apis} APIs live with JS, cURL, Python, and Flutter snippets plus TS/Dart/Zod models.\n2. **Online IDE (/code/compiler/ide):** Run JavaScript, TypeScript, Python (WASM), C++, and Java directly in the browser.\n3. **Collections (/collections):** 5 curated starter stacks with Postman export.\n4. **Project Ideas (/ideas):** Real build ideas and practice tracks across all 36 categories.\n5. **Compare (/compare), Guide (/guide), Status (/status), and Edge CORS Proxy (/proxy).**`;
+  } else if (messages.length <= 1 && (text.includes('hi') || text.includes('hello') || text.includes('اهلا') || text.includes('سلام') || text.includes('ازيك'))) {
+    answer = locale === 'ar'
+      ? "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أقدر أساعدك تلاقي APIs مجانية مناسبة لمشروعك، تقارن بينها، أو تجاوبك في أي سؤال برمجي. تحب تبدأ بإيه؟"
+      : "Hello! I am Fetchly, your engineering companion. I can help you find free public APIs, compare options, or answer coding questions. What are you building today?";
   } else if (locale === 'ar') {
-    answer = "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أستطيع إجابتك على أي استفسار حول تطوير البرمجيات، معمارية التطبيقات، خيارات التقنيات، أو مساعدتك في العثور على واجهات البرمجة المناسبة لمشروعك. كيف يمكنني مساعدتك؟";
+    answer = "تمام — تقدر تسألني عن أي API معينة أو مجال مشروع (زي طقس، متجر، ألعاب، AI)، أو تسأل عن أداة في Fetchly زي الـ Explorer أو الـ IDE أو /ideas، أو أي سؤال برمجي في بالك.";
   } else {
-    answer = "Hello! I am Fetchly, your engineering companion. I can help you with programming questions, application architecture, debugging, or discovering free public APIs for your applications. What are you building today?";
+    answer = "Got it — feel free to ask for specific public APIs, project ideas, code snippets, or help with any Fetchly tool like the Explorer, IDE, or Compare.";
   }
 
   yield { type: 'text', delta: answer };
