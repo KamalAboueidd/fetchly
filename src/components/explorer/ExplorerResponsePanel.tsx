@@ -7,7 +7,7 @@ import {
   AlertTriangle,
   RotateCcw,
   ExternalLink,
-  Terminal, Activity,
+  Terminal,
   Activity,
 } from 'lucide-react';
 import type { ExplorerApiItem } from './types';
