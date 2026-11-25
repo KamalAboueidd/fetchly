@@ -165,7 +165,6 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
       {/* Top Bar: Tabs & Copy */}
       <div className="min-h-9 px-3 py-1 flex items-center justify-between gap-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
         <div className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
-          <Code2 size={12} className="text-[var(--exp-accent)] shrink-0" aria-hidden="true" />
           <button
             type="button"
             onClick={() => setSnippetTab('js')}
