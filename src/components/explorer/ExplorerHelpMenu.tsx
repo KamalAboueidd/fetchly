@@ -12,6 +12,10 @@ import {
   ExternalLink,
   Compass,
   MessageSquarePlus,
+  Code2,
+  FileJson,
+  Braces,
+  Activity,
 } from 'lucide-react';
 
 interface ExplorerHelpMenuProps {
@@ -183,6 +187,61 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
               </p>
             </div>
 
+            {/* Playground Tabs & Output Difference */}
+            <div className="space-y-2.5 pt-2.5 border-t border-[var(--exp-border)]">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--exp-muted)]">
+                Playground Tabs & Live Output
+              </p>
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Code2 size={14} className="text-[var(--exp-accent)] flex-shrink-0" />
+                  <span className="text-xs font-semibold text-[var(--exp-text)]">
+                    Code Snippets (JS · cURL · Python · Flutter)
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
+                  Ready-to-paste client code synced live with your edited URL and Query Parameters. Copy it into your project to make requests from your own app.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <FileJson size={14} className="text-[var(--exp-accent)] flex-shrink-0" />
+                  <span className="text-xs font-semibold text-[var(--exp-text)]">
+                    Sample
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
+                  A saved preview of what this API typically returns, shown instantly without sending a live request.
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Braces size={14} className="text-[var(--exp-accent)] flex-shrink-0" />
+                  <span className="text-xs font-semibold text-[var(--exp-text)]">
+                    Models (TS · Dart · Zod)
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
+                  Auto-generated TypeScript interfaces, Dart classes, and Zod schemas built from the live response (or saved sample).
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Activity size={14} className="text-[var(--exp-accent)] flex-shrink-0" />
+                  <span className="text-xs font-semibold text-[var(--exp-text)]">
+                    Response (Live Run Output)
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
+                  Real-time HTTP output returned directly from the API server when you click <strong className="text-[var(--exp-text)] font-medium">Send Live Request</strong> — showing live status, latency, size, headers, and actual payload.
+                </p>
+              </div>
+            </div>
+
             {/* CORS Edge Proxy */}
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -209,7 +268,7 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed pl-5.5">
-                Know a great free or public API? Open an issue on GitHub to add it to Fetchly's 172+ library.
+                Know a great free or public API? Open an issue on GitHub to add it to Fetchly's 530+ library.
               </p>
               <div className="pl-5.5 pt-1">
                 <a

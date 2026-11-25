@@ -21,6 +21,9 @@ import {
   Zap,
   Share2,
   ArrowLeftRight,
+  Code2,
+  FileJson,
+  Braces,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
@@ -162,14 +165,16 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
       {/* Top Bar: Tabs & Copy */}
       <div className="min-h-9 px-3 py-1 flex items-center justify-between gap-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
         <div className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
+          <Code2 size={12} className="text-[var(--exp-accent)] shrink-0" aria-hidden="true" />
           <button
             type="button"
             onClick={() => setSnippetTab('js')}
-            className={`shrink-0 transition-colors duration-150 ${
+            className={`shrink-0 inline-flex items-center gap-1 transition-colors duration-150 ${
               snippetTab === 'js' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            JS
+            <Code2 size={11} aria-hidden="true" />
+            <span>JS</span>
           </button>
           <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
@@ -205,21 +210,23 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
           <button
             type="button"
             onClick={() => setSnippetTab('sample')}
-            className={`shrink-0 transition-colors duration-150 ${
+            className={`shrink-0 inline-flex items-center gap-1 transition-colors duration-150 ${
               snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            Sample
+            <FileJson size={11} aria-hidden="true" />
+            <span>Sample</span>
           </button>
           <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
           <button
             type="button"
             onClick={() => setSnippetTab('models')}
-            className={`shrink-0 transition-colors duration-150 ${
+            className={`shrink-0 inline-flex items-center gap-1 transition-colors duration-150 ${
               snippetTab === 'models' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            Models
+            <Braces size={11} aria-hidden="true" />
+            <span>Models</span>
           </button>
         </div>
 

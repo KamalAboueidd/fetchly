@@ -8,6 +8,7 @@ import {
   RotateCcw,
   ExternalLink,
   Terminal,
+  Activity,
 } from 'lucide-react';
 import type { ExplorerApiItem } from './types';
 import { Button } from '../ui/Button';
@@ -109,8 +110,9 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
       {/* Panel Top Status Bar */}
       <div className="h-10 px-3 sm:px-4 flex items-center justify-between border-b border-[var(--exp-border)] bg-transparent select-none gap-2">
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-nowrap overflow-hidden">
-          <span className="text-[11px] font-bold text-[var(--exp-text)] uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
-            Response
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--exp-text)] uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
+            <Activity size={12} className="text-[var(--exp-accent)] flex-shrink-0" aria-hidden="true" />
+            <span>Response</span>
           </span>
 
           {isLoading ? (
