@@ -24,11 +24,11 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onMouseEnter, onMous
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {/* Column 1: By stack (matching 'By use case' in reference image) */}
+          {/* Column 1: By collection */}
           <div className="flex flex-col justify-between">
             <div>
               <span className="block text-[13px] text-[var(--text-muted)] font-normal mb-3.5">
-                By stack
+                By collection
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
                 {megaMenuData.stacks.map((stack) => (
@@ -51,11 +51,11 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onMouseEnter, onMous
 
             <div className="mt-4 pt-2">
               <a
-                href="/#how-fetchly-compares"
+                href="/collections"
                 onClick={() => uiActions.closeAll()}
                 className="inline-block text-[13px] font-medium text-[var(--accent)] hover:opacity-85 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
               >
-                Compare stacks & platforms
+                View all 5 collections
               </a>
             </div>
           </div>

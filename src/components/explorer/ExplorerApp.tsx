@@ -98,6 +98,30 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       if (pathParts[0] === 'explorer' && pathParts[1] && apis[pathParts[1]]) {
         targetId = pathParts[1];
+      } else {
+        const params = new URLSearchParams(window.location.search);
+        const catParam = params.get('category');
+        const colParam = params.get('collection');
+        if (catParam) {
+          const matchedCat = categories.find(
+            (c) => c.name.toLowerCase() === catParam.toLowerCase() || c.id.toLowerCase() === catParam.toLowerCase()
+          );
+          if (matchedCat && matchedCat.apiIds.length > 0) {
+            explorerStore.expandedGroups['root:collections'] = false;
+            explorerStore.expandedGroups['root:categories'] = true;
+            explorerStore.expandedGroups[`cat:${matchedCat.id}`] = true;
+            targetId = matchedCat.apiIds[0];
+          }
+        } else if (colParam) {
+          const matchedCol = collections.find(
+            (c) => c.id.toLowerCase() === colParam.toLowerCase() || c.name.toLowerCase() === colParam.toLowerCase()
+          );
+          if (matchedCol && matchedCol.apiIds.length > 0) {
+            explorerStore.expandedGroups['root:collections'] = true;
+            explorerStore.expandedGroups[`col:${matchedCol.id}`] = true;
+            targetId = matchedCol.apiIds[0];
+          }
+        }
       }
     }
     if (targetId && apis[targetId]) {

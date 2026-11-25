@@ -44,10 +44,10 @@ export const MobileMenu: React.FC = () => {
             </nav>
           </div>
 
-          {/* Column 2: By Stack */}
+          {/* Column 2: By Collection */}
           <div>
             <span className="block text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold mb-2.5">
-              By stack
+              By collection
             </span>
             <div className="flex flex-col gap-2.5">
               {megaMenuData.stacks.map((stack) => (
