@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSnapshot } from 'valtio';
 import {
   ExternalLink,
@@ -1026,57 +1026,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
       const timeMs = Math.round(performance.now() - startTime);
       const text = await res.text();
-      const sizeBytes = new Blob([text]).size;
-
-      let bodyFormatted = text;
-      try {
-        const parsed = JSON.parse(text);
-        bodyFormatted = JSON.stringify(parsed, null, 2);
-        if (parsed && typeof parsed === 'object') {
-          try {
-            const rootName = toPascalCase(api.id) + 'Response';
-            const ts = toTypeScript(parsed, rootName);
-            const dart = toDart(parsed, rootName);
-            const zod = toZod(parsed, rootName);
-            setModelsCache((prev) => ({
-              ...prev,
-              [api.id]: {
-                id: api.id,
-                trimmed: false,
-                sample_source: 'live-response',
-                fetched_at: new Date().toISOString(),
-                sample: bodyFormatted,
-                ts,
-                dart,
-                zod,
-              },
-            }));
-          } catch {
-            // ignore model generation error on live response
-          }
-        }
-      } catch {
-        // preserve text
-      }
-
-      const respHeaders: Record<string, string> = {};
-      res.headers.forEach((val, key) => {
-        respHeaders[key] = val;
-      });
-
-      setLiveResponse({
-        status: res.status,
-        statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
-        timeMs,
-        sizeBytes,
-        body: bodyFormatted,
-        isError: !res.ok,
-        errorType: res.ok ? undefined : 'http',
-        headers: respHeaders,
-        urlRequested: targetUrl,
-        isProxy: true,
-        proxySuccessAfterDirectFailure: hadDirectFailure && res.ok,
-      });
+      setLiveResponse(
+        buildProcessedResponse(res, text, timeMs, targetUrl, {
+          isProxy: true,
+          proxySuccessAfterDirectFailure: hadDirectFailure && res.ok,
+        })
+      );
     } catch (err: any) {
       clearTimeout(timeoutId);
       const timeMs = Math.round(performance.now() - startTime);
