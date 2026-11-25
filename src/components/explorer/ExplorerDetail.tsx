@@ -533,6 +533,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [hadDirectFailure, setHadDirectFailure] = useState(false);
   const [showProxyModal, setShowProxyModal] = useState(false);
+  const activeRequestControllerRef = useRef<AbortController | null>(null);
   const [keyToast, setKeyToast] = useState<{
     visible: boolean;
     title: string;
@@ -832,8 +833,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       // ignore
     }
   };
-
-  const activeRequestControllerRef = useRef<AbortController | null>(null);
 
   const validatePlaygroundUrl = (rawUrl: string): string | null => {
     const trimmed = rawUrl.trim();
