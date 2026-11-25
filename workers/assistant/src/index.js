@@ -51,7 +51,7 @@ function getCorsHeaders(origin, allowedOrigins) {
     headers.set('Access-Control-Allow-Origin', origin);
     headers.set('Vary', 'Origin');
     headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type, Accept');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type, Accept, X-Admin-Password');
   }
   return headers;
 }
@@ -277,14 +277,69 @@ export default {
           try {
             await env.DB.prepare(
               'INSERT INTO reviews (id, name, role, rating, comment, status) VALUES (?, ?, ?, ?, ?, ?)'
-            ).bind(id, name, role || 'Developer', rating, comment, 'approved').run();
+            ).bind(id, name, role || 'Developer', rating, comment, 'pending').run();
           } catch (err) {
             console.error('Failed to insert review into D1:', err);
             return jsonResponse({ error: 'Failed to save review' }, 500, corsHeaders);
           }
         }
 
-        return jsonResponse({ success: true, id }, 201, corsHeaders);
+        return jsonResponse({ success: true, id, status: 'pending' }, 201, corsHeaders);
+      }
+
+      return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
+    }
+
+    // Route: Admin Review Moderation (GET /reviews/admin, POST /reviews/admin/moderate)
+    if (url.pathname === '/reviews/admin' || url.pathname === '/reviews/admin/moderate') {
+      const expectedPassword = env.REVIEW_ADMIN_PASSWORD || 'reviewfetchly';
+      const providedPassword = request.headers.get('X-Admin-Password') || '';
+      if (!providedPassword || providedPassword !== expectedPassword) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+
+      if (!env.DB) {
+        return jsonResponse({ error: 'Database not configured' }, 500, corsHeaders);
+      }
+
+      if (url.pathname === '/reviews/admin' && request.method === 'GET') {
+        try {
+          const { results } = await env.DB.prepare(
+            'SELECT id, name, role, rating, comment, status, created_at FROM reviews ORDER BY created_at DESC LIMIT 200'
+          ).all();
+          return jsonResponse({ reviews: results || [] }, 200, corsHeaders);
+        } catch (err) {
+          console.error('Failed to fetch admin reviews:', err);
+          return jsonResponse({ error: 'Failed to load reviews' }, 500, corsHeaders);
+        }
+      }
+
+      if (url.pathname === '/reviews/admin/moderate' && request.method === 'POST') {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
+        }
+
+        const id = (body.id || '').trim();
+        const action = (body.action || '').trim();
+        if (!id || !['approve', 'reject', 'delete'].includes(action)) {
+          return jsonResponse({ error: 'Invalid id or action' }, 400, corsHeaders);
+        }
+
+        try {
+          if (action === 'delete') {
+            await env.DB.prepare('DELETE FROM reviews WHERE id = ?').bind(id).run();
+          } else {
+            const newStatus = action === 'approve' ? 'approved' : 'rejected';
+            await env.DB.prepare('UPDATE reviews SET status = ? WHERE id = ?').bind(newStatus, id).run();
+          }
+          return jsonResponse({ success: true, id, action }, 200, corsHeaders);
+        } catch (err) {
+          console.error('Failed to moderate review:', err);
+          return jsonResponse({ error: 'Failed to update review' }, 500, corsHeaders);
+        }
       }
 
       return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);

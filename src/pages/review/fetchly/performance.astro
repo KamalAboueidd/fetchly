@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/navbar/Navbar';
+import FooterMinimal from '../../../components/footer/FooterMinimal.astro';
+import ReviewModerationClient from '../../../components/reviews/ReviewModerationClient';
+---
+
+<Layout
+  title="Review Moderation — Fetchly"
+  description="Private review moderation console."
+  noindex={true}
+  hideAssistant={true}
+>
+  <Navbar client:load isHomepage={false} hasHero={false} border={true} />
+
+  <main class="min-h-[82vh] pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <ReviewModerationClient client:load />
+    </div>
+  </main>
+
+  <FooterMinimal />
+</Layout>

@@ -149,21 +149,7 @@ export const ReviewsIsland: React.FC = () => {
         throw new Error(errJson.error || 'Failed to save review');
       }
 
-      // Optimistic update
-      const newReview: ReviewItem = {
-        id: `rev-${Date.now()}`,
-        name: trimmedName,
-        role: role.trim() || 'Developer',
-        rating,
-        comment: trimmedComment
-      };
-      setReviews((prev) => [newReview, ...prev]);
       setSubmitted(true);
-
-      // Scroll to start to show new review
-      if (scrollRef.current) {
-        scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-      }
 
       setTimeout(() => {
         setIsModalOpen(false);
@@ -173,7 +159,7 @@ export const ReviewsIsland: React.FC = () => {
         setComment('');
         setRating(0);
         setHoverRating(0);
-      }, 1500);
+      }, 2200);
     } catch (err: any) {
       setError(err?.message || 'Failed to save review. Please try again.');
     } finally {
@@ -314,7 +300,9 @@ export const ReviewsIsland: React.FC = () => {
                   <Check size={24} />
                 </div>
                 <h3 className="text-base font-semibold text-[var(--text)]">Thank you!</h3>
-                <p className="text-xs text-[var(--text-muted)] mt-1">Your review is now live in the community notes.</p>
+                <p className="text-xs text-[var(--text-muted)] mt-1">
+                  Your review has been submitted and will appear after moderation.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
