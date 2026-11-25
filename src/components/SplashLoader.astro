@@ -102,16 +102,24 @@ const logoSrc =
       const href = anchor.getAttribute('href');
       if (!href) return;
 
-      // Check if target is explorer page
-      const isExplorerTarget =
+      // Check if target is explorer or IDE page
+      const isSplashTarget =
         href === '/explorer' ||
         href.startsWith('/explorer/') ||
         href.startsWith('/explorer?') ||
         href.startsWith('/explorer#') ||
         href === 'https://fetchly.kamaal.online/explorer' ||
-        href.startsWith('https://fetchly.kamaal.online/explorer/');
+        href.startsWith('https://fetchly.kamaal.online/explorer/') ||
+        href === '/ide' ||
+        href.startsWith('/ide?') ||
+        href.startsWith('/ide#') ||
+        href === '/code/compiler/ide' ||
+        href.startsWith('/code/compiler/ide?') ||
+        href.startsWith('/code/compiler/ide#') ||
+        href === 'https://fetchly.kamaal.online/ide' ||
+        href === 'https://fetchly.kamaal.online/code/compiler/ide';
 
-      if (isExplorerTarget && anchor.target !== '_blank') {
+      if (isSplashTarget && anchor.target !== '_blank') {
         // If already on that exact URL, do not re-trigger
         if (window.location.pathname === href) return;
 

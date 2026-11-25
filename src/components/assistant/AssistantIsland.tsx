@@ -133,77 +133,132 @@ export const AssistantIsland: React.FC = () => {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let sseBuffer = '';
+      let receivedContent = false;
+      let receivedRecs = false;
+      let receivedError = false;
+      let timedOut = false;
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+      // Inactivity timeout: abort if no chunk arrives for 45s
+      let inactivityTimer: ReturnType<typeof setTimeout> | null = null;
+      const resetInactivityTimer = () => {
+        if (inactivityTimer) clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, 45000);
+      };
 
-        sseBuffer += decoder.decode(value, { stream: true });
-        const lines = sseBuffer.split('\n');
-        sseBuffer = lines.pop() || '';
+      const processLine = (line: string) => {
+        const trimmedLine = line.trim();
+        if (!trimmedLine || !trimmedLine.startsWith('data: ')) return;
 
-        for (const line of lines) {
-          const trimmedLine = line.trim();
-          if (!trimmedLine || !trimmedLine.startsWith('data: ')) continue;
+        try {
+          const event: AssistantStreamEvent = JSON.parse(trimmedLine.slice(6));
 
-          try {
-            const event: AssistantStreamEvent = JSON.parse(trimmedLine.slice(6));
+          if (event.type === 'thought') {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, thought: (m.thought || '') + event.delta }
+                  : m
+              )
+            );
+          } else if (event.type === 'text') {
+            if (event.delta) receivedContent = true;
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, content: m.content + event.delta }
+                  : m
+              )
+            );
+          } else if (event.type === 'recs_pending') {
+            setRecsPending(true);
+          } else if (event.type === 'recs') {
+            setRecsPending(false);
+            if (event.items && event.items.length > 0) receivedRecs = true;
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, recommendations: event.items }
+                  : m
+              )
+            );
+          } else if (event.type === 'error') {
+            receivedError = true;
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, isStreaming: false, error: 'The assistant is unavailable right now.' }
+                  : m
+              )
+            );
+          } else if (event.type === 'done') {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, isStreaming: false }
+                  : m
+              )
+            );
+          }
+        } catch {
+          // ignore malformed chunk
+        }
+      };
 
-            if (event.type === 'thought') {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId
-                    ? { ...m, thought: (m.thought || '') + event.delta }
-                    : m
-                )
-              );
-            } else if (event.type === 'text') {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId
-                    ? { ...m, content: m.content + event.delta }
-                    : m
-                )
-              );
-            } else if (event.type === 'recs_pending') {
-              setRecsPending(true);
-            } else if (event.type === 'recs') {
-              setRecsPending(false);
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId
-                    ? { ...m, recommendations: event.items }
-                    : m
-                )
-              );
-            } else if (event.type === 'error') {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId
-                    ? { ...m, error: 'The assistant is unavailable right now.' }
-                    : m
-                )
-              );
-            } else if (event.type === 'done') {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantMsgId
-                    ? { ...m, isStreaming: false }
-                    : m
-                )
-              );
-            }
-          } catch {
-            // ignore malformed chunk
+      resetInactivityTimer();
+
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          resetInactivityTimer();
+
+          sseBuffer += decoder.decode(value, { stream: true });
+          const lines = sseBuffer.split('\n');
+          sseBuffer = lines.pop() || '';
+
+          for (const line of lines) {
+            processLine(line);
           }
         }
+
+        // Flush any remaining buffered line after stream closes
+        if (sseBuffer.trim()) {
+          processLine(sseBuffer);
+        }
+      } finally {
+        if (inactivityTimer) clearTimeout(inactivityTimer);
       }
-    } catch (err: any) {
-      if (err.name === 'AbortError') {
+
+      // If stream ended without any content, recs, or error (e.g. hung after thinking), surface a clear message
+      if (!receivedContent && !receivedRecs && !receivedError) {
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantMsgId
-              ? { ...m, isStreaming: false, error: 'Stopped by user.' }
+              ? { ...m, isStreaming: false, error: 'The assistant could not complete this response. Please try again.' }
+              : m
+          )
+        );
+      } else {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantMsgId ? { ...m, isStreaming: false } : m
+          )
+        );
+      }
+    } catch (err: any) {
+      if (err.name === 'AbortError') {
+        const wasTimedOut = timedOut;
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantMsgId
+              ? {
+                  ...m,
+                  isStreaming: false,
+                  error: wasTimedOut ? 'Response timed out. Please try again.' : 'Stopped by user.'
+                }
               : m
           )
         );
