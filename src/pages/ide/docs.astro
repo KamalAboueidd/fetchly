@@ -143,12 +143,12 @@ const docsSchema = [
       </div>
 
       <div class="mt-3 flex-1 overflow-y-auto ide-scrollbar pr-1">
-        <ul class="space-y-1 list-none p-0 m-0 font-mono">
+        <ul class="space-y-1 list-none p-0 m-0 font-sans font-bold">
           {ideDocsSections.map((sec, idx) => (
             <li>
               <a
                 href={`#${sec.id}`}
-                class="ide-docs-nav-link mobile-toc-link block py-1.5 px-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors no-underline font-bold text-[11px] sm:text-xs"
+                class="ide-docs-nav-link mobile-toc-link block py-1.5 px-2 rounded-lg text-zinc-200 hover:text-white hover:bg-white/5 transition-colors no-underline font-bold text-xs"
               >
                 <span class="ide-docs-nav-idx text-[10px] sm:text-[11px] text-zinc-500 mr-2 font-mono font-bold select-none transition-colors">
                   {String(idx + 1).padStart(2, '0')}
@@ -170,14 +170,11 @@ const docsSchema = [
         <article class="w-full lg:max-w-[780px] flex-1 min-w-0 overflow-x-hidden font-medium">
           {/* Main Title Header */}
           <header id="overview" class="mb-12 pb-8 border-b border-white/10 scroll-mt-20">
-            <span class="font-mono text-xs text-[#F2481B] block mb-2 font-bold uppercase tracking-wider">
-              Developer Reference Manual &bull; Fetchly IDE
-            </span>
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
               Architecture, Runtimes &amp; <span class="text-[#F2481B]">API Integration</span>
             </h1>
             <p class="mt-4 text-base sm:text-lg text-zinc-200 font-semibold leading-relaxed">
-              Technical documentation for Fetchly IDE: compilers for C, C++, and Rust via Compiler Explorer, Pyodide WebAssembly for Python, and in-browser execution for JavaScript and TypeScript.
+              Technical documentation for Fetchly IDE: compilers for C and C++ via Compiler Explorer, Pyodide WebAssembly for Python, and in-browser execution for JavaScript and TypeScript.
             </p>
           </header>
 
@@ -227,11 +224,11 @@ with urllib.request.urlopen(req) as res:
         print(f"  {currency}: {rate}")`}</code></pre>
               </div>
 
-              {/* Rust / C++ */}
+              {/* C++ */}
               <div class="rounded-2xl border border-white/10 bg-[#0E0E0E] overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-white/10 bg-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <span class="font-bold text-zinc-200">C++ / Rust &mdash; Remote Compilers</span>
-                  <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in GCC 13.2 / Rustc 1.75.0</span>
+                  <span class="font-bold text-zinc-200">C / C++ &mdash; Remote Compiler</span>
+                  <span class="text-[10px] text-zinc-500 uppercase font-mono">Runs in GCC 13.2</span>
                 </div>
                 <pre class="p-4 text-zinc-300 overflow-x-auto leading-relaxed ide-scrollbar"><code>{`// C++ with Standard Streams
 #include <iostream>
@@ -255,7 +252,7 @@ int main() {
               Multi-Language Compilers &amp; Diagnostics
             </h2>
             <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-              Fetchly IDE uses remote compilation for C, C++, and Rust via the Compiler Explorer API, and browser-side execution for JavaScript, TypeScript, and Python. When compilation or syntax errors occur, diagnostic line and column markers are placed on the editor.
+              Fetchly IDE uses remote compilation for C and C++ via the Compiler Explorer API, and browser-side execution for JavaScript, TypeScript, and Python. When compilation or syntax errors occur, diagnostic line and column markers are placed on the editor.
             </p>
 
             {/* Project Execution Pipeline Diagram */}
@@ -290,15 +287,16 @@ int main() {
               <div class="p-5 rounded-2xl border border-white/10 bg-[#0E0E0E] flex flex-col justify-between">
                 <div>
                   <div class="flex items-center gap-2 mb-3">
-                    <img src="/icons/languages/rust.svg" alt="Rust" class="w-5 h-5 object-contain bg-transparent" />
-                    <span class="font-bold text-white text-sm">Rustc 1.75.0</span>
+                    <img src="/icons/languages/javascript.svg" alt="JavaScript" class="w-5 h-5 object-contain bg-transparent" />
+                    <img src="/icons/languages/typescript.svg" alt="TypeScript" class="w-5 h-5 object-contain bg-transparent" />
+                    <span class="font-bold text-white text-sm">JS &amp; TypeScript</span>
                   </div>
                   <p class="text-zinc-400 text-[11px] leading-relaxed">
-                    Remote Rust compiler (r1750) via Compiler Explorer, returning borrow-checker and syntax diagnostics with line references.
+                    Instant in-browser ES2024 &amp; TypeScript 5 execution inside an isolated iframe sandbox with full console, fetch(), and error stack traces.
                   </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-white/5 text-[10px] text-[#22C55E]">
-                  &bull; Borrow-Checker Diagnostic Mapping
+                  &bull; Zero-Latency Browser Sandbox
                 </div>
               </div>
 
@@ -625,12 +623,12 @@ int main() {
             <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 font-bold mb-3 select-none">
               On this page
             </span>
-            <ul class="space-y-1.5 list-none p-0 m-0 text-xs font-mono">
+            <ul class="space-y-1.5 list-none p-0 m-0 text-xs font-sans font-bold">
               {ideDocsSections.map((sec, idx) => (
                 <li>
                   <a
                     href={`#${sec.id}`}
-                    class="ide-docs-nav-link block py-1 text-zinc-300 hover:text-[#F2481B] transition-colors no-underline truncate font-bold text-xs"
+                    class="ide-docs-nav-link block py-1 text-zinc-200 hover:text-[#F2481B] transition-colors no-underline truncate font-bold text-xs"
                   >
                     <span class="ide-docs-nav-idx text-[11px] text-zinc-500 mr-2 select-none transition-colors font-bold">{String(idx + 1).padStart(2, '0')}</span>
                     <span class="ide-docs-nav-text transition-colors font-bold">{sec.title}</span>
