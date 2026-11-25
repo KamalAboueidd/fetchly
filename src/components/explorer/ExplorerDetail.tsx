@@ -1171,14 +1171,39 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           {/* Top Header Row */}
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <ApiBrandIcon api={api} />
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
+                <h1 className="text-xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
                   {api.name}
                 </h1>
                 <span className="font-mono text-xs font-bold text-[var(--exp-accent)]">
                   {method}
                 </span>
+                {/* Mobile compact Try API button next to GET on the right */}
+                <button
+                  type="button"
+                  disabled={!hasTestUrl || isLoading}
+                  onClick={() => handleExecuteTryIt()}
+                  className={`md:hidden ml-auto inline-flex items-center gap-1 font-semibold rounded-md transition-opacity duration-150 h-[24px] px-2 text-[11px] shrink-0 ${
+                    !hasTestUrl
+                      ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
+                      : isLoading
+                      ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] opacity-80 cursor-wait border border-[var(--exp-border)]'
+                      : 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] hover:opacity-80 border border-[var(--exp-border)]'
+                  }`}
+                >
+                  {isLoading ? (
+                    <>
+                      <RotateCw size={10} className="animate-spin" aria-hidden="true" />
+                      <span>Running</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play size={9} fill="currentColor" aria-hidden="true" />
+                      <span>Try API</span>
+                    </>
+                  )}
+                </button>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--exp-text)]">
                   {isNoKey ? <ShieldCheck size={13} aria-hidden="true" /> : <Key size={13} aria-hidden="true" />}
                   <span>{authBadgeLabel}</span>
@@ -1240,7 +1265,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                     handleExecuteTryIt();
                   }
                 }}
-                className={`inline-flex items-center gap-1.5 font-semibold rounded-md transition-opacity duration-150 ${
+                className={`hidden md:inline-flex items-center gap-1.5 font-semibold rounded-md transition-opacity duration-150 ${
                   !hasTestUrl
                     ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent h-[28px] px-2.5 text-xs'
                     : isLoading
