@@ -14,32 +14,34 @@ export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
 
     const updatePosition = () => {
       const baseBottom = window.innerWidth < 640 ? 16 : 24;
-      const footers = document.querySelectorAll('footer');
-      const footer = footers.length > 0 ? footers[footers.length - 1] : null;
-
-      if (!footer) {
-        setBottomOffset(baseBottom);
-        return;
-      }
-
-      const rect = footer.getBoundingClientRect();
+      const footers = Array.from(document.querySelectorAll('footer'));
       const viewportHeight = window.innerHeight;
 
-      if (rect.top < viewportHeight) {
-        const visibleFooterHeight = viewportHeight - rect.top;
-        setBottomOffset(baseBottom + visibleFooterHeight);
-      } else {
-        setBottomOffset(baseBottom);
+      let maxOverlap = 0;
+      for (const footer of footers) {
+        const rect = footer.getBoundingClientRect();
+        if (rect.height === 0 && rect.width === 0) continue;
+        if (rect.top < viewportHeight && rect.bottom > 0) {
+          const overlap = viewportHeight - rect.top;
+          if (overlap > maxOverlap) maxOverlap = overlap;
+        }
       }
+
+      setBottomOffset(baseBottom + maxOverlap);
     };
 
     updatePosition();
-    window.addEventListener('scroll', updatePosition, { passive: true });
+    // Use capture: true to also catch scroll events inside nested overflow-y-auto containers (e.g. Explorer)
+    window.addEventListener('scroll', updatePosition, { passive: true, capture: true });
     window.addEventListener('resize', updatePosition, { passive: true });
 
+    const observer = new MutationObserver(updatePosition);
+    observer.observe(document.body, { childList: true, subtree: true });
+
     return () => {
-      window.removeEventListener('scroll', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
       window.removeEventListener('resize', updatePosition);
+      observer.disconnect();
     };
   }, []);
 

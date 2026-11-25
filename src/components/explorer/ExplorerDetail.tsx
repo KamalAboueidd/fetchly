@@ -1736,24 +1736,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               </a>
             </div>
 
-            {/* Bottom Callout Banner to Switch to Playground (Visible on small screens < xl only) */}
-            <div className="xl:hidden p-5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h4 className="text-sm font-semibold text-[var(--exp-text)]">Ready to test this endpoint live?</h4>
-                <p className="text-xs text-[var(--exp-muted)] mt-0.5">
-                  Switch to the split playground to see the request code and live response running side-by-side.
-                </p>
-              </div>
+            {/* Mobile/Tablet link to switch to Playground (no border, no box) */}
+            <div className="xl:hidden pt-2">
               <button
                 type="button"
                 onClick={() => {
                   setActiveView('try');
                   if (hasTestUrl && !liveResponse) handleExecuteTryIt();
                 }}
-                className="px-4 py-2 rounded text-xs font-semibold bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] border border-[var(--exp-border)] hover:opacity-80 transition-opacity flex items-center gap-2 flex-shrink-0"
+                className="group inline-flex items-center gap-2 text-xs font-semibold text-[var(--exp-text)] hover:text-[var(--exp-accent)] transition-colors duration-150 cursor-pointer bg-transparent border-0 p-0"
               >
-                <Play size={12} fill="currentColor" />
-                <span>Open Split Playground</span>
+                <Play size={11} fill="currentColor" className="text-[var(--exp-accent)]" />
+                <span className="border-b border-[var(--exp-border)] group-hover:border-[var(--exp-accent)] pb-0.5 transition-colors">
+                  Open Playground
+                </span>
+                <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
               </button>
             </div>
           </div>
