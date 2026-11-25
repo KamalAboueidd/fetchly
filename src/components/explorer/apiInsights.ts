@@ -952,17 +952,246 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
     };
   }
 
-  // General fallback
+  // Helper: extract real query parameters from api.test_url so every API documents its actual parameters
+  const extractUrlParams = (testUrl?: string | null): ApiParameter[] => {
+    if (!testUrl) return [];
+    try {
+      const u = new URL(testUrl);
+      const list: ApiParameter[] = [];
+      u.searchParams.forEach((val, key) => {
+        const isNum = val !== '' && !Number.isNaN(Number(val));
+        const isBool = val === 'true' || val === 'false';
+        list.push({
+          name: key,
+          in: 'query',
+          type: isBool ? 'boolean' : isNum ? 'number' : 'string',
+          required: false,
+          defaultValue: val || undefined,
+          description: `Query parameter "${key}" passed to ${api.name} (default sample: "${val}").`,
+        });
+      });
+      return list;
+    } catch {
+      return [];
+    }
+  };
+
+  const extractedParams = extractUrlParams(api.test_url);
+  const baseDescription =
+    api.description?.trim() ||
+    api.note?.trim() ||
+    `${api.name} provides structured ${api.category.toLowerCase()} data ready for direct integration.`;
+
+  const defaultExamples: ExampleQuery[] = api.test_url
+    ? [{ label: 'Primary Endpoint', query: api.test_url, description: `Default verified GET request for ${api.name}` }]
+    : [];
+
+  const mergeParams = (defaults: ApiParameter[]): ApiParameter[] => {
+    if (extractedParams.length === 0) return defaults;
+    const seen = new Set(extractedParams.map((p) => p.name.toLowerCase()));
+    return [...extractedParams, ...defaults.filter((d) => !seen.has(d.name.toLowerCase()))];
+  };
+
+  if (cat.includes('space') || cat.includes('astron')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object or Array with astronomical telemetry, coordinates, or media links',
+      parameters: mergeParams([{ name: 'date', in: 'query', type: 'string', required: false, description: 'Optional ISO date (YYYY-MM-DD) to query historical space data.' }]),
+      howToUse: [
+        'Run the default endpoint in the Playground to inspect live space or telemetry fields.',
+        'Check timestamp or date fields to format UTC mission times in the user’s local timezone.',
+        'Cache static planetary or catalog responses locally to minimize repeat requests.',
+      ],
+      appIdeas: [
+        'Live Space & Astronomy dashboard with daily imagery',
+        'Interactive ISS / satellite tracker map',
+        'Educational solar system explorer for students',
+      ],
+      keyFields: [
+        { name: 'title / name', type: 'string', description: 'Object, mission, or celestial body name' },
+        { name: 'date / timestamp', type: 'string | number', description: 'Observation date or UTC timestamp' },
+        { name: 'url / coordinates', type: 'string | object', description: 'Direct media link or orbital coordinates' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('animal') || cat.includes('pet')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object containing media URLs, breed metadata, or random animal facts',
+      parameters: mergeParams([]),
+      howToUse: [
+        'Send a GET request to fetch a random image URL or animal fact.',
+        'Bind the returned image URL directly to an <img> tag or Flutter Image.network widget.',
+        'Display loading skeletons while fetching new media on button click.',
+      ],
+      appIdeas: [
+        'Random pet photo & fact generator widget',
+        'Animal shelter adoption showcase prototype',
+        'Children’s interactive wildlife learning cards',
+      ],
+      keyFields: [
+        { name: 'url / image / message', type: 'string (URL)', description: 'Direct HTTPS image or GIF URL' },
+        { name: 'fact / breed', type: 'string', description: 'Animal trivia or breed classification' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('anime') || cat.includes('manga')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object or paginated Array with anime/character metadata, synopsis, and cover artwork',
+      parameters: mergeParams([{ name: 'q', in: 'query', type: 'string', required: false, description: 'Search keyword for anime title or character.' }]),
+      howToUse: [
+        'Query the default endpoint to inspect character, quote, or series fields.',
+        'Add search or pagination parameters in the Query Parameters editor to filter results.',
+        'Use returned image URLs and rating scores to build rich media cards.',
+      ],
+      appIdeas: [
+        'Anime watchlist & seasonal tracker app',
+        'Random anime quote & artwork generator',
+        'Character search & trivia quiz game',
+      ],
+      keyFields: [
+        { name: 'title / name', type: 'string', description: 'Series or character name' },
+        { name: 'image / url', type: 'string (URL)', description: 'Cover art or character illustration URL' },
+        { name: 'synopsis / quote', type: 'string', description: 'Plot summary or character quote' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('book') || cat.includes('art') || cat.includes('culture')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object or Array with works, authors, publication dates, and artwork/cover URLs',
+      parameters: mergeParams([{ name: 'q', in: 'query', type: 'string', required: false, description: 'Search term for title, author, or collection.' }]),
+      howToUse: [
+        'Fetch the default endpoint to view work/artifact metadata and identifiers.',
+        'Use cover or artwork URLs to render high-resolution gallery cards.',
+        'Paginate large museum or library catalogs using limit/page parameters.',
+      ],
+      appIdeas: [
+        'Digital reading list & ISBN book lookup app',
+        'Virtual museum gallery & daily art showcase',
+        'Literature quote and poetry explorer',
+      ],
+      keyFields: [
+        { name: 'title', type: 'string', description: 'Book or artwork title' },
+        { name: 'author / artist', type: 'string', description: 'Creator or author name' },
+        { name: 'image / cover_url', type: 'string (URL)', description: 'Thumbnail or high-res image URL' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('food') || cat.includes('drink') || cat.includes('recipe')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object or Array with recipes, ingredients, instructions, and dish images',
+      parameters: mergeParams([{ name: 's', in: 'query', type: 'string', required: false, description: 'Search query for meal, drink, or ingredient name.' }]),
+      howToUse: [
+        'Send a GET request to inspect ingredient lists, measurements, and preparation steps.',
+        'Render dish thumbnails alongside dietary tags or category badges.',
+        'Combine with search queries to build an instant recipe finder.',
+      ],
+      appIdeas: [
+        'Meal planner & grocery list generator',
+        'Random dinner / cocktail suggestion app',
+        'Nutrition & ingredient search companion',
+      ],
+      keyFields: [
+        { name: 'name / title', type: 'string', description: 'Recipe or drink name' },
+        { name: 'ingredients', type: 'array', description: 'List of required ingredients and measures' },
+        { name: 'image / thumb', type: 'string (URL)', description: 'Prepared dish photo URL' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('game') || cat.includes('entertainment') || cat.includes('music')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'JSON Object or Array with game/media records, trivia items, quotes, or audio metadata',
+      parameters: mergeParams([{ name: 'limit', in: 'query', type: 'number', required: false, description: 'Optional limit for number of items returned.' }]),
+      howToUse: [
+        'Run the default endpoint in the Playground to view the exact response keys.',
+        'Handle HTML entities or line breaks cleanly when rendering trivia or lyrics text.',
+        'Prefetch the next item in the background for instant UI transitions.',
+      ],
+      appIdeas: [
+        'Interactive trivia quiz or party game',
+        'Gaming catalog & release tracker dashboard',
+        'Music discovery or daily quote widget',
+      ],
+      keyFields: [
+        { name: 'id / title', type: 'string | number', description: 'Item identifier or headline' },
+        { name: 'category / genre', type: 'string', description: 'Classification or topic tag' },
+        { name: 'url / media', type: 'string', description: 'Related link, artwork, or preview URL' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('dev') || cat.includes('network') || cat.includes('security') || cat.includes('ai')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'Structured JSON Object with technical diagnostics, package metadata, or inference results',
+      parameters: mergeParams([]),
+      howToUse: [
+        'Inspect the default URL and query parameters in the Playground.',
+        'Handle HTTP 4xx/429 responses gracefully with clear error messages and retry backoff.',
+        'Use the generated TypeScript or Zod models tab to validate incoming payloads safely.',
+      ],
+      appIdeas: [
+        'Developer utility CLI or browser extension',
+        'IP / DNS / security lookup dashboard',
+        'Package health and release monitor widget',
+      ],
+      keyFields: [
+        { name: 'status / valid', type: 'string | boolean', description: 'Verification or execution status' },
+        { name: 'data / result', type: 'object | array', description: 'Primary diagnostic or tool output' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  if (cat.includes('science') || cat.includes('language') || cat.includes('time') || cat.includes('islamic') || cat.includes('news')) {
+    return {
+      whatItDoes: baseDescription,
+      responseFormat: 'Structured JSON Object or Array with domain records, timestamps, and localized metadata',
+      parameters: mergeParams([]),
+      howToUse: [
+        'Click Send Live Request in the Playground to inspect the live JSON schema.',
+        'Use the Query Parameters table to customize filters, dates, or search terms.',
+        'Copy the generated JS, Python, or Flutter snippet directly into your codebase.',
+      ],
+      appIdeas: [
+        'Educational reference app or study flashcard tool',
+        'Daily digest / live feed widget for dashboards',
+        'Localized utility app (prayer times, timezone converter, or dictionary)',
+      ],
+      keyFields: [
+        { name: 'id / name', type: 'string | number', description: 'Primary record identifier or title' },
+        { name: 'data / items', type: 'object | array', description: 'Returned dataset payload' },
+      ],
+      exampleQueries: defaultExamples,
+    };
+  }
+
+  // General enriched fallback using real API description and extracted URL params
   return {
-    whatItDoes: api.note || 'Delivers structured, clean REST data ready for frontend consumption.',
+    whatItDoes: baseDescription,
     responseFormat: 'Standard JSON Object or Array of records',
-    parameters: [
+    parameters: mergeParams([
       { name: 'format', in: 'query', type: 'string', required: false, defaultValue: 'json', description: 'Output response encoding format.' },
-    ],
+    ]),
     howToUse: [
-      'Inspect endpoint URL: Review the URL structure in the playground input above.',
-      'Customize parameters: Add or adjust query parameters in the table to test specific filters.',
-      'Click "Try it": Execute a live request to inspect status code, latency, and returned JSON payload.',
+      'Inspect endpoint URL: Review the URL structure and query parameters in the playground input above.',
+      'Customize parameters: Edit or add query parameters in the table to test different inputs.',
+      'Click "Send Live Request": Execute a real request to inspect status code, latency, and JSON payload.',
     ],
     appIdeas: [
       'Interactive dashboard widget for personal portfolio',
@@ -973,6 +1202,6 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
       { name: 'id', type: 'string | number', description: 'Record identifier' },
       { name: 'status', type: 'string', description: 'Response status state' },
     ],
-    exampleQueries: [],
+    exampleQueries: defaultExamples,
   };
 }

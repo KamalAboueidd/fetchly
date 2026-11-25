@@ -439,6 +439,56 @@ const DetailSkeleton: React.FC = () => (
   </div>
 );
 
+const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  // Reset error state when switching APIs
+  useEffect(() => {
+    setImgFailed(false);
+  }, [api.id]);
+
+  // Derive domain for favicon lookup (prefer docs domain, fallback to host)
+  let domain = api.host || '';
+  if (api.docs) {
+    try {
+      domain = new URL(api.docs).hostname;
+    } catch {
+      // keep host
+    }
+  }
+  const cleanDomain = domain.replace(/^www\./i, '').trim();
+  const faviconUrl = cleanDomain
+    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=64`
+    : '';
+
+  const initials = api.name
+    .split(/[\s\-_/]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('') || api.name.slice(0, 2).toUpperCase();
+
+  return (
+    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex items-center justify-center flex-shrink-0 overflow-hidden select-none">
+      {faviconUrl && !imgFailed ? (
+        <img
+          src={faviconUrl}
+          alt=""
+          width={24}
+          height={24}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="w-5 h-5 sm:w-6 sm:h-6 object-contain rounded-sm"
+        />
+      ) : (
+        <span className="text-xs font-mono font-bold text-[var(--exp-accent)] tracking-tight">
+          {initials}
+        </span>
+      )}
+    </div>
+  );
+};
+
 export const ExplorerDetail: React.FC<DetailProps> = ({
   apis,
   totalApis,
@@ -1111,6 +1161,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
+                <ApiBrandIcon api={api} />
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
                   {api.name}
                 </h1>
