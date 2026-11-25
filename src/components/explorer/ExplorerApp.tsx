@@ -258,7 +258,11 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           <ExplorerTabs apis={apis} />
 
           {/* Active Detail View */}
-          <ExplorerDetail apis={apis} explorerTryItReady={explorerTryItReady} />
+          <ExplorerDetail
+            apis={apis}
+            explorerTryItReady={explorerTryItReady}
+            onOpenHelp={() => setIsHelpOpen((prev) => !prev)}
+          />
         </div>
       </div>
 
