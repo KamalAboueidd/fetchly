@@ -171,9 +171,9 @@ body {
   --exp-muted: #A1A1AA;           /* Crisp, readable high-contrast gray */
   --exp-accent: #FC4628;          /* Fetchly brand logo orange */
   --exp-brand: #FC4628;
-  --exp-skeleton: #24252A;        /* High-contrast solid soft charcoal for dark skeleton */
-  --exp-skeleton-card: #111215;   /* Elevated card surface for preview container */
-  --exp-skeleton-card-border: rgba(255, 255, 255, 0.09); /* Soft border for card container */
+  --exp-skeleton: #18181B;        /* Neutral zinc matching pure OLED dark theme */
+  --exp-skeleton-card: var(--exp-surface); /* Exact card surface matching page */
+  --exp-skeleton-card-border: var(--exp-border); /* Exact border matching page */
 }
 .explorer-workspace[data-theme="dark"] .dark-scroll {
   color-scheme: dark;
@@ -189,9 +189,9 @@ body {
   --exp-muted: #4B4B47;
   --exp-accent: #FC4628;
   --exp-brand: #FC4628;
-  --exp-skeleton: #E5E3DC;        /* Warm soft neutral block matching design reference */
-  --exp-skeleton-card: #F0EDE6;   /* Clean soft preview card container */
-  --exp-skeleton-card-border: #DCD9D0;
+  --exp-skeleton: #E8E6DF;        /* Warm soft neutral block matching light theme */
+  --exp-skeleton-card: var(--exp-surface); /* Exact card surface matching page */
+  --exp-skeleton-card-border: var(--exp-border); /* Exact border matching page */
 }
 .explorer-workspace[data-theme="light"] .dark-scroll {
   color-scheme: light;
