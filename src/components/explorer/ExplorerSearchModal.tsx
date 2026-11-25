@@ -12,11 +12,11 @@ interface Props {
 
 function getMethodColor(method?: string | null) {
   const m = (method || 'GET').toUpperCase();
-  if (m === 'GET') return 'text-emerald-500 dark:text-emerald-400';
+  if (m === 'GET') return 'text-[var(--exp-accent)]';
   if (m === 'POST') return 'text-blue-500 dark:text-blue-400';
   if (m === 'PUT' || m === 'PATCH') return 'text-amber-500 dark:text-amber-400';
   if (m === 'DELETE') return 'text-rose-500 dark:text-rose-400';
-  return 'text-emerald-500 dark:text-emerald-400';
+  return 'text-[var(--exp-accent)]';
 }
 
 export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, categories }) => {
@@ -172,7 +172,7 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Search APIs by name, category, protocol..."
-            className="w-full bg-transparent border-0 text-sm font-medium text-[var(--exp-text)] placeholder-[var(--exp-muted)]/70 focus:outline-none"
+            className="w-full bg-transparent border-0 text-xs sm:text-sm font-medium text-[var(--exp-text)] placeholder-[var(--exp-muted)]/70 placeholder:text-[11px] sm:placeholder:text-xs focus:outline-none"
           />
           <button
             type="button"
@@ -261,11 +261,7 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
                   aria-selected={isSelected}
                   onClick={() => handleSelectApi(api.id)}
                   onMouseEnter={() => setActiveIndex(index)}
-                  className={`w-full px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left cursor-pointer transition-colors duration-150 ${
-                    isSelected
-                      ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] shadow-xs'
-                      : 'hover:bg-[var(--exp-surface-elevated)]/60 text-[var(--exp-text)]'
-                  }`}
+                  className="group w-full px-3 py-2 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors duration-150"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className={`font-mono text-[11px] font-bold tracking-wide shrink-0 w-8 ${getMethodColor(api.method)}`}>
@@ -273,7 +269,13 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold truncate text-[var(--exp-text)]">
+                        <span
+                          className={`text-xs font-semibold truncate transition-colors duration-150 ${
+                            isSelected
+                              ? 'text-[var(--exp-accent)]'
+                              : 'text-[var(--exp-text)] group-hover:text-[var(--exp-accent)]'
+                          }`}
+                        >
                           {api.name}
                         </span>
                         <span className="text-[10px] font-mono text-[var(--exp-muted)] bg-[var(--exp-bg)] px-1.5 py-0.5 rounded">
@@ -290,7 +292,7 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
 
                   <div className="flex items-center gap-2 shrink-0">
                     {isNoKey ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-500">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[var(--exp-accent)]">
                         <ShieldCheck size={12} />
                         <span className="hidden sm:inline">Free</span>
                       </span>
