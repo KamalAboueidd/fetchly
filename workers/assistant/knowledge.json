@@ -2,12 +2,47 @@
   "platform": {
     "name": "Fetchly",
     "purpose": "Free open directory and developer workbench for 699 public APIs, online multi-language IDE, project ideas, comparisons, and CORS-safe testing",
-    "author": "Kamal Abou Eid (@kamalaboueidd)",
+    "author": "Kamal Abou Eid (كمال أبو عيد — @kamalaboueidd)",
     "url": "https://fetchly.kamaal.online",
     "apis_count": 699,
     "no_key_count": 680,
     "categories_count": 36,
     "collections_count": 5
+  },
+  "creator": {
+    "name_en": "Kamal Abou Eid",
+    "name_ar": "كمال أبو عيد (وليس كامل)",
+    "github": "@kamalaboueidd (https://github.com/KamalAboueidd)",
+    "age": 22,
+    "location": "Alexandria, Egypt",
+    "role": "Software Engineer & Front-End Architect",
+    "current_work": "Works at MIXON in Alexandria, alongside freelance projects and building independent developer tools",
+    "education": "Graduated in 2026 from the Faculty of Computers and Artificial Intelligence (joined 2022) with a Very Good overall grade; graduation project ITlala earned an A+ (Excellent)",
+    "training_and_awards": [
+      "Completed 3 intensive training programs at DEPI (Digital Egypt Pioneers Initiative), ITI (Information Technology Institute), and NTI (National Telecommunication Institute) with scores above 90%",
+      "Won Best Project in Alexandria award during DEPI for TaskFlow",
+      "Participated in hackathons and built multiple real-world projects"
+    ],
+    "key_projects": [
+      {
+        "name": "Fetchly",
+        "summary": "Free open API directory, multi-language online IDE, project ideas, comparisons, and Edge CORS proxy."
+      },
+      {
+        "name": "ITlala",
+        "summary": "A+ graduation project — AI-powered smart fashion assistant recommending outfits by weather & occasion, with virtual try-on and online wardrobe management."
+      },
+      {
+        "name": "TaskFlow",
+        "summary": "Best Project in Alexandria (DEPI) — platform to organize daily life, manage tasks and studies, interact with friends, and use AI-powered features."
+      },
+      {
+        "name": "OmniShift",
+        "summary": "Developer tool built alongside educational platforms, e-commerce apps, and open-source GitHub tools."
+      }
+    ],
+    "problem_solving_and_content": "Active problem-solver on Codeforces and Codewars; writes technical articles on Hashnode and Medium; creates educational content and problem-solving playlists on YouTube.",
+    "philosophy": "Believes in trusting God, hard work, continuous learning, mastering fundamentals and problem-solving, and focusing on adaptability rather than social media fear about AI."
   },
   "pages": [
     { "path": "/explorer", "name": "API Explorer", "summary": "Search, filter, inspect docs, and test 699 APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models." },
