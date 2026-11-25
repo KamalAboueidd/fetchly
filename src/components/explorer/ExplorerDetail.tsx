@@ -1207,23 +1207,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
             {/* Header Action Buttons */}
             <div className="flex items-center gap-3 flex-shrink-0">
-              {onOpenHelp && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (typeof window !== 'undefined') {
-                      window.dispatchEvent(new CustomEvent('fetchly:close-assistant'));
-                    }
-                    onOpenHelp();
-                  }}
-                  data-help-trigger="true"
-                  aria-label="Explorer Guide & Help"
-                  title="Explorer Guide & Help"
-                  className="hidden md:inline-flex items-center justify-center p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 cursor-pointer bg-transparent border-0 rounded"
-                >
-                  <HelpCircle size={14} aria-hidden="true" />
-                </button>
-              )}
               <a
                 href={`/compare?ids=${encodeURIComponent(api.id)}`}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150"
@@ -1277,6 +1260,24 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   </>
                 )}
               </button>
+
+              {onOpenHelp && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== 'undefined') {
+                      window.dispatchEvent(new CustomEvent('fetchly:close-assistant'));
+                    }
+                    onOpenHelp();
+                  }}
+                  data-help-trigger="true"
+                  aria-label="Explorer Guide & Help"
+                  title="Explorer Guide & Help"
+                  className="hidden md:inline-flex items-center justify-center p-1 text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors duration-150 cursor-pointer bg-transparent border-0 rounded"
+                >
+                  <HelpCircle size={15} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
 
