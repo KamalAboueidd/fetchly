@@ -233,8 +233,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="GitHub"
                   className={`flex items-center justify-center p-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 rounded ${
                     isSolid
-                      ? 'text-[var(--text-muted)] hover:text-[var(--text)]'
-                      : 'text-white/70 hover:text-white'
+                      ? 'text-[var(--text-muted)] hover:text-[var(--accent)]'
+                      : 'text-white/70 hover:text-[var(--accent)]'
                   }`}
                 >
                   <svg
