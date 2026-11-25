@@ -80,7 +80,7 @@ const docsSchema = [
     <header class="border-b border-white/10 bg-[#0C0C0C]/80 backdrop-blur-md sticky top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <a href="/code/compiler/ide" class="flex items-center gap-2 group transition-opacity hover:opacity-90">
+          <a href="/code/compiler/ide" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 group transition-opacity hover:opacity-90">
             <img src="/favicon.svg" alt="Fetchly" class="w-5 h-5 object-contain" />
             <span class="font-bold tracking-tight text-white text-sm">Fetchly</span>
             <span class="text-white/30 font-bold">/</span>
@@ -91,6 +91,8 @@ const docsSchema = [
         <div class="flex items-center gap-4">
           <a
             href="/code/compiler/ide"
+            target="_blank"
+            rel="noopener noreferrer"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2481B] hover:bg-[#d83a12] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
           >
             <span>Launch IDE</span>
@@ -167,7 +169,7 @@ const docsSchema = [
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 w-full min-w-0">
       <div class="flex flex-col lg:flex-row items-start justify-between gap-12 w-full min-w-0">
         {/* Article Column (max 780px) */}
-        <article class="w-full lg:max-w-[780px] flex-1 min-w-0 overflow-x-hidden font-medium">
+        <article class="w-full lg:max-w-[780px] flex-1 min-w-0 overflow-x-hidden font-bold">
           {/* Main Title Header */}
           <header id="overview" class="mb-12 pb-8 border-b border-white/10 scroll-mt-20">
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
@@ -392,14 +394,7 @@ int main() {
                       <td class="p-3.5 text-zinc-500">NOT CHECKED</td>
                     </tr>
                     <tr>
-                      <td class="p-3.5 font-bold text-white">Rust</td>
-                      <td class="p-3.5 text-blue-400">Remote</td>
-                      <td class="p-3.5">godbolt.org (Rustc 1.75.0, r1750)</td>
-                      <td class="p-3.5">Client abort timeout: 12s; Client rate limit: 1 run per 3s; Server limits: NOT CHECKED</td>
-                      <td class="p-3.5 text-zinc-500">NOT CHECKED</td>
-                    </tr>
-                    <tr>
-                      <td class="p-3.5 font-bold text-white">Go, Java, C#, PHP, Ruby, Dart</td>
+                      <td class="p-3.5 font-bold text-white">Java</td>
                       <td class="p-3.5 text-emerald-400">Browser</td>
                       <td class="p-3.5">Client-side AST validator</td>
                       <td class="p-3.5">Syntax check only (not executed in the browser)</td>
@@ -426,12 +421,12 @@ int main() {
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Why some languages only get a syntax check
             </h2>
-            <div class="mt-4 space-y-3 text-sm text-zinc-400 leading-relaxed font-mono">
+            <div class="mt-4 space-y-3 text-sm text-zinc-300 leading-relaxed font-sans font-bold">
               <p>
-                In Fetchly IDE, languages such as Go, Java, C#, PHP, Ruby, and Dart receive syntax, grammar, bracket, and entry-point validation, but are not executed in the browser.
+                In Fetchly IDE, Java receives syntax, grammar, bracket, and entry-point validation, but is not executed in the browser.
               </p>
               <p>
-                Real local execution of these languages in the client browser would require multi-megabyte WebAssembly binaries or dedicated backend execution clusters. To maintain absolute technical accuracy and avoid misleading developers, Fetchly does not use regex string replacement or simulated mock execution. When you run one of these languages, the IDE performs structural AST validation, reports syntax errors with exact line and column numbers if any are found, and explicitly labels the status: <span class="text-zinc-200">"Syntax check only: this language is not executed in the browser"</span>.
+                Real local execution of Java in the client browser would require multi-megabyte WebAssembly binaries or dedicated backend execution clusters. To maintain absolute technical accuracy and avoid misleading developers, Fetchly does not use regex string replacement or simulated mock execution. When you run Java, the IDE performs structural AST validation, reports syntax errors with exact line and column numbers if any are found, and explicitly labels the status: <span class="text-white">"Syntax check only: this language is not executed in the browser"</span>.
               </p>
             </div>
           </section>
@@ -650,7 +645,7 @@ int main() {
             &larr; Fetchly Home
           </a>
           <span class="text-white/10 hidden sm:inline">&bull;</span>
-          <a href="/code/compiler/ide" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline py-1">
+          <a href="/code/compiler/ide" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-[#F2481B] transition-colors no-underline py-1">
             Launch Compiler
           </a>
           <span class="text-white/10 hidden sm:inline">&bull;</span>
