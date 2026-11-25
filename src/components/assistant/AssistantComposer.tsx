@@ -51,7 +51,7 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
     <div className="px-3 py-2 border-t border-[var(--border)] bg-[var(--surface)] shrink-0">
       <form onSubmit={handleSubmit} className="flex flex-col gap-1.5">
         {/* Input container */}
-        <div className="flex items-end gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] focus-within:border-[var(--accent)] transition-colors duration-150">
+        <div className="flex items-end gap-1.5 p-1 rounded-xl bg-[var(--bg)]">
           <textarea
             ref={textareaRef}
             value={text}
@@ -74,16 +74,14 @@ export const AssistantComposer: React.FC<Props> = ({ onSendMessage, isLoading, o
                 <Square size={12} />
               </button>
             ) : (
-              <Button
+              <button
                 type="submit"
-                variant="black"
-                size="sm"
                 disabled={!text.trim()}
-                className="!h-7 !w-7 !p-0 !min-w-0 !rounded-lg disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center"
+                className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-[var(--accent)] text-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer border-0"
                 aria-label="Send"
               >
                 <ArrowUp size={13} />
-              </Button>
+              </button>
             )}
           </div>
         </div>
