@@ -96,13 +96,13 @@ export const IdeFooter: React.FC<IdeFooterProps> = ({ onOpenApiLibrary }) => {
             href="/explorer"
             target="_blank"
             rel="noopener noreferrer"
-            title="Browse 230+ Free Public APIs in Explorer"
-            aria-label="Browse 230+ Free Public APIs in Explorer"
+            title="Browse 699 Free Public APIs in Explorer"
+            aria-label="Browse 699 Free Public APIs in Explorer"
             className="flex items-center gap-1.5 px-1 py-0.5 bg-transparent hover:bg-transparent transition-colors hover:text-[#F2481B] cursor-pointer no-underline"
             style={{ color: textPrimary }}
           >
             <img src="/favicon.svg" alt="Fetchly" className="w-3.5 h-3.5 object-contain shrink-0" />
-            <span className="text-[10px] font-semibold">230+ APIs</span>
+            <span className="text-[10px] font-semibold">699 APIs</span>
           </a>
         </div>
 
