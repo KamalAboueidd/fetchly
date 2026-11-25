@@ -440,14 +440,14 @@ const DetailSkeleton: React.FC = () => (
 );
 
 const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [sourceIndex, setSourceIndex] = useState(0);
 
-  // Reset error state when switching APIs
+  // Reset fallback chain when switching APIs
   useEffect(() => {
-    setImgFailed(false);
+    setSourceIndex(0);
   }, [api.id]);
 
-  // Derive domain for favicon lookup (prefer docs domain, fallback to host)
+  // Derive clean domain (prefer docs website domain, fallback to API host)
   let domain = api.host || '';
   if (api.docs) {
     try {
@@ -457,27 +457,36 @@ const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
     }
   }
   const cleanDomain = domain.replace(/^www\./i, '').trim();
-  const faviconUrl = cleanDomain
-    ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`
-    : '';
 
-  const initials = api.name
-    .split(/[\s\-_/]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || '')
-    .join('') || api.name.slice(0, 2).toUpperCase();
+  // Multi-source real icon chain: icon.horse (real high-res site logo) -> direct favicon.ico -> Google favicons -> initials
+  const iconSources = cleanDomain
+    ? [
+        `https://icon.horse/icon/${encodeURIComponent(cleanDomain)}`,
+        `https://${cleanDomain}/favicon.ico`,
+        `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleanDomain)}&sz=128`,
+      ]
+    : [];
+
+  const currentSrc = sourceIndex < iconSources.length ? iconSources[sourceIndex] : '';
+
+  const initials =
+    api.name
+      .split(/[\s\-_/]+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || api.name.slice(0, 2).toUpperCase();
 
   return (
     <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center flex-shrink-0 select-none">
-      {faviconUrl && !imgFailed ? (
+      {currentSrc ? (
         <img
-          src={faviconUrl}
+          src={currentSrc}
           alt=""
           width={28}
           height={28}
           loading="lazy"
-          onError={() => setImgFailed(true)}
+          onError={() => setSourceIndex((prev) => prev + 1)}
           className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-md"
         />
       ) : (

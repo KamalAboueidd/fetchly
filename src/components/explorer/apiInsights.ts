@@ -977,10 +977,24 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
   };
 
   const extractedParams = extractUrlParams(api.test_url);
-  const baseDescription =
+  const rawDesc =
     api.description?.trim() ||
     api.note?.trim() ||
     `${api.name} provides structured ${api.category.toLowerCase()} data ready for direct integration.`;
+
+  const authSummary =
+    api.auth === 'none'
+      ? 'It requires no API key or authentication token'
+      : 'It requires an API key for authentication';
+  const corsSummary = api.cors
+    ? 'and supports browser CORS for direct frontend fetch() calls.'
+    : 'and is best called from a backend server or via a CORS proxy in browser apps.';
+  const limitSummary =
+    api.free_limit && api.free_limit !== 'unverified'
+      ? ` Free tier allowance: ${api.free_limit}.`
+      : '';
+
+  const baseDescription = `${rawDesc.replace(/\.+$/, '')}. Exposed as a ${api.method || 'GET'} JSON endpoint on ${api.host || 'its provider host'}, ${authSummary} ${corsSummary}${limitSummary}`;
 
   const defaultExamples: ExampleQuery[] = [];
 
@@ -1112,22 +1126,25 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
   if (cat.includes('game') || cat.includes('entertainment') || cat.includes('music')) {
     return {
       whatItDoes: baseDescription,
-      responseFormat: 'JSON Object or Array with game/media records, trivia items, quotes, or audio metadata',
-      parameters: mergeParams([{ name: 'limit', in: 'query', type: 'number', required: false, description: 'Optional limit for number of items returned.' }]),
+      responseFormat: 'JSON Object or Array containing media metadata, trivia/game records, categories, and direct asset links',
+      parameters: mergeParams([{ name: 'limit', in: 'query', type: 'number', required: false, description: 'Optional limit controlling how many records are returned per request.' }]),
       howToUse: [
-        'Run the default endpoint in the Playground to view the exact response keys.',
-        'Handle HTML entities or line breaks cleanly when rendering trivia or lyrics text.',
-        'Prefetch the next item in the background for instant UI transitions.',
+        'Inspect the live payload: Click Send Live Request in the Playground to examine the exact JSON keys and nested arrays returned by this endpoint.',
+        'Customize query filters: Adjust the Query Parameters table (such as amount, limit, category, or search terms) to tailor the dataset to your UI.',
+        'Sanitize & decode strings: Some entertainment and trivia APIs return HTML entities (like &quot; or &#039;) — decode them before rendering in React or Flutter.',
+        'Preload & handle errors: Check res.ok before parsing JSON and prefetch the next record in the background for instant user transitions.',
       ],
       appIdeas: [
-        'Interactive trivia quiz or party game',
-        'Gaming catalog & release tracker dashboard',
-        'Music discovery or daily quote widget',
+        'Interactive trivia quiz, party game, or daily challenge web app',
+        'Gaming catalog, leaderboard, and release tracker dashboard',
+        'Music discovery player or daily quote / media showcase widget',
+        'Mobile entertainment companion built with React Native or Flutter',
       ],
       keyFields: [
-        { name: 'id / title', type: 'string | number', description: 'Item identifier or headline' },
-        { name: 'category / genre', type: 'string', description: 'Classification or topic tag' },
-        { name: 'url / media', type: 'string', description: 'Related link, artwork, or preview URL' },
+        { name: 'id / title', type: 'string | number', description: 'Unique record identifier or primary headline' },
+        { name: 'category / genre', type: 'string', description: 'Topic, difficulty, or genre classification tag' },
+        { name: 'results / data', type: 'array | object', description: 'Main list or object containing the returned items' },
+        { name: 'url / media', type: 'string', description: 'Related link, artwork thumbnail, or audio/video preview URL' },
       ],
       exampleQueries: defaultExamples,
     };
@@ -1182,23 +1199,25 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
   // General enriched fallback using real API description and extracted URL params
   return {
     whatItDoes: baseDescription,
-    responseFormat: 'Standard JSON Object or Array of records',
+    responseFormat: 'Standard JSON Object or Array of structured records',
     parameters: mergeParams([
       { name: 'format', in: 'query', type: 'string', required: false, defaultValue: 'json', description: 'Output response encoding format.' },
     ]),
     howToUse: [
-      'Inspect endpoint URL: Review the URL structure and query parameters in the playground input above.',
-      'Customize parameters: Edit or add query parameters in the table to test different inputs.',
-      'Click "Send Live Request": Execute a real request to inspect status code, latency, and JSON payload.',
+      'Inspect endpoint & parameters: Review the endpoint URL and any pre-filled Query Parameters in the Playground.',
+      'Send a live test request: Click Send Live Request to verify the live HTTP status code, latency, and exact JSON schema.',
+      'Generate type-safe models: Open the Models tab after running to copy auto-generated TypeScript, Dart, or Zod schemas.',
+      'Handle HTTP status codes: Always check res.ok and handle 4xx/429 rate-limit responses cleanly in production.',
     ],
     appIdeas: [
-      'Interactive dashboard widget for personal portfolio',
-      'Flutter / React mobile application prototype',
-      'Automated background data pipeline or notification bot',
+      'Interactive analytics or live data widget for a developer portfolio',
+      'Cross-platform Flutter or React Native mobile prototype',
+      'Automated background sync script or webhook notification service',
     ],
     keyFields: [
-      { name: 'id', type: 'string | number', description: 'Record identifier' },
-      { name: 'status', type: 'string', description: 'Response status state' },
+      { name: 'id', type: 'string | number', description: 'Primary record identifier' },
+      { name: 'data / results', type: 'object | array', description: 'Returned dataset payload' },
+      { name: 'status', type: 'string', description: 'Response or operation status state' },
     ],
     exampleQueries: defaultExamples,
   };
