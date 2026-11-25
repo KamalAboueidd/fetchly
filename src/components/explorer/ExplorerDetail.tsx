@@ -766,61 +766,59 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     }
   };
 
-  // Send Live HTTP Request
-  const handleExecuteTryIt = async (overrideUrl?: string) => {
-    const requestUrl = overrideUrl || editableUrl || api.test_url;
-    if (!requestUrl) return;
+  const activeRequestControllerRef = useRef<AbortController | null>(null);
 
-    setActiveView('try');
-    setIsLoading(true);
-    explorerActions.setIsRunning(true);
-    setLiveResponse(null);
-    const startTime = performance.now();
-
-    let targetUrl = requestUrl;
-    if (customKey.trim()) {
-      targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
-    } else if (targetUrl.includes('{KEY}') || isKey) {
-      triggerKeyAlert(api);
+  const validatePlaygroundUrl = (rawUrl: string): string | null => {
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return 'Request URL is empty. Enter a valid http:// or https:// URL.';
+    if (!/^https?:\/\//i.test(trimmed)) {
+      return 'URL must start with http:// or https:// (relative routes are not supported).';
     }
-
-    const reqHeaders: Record<string, string> = {
-      Accept: 'application/json',
-      ...(api.headers || {}),
-    };
-
-    if (customKey.trim() && api.key_in === 'header') {
-      const headerName = api.key_name || 'Authorization';
-      reqHeaders[headerName] =
-        headerName.toLowerCase() === 'authorization' && !customKey.trim().toLowerCase().startsWith('bearer ')
-          ? `Bearer ${customKey.trim()}`
-          : customKey.trim();
+    if (/\s/.test(trimmed)) {
+      return 'URL contains unencoded spaces. Encode spaces as %20 or use Query Parameters.';
     }
-
-    let timedOut = false;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-    }, 15000);
-
     try {
-      const res = await fetch(targetUrl, {
-        method: api.method || 'GET',
-        headers: reqHeaders,
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
+      new URL(trimmed);
+    } catch {
+      return 'Malformed URL. Check the host, path, or query parameters.';
+    }
+    const unresolvedBrace = trimmed.match(/\{([^}]+)\}/);
+    if (unresolvedBrace && unresolvedBrace[1].toUpperCase() !== 'KEY') {
+      return `Unresolved path parameter {${unresolvedBrace[1]}}. Replace it with a real value before sending.`;
+    }
+    return null;
+  };
 
-      const timeMs = Math.round(performance.now() - startTime);
-      const text = await res.text();
-      const sizeBytes = new Blob([text]).size;
+  const buildProcessedResponse = (
+    res: Response,
+    text: string,
+    timeMs: number,
+    targetUrl: string,
+    extra: { isProxy?: boolean; proxySuccessAfterDirectFailure?: boolean } = {}
+  ): LiveResponse => {
+    const sizeBytes = new Blob([text]).size;
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    const trimmedText = text.trim();
+    const isHtml =
+      contentType.includes('text/html') ||
+      /^<!doctype\s+html|^<html[\s>]/i.test(trimmedText);
+    const isBinary =
+      contentType.startsWith('image/') ||
+      contentType.startsWith('audio/') ||
+      contentType.startsWith('video/') ||
+      contentType.includes('application/octet-stream') ||
+      contentType.includes('application/pdf');
 
-      let bodyFormatted = text;
+    let bodyFormatted = text;
+    if (isBinary) {
+      bodyFormatted = `[Binary ${contentType || 'payload'} — ${
+        sizeBytes < 1024 ? `${sizeBytes} B` : `${(sizeBytes / 1024).toFixed(1)} KB`
+      }]`;
+    } else if (!isHtml && trimmedText.length > 0) {
       try {
         const parsed = JSON.parse(text);
         bodyFormatted = JSON.stringify(parsed, null, 2);
-        if (parsed && typeof parsed === 'object') {
+        if (res.ok && parsed && typeof parsed === 'object') {
           try {
             const rootName = toPascalCase(api.id) + 'Response';
             const ts = toTypeScript(parsed, rootName);
@@ -844,25 +842,104 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           }
         }
       } catch {
-        // preserve text
+        // preserve plain text / xml
       }
+    }
 
-      const respHeaders: Record<string, string> = {};
-      res.headers.forEach((val, key) => {
-        respHeaders[key] = val;
-      });
+    const respHeaders: Record<string, string> = {};
+    res.headers.forEach((val, key) => {
+      respHeaders[key] = val;
+    });
 
+    return {
+      status: res.status,
+      statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
+      timeMs,
+      sizeBytes,
+      body: bodyFormatted,
+      isError: !res.ok,
+      errorType: res.ok ? undefined : 'http',
+      isHtml,
+      contentType,
+      headers: respHeaders,
+      urlRequested: targetUrl,
+      ...extra,
+    };
+  };
+
+  // Send Live HTTP Request
+  const handleExecuteTryIt = async (overrideUrl?: string) => {
+    const requestUrl = (overrideUrl || editableUrl || api.test_url || '').trim();
+    if (!requestUrl) return;
+
+    let targetUrl = requestUrl;
+    if (customKey.trim()) {
+      targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
+    } else if (targetUrl.includes('{KEY}') || isKey) {
+      triggerKeyAlert(api);
+    }
+
+    const validationError = validatePlaygroundUrl(targetUrl);
+    if (validationError) {
+      setActiveView('try');
       setLiveResponse({
-        status: res.status,
-        statusText: res.statusText || (res.ok ? 'OK' : 'Error'),
-        timeMs,
-        sizeBytes,
-        body: bodyFormatted,
-        isError: !res.ok,
-        errorType: res.ok ? undefined : 'http',
-        headers: respHeaders,
+        status: null,
+        statusText: 'Invalid URL',
+        timeMs: 0,
+        sizeBytes: 0,
+        body: validationError,
+        isError: true,
+        errorType: 'validation',
         urlRequested: targetUrl,
       });
+      return;
+    }
+
+    if (activeRequestControllerRef.current) {
+      activeRequestControllerRef.current.abort();
+    }
+
+    setActiveView('try');
+    setIsLoading(true);
+    explorerActions.setIsRunning(true);
+    setLiveResponse(null);
+    const startTime = performance.now();
+
+    const reqHeaders: Record<string, string> = {
+      Accept: 'application/json',
+      ...(api.headers || {}),
+    };
+
+    if (customKey.trim() && api.key_in === 'header') {
+      const headerName = api.key_name || 'Authorization';
+      reqHeaders[headerName] =
+        headerName.toLowerCase() === 'authorization' && !customKey.trim().toLowerCase().startsWith('bearer ')
+          ? `Bearer ${customKey.trim()}`
+          : customKey.trim();
+    }
+
+    let timedOut = false;
+    const controller = new AbortController();
+    activeRequestControllerRef.current = controller;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
+
+    try {
+      const res = await fetch(targetUrl, {
+        method: api.method || 'GET',
+        headers: reqHeaders,
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      if (activeRequestControllerRef.current !== controller) return;
+
+      const timeMs = Math.round(performance.now() - startTime);
+      const text = await res.text();
+      const processed = buildProcessedResponse(res, text, timeMs, targetUrl);
+      setLiveResponse(processed);
+
       if (res.ok) {
         setHadDirectFailure(false);
       } else if (res.status === 401 || res.status === 403 || isKey) {
@@ -870,6 +947,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       }
     } catch (err: any) {
       clearTimeout(timeoutId);
+      // Ignore aborts triggered by a newer request replacing this one
+      if (activeRequestControllerRef.current !== controller && !timedOut) {
+        return;
+      }
       setHadDirectFailure(true);
       const isAuthNone = typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none';
       const hasKeyInUrl = customKey.trim().length > 0 && targetUrl.includes(customKey.trim());
@@ -894,8 +975,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
         urlRequested: targetUrl,
       });
     } finally {
-      setIsLoading(false);
-      explorerActions.setIsRunning(false);
+      if (activeRequestControllerRef.current === controller) {
+        activeRequestControllerRef.current = null;
+        setIsLoading(false);
+        explorerActions.setIsRunning(false);
+      }
     }
   };
 
@@ -1871,6 +1955,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                       ? () => setShowProxyModal(true)
                       : undefined
                   }
+                  onResetUrl={api.test_url ? handleResetUrl : undefined}
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-6 flex flex-col items-center justify-center text-center bg-transparent min-h-[200px]">
@@ -2141,6 +2226,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                       ? () => setShowProxyModal(true)
                       : undefined
                   }
+                  onResetUrl={api.test_url ? handleResetUrl : undefined}
                 />
               ) : (
                 <div className="rounded-lg border border-dashed border-[var(--exp-border)] p-8 sm:p-12 flex flex-col items-center justify-center text-center bg-transparent min-h-[380px]">
