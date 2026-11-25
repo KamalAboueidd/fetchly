@@ -296,8 +296,8 @@ export const ReviewsIsland: React.FC = () => {
 
             {submitted ? (
               <div className="py-8 flex flex-col items-center justify-center text-center">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-3">
-                  <Check size={24} />
+                <div className="text-emerald-500 flex items-center justify-center mb-3">
+                  <Check size={28} />
                 </div>
                 <h3 className="text-base font-semibold text-[var(--text)]">Thank you!</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-1">
