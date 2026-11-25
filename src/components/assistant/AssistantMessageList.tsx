@@ -46,11 +46,28 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth"
+        className="assistant-scroll flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth"
         role="log"
         aria-live="polite"
       >
         <style>{`
+          .assistant-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(20, 20, 19, 0.16) transparent;
+          }
+          .assistant-scroll::-webkit-scrollbar {
+            width: 5px;
+          }
+          .assistant-scroll::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          .assistant-scroll::-webkit-scrollbar-thumb {
+            background: rgba(20, 20, 19, 0.16);
+            border-radius: 9999px;
+          }
+          .assistant-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(20, 20, 19, 0.28);
+          }
           @keyframes pulseOpacity {
             0%, 100% { opacity: 0.35; }
             50% { opacity: 0.85; }
