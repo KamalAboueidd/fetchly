@@ -17078,5 +17078,2495 @@
     "status": "up",
     "last_checked": "2026-11-25T01:31:58.862Z",
     "docs": "https://limitreset.net/api-docs"
+  },
+  {
+    "id": "nager-date-us",
+    "name": "Nager.Date Public Holidays (US)",
+    "category": "Calendar",
+    "description": "Public holidays for the United States and 100+ countries.",
+    "host": "date.nager.at",
+    "test_url": "https://date.nager.at/api/v3/PublicHolidays/2026/US",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Free public holidays REST API, no key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:09.747Z",
+    "docs": "https://date.nager.at/Api"
+  },
+  {
+    "id": "nager-date-countries",
+    "name": "Nager.Date Available Countries",
+    "category": "Calendar",
+    "description": "List of all countries supported by the Nager.Date holiday API.",
+    "host": "date.nager.at",
+    "test_url": "https://date.nager.at/api/v3/AvailableCountries",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:09.749Z",
+    "docs": "https://date.nager.at/Api"
+  },
+  {
+    "id": "nager-date-next",
+    "name": "Nager.Date Next Worldwide Holidays",
+    "category": "Calendar",
+    "description": "Upcoming public holidays worldwide in the next 7 days.",
+    "host": "date.nager.at",
+    "test_url": "https://date.nager.at/api/v3/NextPublicHolidaysWorldwide",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:09.749Z",
+    "docs": "https://date.nager.at/Api"
+  },
+  {
+    "id": "aladhan-hijri-today",
+    "name": "AlAdhan Gregorian to Hijri",
+    "category": "Calendar",
+    "description": "Convert Gregorian dates to Islamic Hijri calendar dates.",
+    "host": "api.aladhan.com",
+    "test_url": "https://api.aladhan.com/v1/gToH?date=26-11-2026",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free Islamic calendar & prayer times API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:11.246Z",
+    "docs": "https://aladhan.com/prayer-times-api"
+  },
+  {
+    "id": "aladhan-prayer-alex",
+    "name": "AlAdhan Prayer Times (Alexandria)",
+    "category": "Calendar",
+    "description": "Daily Islamic prayer times and Hijri date for any city.",
+    "host": "api.aladhan.com",
+    "test_url": "https://api.aladhan.com/v1/timingsByCity?city=Alexandria&country=Egypt&method=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:11.718Z",
+    "docs": "https://aladhan.com/prayer-times-api"
+  },
+  {
+    "id": "hebcal-converter",
+    "name": "Hebcal Date Converter",
+    "category": "Calendar",
+    "description": "Gregorian to Hebrew calendar date converter.",
+    "host": "www.hebcal.com",
+    "test_url": "https://www.hebcal.com/converter?cfg=json&date=2026-11-26&g2h=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free calendar conversion endpoint",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:12.903Z",
+    "docs": "https://www.hebcal.com/home/developer-apis"
+  },
+  {
+    "id": "gov-uk-bank-holidays",
+    "name": "GOV.UK Bank Holidays",
+    "category": "Calendar",
+    "description": "Official UK bank holidays for England, Wales, Scotland, and Northern Ireland.",
+    "host": "www.gov.uk",
+    "test_url": "https://www.gov.uk/bank-holidays.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official UK government open JSON feed",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:14.102Z",
+    "docs": "https://www.api.gov.uk/gds/bank-holidays/"
+  },
+  {
+    "id": "zippopotam-de",
+    "name": "Zippopotam.us (Germany Postal)",
+    "category": "Location",
+    "description": "German postal code lookup returning place name and latitude/longitude.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/de/10115",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:14.277Z",
+    "docs": "https://www.zippopotam.us/"
+  },
+  {
+    "id": "postcodes-io-lookup",
+    "name": "Postcodes.io UK Lookup",
+    "category": "Location",
+    "description": "Open-source UK postcode geolocation and administrative district lookup.",
+    "host": "api.postcodes.io",
+    "test_url": "https://api.postcodes.io/postcodes/SW1A1AA",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "MIT-licensed open UK postcode API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:14.098Z",
+    "docs": "https://postcodes.io/docs"
+  },
+  {
+    "id": "postcodes-io-random",
+    "name": "Postcodes.io Random Postcode",
+    "category": "Location",
+    "description": "Generate random valid UK postcodes with full coordinates.",
+    "host": "api.postcodes.io",
+    "test_url": "https://api.postcodes.io/random/postcodes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Great for testing address forms",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:14.173Z",
+    "docs": "https://postcodes.io/docs"
+  },
+  {
+    "id": "dummyjson-todos",
+    "name": "DummyJSON Todos",
+    "category": "Productivity",
+    "description": "Sample todo items with completion status and user IDs for task apps.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/todos?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Instant mock todo data",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:14.934Z",
+    "docs": "https://dummyjson.com/docs/todos"
+  },
+  {
+    "id": "worldtimeapi-utc",
+    "name": "TimeAPI.io Current Time",
+    "category": "Productivity",
+    "description": "Accurate current time, day of week, and timezone offset for any IANA zone.",
+    "host": "timeapi.io",
+    "test_url": "https://timeapi.io/api/time/current/zone?timeZone=Africa/Cairo",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Free timezone & world clock API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:16.074Z",
+    "docs": "https://timeapi.io/swagger/index.html"
+  },
+  {
+    "id": "timeapi-timezones",
+    "name": "TimeAPI.io Available Timezones",
+    "category": "Productivity",
+    "description": "Complete list of IANA timezones for world clock and scheduler apps.",
+    "host": "timeapi.io",
+    "test_url": "https://timeapi.io/api/timezone/availabletimezones",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:26.818Z",
+    "docs": "https://timeapi.io/swagger/index.html"
+  },
+  {
+    "id": "thecolorapi-id",
+    "name": "TheColorAPI Color Info",
+    "category": "Design",
+    "description": "Convert hex/RGB/HSL colors and get human-readable color names and contrast info.",
+    "host": "www.thecolorapi.com",
+    "test_url": "https://www.thecolorapi.com/id?hex=FC4628",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:27.259Z",
+    "docs": "https://www.thecolorapi.com/docs"
+  },
+  {
+    "id": "thecolorapi-scheme",
+    "name": "TheColorAPI Color Scheme",
+    "category": "Design",
+    "description": "Generate monochrome, analogic, complement, and triad palettes from any hex color.",
+    "host": "www.thecolorapi.com",
+    "test_url": "https://www.thecolorapi.com/scheme?hex=FC4628&mode=analogic&count=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Great for theme builders",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:27.259Z",
+    "docs": "https://www.thecolorapi.com/docs"
+  },
+  {
+    "id": "iconify-search",
+    "name": "Iconify Icon Search",
+    "category": "Design",
+    "description": "Search 200,000+ open-source vector icons across Material, Lucide, and Tabler.",
+    "host": "api.iconify.design",
+    "test_url": "https://api.iconify.design/search?query=rocket&limit=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free public Iconify API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:30.225Z",
+    "docs": "https://iconify.design/docs/api/"
+  },
+  {
+    "id": "iconify-collections",
+    "name": "Iconify Icon Sets",
+    "category": "Design",
+    "description": "Metadata and counts for 150+ open-source SVG icon collections.",
+    "host": "api.iconify.design",
+    "test_url": "https://api.iconify.design/collections",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:39.131Z",
+    "docs": "https://iconify.design/docs/api/collections.html"
+  },
+  {
+    "id": "qrserver-generate",
+    "name": "QRServer Metadata Check",
+    "category": "Design",
+    "description": "Free QR code generator endpoint returning PNG/SVG barcodes.",
+    "host": "api.qrserver.com",
+    "test_url": "https://api.qrserver.com/v1/read-qr-code/?fileurl=https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free QR encode & decode API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:39.326Z",
+    "docs": "https://goqr.me/api/"
+  },
+  {
+    "id": "artic-artworks",
+    "name": "Art Institute of Chicago",
+    "category": "Art & Culture",
+    "description": "Browse thousands of public domain paintings, sculptures, and museum records.",
+    "host": "api.artic.edu",
+    "test_url": "https://api.artic.edu/api/v1/artworks?limit=5&fields=id,title,artist_display,date_display,image_id",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rich IIIF image URLs supported",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:41.549Z",
+    "docs": "https://api.artic.edu/docs/"
+  },
+  {
+    "id": "cleveland-art-museum",
+    "name": "Cleveland Museum of Art",
+    "category": "Art & Culture",
+    "description": "Open-access artworks with CC0 images, creators, and provenance.",
+    "host": "openaccess-api.clevelandart.org",
+    "test_url": "https://openaccess-api.clevelandart.org/api/artworks/?limit=5&has_image=1",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "CC0 open access, no key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:43.522Z",
+    "docs": "https://openaccess-api.clevelandart.org/"
+  },
+  {
+    "id": "harvard-smithsonian-cooper",
+    "name": "Victoria & Albert Museum",
+    "category": "Art & Culture",
+    "description": "Search 1.2M+ design, fashion, and art objects from the V&A Museum London.",
+    "host": "api.vam.ac.uk",
+    "test_url": "https://api.vam.ac.uk/v2/objects/search?q=ceramics&page_size=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:45.208Z",
+    "docs": "https://developers.vam.ac.uk/"
+  },
+  {
+    "id": "picsum-list",
+    "name": "Lorem Picsum Photo List",
+    "category": "Images & Media",
+    "description": "Paginated list of high-resolution placeholder photos with author credits.",
+    "host": "picsum.photos",
+    "test_url": "https://picsum.photos/v2/list?page=1&limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio",
+      "ecommerce"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:43.954Z",
+    "docs": "https://picsum.photos/"
+  },
+  {
+    "id": "dicebear-adventurer",
+    "name": "DiceBear Avatar Metadata",
+    "category": "Images & Media",
+    "description": "Deterministic SVG avatars for user profiles and comment threads.",
+    "host": "api.dicebear.com",
+    "test_url": "https://api.dicebear.com/9.x/adventurer/svg?seed=Kamal",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Returns crisp SVG avatars",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:44.108Z",
+    "docs": "https://www.dicebear.com/how-to-use/http-api/"
+  },
+  {
+    "id": "nekos-best-images",
+    "name": "Nekos.best Anime Art",
+    "category": "Images & Media",
+    "description": "Curated anime reaction GIFs and SFW illustrations with artist attribution.",
+    "host": "nekos.best",
+    "test_url": "https://nekos.best/api/v2/neko?amount=3",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "SFW anime media API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:44.236Z",
+    "docs": "https://docs.nekos.best/"
+  },
+  {
+    "id": "cataas-cats-json",
+    "name": "CATAAS Cats List",
+    "category": "Images & Media",
+    "description": "Cat as a Service — JSON list of tagged cat photos and GIFs.",
+    "host": "cataas.com",
+    "test_url": "https://cataas.com/api/cats?limit=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:44.350Z",
+    "docs": "https://cataas.com/"
+  },
+  {
+    "id": "datamuse-rhymes",
+    "name": "Datamuse Word Finder",
+    "category": "Language",
+    "description": "Find synonyms, rhymes, and words with similar meanings for NLP and writing apps.",
+    "host": "api.datamuse.com",
+    "test_url": "https://api.datamuse.com/words?ml=software&max=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "100,000 requests/day free without key",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:46.709Z",
+    "docs": "https://www.datamuse.com/api/"
+  },
+  {
+    "id": "libretranslate-languages",
+    "name": "MyMemory Translation",
+    "category": "Language",
+    "description": "Translate text between language pairs using translation memory.",
+    "host": "api.mymemory.translated.net",
+    "test_url": "https://api.mymemory.translated.net/get?q=Hello%20World&langpair=en|ar",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "5,000 chars/day free without key",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:47.980Z",
+    "docs": "https://mymemory.translated.net/doc/spec.php"
+  },
+  {
+    "id": "random-word-api",
+    "name": "Random Word API",
+    "category": "Language",
+    "description": "Generate random English words for word games and vocabulary apps.",
+    "host": "random-word-api.herokuapp.com",
+    "test_url": "https://random-word-api.herokuapp.com/word?number=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:48.206Z",
+    "docs": "https://random-word-api.herokuapp.com/home"
+  },
+  {
+    "id": "urban-dictionary-define",
+    "name": "Urban Dictionary Unofficial",
+    "category": "Language",
+    "description": "Slang and modern internet term definitions with upvote counts.",
+    "host": "api.urbandictionary.com",
+    "test_url": "https://api.urbandictionary.com/v0/define?term=api",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Public JSON endpoint",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:48.521Z",
+    "docs": "https://api.urbandictionary.com/"
+  },
+  {
+    "id": "cheapshark-deals",
+    "name": "CheapShark PC Game Deals",
+    "category": "Games",
+    "description": "Real-time PC game price comparisons and discount deals across digital stores.",
+    "host": "www.cheapshark.com",
+    "test_url": "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=15&pageSize=10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:57.347Z",
+    "docs": "https://apidocs.cheapshark.com/"
+  },
+  {
+    "id": "opentdb-trivia",
+    "name": "Open Trivia Database",
+    "category": "Games",
+    "description": "Thousands of verified trivia questions across 24 categories and 3 difficulty levels.",
+    "host": "opentdb.com",
+    "test_url": "https://opentdb.com/api.php?amount=10&type=multiple",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Great for quiz games",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:57.029Z",
+    "docs": "https://opentdb.com/api_config.php"
+  },
+  {
+    "id": "lichess-tv-channels",
+    "name": "Lichess TV Channels",
+    "category": "Games",
+    "description": "Top ongoing chess games on Lichess across Bullet, Blitz, and Rapid.",
+    "host": "lichess.org",
+    "test_url": "https://lichess.org/api/tv/channels",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free open-source chess API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:56.661Z",
+    "docs": "https://lichess.org/api"
+  },
+  {
+    "id": "dnd5e-spells",
+    "name": "D&D 5e API (Spells)",
+    "category": "Games",
+    "description": "Official SRD Dungeons & Dragons 5th Edition spells, monsters, and classes.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/spells?level=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Open-source RPG reference API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:11:57.542Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "scryfall-random-card",
+    "name": "Scryfall Magic: The Gathering",
+    "category": "Games",
+    "description": "Comprehensive Magic: The Gathering card database with art and rulings.",
+    "host": "api.scryfall.com",
+    "test_url": "https://api.scryfall.com/cards/random",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Respect 50-100ms delay between calls",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:07.382Z",
+    "docs": "https://scryfall.com/docs/api"
+  },
+  {
+    "id": "openlibrary-search",
+    "name": "Open Library Search",
+    "category": "Books",
+    "description": "Search millions of books by title, author, ISBN, and subject.",
+    "host": "openlibrary.org",
+    "test_url": "https://openlibrary.org/search.json?q=clean+code&limit=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Internet Archive Open Library API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:07.566Z",
+    "docs": "https://openlibrary.org/developers/api"
+  },
+  {
+    "id": "bible-api-john",
+    "name": "Bible API",
+    "category": "Books",
+    "description": "Public domain Bible verses and chapters in clean JSON.",
+    "host": "bible-api.com",
+    "test_url": "https://bible-api.com/john%203:16",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:07.605Z",
+    "docs": "https://bible-api.com/"
+  },
+  {
+    "id": "wikipedia-rest-summary",
+    "name": "Wikipedia Page Summary",
+    "category": "Knowledge",
+    "description": "Instant clean summaries, thumbnails, and extracts for any Wikipedia article.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Application_programming_interface",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Wikimedia REST API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:19.360Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wikipedia-on-this-day",
+    "name": "Wikipedia On This Day",
+    "category": "Knowledge",
+    "description": "Historical events, births, and holidays that happened on today’s date.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/11/26",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Wikimedia REST API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:20.194Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wikidata-search",
+    "name": "Wikidata Entity Search",
+    "category": "Knowledge",
+    "description": "Structured knowledge graph search across people, places, and concepts.",
+    "host": "www.wikidata.org",
+    "test_url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Egypt&language=en&format=json&origin=*",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "CORS enabled with origin=*",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:22.453Z",
+    "docs": "https://www.wikidata.org/wiki/Wikidata:REST_API"
+  },
+  {
+    "id": "uselessfacts-today",
+    "name": "Useless Facts API",
+    "category": "Knowledge",
+    "description": "Random verified fun facts and daily facts in JSON.",
+    "host": "uselessfacts.jsph.pl",
+    "test_url": "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:19.484Z",
+    "docs": "https://uselessfacts.jsph.pl/"
+  },
+  {
+    "id": "osv-dev-vulns",
+    "name": "OSV.dev Vulnerability Database",
+    "category": "Security",
+    "description": "Google-backed open-source vulnerability lookup for npm, PyPI, Go, and Maven.",
+    "host": "api.osv.dev",
+    "test_url": "https://api.osv.dev/v1/vulns/GHSA-j8xg-fqg3-53r7",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Open Source Vulnerabilities API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:23.155Z",
+    "docs": "https://google.github.io/osv.dev/api/"
+  },
+  {
+    "id": "crt-sh-certs",
+    "name": "crt.sh Certificate Transparency",
+    "category": "Security",
+    "description": "Query public SSL/TLS Certificate Transparency logs for any domain.",
+    "host": "crt.sh",
+    "test_url": "https://crt.sh/?q=example.com&output=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Public CT log JSON endpoint",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:32.196Z",
+    "docs": "https://crt.sh/"
+  },
+  {
+    "id": "haveibeenpwned-range",
+    "name": "HIBP Pwned Passwords Range",
+    "category": "Security",
+    "description": "k-Anonymity SHA-1 prefix check to verify if a password appeared in data breaches.",
+    "host": "api.pwnedpasswords.com",
+    "test_url": "https://api.pwnedpasswords.com/range/5BAA6",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Privacy-preserving prefix check, no key needed",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:23.140Z",
+    "docs": "https://haveibeenpwned.com/API/v3#PwnedPasswords"
+  },
+  {
+    "id": "dns-google-resolve",
+    "name": "Google Public DNS-over-HTTPS",
+    "category": "Security",
+    "description": "Resolve A, AAAA, MX, TXT, and NS DNS records in JSON over HTTPS.",
+    "host": "dns.google",
+    "test_url": "https://dns.google/resolve?name=example.com&type=A",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:23.160Z",
+    "docs": "https://developers.google.com/speed/public-dns/docs/doh/json"
+  },
+  {
+    "id": "cloudflare-doh-json",
+    "name": "Cloudflare DNS-over-HTTPS",
+    "category": "Security",
+    "description": "Fast DNS resolution in JSON format via Cloudflare 1.1.1.1.",
+    "host": "cloudflare-dns.com",
+    "test_url": "https://cloudflare-dns.com/dns-query?name=example.com&type=TXT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/dns-json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Requires Accept: application/dns-json header",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:33.639Z",
+    "docs": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/"
+  },
+  {
+    "id": "wikimedia-commons-search",
+    "name": "Wikimedia Commons Search",
+    "category": "Database",
+    "description": "Query millions of freely licensed media files and structured metadata.",
+    "host": "commons.wikimedia.org",
+    "test_url": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Alexandria&format=json&origin=*",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "CORS enabled with origin=*",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:33.873Z",
+    "docs": "https://commons.wikimedia.org/wiki/Commons:API"
+  },
+  {
+    "id": "openalex-works",
+    "name": "OpenAlex Research Catalog",
+    "category": "Database",
+    "description": "Open catalog of 250M+ scholarly papers, authors, institutions, and citations.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=artificial+intelligence&per-page=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "100,000 requests/day free",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:35.168Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "arxiv-atom-feed",
+    "name": "arXiv Preprints API",
+    "category": "Database",
+    "description": "Search physics, math, and computer science preprints on arXiv.",
+    "host": "export.arxiv.org",
+    "test_url": "https://export.arxiv.org/api/query?search_query=all:llm&start=0&max_results=3",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Returns Atom XML feed",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:34.610Z",
+    "docs": "https://info.arxiv.org/help/api/index.html"
+  },
+  {
+    "id": "gbif-species-search",
+    "name": "GBIF Biodiversity Species",
+    "category": "Science",
+    "description": "Global Biodiversity Information Facility taxonomic species database.",
+    "host": "api.gbif.org",
+    "test_url": "https://api.gbif.org/v1/species/search?q=Panthera+leo&limit=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Free global species occurrence API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:46.182Z",
+    "docs": "https://techdocs.gbif.org/en/openapi/"
+  },
+  {
+    "id": "usgs-earthquakes-hour",
+    "name": "USGS Live Earthquakes",
+    "category": "Science",
+    "description": "Real-time GeoJSON feed of earthquakes worldwide from the US Geological Survey.",
+    "host": "earthquake.usgs.gov",
+    "test_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Updated every minute, GeoJSON",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:45.883Z",
+    "docs": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+  },
+  {
+    "id": "pubchem-compound",
+    "name": "PubChem Compound API",
+    "category": "Science",
+    "description": "NIH chemical compound properties, molecular formulas, and weights.",
+    "host": "pubchem.ncbi.nlm.nih.gov",
+    "test_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/MolecularFormula,MolecularWeight/JSON",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "National Library of Medicine open API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:46.822Z",
+    "docs": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
+  },
+  {
+    "id": "itunes-search-music",
+    "name": "iTunes Search API",
+    "category": "Music & Audio",
+    "description": "Search songs, albums, artists, and podcasts with 30-second audio previews.",
+    "host": "itunes.apple.com",
+    "test_url": "https://itunes.apple.com/search?term=daft+punk&entity=song&limit=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Apple iTunes public search",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:49.108Z",
+    "docs": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/"
+  },
+  {
+    "id": "radio-browser-top",
+    "name": "Radio Browser Top Stations",
+    "category": "Music & Audio",
+    "description": "Community-driven directory of 30,000+ live internet radio streams worldwide.",
+    "host": "de1.api.radio-browser.info",
+    "test_url": "https://de1.api.radio-browser.info/json/stations/topvote/10",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free live radio stream URLs",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:49.839Z",
+    "docs": "https://api.radio-browser.info/"
+  },
+  {
+    "id": "themealdb-search",
+    "name": "TheMealDB Recipes",
+    "category": "Food & Drink",
+    "description": "Meal recipes, ingredients, instructions, and category photos.",
+    "host": "www.themealdb.com",
+    "test_url": "https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Free test key \"1\" built into URL",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:49.630Z",
+    "docs": "https://www.themealdb.com/api.php"
+  },
+  {
+    "id": "openfoodfacts-product",
+    "name": "Open Food Facts Barcode",
+    "category": "Food & Drink",
+    "description": "Nutrition facts, ingredients, and Nutri-Score for millions of food products by barcode.",
+    "host": "world.openfoodfacts.org",
+    "test_url": "https://world.openfoodfacts.org/api/v2/product/3017620422003.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Great for barcode scanner apps",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:12:49.817Z",
+    "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/"
+  },
+  {
+    "id": "balldontlie-openf1",
+    "name": "OpenF1 Telemetry",
+    "category": "Sports",
+    "description": "Real-time and historical Formula 1 car telemetry, lap times, and pit stops.",
+    "host": "api.openf1.org",
+    "test_url": "https://api.openf1.org/v1/drivers?session_key=9158",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required for historical data",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:00.264Z",
+    "docs": "https://openf1.org/"
+  },
+  {
+    "id": "tvmaze-search",
+    "name": "TVmaze Show Search",
+    "category": "Entertainment",
+    "description": "TV shows, cast, episodes, schedules, and poster images.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=breaking+bad",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:00.354Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "ghibli-api-films",
+    "name": "Studio Ghibli Films",
+    "category": "Entertainment",
+    "description": "Catalog of Studio Ghibli movies, directors, release dates, and characters.",
+    "host": "ghibliapi.vercel.app",
+    "test_url": "https://ghibliapi.vercel.app/films?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:00.572Z",
+    "docs": "https://ghibliapi.vercel.app/"
+  },
+  {
+    "id": "rickandmorty-chars",
+    "name": "Rick and Morty Characters",
+    "category": "Entertainment",
+    "description": "800+ characters, locations, and episodes from Rick and Morty with pagination.",
+    "host": "rickandmortyapi.com",
+    "test_url": "https://rickandmortyapi.com/api/character?page=1",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Supports REST & GraphQL",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:10.946Z",
+    "docs": "https://rickandmortyapi.com/documentation"
+  },
+  {
+    "id": "pypi-package-json",
+    "name": "PyPI Package JSON",
+    "category": "Dev Tools",
+    "description": "Fetch Python package releases, dependencies, and summary from PyPI.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/fastapi/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Python Package Index JSON",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:19.834Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "crates-io-popular",
+    "name": "Crates.io Rust Registry",
+    "category": "Dev Tools",
+    "description": "Search Rust crates, download counts, and repository links.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates?page=1&per_page=5&sort=downloads",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Rust crate registry",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:13.589Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "pub-dev-flutter",
+    "name": "pub.dev Dart & Flutter Packages",
+    "category": "Dev Tools",
+    "description": "Official Dart and Flutter package metadata, versions, and pubspec info.",
+    "host": "pub.dev",
+    "test_url": "https://pub.dev/api/packages/http",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official pub.dev API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:11.189Z",
+    "docs": "https://pub.dev/help/api"
+  },
+  {
+    "id": "jsdelivr-package-stats",
+    "name": "jsDelivr CDN Package Stats",
+    "category": "Dev Tools",
+    "description": "CDN download statistics and version lists for npm and GitHub packages.",
+    "host": "data.jsdelivr.com",
+    "test_url": "https://data.jsdelivr.com/v1/package/npm/astro",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:21.755Z",
+    "docs": "https://www.jsdelivr.com/docs/data.jsdelivr.com"
+  },
+  {
+    "id": "shields-io-npm",
+    "name": "Shields.io Badge Endpoint",
+    "category": "Dev Tools",
+    "description": "Dynamic JSON badge counts for GitHub stars, npm downloads, and versions.",
+    "host": "img.shields.io",
+    "test_url": "https://img.shields.io/npm/v/vite.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Returns structured badge JSON",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:23.998Z",
+    "docs": "https://shields.io/"
+  },
+  {
+    "id": "github-status-api",
+    "name": "GitHub Status Summary",
+    "category": "Dev Tools",
+    "description": "Real-time operational status of GitHub Actions, Pages, API, and Git.",
+    "host": "www.githubstatus.com",
+    "test_url": "https://www.githubstatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Atlassian Statuspage JSON",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:21.867Z",
+    "docs": "https://www.githubstatus.com/api"
+  },
+  {
+    "id": "cloudflare-status-api",
+    "name": "Cloudflare Status Summary",
+    "category": "Dev Tools",
+    "description": "Live operational status of Cloudflare Workers, DNS, Pages, and R2.",
+    "host": "www.cloudflarestatus.com",
+    "test_url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Official Statuspage JSON",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:21.863Z",
+    "docs": "https://www.cloudflarestatus.com/api"
+  },
+  {
+    "id": "coinpaprika-tickers",
+    "name": "CoinPaprika Global Market",
+    "category": "Crypto",
+    "description": "Global cryptocurrency market cap, 24h volume, and Bitcoin dominance.",
+    "host": "api.coinpaprika.com",
+    "test_url": "https://api.coinpaprika.com/v1/global",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ecommerce"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Free tier without API key",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:32.372Z",
+    "docs": "https://api.coinpaprika.com/"
+  },
+  {
+    "id": "kraken-ticker-eth",
+    "name": "Kraken Public Ticker (ETHUSD)",
+    "category": "Crypto",
+    "description": "Real-time bid/ask and 24h volume for crypto pairs on Kraken.",
+    "host": "api.kraken.com",
+    "test_url": "https://api.kraken.com/0/public/Ticker?pair=ETHUSD",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required for public market data",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:32.366Z",
+    "docs": "https://docs.kraken.com/api/"
+  },
+  {
+    "id": "dummyjson-products",
+    "name": "DummyJSON Products",
+    "category": "Data",
+    "description": "Realistic e-commerce product catalog with prices, discounts, ratings, and images.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/products?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Best mock e-commerce dataset",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:32.611Z",
+    "docs": "https://dummyjson.com/docs/products"
+  },
+  {
+    "id": "dummyjson-users",
+    "name": "DummyJSON Users",
+    "category": "Data",
+    "description": "Mock user profiles with avatars, addresses, companies, and roles.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/users?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:32.597Z",
+    "docs": "https://dummyjson.com/docs/users"
+  },
+  {
+    "id": "devto-articles",
+    "name": "DEV.to Articles API",
+    "category": "News & Media",
+    "description": "Latest developer blog posts, tags, reading times, and reactions from DEV Community.",
+    "host": "dev.to",
+    "test_url": "https://dev.to/api/articles?per_page=5&top=7",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Forem public API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:43.158Z",
+    "docs": "https://developers.forem.com/api/v1"
+  },
+  {
+    "id": "disease-sh-global",
+    "name": "disease.sh Global Health Stats",
+    "category": "Health",
+    "description": "Open global epidemiological and public health statistics.",
+    "host": "disease.sh",
+    "test_url": "https://disease.sh/v3/covid-19/all",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Open-source health data API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:43.206Z",
+    "docs": "https://disease.sh/docs/"
+  },
+  {
+    "id": "openfda-drug-event",
+    "name": "openFDA Drug Labels",
+    "category": "Health",
+    "description": "US FDA official drug labeling, active ingredients, and safety info.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:ibuprofen&limit=2",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "240 requests/min without key",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:43.847Z",
+    "docs": "https://open.fda.gov/apis/"
+  },
+  {
+    "id": "nhtsa-car-makes",
+    "name": "NHTSA Vehicle Makes",
+    "category": "Data",
+    "description": "US National Highway Traffic Safety Administration list of all vehicle makes.",
+    "host": "vpic.nhtsa.dot.gov",
+    "test_url": "https://vpic.nhtsa.dot.gov/api/vehicles/getallmakes?format=json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Official US DOT open API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:44.845Z",
+    "docs": "https://vpic.nhtsa.dot.gov/api/"
+  },
+  {
+    "id": "fruity-bored-activity",
+    "name": "Bored API (AppBrewery)",
+    "category": "Entertainment",
+    "description": "Random activity suggestions with participant count and accessibility score.",
+    "host": "bored-api.appbrewery.com",
+    "test_url": "https://bored-api.appbrewery.com/random",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Rate limited to 100 req / 15 min",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:54.002Z",
+    "docs": "https://bored-api.appbrewery.com/"
+  },
+  {
+    "id": "agify-io",
+    "name": "Agify.io Age Predictor",
+    "category": "Data",
+    "description": "Predict average age for a given first name from global demographic data.",
+    "host": "api.agify.io",
+    "test_url": "https://api.agify.io?name=kamal",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "100 free requests/day without key",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:54.435Z",
+    "docs": "https://agify.io/"
+  },
+  {
+    "id": "sunrise-sunset-cairo",
+    "name": "Sunrise-Sunset Times",
+    "category": "Time",
+    "description": "Accurate sunrise, sunset, solar noon, and twilight times for any coordinates.",
+    "host": "api.sunrise-sunset.org",
+    "test_url": "https://api.sunrise-sunset.org/json?lat=31.2001&lng=29.9187&formatted=0",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:54.127Z",
+    "docs": "https://sunrise-sunset.org/api"
+  },
+  {
+    "id": "world-bank-egypt-pop",
+    "name": "World Bank Open Data",
+    "category": "Finance",
+    "description": "Global economic indicators, GDP, and population datasets from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/EGY/indicator/SP.POP.TOTL?format=json&per_page=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:54.906Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589"
+  },
+  {
+    "id": "rest-countries-europe",
+    "name": "REST Countries (By Region)",
+    "category": "Geography",
+    "description": "Filter countries by region with flags, languages, currencies, and capitals.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/region/africa?fields=name,capital,currencies,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:55.789Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "open-meteo-marine",
+    "name": "Open-Meteo Marine Weather",
+    "category": "Weather",
+    "description": "Wave height, swell direction, and ocean forecast for coastal apps.",
+    "host": "marine-api.open-meteo.com",
+    "test_url": "https://marine-api.open-meteo.com/v1/marine?latitude=31.20&longitude=29.92&current=wave_height",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:55.204Z",
+    "docs": "https://open-meteo.com/en/docs/marine-weather-api"
+  },
+  {
+    "id": "hugginface-models-list",
+    "name": "Hugging Face Hub Models",
+    "category": "AI & ML",
+    "description": "Browse trending open-weight AI models, downloads, and pipeline tags on Hugging Face.",
+    "host": "huggingface.co",
+    "test_url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Public Hub API, no key for read",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:55.092Z",
+    "docs": "https://huggingface.co/docs/hub/api"
+  },
+  {
+    "id": "huggingface-datasets",
+    "name": "Hugging Face Datasets",
+    "category": "AI & ML",
+    "description": "Discover top open ML datasets with download counts and tags.",
+    "host": "huggingface.co",
+    "test_url": "https://huggingface.co/api/datasets?sort=downloads&direction=-1&limit=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Public Hub API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:55.166Z",
+    "docs": "https://huggingface.co/docs/hub/api"
+  },
+  {
+    "id": "ollama-library-tags",
+    "name": "Papers With Code / ML Models",
+    "category": "AI & ML",
+    "description": "Search open-source Hugging Face Spaces and live AI demos.",
+    "host": "huggingface.co",
+    "test_url": "https://huggingface.co/api/spaces?sort=likes&direction=-1&limit=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Public Hub API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:55.993Z",
+    "docs": "https://huggingface.co/docs/hub/api"
+  },
+  {
+    "id": "wikimedia-pageviews",
+    "name": "Wikimedia Pageviews Analytics",
+    "category": "Data",
+    "description": "Daily Wikipedia article traffic and pageview analytics.",
+    "host": "wikimedia.org",
+    "test_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/11/24",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Official Wikimedia Analytics API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:56.596Z",
+    "docs": "https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews"
+  },
+  {
+    "id": "open-notify-astros",
+    "name": "Open Notify Astronauts",
+    "category": "Space",
+    "description": "List of all people currently in space and their spacecraft.",
+    "host": "api.open-notify.org",
+    "test_url": "http://api.open-notify.org/astros.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Classic space demo API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:56.642Z",
+    "docs": "http://open-notify.org/Open-Notify-API/"
+  },
+  {
+    "id": "disney-characters-api",
+    "name": "Disney Characters API",
+    "category": "Entertainment",
+    "description": "Search Disney characters, films, TV shows, and park attractions.",
+    "host": "api.disneyapi.dev",
+    "test_url": "https://api.disneyapi.dev/character?pageSize=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "REST & GraphQL supported",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:57.620Z",
+    "docs": "https://disneyapi.dev/docs/"
+  },
+  {
+    "id": "potterdb-characters",
+    "name": "PotterDB (Harry Potter)",
+    "category": "Entertainment",
+    "description": "Harry Potter books, characters, movies, potions, and spells.",
+    "host": "api.potterdb.com",
+    "test_url": "https://api.potterdb.com/v1/spells?page[size]=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:57.840Z",
+    "docs": "https://docs.potterdb.com/"
+  },
+  {
+    "id": "metmuseum-departments",
+    "name": "Met Museum Departments",
+    "category": "Art & Culture",
+    "description": "List all curatorial departments of The Metropolitan Museum of Art.",
+    "host": "collectionapi.metmuseum.org",
+    "test_url": "https://collectionapi.metmuseum.org/public/collection/v1/departments",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:13:58.159Z",
+    "docs": "https://metmuseum.github.io/"
+  },
+  {
+    "id": "europeana-or-rijks",
+    "name": "Chicago Art Exhibitions",
+    "category": "Art & Culture",
+    "description": "Current and past exhibitions from the Art Institute of Chicago.",
+    "host": "api.artic.edu",
+    "test_url": "https://api.artic.edu/api/v1/exhibitions?limit=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:08.046Z",
+    "docs": "https://api.artic.edu/docs/"
+  },
+  {
+    "id": "github-emojis",
+    "name": "GitHub Emojis Map",
+    "category": "Design",
+    "description": "Official map of all GitHub emoji shortcodes and image URLs.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/emojis",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "60 req/hr unauthenticated",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:07.837Z",
+    "docs": "https://docs.github.com/en/rest/emojis/emojis"
+  },
+  {
+    "id": "github-zen",
+    "name": "GitHub Octocat Zen",
+    "category": "Productivity",
+    "description": "Minimalist engineering philosophy one-liners from GitHub.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/zen",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Plain text response",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:07.759Z",
+    "docs": "https://docs.github.com/en/rest"
+  },
+  {
+    "id": "bundlephobia-size",
+    "name": "Bundlephobia Package Size",
+    "category": "Dev Tools",
+    "description": "Inspect minified and gzipped bundle sizes of any npm package.",
+    "host": "bundlephobia.com",
+    "test_url": "https://bundlephobia.com/api/size?package=lucide-react",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:18.428Z",
+    "docs": "https://bundlephobia.com/"
+  },
+  {
+    "id": "tvmaze-schedule",
+    "name": "TVmaze Today Schedule",
+    "category": "Entertainment",
+    "description": "TV episodes airing today in a given country.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/schedule?country=US",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:18.426Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "archive-islamic-hadith",
+    "name": "Hadith API (CDN)",
+    "category": "Books",
+    "description": "Authenticated Hadith collections in Arabic and English served via fast CDN.",
+    "host": "cdn.jsdelivr.net",
+    "test_url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/info.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "CDN-hosted, unlimited free reads",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:29.096Z",
+    "docs": "https://github.com/fawazahmed0/hadith-api"
+  },
+  {
+    "id": "dummyjson-recipes",
+    "name": "DummyJSON Recipes",
+    "category": "Food & Drink",
+    "description": "50+ realistic recipes with ingredients, prep time, calories, and images.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/recipes?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:28.903Z",
+    "docs": "https://dummyjson.com/docs/recipes"
+  },
+  {
+    "id": "dummyjson-comments",
+    "name": "DummyJSON Comments",
+    "category": "Data",
+    "description": "Sample user comments with likes and post references for social UIs.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/comments?limit=10",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:28.901Z",
+    "docs": "https://dummyjson.com/docs/comments"
+  },
+  {
+    "id": "openlibrary-subjects-sci-fi",
+    "name": "Open Library Subjects",
+    "category": "Books",
+    "description": "Browse books by subject (science fiction, programming, history) with cover IDs.",
+    "host": "openlibrary.org",
+    "test_url": "https://openlibrary.org/subjects/programming.json?limit=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:40.608Z",
+    "docs": "https://openlibrary.org/developers/api"
+  },
+  {
+    "id": "github-public-events",
+    "name": "GitHub Public Events",
+    "category": "Dev Tools",
+    "description": "Live stream of public GitHub commits, stars, pull requests, and issues.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/events?per_page=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "60 req/hr unauthenticated",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:39.971Z",
+    "docs": "https://docs.github.com/en/rest/activity/events"
+  },
+  {
+    "id": "github-licenses",
+    "name": "GitHub Open Source Licenses",
+    "category": "Dev Tools",
+    "description": "List of common open-source licenses (MIT, Apache-2.0, GPL-3.0) and SPDX IDs.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/licenses",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:39.731Z",
+    "docs": "https://docs.github.com/en/rest/licenses/licenses"
+  },
+  {
+    "id": "jsdelivr-jsdelivr-stats",
+    "name": "jsDelivr Top Packages",
+    "category": "Dev Tools",
+    "description": "Most popular npm packages on jsDelivr CDN by monthly hits.",
+    "host": "data.jsdelivr.com",
+    "test_url": "https://data.jsdelivr.com/v1/stats/packages/month",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:42.332Z",
+    "docs": "https://www.jsdelivr.com/docs/data.jsdelivr.com"
+  },
+  {
+    "id": "nhtsa-safety-ratings",
+    "name": "NHTSA Vehicle Safety Ratings",
+    "category": "Data",
+    "description": "Official US crash test and safety star ratings by vehicle model year.",
+    "host": "api.nhtsa.gov",
+    "test_url": "https://api.nhtsa.gov/SafetyRatings/modelyear/2024/make/Toyota",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Official US DOT open API",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-26T23:14:39.817Z",
+    "docs": "https://www.nhtsa.gov/nhtsa-datasets-and-apis"
   }
 ]

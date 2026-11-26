@@ -1,12 +1,12 @@
 {
   "platform": {
     "name": "Fetchly",
-    "purpose": "Free open directory and developer workbench for 699 public APIs, online multi-language IDE, project ideas, comparisons, and CORS-safe testing",
+    "purpose": "Free open directory and developer workbench for 800 public APIs, online multi-language IDE, project ideas, comparisons, and CORS-safe testing",
     "author": "Kamal Abou Eid (كمال أبو عيد — @kamalaboueidd)",
     "url": "https://fetchly.kamaal.online",
-    "apis_count": 699,
-    "no_key_count": 680,
-    "categories_count": 36,
+    "apis_count": 800,
+    "no_key_count": 781,
+    "categories_count": 38,
     "collections_count": 5
   },
   "creator": {
@@ -45,32 +45,113 @@
     "philosophy": "Believes in trusting God, hard work, continuous learning, mastering fundamentals and problem-solving, and focusing on adaptability rather than social media fear about AI."
   },
   "pages": [
-    { "path": "/explorer", "name": "API Explorer", "summary": "Search, filter, inspect docs, and test 699 APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models." },
-    { "path": "/code/compiler/ide", "name": "Online IDE & Compiler", "summary": "In-browser Monaco code editor executing JavaScript, TypeScript, Python 3 (Pyodide WASM), C++ (GCC), Java (JDK 21), and HTML/CSS live preview." },
-    { "path": "/collections", "name": "Collections", "summary": "5 curated project archetypes (Web & Mobile, Booking & Travel, E-Commerce, Portfolio & Showcase, AI & Chatbots) with Postman 2.1 export." },
-    { "path": "/ideas", "name": "Project Ideas", "summary": "Practical build ideas and skills to practice across every Collection and all 36 API categories." },
-    { "path": "/compare", "name": "Side-by-Side Compare", "summary": "Compare APIs side by side across auth requirements, CORS support, rate limits, and features." },
-    { "path": "/guide", "name": "Developer Guide", "summary": "Step-by-step walkthrough of every Fetchly feature and how CORS works." },
-    { "path": "/status", "name": "Status & Health Board", "summary": "Automated edge health checks, response latency, and CORS verification per endpoint." },
-    { "path": "/proxy", "name": "Cloudflare Edge CORS Proxy", "summary": "Safe allowlisted proxy for calling non-CORS public APIs directly from the browser." },
-    { "path": "/docs", "name": "Platform Docs", "summary": "Technical reference and documentation for Fetchly." }
+    {
+      "path": "/explorer",
+      "name": "API Explorer",
+      "summary": "Search, filter, inspect docs, and test 800 APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models."
+    },
+    {
+      "path": "/code/compiler/ide",
+      "name": "Online IDE & Compiler",
+      "summary": "In-browser Monaco code editor executing JavaScript, TypeScript, Python 3 (Pyodide WASM), C++ (GCC), Java (JDK 21), and HTML/CSS live preview."
+    },
+    {
+      "path": "/collections",
+      "name": "Collections",
+      "summary": "5 curated project archetypes (Web & Mobile, Booking & Travel, E-Commerce, Portfolio & Showcase, AI & Chatbots) with Postman 2.1 export."
+    },
+    {
+      "path": "/ideas",
+      "name": "Project Ideas",
+      "summary": "Practical build ideas and skills to practice across every Collection and all 38 API categories."
+    },
+    {
+      "path": "/compare",
+      "name": "Side-by-Side Compare",
+      "summary": "Compare APIs side by side across auth requirements, CORS support, rate limits, and features."
+    },
+    {
+      "path": "/guide",
+      "name": "Developer Guide",
+      "summary": "Step-by-step walkthrough of every Fetchly feature and how CORS works."
+    },
+    {
+      "path": "/status",
+      "name": "Status & Health Board",
+      "summary": "Automated edge health checks, response latency, and CORS verification per endpoint."
+    },
+    {
+      "path": "/proxy",
+      "name": "Cloudflare Edge CORS Proxy",
+      "summary": "Safe allowlisted proxy for calling non-CORS public APIs directly from the browser."
+    },
+    {
+      "path": "/docs",
+      "name": "Platform Docs",
+      "summary": "Technical reference and documentation for Fetchly."
+    }
   ],
   "features": [
-    { "name": "API Explorer workspace (699 APIs)", "status": "available" },
-    { "name": "Live Playground (in-browser HTTP runner & HTML/error handling)", "status": "available" },
-    { "name": "Code snippet generator (JS, cURL, Python, Flutter)", "status": "available" },
-    { "name": "TypeScript, Dart, and Zod models generator", "status": "available" },
-    { "name": "Cloudflare Edge CORS proxy dispatcher", "status": "available" },
-    { "name": "Online IDE & Compiler (JS, TS, Python WASM, C++ GCC, Java JDK 21, HTML/CSS)", "status": "available" },
-    { "name": "Curated API Collections (5 archetypes + Postman 2.1 export)", "status": "available" },
-    { "name": "Project Ideas & Practice Guide (/ideas)", "status": "available" },
-    { "name": "Side-by-Side API Compare (/compare)", "status": "available" },
-    { "name": "Interactive Developer Guide (/guide)", "status": "available" },
-    { "name": "Automated Status & Health Board (/status)", "status": "available" },
-    { "name": "Dual workspace theme (Light and Dark)", "status": "available" },
-    { "name": "Fetchly AI assistant", "status": "available" },
-    { "name": "Assistant image attachments", "status": "soon" },
-    { "name": "Assistant voice transcription", "status": "soon" }
+    {
+      "name": "API Explorer workspace (800 APIs)",
+      "status": "available"
+    },
+    {
+      "name": "Live Playground (in-browser HTTP runner & HTML/error handling)",
+      "status": "available"
+    },
+    {
+      "name": "Code snippet generator (JS, cURL, Python, Flutter)",
+      "status": "available"
+    },
+    {
+      "name": "TypeScript, Dart, and Zod models generator",
+      "status": "available"
+    },
+    {
+      "name": "Cloudflare Edge CORS proxy dispatcher",
+      "status": "available"
+    },
+    {
+      "name": "Online IDE & Compiler (JS, TS, Python WASM, C++ GCC, Java JDK 21, HTML/CSS)",
+      "status": "available"
+    },
+    {
+      "name": "Curated API Collections (5 archetypes + Postman 2.1 export)",
+      "status": "available"
+    },
+    {
+      "name": "Project Ideas & Practice Guide (/ideas)",
+      "status": "available"
+    },
+    {
+      "name": "Side-by-Side API Compare (/compare)",
+      "status": "available"
+    },
+    {
+      "name": "Interactive Developer Guide (/guide)",
+      "status": "available"
+    },
+    {
+      "name": "Automated Status & Health Board (/status)",
+      "status": "available"
+    },
+    {
+      "name": "Dual workspace theme (Light and Dark)",
+      "status": "available"
+    },
+    {
+      "name": "Fetchly AI assistant",
+      "status": "available"
+    },
+    {
+      "name": "Assistant image attachments",
+      "status": "soon"
+    },
+    {
+      "name": "Assistant voice transcription",
+      "status": "soon"
+    }
   ],
   "glossary": [
     {

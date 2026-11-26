@@ -82,7 +82,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     },
     {
       id: 'cmd-api-library',
-      label: 'Browse 699 Free Public APIs (API Explorer)',
+      label: 'Browse 800 Free Public APIs (API Explorer)',
       shortcut: '',
       icon: <img src="/favicon.svg" alt="Fetchly" className="w-4 h-4 object-contain shrink-0" />,
       action: () => {
