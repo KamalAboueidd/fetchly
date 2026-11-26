@@ -122,7 +122,7 @@ export const StatusHeroBanner: React.FC<StatusHeroBannerProps> = ({
       {/* Top 3-Column Main Hero (Left Hero • Center Radial Gauge • Right Latency & Sync) */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-center pb-6 border-b border-[var(--border)]/70">
         {/* Left Column (Hero Status): 5 Cols */}
-        <div className="md:col-span-5 space-y-1">
+        <div className="md:col-span-5 space-y-1 text-center md:text-left">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)] font-sans">
             All Systems Operational
           </h1>
@@ -136,7 +136,7 @@ export const StatusHeroBanner: React.FC<StatusHeroBannerProps> = ({
         </div>
 
         {/* Center Column: Radial Uptime Gauge (3 Cols) */}
-        <div className="md:col-span-3 flex items-center justify-start md:justify-center pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border)]/70 md:pl-6">
+        <div className="md:col-span-3 flex items-center justify-center pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border)]/70 md:pl-6">
           <div className="flex items-center gap-3">
             {/* SVG Radial Gauge */}
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0">
@@ -186,10 +186,10 @@ export const StatusHeroBanner: React.FC<StatusHeroBannerProps> = ({
         </div>
 
         {/* Right Column: Latency Sparkline & Live Sync Countdown (4 Cols) */}
-        <div className="md:col-span-4 flex flex-col justify-between md:items-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border)]/70 md:pl-6">
+        <div className="md:col-span-4 flex flex-col justify-between items-center md:items-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border)]/70 md:pl-6">
           {/* Latency & Sparkline */}
-          <div className="flex items-center justify-between md:justify-end gap-3 w-full">
-            <div className="text-left md:text-right">
+          <div className="flex items-center justify-center md:justify-end gap-3 w-full">
+            <div className="text-center md:text-right">
               <div className="text-[10px] font-mono text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 Avg Edge Latency
               </div>
@@ -221,7 +221,7 @@ export const StatusHeroBanner: React.FC<StatusHeroBannerProps> = ({
           </div>
 
           {/* Sync & Live Countdown */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FC4628]"></span>
               Last sync: 2 min ago
