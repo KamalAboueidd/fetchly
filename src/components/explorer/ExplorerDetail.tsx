@@ -1990,12 +1990,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 Send Live Request
               </button>
             ) : isLoading ? (
-              <Button variant="black" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
+              <Button variant="accent" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
                 <RotateCw size={14} className="animate-spin" aria-hidden="true" />
                 <span>Sending…</span>
               </Button>
             ) : (
-              <Button variant="black" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
+              <Button variant="accent" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
                 <Play size={12} fill="currentColor" aria-hidden="true" />
                 <span>Send Live Request</span>
               </Button>
@@ -2260,12 +2260,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   Send Live Request
                 </button>
               ) : isLoading ? (
-                <Button variant="black" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
+                <Button variant="accent" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
                   <RotateCw size={14} className="animate-spin" aria-hidden="true" />
                   <span>Sending…</span>
                 </Button>
               ) : (
-                <Button variant="black" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
+                <Button variant="accent" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
                   <Play size={12} fill="currentColor" aria-hidden="true" />
                   <span>Send Live Request</span>
                 </Button>

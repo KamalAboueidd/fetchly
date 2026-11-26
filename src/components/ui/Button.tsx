@@ -4,7 +4,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   href?: string;
   target?: string;
   rel?: string;
-  variant?: 'white' | 'outline' | 'black';
+  variant?: 'white' | 'outline' | 'black' | 'accent';
   size?: 'default' | 'sm';
   children: React.ReactNode;
   className?: string;
@@ -27,6 +27,7 @@ export const Button: React.FC<ButtonProps> = ({
     white: 'bg-[#ffffff] text-[#111111] border-[#ffffff] hover:bg-[#f0efea] hover:border-[#f0efea]',
     outline: 'bg-black/25 text-[#ffffff] border-[rgba(255,255,255,0.7)] hover:bg-white/10 hover:border-white',
     black: 'bg-[#111111] text-[#ffffff] border-[#111111] hover:bg-[#222222] hover:border-[#222222]',
+    accent: 'bg-[var(--accent)] text-[#ffffff] border-[var(--accent)] hover:opacity-90',
   }[variant];
 
   // Exactly matching font, weight (600 semibold), tracking, with 10px border-radius

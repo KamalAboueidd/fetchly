@@ -445,12 +445,14 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
       : `Here is everything available in Fetchly with zero sign-up:\n\n1. **API Explorer (/explorer):** Browse and test ${stats.total_apis} APIs live with JS, cURL, Python, and Flutter snippets plus TS/Dart/Zod models.\n2. **Online IDE (/code/compiler/ide):** Run JavaScript, TypeScript, Python (WASM), C++, and Java directly in the browser.\n3. **Collections (/collections):** 5 curated starter stacks with Postman export.\n4. **Project Ideas (/ideas):** Real build ideas and practice tracks across all 36 categories.\n5. **Compare (/compare), Guide (/guide), Status (/status), and Edge CORS Proxy (/proxy).**`;
   } else if (messages.length <= 1 && (text.includes('hi') || text.includes('hello') || text.includes('اهلا') || text.includes('سلام') || text.includes('ازيك'))) {
     answer = locale === 'ar'
-      ? "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أقدر أساعدك تلاقي APIs مجانية مناسبة لمشروعك، تقارن بينها، أو تجاوبك في أي سؤال برمجي. تحب تبدأ بإيه؟"
+      ? "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أقدر أساعدك تلاقي APIs مجانية مناسبة لمشروعك، تقارن بينها، أو أجاوبك في أي سؤال برمجي. تحب تبدأ بإيه؟"
       : "Hello! I am Fetchly, your engineering companion. I can help you find free public APIs, compare options, or answer coding questions. What are you building today?";
+  } else if (locale === 'ar' && (text.includes('بجد') || text.includes('والله') || text.includes('جامد') || text.includes('عاش'))) {
+    answer = "أيوة طبعاً! ولو حابب تسأل عن أي تفاصيل تانية أو تجرب API في مشروعك قولي وأنا معاك.";
   } else if (locale === 'ar') {
-    answer = "تمام — تقدر تسألني عن أي API معينة أو مجال مشروع (زي طقس، متجر، ألعاب، AI)، أو تسأل عن أداة في Fetchly زي الـ Explorer أو الـ IDE أو /ideas، أو أي سؤال برمجي في بالك.";
+    answer = "معاك! قولي بس محتاج إيه بالظبط — سواء API لمشروع معين أو مساعدة في كود — وهجاوبك فوراً.";
   } else {
-    answer = "Got it — feel free to ask for specific public APIs, project ideas, code snippets, or help with any Fetchly tool like the Explorer, IDE, or Compare.";
+    answer = "I'm here to help — tell me what you're building or ask any coding or API question.";
   }
 
   yield { type: 'text', delta: answer };
