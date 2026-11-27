@@ -284,34 +284,32 @@ Future<void> fetchApiData() async {
   }
 
   // 4. API Recommendations (Tool: search_apis)
+  const arTopicMap = [
+    { keys: ['store', 'ecommerce', 'shop', 'متجر', 'تسوق', 'منتجات'], query: 'store' },
+    { keys: ['weather', 'temp', 'temperature', 'طقس', 'حرار', 'جو', 'مناخ'], query: 'weather' },
+    { keys: ['country', 'countries', 'geographic', 'geodata', 'map', 'دول', 'خرائط', 'موقع', 'عنوان'], query: 'country' },
+    { keys: ['crypto', 'bitcoin', 'عملات', 'بيتكوين', 'كريبتو'], query: 'crypto' },
+    { keys: ['flutter', 'فلاتر', 'موبايل'], query: 'flutter' },
+    { keys: ['game', 'games', 'gaming', 'لعبه', 'لعبة', 'العاب', 'ألعاب'], query: 'game' },
+    { keys: ['book', 'books', 'quran', 'كتب', 'كتاب', 'قران', 'قرآن'], query: 'book' },
+    { keys: ['image', 'images', 'avatar', 'photo', 'صور', 'صورة', 'افاتار'], query: 'avatar' },
+    { keys: ['news', 'articles', 'اخبار', 'أخبار', 'مقالات'], query: 'news' },
+    { keys: ['food', 'recipe', 'meal', 'اكل', 'أكل', 'وصفات', 'طعام'], query: 'recipe' },
+    { keys: ['movie', 'anime', 'film', 'افلام', 'أفلام', 'انمي', 'مسلسلات'], query: 'anime' },
+    { keys: ['space', 'nasa', 'spacex', 'فضاء', 'كواكب'], query: 'space' },
+    { keys: ['time', 'holiday', 'calendar', 'وقت', 'تاريخ', 'اجازات', 'تقويم'], query: 'holiday' },
+  ];
+
+  const matchedTopic = arTopicMap.find((t) => t.keys.some((k) => text.includes(k)));
   const isApiRequest =
+    Boolean(matchedTopic) ||
     text.includes('api') ||
     text.includes('endpoint') ||
-    text.includes('store') ||
-    text.includes('ecommerce') ||
-    text.includes('shop') ||
-    text.includes('weather') ||
-    text.includes('country') ||
-    text.includes('countries') ||
-    text.includes('geographic') ||
-    text.includes('geodata') ||
-    text.includes('crypto') ||
     text.includes('cors') ||
-    text.includes('mock') ||
-    text.includes('متجر') ||
-    text.includes('طقس') ||
-    text.includes('دول') ||
-    text.includes('عملات') ||
-    text.includes('فلاتر');
+    text.includes('mock');
 
   if (isApiRequest) {
-    let q = '';
-    if (text.includes('store') || text.includes('ecommerce') || text.includes('shop') || text.includes('متجر')) q = 'store';
-    else if (text.includes('weather') || text.includes('طقس')) q = 'weather';
-    else if (text.includes('country') || text.includes('countries') || text.includes('geographic') || text.includes('geodata') || text.includes('دول')) q = 'country';
-    else if (text.includes('crypto') || text.includes('عملات')) q = 'crypto';
-    else if (text.includes('flutter') || text.includes('فلاتر')) q = 'flutter';
-    else q = text;
+    let q = matchedTopic ? matchedTopic.query : text;
 
     const authFilter = (text.includes('no key') || text.includes('without key') || text.includes('بدون مفتاح')) ? 'none' : undefined;
     const corsFilter = text.includes('cors') ? true : undefined;
@@ -496,8 +494,11 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   // Multi-round non-streamed tool execution loop
   while (toolRound < maxToolRounds) {
     let resData;
+    const roundModels = toolRound > 0
+      ? [selectedModel, ...uniqueModels.filter((m) => m !== selectedModel)]
+      : uniqueModels;
 
-    for (const modelCandidate of uniqueModels) {
+    for (const modelCandidate of roundModels) {
       try {
         const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
           method: 'POST',
