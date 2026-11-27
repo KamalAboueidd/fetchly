@@ -11,7 +11,11 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/404') &&
+        !page.includes('/review/fetchly/') &&
+        !page.includes('/support/fetchly/') &&
+        !page.includes('/fetchlyy/'),
       changefreq: 'daily',
       priority: 0.8,
       lastmod: new Date(),
@@ -22,7 +26,13 @@ export default defineConfig({
         } else if (item.url.includes('/code/compiler/ide') || item.url.includes('/ide') || item.url.includes('/compiler')) {
           item.priority = 1.0;
           item.changefreq = 'daily';
-        } else if (item.url.includes('/explorer') || item.url.includes('/compare') || item.url.includes('/collections')) {
+        } else if (
+          item.url.includes('/explorer') ||
+          item.url.includes('/compare') ||
+          item.url.includes('/collections') ||
+          item.url.includes('/ideas') ||
+          item.url.includes('/guide')
+        ) {
           item.priority = 0.9;
           item.changefreq = 'daily';
         }

@@ -13,12 +13,48 @@ import ReviewsSection from '../components/reviews/ReviewsSection.astro';
 import CtaSection from '../components/cta/CtaSection.astro';
 import Footer from '../components/footer/Footer.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
+
+const homeSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Fetchly',
+    alternateName: ['Fetchly APIs', 'فيتشلي'],
+    url: 'https://fetchly.kamaal.online/',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://fetchly.kamaal.online/explorer?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Fetchly — Free Public APIs Directory & Playground',
+    alternateName: 'Fetchly APIs',
+    url: 'https://fetchly.kamaal.online/',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    author: {
+      '@type': 'Person',
+      name: 'Kamal Abou Eid',
+      alternateName: 'كمال أبو عيد',
+      url: 'https://kamalaboueidd.site',
+    },
+  },
+];
 ---
 
 <Layout
   title="Fetchly — Free API Directory & Developer Playground | فيتشلي"
-  description="Fetchly (فيتشلي) is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits."
-  keywords="fetchly, فيتشلي, fetchly api, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis"
+  description="Fetchly (فيتشلي) is the global developer directory for 800+ free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits."
+  keywords="fetchly, فيتشلي, fetchly api, fetchly apis, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis"
+  schema={homeSchema}
 >
   <!-- Navbar React island loaded immediately for interactive header states -->
   <Navbar isHomepage={true} hasHero={true} client:load />
