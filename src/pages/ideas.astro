@@ -304,30 +304,30 @@ const categoryGroups = [
             </div>
 
             <div class="order-3">
-              <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-mono font-bold text-[var(--text-muted)]">
-                <span><strong class="text-[var(--text)] font-black">{totalApis}</strong> Live APIs</span>
+              <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-sans font-semibold text-[var(--text-muted)]">
+                <span><strong class="text-[var(--accent)] font-bold">{totalApis}</strong> Live APIs</span>
                 <span class="text-[var(--border)] select-none">·</span>
-                <span><strong class="text-[var(--accent)] font-black">5</strong> Project Stacks</span>
+                <span><strong class="text-[var(--accent)] font-bold">5</strong> Project Stacks</span>
                 <span class="text-[var(--border)] select-none">·</span>
-                <span><strong class="text-[var(--text)] font-black">36</strong> Categories Covered</span>
+                <span><strong class="text-[var(--accent)] font-bold">{new Set(apis.map((a) => a.category)).size}</strong> Categories Covered</span>
               </div>
 
               <nav aria-label="Page sections" class="mt-8 flex flex-wrap gap-2">
                 <a
                   href="#collections-ideas"
-                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
                 >
                   By Collection
                 </a>
                 <a
                   href="#categories-ideas"
-                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
                 >
                   By Category
                 </a>
                 <a
                   href={EXPLORER_PAGE}
-                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
                 >
                   Open Explorer
                 </a>
