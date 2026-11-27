@@ -75,10 +75,10 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
       ref={menuRef}
       role="dialog"
       aria-labelledby="help-menu-title"
-      className="fixed top-12 sm:top-13 right-3 sm:right-6 z-50 w-[370px] sm:w-[390px] max-w-[calc(100vw-24px)] max-h-[min(500px,calc(100vh-70px))] flex flex-col rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-text)] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-3 duration-200"
+      className="fixed top-12 sm:top-13 right-3 sm:right-6 z-50 w-[290px] sm:w-[390px] max-w-[calc(100vw-24px)] max-h-[min(360px,calc(100vh-120px))] sm:max-h-[min(500px,calc(100vh-70px))] flex flex-col rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-text)] shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-3 duration-200"
     >
       {/* Header */}
-      <div className="px-4 py-3 border-b border-[var(--exp-border)] flex items-center justify-between flex-shrink-0">
+      <div className="px-3 sm:px-4 py-2 sm:py-3 border-b border-[var(--exp-border)] flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-2">
           <HelpCircle size={17} className="text-[var(--exp-accent)] flex-shrink-0" />
           <h2 id="help-menu-title" className="text-xs font-semibold tracking-tight text-[var(--exp-text)]">
@@ -98,7 +98,7 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
       </div>
 
       {/* Clean Flat Tabs (2 tabs only, spaced comfortably apart) */}
-      <div className="flex items-center border-b border-[var(--exp-border)] px-4 pt-1 gap-7 flex-shrink-0">
+      <div className="flex items-center border-b border-[var(--exp-border)] px-3 sm:px-4 pt-1 gap-5 sm:gap-7 flex-shrink-0">
         <button
           type="button"
           onClick={() => setActiveTab('features')}
@@ -127,9 +127,9 @@ export const ExplorerHelpMenu: React.FC<ExplorerHelpMenuProps> = ({
       </div>
 
       {/* Content Area (Clean, flat rows, zero background boxes on icons, all icons brand-colored) */}
-      <div className="flex-1 overflow-y-auto dark-scroll p-4 space-y-3.5">
+      <div className="flex-1 overflow-y-auto dark-scroll p-3 sm:p-4 space-y-2.5 sm:space-y-3.5">
         {activeTab === 'features' && (
-          <div className="space-y-3.5">
+          <div className="space-y-2.5 sm:space-y-3.5">
             {/* Compare */}
             <div className="space-y-1">
               <div className="flex items-center gap-2">
