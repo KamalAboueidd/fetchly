@@ -528,7 +528,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   // Live Try It State
   const [liveResponse, setLiveResponse] = useState<LiveResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isDetailLoading, setIsDetailLoading] = useState(false);
+  const [loadedApiId, setLoadedApiId] = useState<string | null>(null);
+  const isDetailLoading = loadedApiId !== api.id;
   const [customKey, setCustomKey] = useState('');
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [hadDirectFailure, setHadDirectFailure] = useState(false);
@@ -590,11 +591,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       ? (logo as { src: string }).src
       : (logo as unknown as string);
 
-  // Reset states whenever user selects a different tab/API (1.5s skeleton display)
+  // Reset states whenever user selects a different tab/API (1.5s skeleton display, zero initial flash)
   useEffect(() => {
-    setIsDetailLoading(true);
     setShowProxyModal(false);
-    const timer = setTimeout(() => setIsDetailLoading(false), 1500);
+    const currentId = api.id;
+    const timer = setTimeout(() => setLoadedApiId(currentId), 1500);
 
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
