@@ -647,15 +647,29 @@ const faqSchema = {
         <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed max-w-[42ch]">
           Every tool is live, free, and needs zero setup. Pick an API, run it, and ship.
         </p>
-        <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <a href={EXPLORER_PAGE} class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[#111111] text-white text-sm font-bold hover:bg-[#2a2a2a] transition-colors">
-            Open Explorer
+        <div class="mt-7 flex flex-wrap justify-center gap-6">
+          <a
+            href={EXPLORER_PAGE}
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open Explorer</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
-          <a href={COLLECTIONS_PAGE} class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:bg-[var(--surface-2)] transition-colors">
-            Browse Collections
+          <a
+            href={COLLECTIONS_PAGE}
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Browse Collections</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
-          <a href="/ide" class="inline-flex items-center h-11 px-7 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:bg-[var(--surface-2)] transition-colors">
-            Open IDE
+          <a
+            href="/ide"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open IDE</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
         </div>
       </div>

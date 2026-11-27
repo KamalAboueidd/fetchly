@@ -152,26 +152,29 @@ const totalArchetypes = collectionsData.length;
           Have an idea for a collection or want to contribute an endpoint? Fetchly is an open directory created by developers for developers.
         </p>
 
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-6">
           <a
             href={EXPLORER_PAGE}
-            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:opacity-90 transition-opacity duration-150"
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
           >
-            Open Live Explorer
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Open Live Explorer</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
           <a
             href="/ideas"
-            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150"
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
           >
-            Explore Project Ideas
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Explore Project Ideas</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
           <a
             href="https://github.com/KamalAboueidd/fetchly/issues"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center h-10 sm:h-11 px-5 rounded-[12px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] text-xs sm:text-sm font-semibold tracking-[-0.01em] hover:bg-[var(--surface-2)] transition-colors duration-150"
+            class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
           >
-            Suggest a Collection on GitHub ↗
+            <span class="border-b border-[var(--border)] group-hover:border-[var(--accent)] pb-0.5 transition-colors">Suggest a Collection on GitHub</span>
+            <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
           </a>
         </div>
       </div>
