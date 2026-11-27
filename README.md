@@ -10,6 +10,23 @@
     800 curated public APIs · 781 requiring no API key · 37+ categories · 5 project stacks · Built-in Multi-Language IDE · Cloudflare Edge CORS Proxy
   </p>
   <p>
+    <a href="https://fetchly.kamaal.online">
+      <img src="https://img.shields.io/badge/Live_Platform-fetchly.kamaal.online-FC4628?style=flat&logo=cloudflare&logoColor=white" alt="Live Platform" />
+    </a>
+    <a href="https://fetchly.kamaal.online/explorer">
+      <img src="https://img.shields.io/badge/Public_APIs-800_Curated-141413?style=flat" alt="800 Public APIs" />
+    </a>
+    <a href="https://fetchly.kamaal.online/proxy">
+      <img src="https://img.shields.io/badge/CORS_Proxy-Cloudflare_Edge-F38020?style=flat&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Edge CORS Proxy" />
+    </a>
+    <a href="https://fetchly.kamaal.online/privacy">
+      <img src="https://img.shields.io/badge/Privacy-Zero_Sign--Up-22C55E?style=flat" alt="Zero Sign-Up Privacy" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-EAB308?style=flat" alt="MIT License" />
+    </a>
+  </p>
+  <p>
     <a href="https://fetchly.kamaal.online">Live Website</a> ·
     <a href="https://fetchly.kamaal.online/explorer">API Explorer</a> ·
     <a href="https://fetchly.kamaal.online/code/compiler/ide">Online IDE</a> ·
@@ -155,6 +172,17 @@ Every page — including the Explorer, Ideas, Guide, Status Dashboard ([fetchly.
 ---
 
 ## Architecture & Tech Stack
+
+<p>
+  <img src="https://img.shields.io/badge/Astro_5-BC52EE?style=flat&logo=astro&logoColor=white" alt="Astro 5" />
+  <img src="https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/Cloudflare_D1-F38020?style=flat&logo=cloudflare&logoColor=white" alt="Cloudflare D1" />
+  <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=flat&logo=webassembly&logoColor=white" alt="WebAssembly Pyodide" />
+  <img src="https://img.shields.io/badge/Monaco_Editor-141413?style=flat&logo=visualstudiocode&logoColor=007ACC" alt="Monaco Editor" />
+</p>
 
 - **Frontend Framework:** Astro 5 (static generation across 820+ routes) + React 19 interactive islands
 - **Styling & UI:** Tailwind CSS, Motion, Lucide React icons, custom warm-paper light & charcoal dark themes
