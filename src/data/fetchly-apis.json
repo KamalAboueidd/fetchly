@@ -17352,56 +17352,6 @@
     "docs": "https://dummyjson.com/docs/todos"
   },
   {
-    "id": "worldtimeapi-utc",
-    "name": "TimeAPI.io Current Time",
-    "category": "Productivity",
-    "description": "Accurate current time, day of week, and timezone offset for any IANA zone.",
-    "host": "timeapi.io",
-    "test_url": "https://timeapi.io/api/time/current/zone?timeZone=Africa/Cairo",
-    "auth": "none",
-    "cors": false,
-    "headers": {
-      "Accept": "application/json"
-    },
-    "collections": [
-      "booking",
-      "flutter"
-    ],
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "Free timezone & world clock API",
-    "method": "GET",
-    "confidence": "verified",
-    "status": "ok",
-    "last_checked": "2026-11-26T23:11:16.074Z",
-    "docs": "https://timeapi.io/swagger/index.html"
-  },
-  {
-    "id": "timeapi-timezones",
-    "name": "TimeAPI.io Available Timezones",
-    "category": "Productivity",
-    "description": "Complete list of IANA timezones for world clock and scheduler apps.",
-    "host": "timeapi.io",
-    "test_url": "https://timeapi.io/api/timezone/availabletimezones",
-    "auth": "none",
-    "cors": false,
-    "headers": {
-      "Accept": "application/json"
-    },
-    "collections": [
-      "booking",
-      "flutter"
-    ],
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "No API key required",
-    "method": "GET",
-    "confidence": "verified",
-    "status": "ok",
-    "last_checked": "2026-11-26T23:11:26.818Z",
-    "docs": "https://timeapi.io/swagger/index.html"
-  },
-  {
     "id": "thecolorapi-id",
     "name": "TheColorAPI Color Info",
     "category": "Design",
@@ -18097,30 +18047,6 @@
     "docs": "https://google.github.io/osv.dev/api/"
   },
   {
-    "id": "crt-sh-certs",
-    "name": "crt.sh Certificate Transparency",
-    "category": "Security",
-    "description": "Query public SSL/TLS Certificate Transparency logs for any domain.",
-    "host": "crt.sh",
-    "test_url": "https://crt.sh/?q=example.com&output=json",
-    "auth": "none",
-    "cors": true,
-    "headers": {
-      "Accept": "application/json"
-    },
-    "collections": [
-      "portfolio"
-    ],
-    "cors_expected": true,
-    "free_limit": "Free public tier",
-    "note": "Public CT log JSON endpoint",
-    "method": "GET",
-    "confidence": "verified",
-    "status": "ok",
-    "last_checked": "2026-11-26T23:12:32.196Z",
-    "docs": "https://crt.sh/"
-  },
-  {
     "id": "haveibeenpwned-range",
     "name": "HIBP Pwned Passwords Range",
     "category": "Security",
@@ -18440,30 +18366,6 @@
     "status": "ok",
     "last_checked": "2026-11-26T23:12:49.817Z",
     "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/"
-  },
-  {
-    "id": "balldontlie-openf1",
-    "name": "OpenF1 Telemetry",
-    "category": "Sports",
-    "description": "Real-time and historical Formula 1 car telemetry, lap times, and pit stops.",
-    "host": "api.openf1.org",
-    "test_url": "https://api.openf1.org/v1/drivers?session_key=9158",
-    "auth": "none",
-    "cors": false,
-    "headers": {
-      "Accept": "application/json"
-    },
-    "collections": [
-      "portfolio"
-    ],
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "No API key required for historical data",
-    "method": "GET",
-    "confidence": "verified",
-    "status": "ok",
-    "last_checked": "2026-11-26T23:13:00.264Z",
-    "docs": "https://openf1.org/"
   },
   {
     "id": "tvmaze-search",
@@ -19568,5 +19470,103 @@
     "status": "ok",
     "last_checked": "2026-11-26T23:14:39.817Z",
     "docs": "https://www.nhtsa.gov/nhtsa-datasets-and-apis"
+  },
+  {
+    "id": "open-meteo-timezone-cairo",
+    "name": "Open-Meteo Local Time & Forecast (Cairo)",
+    "category": "Time",
+    "description": "Current local time, UTC offset, and timezone metadata alongside weather.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m&timezone=Africa%2FCairo",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Reliable alternative to TimeAPI, no key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-27T17:04:12.520Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "sunrise-sunset-london",
+    "name": "Sunrise-Sunset Solar Time (UTC)",
+    "category": "Time",
+    "description": "UTC solar noon, sunrise, sunset, and day length for any coordinates.",
+    "host": "api.sunrise-sunset.org",
+    "test_url": "https://api.sunrise-sunset.org/json?lat=51.5074&lng=-0.1278&formatted=0",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "ISO-8601 UTC timestamps, no key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-27T17:04:12.909Z",
+    "docs": "https://sunrise-sunset.org/api"
+  },
+  {
+    "id": "npm-downloads-astro",
+    "name": "npm Downloads (Astro)",
+    "category": "Dev Tools",
+    "description": "Weekly download statistics for Astro on the npm registry.",
+    "host": "api.npmjs.org",
+    "test_url": "https://api.npmjs.org/downloads/point/last-week/astro",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-27T17:04:33.511Z",
+    "docs": "https://github.com/npm/registry/blob/master/docs/download-counts.md"
+  },
+  {
+    "id": "npm-downloads-vue",
+    "name": "npm Downloads (Vue)",
+    "category": "Dev Tools",
+    "description": "Weekly download statistics for Vue.js on the npm registry.",
+    "host": "api.npmjs.org",
+    "test_url": "https://api.npmjs.org/downloads/point/last-week/vue",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "ok",
+    "last_checked": "2026-11-27T17:04:33.833Z",
+    "docs": "https://github.com/npm/registry/blob/master/docs/download-counts.md"
   }
 ]

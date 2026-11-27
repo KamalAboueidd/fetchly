@@ -10855,36 +10855,6 @@
     "docs": "https://dummyjson.com/docs/todos"
   },
   {
-    "id": "worldtimeapi-utc",
-    "name": "TimeAPI.io Current Time",
-    "category": "Productivity",
-    "auth": "none",
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "Free timezone & world clock API",
-    "test_url": "https://timeapi.io/api/time/current/zone?timeZone=Africa/Cairo",
-    "collections": [
-      "booking",
-      "flutter"
-    ],
-    "docs": "https://timeapi.io/swagger/index.html"
-  },
-  {
-    "id": "timeapi-timezones",
-    "name": "TimeAPI.io Available Timezones",
-    "category": "Productivity",
-    "auth": "none",
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "No API key required",
-    "test_url": "https://timeapi.io/api/timezone/availabletimezones",
-    "collections": [
-      "booking",
-      "flutter"
-    ],
-    "docs": "https://timeapi.io/swagger/index.html"
-  },
-  {
     "id": "thecolorapi-id",
     "name": "TheColorAPI Color Info",
     "category": "Design",
@@ -11300,20 +11270,6 @@
     "docs": "https://google.github.io/osv.dev/api/"
   },
   {
-    "id": "crt-sh-certs",
-    "name": "crt.sh Certificate Transparency",
-    "category": "Security",
-    "auth": "none",
-    "cors_expected": true,
-    "free_limit": "Free public tier",
-    "note": "Public CT log JSON endpoint",
-    "test_url": "https://crt.sh/?q=example.com&output=json",
-    "collections": [
-      "portfolio"
-    ],
-    "docs": "https://crt.sh/"
-  },
-  {
     "id": "haveibeenpwned-range",
     "name": "HIBP Pwned Passwords Range",
     "category": "Security",
@@ -11503,20 +11459,6 @@
       "ecommerce"
     ],
     "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/"
-  },
-  {
-    "id": "balldontlie-openf1",
-    "name": "OpenF1 Telemetry",
-    "category": "Sports",
-    "auth": "none",
-    "cors_expected": false,
-    "free_limit": "Free public tier",
-    "note": "No API key required for historical data",
-    "test_url": "https://api.openf1.org/v1/drivers?session_key=9158",
-    "collections": [
-      "portfolio"
-    ],
-    "docs": "https://openf1.org/"
   },
   {
     "id": "tvmaze-search",
@@ -12171,5 +12113,63 @@
       "portfolio"
     ],
     "docs": "https://www.nhtsa.gov/nhtsa-datasets-and-apis"
+  },
+  {
+    "id": "open-meteo-timezone-cairo",
+    "name": "Open-Meteo Local Time & Forecast (Cairo)",
+    "category": "Time",
+    "auth": "none",
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Reliable alternative to TimeAPI, no key required",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m&timezone=Africa%2FCairo",
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "sunrise-sunset-london",
+    "name": "Sunrise-Sunset Solar Time (UTC)",
+    "category": "Time",
+    "auth": "none",
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "ISO-8601 UTC timestamps, no key required",
+    "test_url": "https://api.sunrise-sunset.org/json?lat=51.5074&lng=-0.1278&formatted=0",
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://sunrise-sunset.org/api"
+  },
+  {
+    "id": "npm-downloads-astro",
+    "name": "npm Downloads (Astro)",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "test_url": "https://api.npmjs.org/downloads/point/last-week/astro",
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://github.com/npm/registry/blob/master/docs/download-counts.md"
+  },
+  {
+    "id": "npm-downloads-vue",
+    "name": "npm Downloads (Vue)",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "No API key required",
+    "test_url": "https://api.npmjs.org/downloads/point/last-week/vue",
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://github.com/npm/registry/blob/master/docs/download-counts.md"
   }
 ]
