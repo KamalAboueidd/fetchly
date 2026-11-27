@@ -472,8 +472,8 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
     env.TEXT_MODEL || 'openai/gpt-oss-120b',
     'openai/gpt-oss-120b',
     'openai/gpt-oss-20b',
-    'qwen/qwen3.8-27b',
-    'allam-2-7b'
+    'llama-3.3-70b-versatile',
+    'llama-3.1-8b-instant',
   ].filter(Boolean);
   const uniqueModels = [...new Set(candidateModels)];
 
@@ -483,9 +483,10 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   };
 
   const systemPrompt = buildSystemPrompt('tools');
+  const recentMessages = Array.isArray(messages) ? messages.slice(-8) : [];
   const chatMessages = [
     { role: 'system', content: systemPrompt },
-    ...messages
+    ...recentMessages
   ];
 
   let selectedModel = uniqueModels[0];
