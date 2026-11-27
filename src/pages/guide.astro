@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import { EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../config';
 
 // Generated brand-matched illustrations from src/assets/Guide/Guideee/
+import guideHeroImg from '../assets/guide-hero.webp';
 import explorerImg from '../assets/Guide/Guideee/لوحة تحكم بست بطاقات وأيقونات حديثة.webp';
 import tryItImg from '../assets/Guide/Guideee/واجهة برمجة حديثة_ طلب واستجابة.webp';
 import collectionsImg from '../assets/Guide/Guideee/شبكة تقنية ثلاثية الأبعاد بشعار F.webp';
@@ -22,7 +23,7 @@ const howToSchema = {
   description:
     'Step-by-step guide to every Fetchly feature: Explorer, Live API Runner, Collections, Compare, IDE, Status, CORS checking, and code snippets.',
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Open the Explorer', text: 'Search and filter 690+ verified public APIs by category, auth type, and CORS status.' },
+    { '@type': 'HowToStep', position: 1, name: 'Open the Explorer', text: 'Search and filter 800 verified public APIs by category, auth type, and CORS status.' },
     { '@type': 'HowToStep', position: 2, name: 'Run a live request', text: 'Hit Try It to execute a real HTTP request directly from your browser with zero setup.' },
     { '@type': 'HowToStep', position: 3, name: 'Browse Collections', text: 'Pick a curated API stack that matches your project archetype.' },
     { '@type': 'HowToStep', position: 4, name: 'Compare APIs', text: 'View side-by-side feature comparisons between similar endpoints.' },
@@ -76,46 +77,61 @@ const faqSchema = {
     <section class="border-b border-[var(--border)] pt-24 sm:pt-32 pb-16 sm:pb-20">
       <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[22ch]">
-          Everything Fetchly can do — and how to use it.
-        </h1>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-y-0 lg:gap-x-12 items-center">
+          <div class="lg:col-span-6">
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[22ch]">
+              Everything Fetchly can do — and how to use it.
+            </h1>
 
-        <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[54ch]">
-          Fetchly is a <strong>free, open API directory and developer workbench</strong>. No account, no setup,
-          no CORS surprises. This guide walks through every feature so you can ship real API integrations faster.
-        </p>
+            <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[54ch]">
+              Fetchly is a <strong>free, open API directory and developer workbench</strong>. No account, no setup,
+              no CORS surprises. This guide walks through every feature so you can ship real API integrations faster.
+            </p>
 
-        {/* Stats */}
-        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-mono font-bold text-[var(--text-muted)]">
-          <span><strong class="text-[var(--text)] font-black">690+</strong> Verified APIs</span>
-          <span class="text-[var(--border)] select-none">·</span>
-          <span><strong class="text-[var(--accent)] font-black">Zero</strong> Sign-up</span>
-          <span class="text-[var(--border)] select-none">·</span>
-          <span><strong class="text-[var(--text)] font-black">100%</strong> Free tier access</span>
-          <span class="text-[var(--border)] select-none">·</span>
-          <span><strong class="text-[var(--text)] font-black">7</strong> Core workflows</span>
+            {/* Stats */}
+            <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-sans font-semibold text-[var(--text-muted)]">
+              <span><strong class="text-[var(--accent)] font-bold">800</strong> Verified APIs</span>
+              <span class="text-[var(--border)] select-none">·</span>
+              <span><strong class="text-[var(--accent)] font-bold">Zero</strong> Sign-up</span>
+              <span class="text-[var(--border)] select-none">·</span>
+              <span><strong class="text-[var(--accent)] font-bold">100%</strong> Free tier access</span>
+              <span class="text-[var(--border)] select-none">·</span>
+              <span><strong class="text-[var(--accent)] font-bold">7</strong> Core workflows</span>
+            </div>
+
+            {/* Section jump links */}
+            <nav aria-label="Guide sections" class="mt-9 flex flex-wrap gap-2">
+              {[
+                { href: '#explorer', label: '01. Explorer' },
+                { href: '#try-it', label: '02. Live Runner' },
+                { href: '#collections', label: '03. Collections' },
+                { href: '#compare', label: '04. Compare' },
+                { href: '#ide', label: '05. IDE' },
+                { href: '#status', label: '06. Status' },
+                { href: '#cors', label: '07. CORS' },
+                { href: '#faq', label: 'FAQ' },
+              ].map((item) => (
+                <a
+                  href={item.href}
+                  class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div class="lg:col-span-6 select-none">
+            <Image
+              src={guideHeroImg}
+              alt="Fetchly Guide — API Directory, Live Runner, Code Examples, and CORS-Safe Proxy"
+              widths={[600, 960, 1280]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              class="w-full h-auto mix-blend-multiply"
+              loading="eager"
+            />
+          </div>
         </div>
-
-        {/* Section jump links */}
-        <nav aria-label="Guide sections" class="mt-9 flex flex-wrap gap-2">
-          {[
-            { href: '#explorer', label: '01. Explorer' },
-            { href: '#try-it', label: '02. Live Runner' },
-            { href: '#collections', label: '03. Collections' },
-            { href: '#compare', label: '04. Compare' },
-            { href: '#ide', label: '05. IDE' },
-            { href: '#status', label: '06. Status' },
-            { href: '#cors', label: '07. CORS' },
-            { href: '#faq', label: 'FAQ' },
-          ].map((item) => (
-            <a
-              href={item.href}
-              class="inline-flex items-center h-8 px-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
       </div>
     </section>
 
