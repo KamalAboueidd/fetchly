@@ -529,7 +529,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   const [liveResponse, setLiveResponse] = useState<LiveResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [loadedApiId, setLoadedApiId] = useState<string | null>(null);
-  const isDetailLoading = loadedApiId !== api.id;
   const [customKey, setCustomKey] = useState('');
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [hadDirectFailure, setHadDirectFailure] = useState(false);
@@ -594,7 +593,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   // Reset states whenever user selects a different tab/API (1.5s skeleton display, zero initial flash)
   useEffect(() => {
     setShowProxyModal(false);
-    const currentId = api.id;
+    const currentId = snap.activeTab;
     const timer = setTimeout(() => setLoadedApiId(currentId), 1500);
 
     if (snap.activeTab && apis[snap.activeTab]) {
@@ -689,6 +688,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   }
 
   const api = apis[snap.activeTab];
+  const isDetailLoading = loadedApiId !== api.id;
   const insights = getApiInsights(api);
 
   // Handle URL change from raw text input
