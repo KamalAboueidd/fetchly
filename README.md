@@ -26,17 +26,6 @@
       <img src="https://img.shields.io/badge/License-MIT-EAB308?style=flat" alt="MIT License" />
     </a>
   </p>
-  <p>
-    <a href="https://fetchly.kamaal.online">Live Website</a> ·
-    <a href="https://fetchly.kamaal.online/explorer">API Explorer</a> ·
-    <a href="https://fetchly.kamaal.online/code/compiler/ide">Online IDE</a> ·
-    <a href="https://fetchly.kamaal.online/collections">Collections</a> ·
-    <a href="https://fetchly.kamaal.online/ideas">Project Ideas</a> ·
-    <a href="https://fetchly.kamaal.online/compare">Compare</a> ·
-    <a href="https://fetchly.kamaal.online/guide">Guide</a> ·
-    <a href="https://fetchly.kamaal.online/status">Status</a> ·
-    <a href="https://fetchly.kamaal.online/docs">Docs</a>
-  </p>
 </div>
 
 ---
