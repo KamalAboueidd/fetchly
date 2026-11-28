@@ -150,12 +150,12 @@ Available on every page via the floating assistant launcher, the **Fetchly AI As
 
 ---
 
-## Responsive Mobile Experience
+## Smart Desktop Recommendation on Mobile
 
-Every page — including the Explorer, Ideas, Guide, Status Dashboard ([fetchhly.vercel.app/status](https://fetchhly.vercel.app/status)), and AI Assistant — works smoothly on mobile screens, with helpful guidance when opening multi-pane desktop tools like the IDE or Explorer.
+All Fetchly pages — including the Landing Page, Collections, Project Ideas, Guide, Status Dashboard ([fetchhly.vercel.app/status](https://fetchhly.vercel.app/status)), and AI Assistant — are responsive on mobile. When opening heavy multi-pane workspaces like the **Online IDE** or **API Explorer** on a phone, Fetchly displays a helpful once-per-session **"Best Experienced on Desktop"** notice letting you know that writing code, debugging APIs, and running multi-file scripts side by side work best on larger screens, while still letting you continue directly on mobile.
 
 <p align="center">
-  <img src="src/assets/Readme/iPhone-14-PRO-fetchly.kamaal.online.webp" alt="Fetchly Mobile Experience on iPhone" width="360" />
+  <img src="src/assets/Readme/iPhone-14-PRO-fetchly.kamaal.online.webp" alt="Best Experienced on Desktop Prompt on Mobile" width="100%" />
 </p>
 
 ---
