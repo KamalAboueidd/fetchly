@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Fetchly is continuously deployed to production at [https://fetchly.kamaal.online](https://fetchly.kamaal.online). Security fixes are applied directly to the `main` branch and live Cloudflare Workers.
+Fetchly is continuously deployed to production at [https://fetchhly.vercel.app](https://fetchhly.vercel.app). Security fixes are applied directly to the `main` branch and live Cloudflare Workers.
 
 | Component | Status |
 | --- | --- |
@@ -33,4 +33,4 @@ We aim to acknowledge reports within **48 hours** and resolve verified issues pr
 - **Strict Edge Proxy Allowlist:** `workers/proxy` only forwards requests to verified hostnames listed in `workers/proxy/allowlist.json`, blocking arbitrary internal/SSRF targets.
 - **Zero Credential Storage:** Fetchly does not store user accounts, passwords, or third-party API keys on its servers. Any API key tested in the Explorer stays strictly in your browser session.
 - **Sandboxed Code Execution:** Client-side JavaScript, TypeScript, and HTML/CSS execution in the Online IDE runs inside isolated `sandbox` iframes.
-- **Privacy by Design:** See [https://fetchly.kamaal.online/security](https://fetchly.kamaal.online/security) and [https://fetchly.kamaal.online/privacy](https://fetchly.kamaal.online/privacy) for full details.
+- **Privacy by Design:** See [https://fetchhly.vercel.app/security](https://fetchhly.vercel.app/security) and [https://fetchhly.vercel.app/privacy](https://fetchhly.vercel.app/privacy) for full details.

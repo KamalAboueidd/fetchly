@@ -34,7 +34,7 @@ const DEFAULT_REVIEWS = [
 ];
 
 function parseAllowedOrigins(env) {
-  const raw = (env && env.ALLOWED_ORIGINS) || 'http://localhost:4321,https://fetchly.kamaal.online';
+  const raw = (env && env.ALLOWED_ORIGINS) || 'http://localhost:4321,https://fetchhly.vercel.app';
   return raw.split(',').map(o => o.trim()).filter(Boolean);
 }
 

@@ -3,5 +3,5 @@ Allow: /
 Disallow: /review/
 
 # Host & Sitemaps
-Host: https://fetchly.kamaal.online
-Sitemap: https://fetchly.kamaal.online/sitemap-index.xml
+Host: https://fetchhly.vercel.app
+Sitemap: https://fetchhly.vercel.app/sitemap-index.xml

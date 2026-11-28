@@ -20,42 +20,42 @@ const {
   description = 'Fetchly (فيتشلي) is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits.',
   keywords = 'fetchly, فيتشلي, fetchly api, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis',
   noindex = false,
-  image = 'https://fetchly.kamaal.online/favicon.png',
+  image = 'https://fetchhly.vercel.app/favicon.png',
   hideAssistant = false,
   type = 'website',
   schema,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
+const siteUrl = Astro.site ?? new URL('https://fetchhly.vercel.app');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 const baseSchemas = [
   {
     '@type': 'WebSite',
-    '@id': 'https://fetchly.kamaal.online/#website',
+    '@id': 'https://fetchhly.vercel.app/#website',
     'name': 'Fetchly',
     'alternateName': ['فيتشلي', 'Fetchly API', 'Fetchly APIs'],
-    'url': 'https://fetchly.kamaal.online',
+    'url': 'https://fetchhly.vercel.app',
     'description': description,
     'inLanguage': ['en-US', 'ar-EG'],
     'potentialAction': {
       '@type': 'SearchAction',
       'target': {
         '@type': 'EntryPoint',
-        'urlTemplate': 'https://fetchly.kamaal.online/explorer?q={search_term_string}'
+        'urlTemplate': 'https://fetchhly.vercel.app/explorer?q={search_term_string}'
       },
       'query-input': 'required name=search_term_string'
     }
   },
   {
     '@type': 'Organization',
-    '@id': 'https://fetchly.kamaal.online/#organization',
+    '@id': 'https://fetchhly.vercel.app/#organization',
     'name': 'Fetchly',
     'alternateName': 'فيتشلي',
-    'url': 'https://fetchly.kamaal.online',
+    'url': 'https://fetchhly.vercel.app',
     'logo': {
       '@type': 'ImageObject',
-      'url': 'https://fetchly.kamaal.online/favicon.png',
+      'url': 'https://fetchhly.vercel.app/favicon.png',
       'width': 64,
       'height': 64
     },
@@ -76,7 +76,7 @@ const baseSchemas = [
   },
   {
     '@type': 'WebApplication',
-    '@id': 'https://fetchly.kamaal.online/#webapp',
+    '@id': 'https://fetchhly.vercel.app/#webapp',
     'name': 'Fetchly',
     'alternateName': 'فيتشلي',
     'applicationCategory': 'DeveloperApplication',

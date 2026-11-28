@@ -4,7 +4,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://fetchly.kamaal.online',
+  site: 'https://fetchhly.vercel.app',
   integrations: [
     react(),
     tailwind({
@@ -20,7 +20,7 @@ export default defineConfig({
       priority: 0.8,
       lastmod: new Date(),
       serialize(item) {
-        if (item.url === 'https://fetchly.kamaal.online/' || item.url === 'https://fetchly.kamaal.online') {
+        if (item.url === 'https://fetchhly.vercel.app/' || item.url === 'https://fetchhly.vercel.app') {
           item.priority = 1.0;
           item.changefreq = 'daily';
         } else if (item.url.includes('/code/compiler/ide') || item.url.includes('/ide') || item.url.includes('/compiler')) {
