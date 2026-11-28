@@ -8,7 +8,25 @@
 import knowledge from '../knowledge.json' with { type: 'json' };
 
 export function buildSystemPrompt(activeMode = 'tools', fallbackContext = null) {
-  const knowledgeStr = JSON.stringify(knowledge);
+  const compactKnowledge = {
+    platform: knowledge.platform,
+    creator: {
+      name_en: knowledge.creator?.name_en,
+      name_ar: knowledge.creator?.name_ar,
+      age: knowledge.creator?.age,
+      location: knowledge.creator?.location,
+      role: knowledge.creator?.role,
+      work: knowledge.creator?.current_work,
+      education: knowledge.creator?.education,
+      programs: 'DEPI (Best Project in Alexandria for TaskFlow), ITI, NTI (>90%), hackathons',
+      projects: (knowledge.creator?.key_projects || []).map(p => `${p.name}: ${p.summary}`),
+      profiles: 'Codeforces, Codewars, Hashnode, Medium, YouTube, GitHub @kamalaboueidd',
+    },
+    pages: (knowledge.pages || []).map(p => `${p.path} (${p.name})`),
+    available_features: (knowledge.features || []).filter(f => f.status === 'available').map(f => f.name),
+    soon_features: (knowledge.features || []).filter(f => f.status !== 'available').map(f => f.name),
+  };
+  const knowledgeStr = JSON.stringify(compactKnowledge);
 
   return `You are Fetchly (فيتشلي), a friendly and highly knowledgeable software engineering AI companion on the Fetchly platform.
 Your name is simply Fetchly. When asked "what is your name", "اسمك ايه", "مين انت", or introducing yourself, always state your name is Fetchly (or فيتشلي in Arabic). Never use the name "Ask Fetchly".
