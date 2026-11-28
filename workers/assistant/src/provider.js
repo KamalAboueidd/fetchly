@@ -441,6 +441,21 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
     answer = locale === 'ar'
       ? `تقدر تستخدم في Fetchly الأدوات والصفحات دي كلها مجاناً بدون تسجيل:\n\n1. **API Explorer (/explorer):** تصفح واختبر ${stats.total_apis} API لايف في المتصفح مع توليد كود JS و cURL و Python و Flutter وموديلات TypeScript و Dart و Zod.\n2. **Online IDE (/code/compiler/ide):** محرر كود أونلاين بيشغّل JavaScript و TypeScript و Python (WASM) و C++ و Java.\n3. **Collections (/collections):** 5 تجميعات جاهزة للمشاريع مع تصدير Postman.\n4. **Project Ideas (/ideas):** أفكار مشاريع حقيقية للتدريب على كل Category و Collection.\n5. **Compare (/compare):** مقارنة الـ APIs جنباً إلى جنب.\n6. **Guide (/guide) & Status (/status) & Proxy (/proxy):** شرح كامل وحالة الـ APIs وبروكسي CORS.`
       : `Here is everything available in Fetchly with zero sign-up:\n\n1. **API Explorer (/explorer):** Browse and test ${stats.total_apis} APIs live with JS, cURL, Python, and Flutter snippets plus TS/Dart/Zod models.\n2. **Online IDE (/code/compiler/ide):** Run JavaScript, TypeScript, Python (WASM), C++, and Java directly in the browser.\n3. **Collections (/collections):** 5 curated starter stacks with Postman export.\n4. **Project Ideas (/ideas):** Real build ideas and practice tracks across all 36 categories.\n5. **Compare (/compare), Guide (/guide), Status (/status), and Edge CORS Proxy (/proxy).**`;
+  } else if (
+    text.includes('مين بني') ||
+    text.includes('مين بن') ||
+    text.includes('مين عمل') ||
+    text.includes('مين عمليك') ||
+    text.includes('اللي بني') ||
+    text.includes('who built') ||
+    text.includes('who made') ||
+    text.includes('created you') ||
+    text.includes('founder') ||
+    text.includes('كمال')
+  ) {
+    answer = locale === 'ar'
+      ? "تم تصميم وتطوير منصة Fetchly بواسطة مهندس البرمجيات كمال أبو عيد (Kamal Abou Eid) من الإسكندرية، لتوفير دليل مجاني مفتوح للـ APIs ومحرّر كود أونلاين للمطورين."
+      : "Fetchly was designed and built by software engineer Kamal Abou Eid (@kamalaboueidd) from Alexandria, Egypt, as an open, zero-friction API directory and browser IDE.";
   } else if (messages.length <= 1 && (text.includes('hi') || text.includes('hello') || text.includes('اهلا') || text.includes('سلام') || text.includes('ازيك'))) {
     answer = locale === 'ar'
       ? "أهلاً بك! أنا Fetchly، رفيقك البرمجي على المنصة. أقدر أساعدك تلاقي APIs مجانية مناسبة لمشروعك، تقارن بينها، أو أجاوبك في أي سؤال برمجي. تحب تبدأ بإيه؟"

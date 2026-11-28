@@ -94,8 +94,13 @@ export const AssistantIsland: React.FC = () => {
       const isArabic = /[\u0600-\u06FF]/.test(trimmed);
       const locale = isArabic ? 'ar' : 'en';
 
+      const payloadMessages = nextMessages
+        .filter((m) => m.content.trim().length > 0)
+        .slice(-10)
+        .map((m) => ({ role: m.role, content: m.content }));
+
       const payload = {
-        messages: nextMessages.map((m) => ({ role: m.role, content: m.content })),
+        messages: payloadMessages,
         locale,
         stream: true
       };
@@ -116,7 +121,8 @@ export const AssistantIsland: React.FC = () => {
           const errData = await response.json().catch(() => ({}));
           errDesc = errData.error || 'Too many messages. Wait a few minutes.';
         } else if (response.status === 400) {
-          errDesc = 'Message too long.';
+          const errData = await response.json().catch(() => ({}));
+          errDesc = errData.error || 'Invalid request.';
         }
         setMessages((prev) =>
           prev.map((m) => (m.id === assistantMsgId ? { ...m, isStreaming: false, error: errDesc } : m))

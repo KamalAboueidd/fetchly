@@ -5,7 +5,7 @@ export const STT_MODEL = "whisper-large-v3";
 export const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
 
 export const LIMITS = {
-  MAX_TURNS: 20,
+  MAX_TURNS: 40,
   MAX_USER_MSG_CHARS: 2000,
   MAX_OUTPUT_TOKENS: 900,
   MAX_IMAGES: 2,
