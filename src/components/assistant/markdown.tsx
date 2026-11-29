@@ -97,7 +97,10 @@ const isSeparatorRow = (cells: string[]) => cells.length > 0 && cells.every((c) 
 
 export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
   const clean = normalizeHtmlToMarkdown(stripEmoji(content || ''));
-  const isDocRtl = /[\u0600-\u06FF]/.test(clean);
+  const proseOnly = clean.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+  const arCount = (proseOnly.match(/[\u0600-\u06FF]/g) || []).length;
+  const enCount = (proseOnly.match(/[A-Za-z]/g) || []).length;
+  const isDocRtl = arCount > 0 && arCount >= enCount * 0.35;
   const textDir: 'rtl' | 'ltr' = isDocRtl ? 'rtl' : 'ltr';
   const lines = clean.split('\n');
   const elements: React.ReactNode[] = [];

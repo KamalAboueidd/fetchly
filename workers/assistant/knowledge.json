@@ -2,7 +2,7 @@
   "platform": {
     "name": "Fetchly",
     "purpose": "Free open directory and developer workbench for 800 public APIs, online multi-language IDE, project ideas, comparisons, and CORS-safe testing",
-    "author": "Kamal Abou Eid (كمال أبو عيد — @kamalaboueidd)",
+    "author": "Kamal Abou Eid (@kamalaboueidd)",
     "url": "https://fetchhly.vercel.app",
     "apis_count": 800,
     "no_key_count": 781,
