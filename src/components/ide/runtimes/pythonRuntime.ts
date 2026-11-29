@@ -68,9 +68,12 @@ export const pythonRuntimeAdapter: RuntimeAdapter = {
       if (code.includes('input(')) {
         context.onLog('system', '[WAITING FOR INPUT] Python input requested...');
         const userInput = await ideActions.requestStdin('Python input:');
+        const inputLines = (userInput || '').split('\n');
+        let lineIdx = 0;
         pyodide.setStdin({
           stdin: () => {
-            return userInput + '\n';
+            if (lineIdx >= inputLines.length) return undefined;
+            return inputLines[lineIdx++] + '\n';
           },
         });
       }

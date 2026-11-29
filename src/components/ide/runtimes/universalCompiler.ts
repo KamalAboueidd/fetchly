@@ -17,17 +17,22 @@ function stripAnsi(str: string): string {
   return str.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
 }
 
-// 1. Strict AST & Pre-Compiler Syntax Validator
+// 1. Pre-Compiler Guard (Arabic tokens outside strings/comments + entry point check)
+// Real syntax, semicolons, templates, comments, and multi-line statements are validated by GCC / JDK.
 export function validateSourceSyntax(code: string, fileName: string, lang: string): CompilerDiagnostic | null {
   const lines = code.split('\n');
 
-  // Strip string literals to inspect bare code syntax
-  const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+  // Strip comments and string literals before checking for stray non-ASCII/Arabic identifiers
+  const stripCommentsAndStrings = (src: string) =>
+    src
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/.*$/gm, '')
+      .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
 
-  // Check for invalid non-ASCII / unexpected symbols outside strings
+  const codeWithoutStrings = stripCommentsAndStrings(code);
   if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
     for (let i = 0; i < lines.length; i++) {
-      const lineWithoutStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+      const lineWithoutStr = stripCommentsAndStrings(lines[i]);
       const match = lineWithoutStr.match(/[\u0600-\u06FF]+/);
       if (match && match.index !== undefined) {
         return {
@@ -41,161 +46,14 @@ export function validateSourceSyntax(code: string, fileName: string, lang: strin
     }
   }
 
-  // Check for unclosed string literals
-  for (let i = 0; i < lines.length; i++) {
-    const rawLine = lines[i];
-    const trimmed = rawLine.trim();
-    if (trimmed.startsWith('//') || trimmed.startsWith('#')) continue;
-
-    let inDouble = false;
-    let inSingle = false;
-    let col = 1;
-    for (let c = 0; c < rawLine.length; c++) {
-      const ch = rawLine[c];
-      const prev = c > 0 ? rawLine[c - 1] : '';
-      if (ch === '"' && prev !== '\\') {
-        inDouble = !inDouble;
-        col = c + 1;
-      } else if (ch === "'" && prev !== '\\') {
-        inSingle = !inSingle;
-        col = c + 1;
-      }
-    }
-    if (inDouble || inSingle) {
-      return {
-        file: fileName,
-        line: i + 1,
-        column: col,
-        message: `syntax error: unclosed string literal`,
-        severity: 'error',
-      };
-    }
-  }
-
-  // Check curly brace balancing
-  const openBraces: { line: number; col: number }[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const lineStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
-    for (let c = 0; c < lineStr.length; c++) {
-      if (lineStr[c] === '{') openBraces.push({ line: i + 1, col: c + 1 });
-      else if (lineStr[c] === '}') {
-        if (openBraces.length === 0) {
-          return {
-            file: fileName,
-            line: i + 1,
-            column: c + 1,
-            message: `syntax error: unexpected '}' without opening '{'`,
-            severity: 'error',
-          };
-        }
-        openBraces.pop();
-      }
-    }
-  }
-  if (openBraces.length > 0) {
-    const last = openBraces[openBraces.length - 1];
-    return {
-      file: fileName,
-      line: last.line,
-      column: last.col,
-      message: `syntax error: unclosed '{' (missing matching '}')`,
-      severity: 'error',
-    };
-  }
-
-  // Check parentheses balancing
-  const openParens: { line: number; col: number }[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const lineStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
-    for (let c = 0; c < lineStr.length; c++) {
-      if (lineStr[c] === '(') openParens.push({ line: i + 1, col: c + 1 });
-      else if (lineStr[c] === ')') {
-        if (openParens.length === 0) {
-          return {
-            file: fileName,
-            line: i + 1,
-            column: c + 1,
-            message: `syntax error: unexpected ')' without opening '('`,
-            severity: 'error',
-          };
-        }
-        openParens.pop();
-      }
-    }
-  }
-  if (openParens.length > 0) {
-    const last = openParens[openParens.length - 1];
-    return {
-      file: fileName,
-      line: last.line,
-      column: last.col,
-      message: `syntax error: unclosed '(' (missing matching ')')`,
-      severity: 'error',
-    };
-  }
-
-  // Check for invalid scope tokens (e.g., :::, ::::, ::;) in C/C++
-  if (lang === 'cpp' || lang === 'c') {
-    for (let i = 0; i < lines.length; i++) {
-      const lineWithoutStr = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
-      const trimmed = lineWithoutStr.trim();
-      if (trimmed.startsWith('//') || trimmed.startsWith('/*')) continue;
-
-      const multiColonMatch = lineWithoutStr.match(/:{3,}/);
-      if (multiColonMatch && multiColonMatch.index !== undefined) {
-        return {
-          file: fileName,
-          line: i + 1,
-          column: multiColonMatch.index + 1,
-          message: `error: expected unqualified-id before '${multiColonMatch[0]}' token`,
-          severity: 'error',
-        };
-      }
-
-      const colonSemiMatch = lineWithoutStr.match(/::;/);
-      if (colonSemiMatch && colonSemiMatch.index !== undefined) {
-        return {
-          file: fileName,
-          line: i + 1,
-          column: colonSemiMatch.index + 1,
-          message: `error: expected unqualified-id before ';' token`,
-          severity: 'error',
-        };
-      }
-    }
-  }
-
   // Check required entry points
   if (lang === 'cpp' || lang === 'c') {
-    if (!code.includes('main(')) {
+    if (!/\bmain\s*\(/.test(codeWithoutStrings)) {
       return { file: fileName, line: 1, column: 1, message: "undefined reference to `main' (ld error: entry point missing)", severity: 'error' };
     }
   } else if (lang === 'java') {
-    if (!code.includes('main(')) {
+    if (!/\bmain\s*\(/.test(codeWithoutStrings)) {
       return { file: fileName, line: 1, column: 1, message: 'Error: Main method not found in class (public static void main(String[] args))', severity: 'error' };
-    }
-  }
-
-  // Semicolon checks for C-style compiled languages
-  if (['c', 'cpp', 'java'].includes(lang)) {
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
-      if (line.startsWith('//') || line.startsWith('#') || line.startsWith('/*') || line.endsWith('*/')) continue;
-      if (line.endsWith('{') || line.endsWith('}') || line.endsWith(':')) continue;
-      if (line.startsWith('#include') || line.startsWith('import ') || line.startsWith('using ') || line.startsWith('package ')) continue;
-      if (line.endsWith(';')) continue;
-      if (/^(if|for|while|switch|catch)\s*\(/.test(line)) continue;
-      if (/^(class|struct|namespace|enum|public|private|protected)\b/.test(line)) continue;
-      if (/^(\w+\s+)*\w+\s*\([^)]*\)\s*$/.test(line)) continue;
-
-      return {
-        file: fileName,
-        line: i + 1,
-        column: line.length + 1,
-        message: `syntax error: expected ';' before end of line`,
-        severity: 'error',
-      };
     }
   }
 
@@ -408,8 +266,8 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
   if (lang === 'cpp' || lang === 'c' || lang === 'java') {
     let userStdinValue = '';
     const needsInput = lang === 'java'
-      ? /Scanner|System\.in|BufferedReader/.test(code)
-      : /scanf|std::cin|gets|fgets/.test(code);
+      ? /\b(Scanner|System\.in|BufferedReader)\b/.test(code)
+      : /\b(scanf|cin|getline|gets|fgets)\b/.test(code);
     if (needsInput) {
       context.onLog('system', '[WAITING FOR INPUT] Program requires stdin...');
       userStdinValue = await ideActions.requestStdin('Input:');

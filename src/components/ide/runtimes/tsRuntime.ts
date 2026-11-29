@@ -25,7 +25,8 @@ function transpileTypeScript(code: string): { js: string; error?: string; line?:
     js = js.replace(/type\s+[a-zA-Z0-9_]+\s*=[\s\S]*?;/g, '');
 
     // Strip function parameter & variable type annotations: e.g. (x: number, y: string): void
-    js = js.replace(/:\s*([A-Za-z0-9_<>\[\]|&\s]+)(?=[,)={;])/g, '');
+    // Avoid stripping object literal values like { a: 1, b: true }
+    js = js.replace(/:\s*(?!(?:\d+|true|false|null|undefined)\b)([A-Za-z_][A-Za-z0-9_<>\[\]|&\s]*)(?=[,)={;])/g, '');
 
     // Strip 'as <Type>' casts
     js = js.replace(/\s+as\s+[A-Za-z0-9_<>[\]]+/g, '');

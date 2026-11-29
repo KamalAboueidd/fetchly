@@ -101,7 +101,7 @@ export const TerminalPanel: React.FC = () => {
                 }}
               >
                 <span className="text-[10px] shrink-0 opacity-60 font-mono" style={{ color: textFaint }}>{log.timestamp}</span>
-                <pre className="flex-1 whitespace-pre-wrap break-all font-mono">{log.message}</pre>
+                <pre className={`flex-1 font-mono ${isError || isWarn || isSystem ? 'whitespace-pre-wrap break-words' : 'whitespace-pre'}`}>{log.message}</pre>
                 {log.executionTimeMs !== undefined && (
                   <span className="text-[10px] shrink-0 flex items-center gap-0.5 opacity-60 font-mono" style={{ color: textFaint }}>
                     <Clock className="w-2.5 h-2.5" />
