@@ -331,7 +331,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       {/* Mobile Desktop Recommendation Dialog with Backdrop Blur (English only, clean icon with no background box) */}
       {showDesktopRecommendation && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
+          className="fixed inset-0 z-[100] h-[100dvh] w-screen flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
           role="dialog"
           aria-modal="true"
           aria-labelledby="desktop-rec-title"
