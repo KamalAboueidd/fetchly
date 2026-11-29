@@ -21,6 +21,8 @@ export function buildSystemPrompt(activeMode = 'tools', fallbackContext = null) 
       programs: 'DEPI (Best Project in Alexandria for TaskFlow), ITI, NTI (>90%), hackathons',
       projects: (knowledge.creator?.key_projects || []).map(p => `${p.name}: ${p.summary}`),
       profiles: 'Codeforces, Codewars, Hashnode, Medium, YouTube, GitHub @kamalaboueidd',
+      email: knowledge.creator?.email,
+      phone: knowledge.creator?.phone,
     },
     pages: (knowledge.pages || []).map(p => `${p.path} (${p.name})`),
     available_features: (knowledge.features || []).filter(f => f.status === 'available').map(f => f.name),
