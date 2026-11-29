@@ -97,6 +97,8 @@ const isSeparatorRow = (cells: string[]) => cells.length > 0 && cells.every((c) 
 
 export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
   const clean = normalizeHtmlToMarkdown(stripEmoji(content || ''));
+  const isDocRtl = /[\u0600-\u06FF]/.test(clean);
+  const textDir: 'rtl' | 'ltr' = isDocRtl ? 'rtl' : 'ltr';
   const lines = clean.split('\n');
   const elements: React.ReactNode[] = [];
 
@@ -124,12 +126,13 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
       elements.push(
         <ListTag
           key={`list-${keyPrefix}`}
+          dir={textDir}
           className={`${listType === 'ul' ? 'list-disc' : 'list-decimal'} list-inside space-y-1 my-1.5 text-xs text-[var(--text)] leading-[1.7]`}
         >
           {listItems.map((item, idx) => (
             <li
               key={idx}
-              dir="auto"
+              dir={textDir}
               dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(item) }}
             />
           ))}
@@ -231,7 +234,7 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
       elements.push(
         <h3
           key={`h-${i}`}
-          dir="auto"
+          dir={textDir}
           className="text-sm font-bold text-[var(--text)] mt-2.5 mb-1"
           dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(headingText) }}
         />
@@ -244,8 +247,8 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
       elements.push(
         <blockquote
           key={`bq-${i}`}
-          dir="auto"
-          className="border-l-2 border-[var(--border)] pl-3 my-2 text-[var(--text-muted)] italic text-xs"
+          dir={textDir}
+          className="border-s-2 border-[var(--border)] ps-3 my-2 text-[var(--text-muted)] italic text-xs"
           dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(quoteText) }}
         />
       );
@@ -256,11 +259,10 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
     elements.push(
       <p
         key={`p-${i}`}
-        dir="auto"
+        dir={textDir}
         className="my-1 text-xs leading-[1.75] text-[var(--text)]"
         style={{
-          fontFamily: 'var(--font-sans, "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif)',
-          unicodeBidi: 'plaintext'
+          fontFamily: 'var(--font-sans, "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif)'
         }}
         dangerouslySetInnerHTML={{ __html: html }}
       />
@@ -281,7 +283,7 @@ export const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => 
   flushTable('end');
   flushList('end');
 
-  return <div className="space-y-1 w-full">{elements}</div>;
+  return <div dir={textDir} className="space-y-1 w-full">{elements}</div>;
 };
 
 export default MarkdownRenderer;
