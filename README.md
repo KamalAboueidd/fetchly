@@ -266,6 +266,20 @@ npm run build
 - **Assistant & Reviews Worker:** `cd workers/assistant && npx wrangler dev` (see [workers/assistant/README.md](workers/assistant/README.md))
 - **Edge CORS Proxy Worker:** `cd workers/proxy && npx wrangler dev` (see [workers/proxy/README.md](workers/proxy/README.md))
 
+### Automated Testing (Vitest)
+
+Fetchly uses **Vitest**, **jsdom**, and **React Testing Library** to verify both core **API Explorer** features (case- and symbol-insensitive search, tab/filter state, deterministic TypeScript/Zod/Dart model generation, and search modal UI) and **Multi-Language IDE** features (`stdin` input analysis for C++/C/Java/Python, compiler syntax validation, JS/TS runtimes, and `TerminalPanel` / `IdeFooter` UI):
+
+```bash
+npm test
+```
+
+Or run in interactive watch mode during development:
+
+```bash
+npm run test:watch
+```
+
 ---
 
 ## Security & License
