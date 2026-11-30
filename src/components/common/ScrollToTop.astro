@@ -8,17 +8,18 @@
   type="button"
   aria-label="Scroll to top"
   title="Back to top"
-  class="fixed left-4 sm:left-6 bottom-5 sm:bottom-6 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-[var(--text)] shadow-sm hover:shadow-md hover:border-[var(--accent)]/60 hover:text-[var(--accent)] hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer select-none opacity-0 pointer-events-none translate-y-3 scale-95 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+  style="background-color: var(--surface);"
+  class="group fixed left-4 sm:left-6 bottom-5 sm:bottom-6 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border border-[var(--border)] text-[var(--accent)] shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer select-none opacity-0 pointer-events-none translate-y-3 scale-95 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="2.2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="w-4 h-4 transition-transform duration-200"
+    class="w-4 h-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
     aria-hidden="true"
   >
     <path d="M12 19V5" />
