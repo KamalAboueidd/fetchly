@@ -58,8 +58,8 @@ export const IDE_TEMPLATES: ProjectTemplate[] = [
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background: #080808;
-  color: #f4f4f5;
+  background: #ffffff;
+  color: #18181b;
   display: flex;
   justify-content: center;
   align-items: center;
