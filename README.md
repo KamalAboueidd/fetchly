@@ -40,6 +40,10 @@ Finding a reliable free public API usually means opening twenty browser tabs, re
 
 We built Fetchly to replace fragmented API lists with one calm, fast, zero-sign-up developer workbench:
 
+<p align="center">
+  <img src="src/assets/Readme/fetchly-problems-solved.jpg" alt="Why We Built Fetchly and Problems It Solves" width="100%" />
+</p>
+
 | Common Developer Pain | How Fetchly Solves It |
 | :--- | :--- |
 | **Stale links & surprise paywalls** | Honest metadata up front for all **800 APIs** — auth requirements (`781` need no key), expected CORS, and free-tier limits. |
@@ -191,6 +195,10 @@ All Fetchly pages — including the Landing Page, Collections, Project Ideas, Gu
 ## Engineering Challenges & How We Solved Them
 
 Building an all-in-one API directory, edge proxy, multi-language IDE, and bilingual AI assistant came with real technical hurdles:
+
+<p align="center">
+  <img src="src/assets/Readme/fetchly-engineering-challenges.jpg" alt="Engineering Challenges and How We Solved Them" width="100%" />
+</p>
 
 - **Bypassing Browser CORS Safely (Without Creating an Open Proxy):**
   Instead of proxying arbitrary URLs, `workers/proxy` enforces a strict catalog allowlist, allows read-only `GET` requests only, blocks private/loopback/metadata IP ranges, and applies rate limiting per visitor.
