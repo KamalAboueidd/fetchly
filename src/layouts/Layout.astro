@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import SplashLoader from '../components/SplashLoader.astro';
+import ScrollToTop from '../components/common/ScrollToTop.astro';
 import { ASSISTANT_READY } from '../config.ts';
 import { AssistantIsland } from '../components/assistant/AssistantIsland.tsx';
 
@@ -28,6 +29,12 @@ const {
 
 const siteUrl = Astro.site ?? new URL('https://fetchhly.vercel.app');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const currentPath = Astro.url.pathname;
+const showScrollToTop =
+  !currentPath.startsWith('/explorer') &&
+  !currentPath.startsWith('/code/') &&
+  currentPath !== '/ide' &&
+  currentPath !== '/ide/';
 
 const baseSchemas = [
   {
@@ -159,6 +166,7 @@ const fullJsonLd = {
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--accent)] selection:text-white w-full max-w-full">
     <SplashLoader />
     <slot />
+    {showScrollToTop && <ScrollToTop />}
     {ASSISTANT_READY && !hideAssistant && <AssistantIsland client:idle />}
   </body>
 </html>

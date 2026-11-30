@@ -1,0 +1,86 @@
+---
+// Lightweight, zero-framework Scroll-to-Top button:
+// Hidden while actively scrolling, fades in smoothly once scrolling pauses below 360px.
+---
+
+<button
+  id="fetchly-scroll-top"
+  type="button"
+  aria-label="Scroll to top"
+  title="Back to top"
+  class="fixed left-4 sm:left-6 bottom-5 sm:bottom-6 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center bg-[var(--surface)]/90 backdrop-blur-md border border-[var(--border)] text-[var(--text)] shadow-sm hover:shadow-md hover:border-[var(--accent)]/60 hover:text-[var(--accent)] hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer select-none opacity-0 pointer-events-none translate-y-3 scale-95 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="w-4 h-4 transition-transform duration-200"
+    aria-hidden="true"
+  >
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  function initScrollToTop() {
+    const btn = document.getElementById('fetchly-scroll-top');
+    if (!btn) return;
+
+    let stopTimer: ReturnType<typeof setTimeout> | null = null;
+    const THRESHOLD = 360;
+    const IDLE_DELAY_MS = 220;
+
+    const showBtn = () => {
+      btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3', 'scale-95');
+      btn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0', 'scale-100');
+    };
+
+    const hideBtn = () => {
+      btn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0', 'scale-100');
+      btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3', 'scale-95');
+    };
+
+    const onScroll = () => {
+      // Hide while actively scrolling so it never distracts
+      hideBtn();
+      if (stopTimer) clearTimeout(stopTimer);
+
+      if (window.scrollY > THRESHOLD) {
+        stopTimer = setTimeout(() => {
+          if (window.scrollY > THRESHOLD) showBtn();
+        }, IDLE_DELAY_MS);
+      }
+    };
+
+    const onClick = () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hideBtn();
+      window.scrollTo({
+        top: 0,
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', onClick);
+
+    // Cleanup on Astro view transitions if any
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        if (stopTimer) clearTimeout(stopTimer);
+        window.removeEventListener('scroll', onScroll);
+        btn.removeEventListener('click', onClick);
+      },
+      { once: true }
+    );
+  }
+
+  initScrollToTop();
+  document.addEventListener('astro:page-load', initScrollToTop);
+</script>
