@@ -5,12 +5,18 @@ import { ideStore } from '../store/ideStore';
 function validateJsSyntax(code: string, fileName: string): { error: string; line: number; column?: number } | null {
   if (!code || !code.trim()) return null;
 
-  // Check for Arabic or unexpected non-ASCII tokens typed as code
-  const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+  // Check for Arabic or unexpected non-ASCII tokens outside strings & comments
+  const stripCommentsAndStrings = (src: string) =>
+    src
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/.*$/gm, '')
+      .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+
+  const codeWithoutStrings = stripCommentsAndStrings(code);
   if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
     const lines = code.split('\n');
     for (let i = 0; i < lines.length; i++) {
-      const match = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""').match(/[\u0600-\u06FF]+/);
+      const match = stripCommentsAndStrings(lines[i]).match(/[\u0600-\u06FF]+/);
       if (match) {
         return {
           error: `SyntaxError: Unexpected token '${match[0]}'`,

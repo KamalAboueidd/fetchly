@@ -1,22 +1,29 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 
+function stripCommentsAndStrings(code: string): string {
+  return code
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+    .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+}
+
 function validateJavaScript(code: string, fileName: string): string | null {
   if (!code || !code.trim()) return null;
 
-  // Check for Arabic or unexpected non-ASCII identifiers typed as code
-  const codeWithoutStrings = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""');
+  // Check for Arabic or unexpected non-ASCII identifiers outside strings & comments
+  const codeWithoutStrings = stripCommentsAndStrings(code);
   if (/[\u0600-\u06FF]/.test(codeWithoutStrings)) {
     const lines = code.split('\n');
     for (let i = 0; i < lines.length; i++) {
-      const match = lines[i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`/g, '""').match(/[\u0600-\u06FF]+/);
+      const match = stripCommentsAndStrings(lines[i]).match(/[\u0600-\u06FF]+/);
       if (match) {
         return `SyntaxError: Unexpected token '${match[0]}' (${fileName}:${i + 1}:${(match.index || 0) + 1})`;
       }
     }
   }
 
-  // Syntax compilation check
-  if (!/^\s*(import|export)\s+/m.test(code)) {
+  // Syntax compilation check (skip for .ts files containing type syntax)
+  if (!fileName.endsWith('.ts') && !/^\s*(import|export)\s+/m.test(code)) {
     try {
       new Function(code);
       return null;
@@ -41,8 +48,11 @@ function validateJavaScript(code: string, fileName: string): string | null {
 }
 
 function validateCss(css: string, fileName: string): string | null {
-  const opens = (css.match(/\{/g) || []).length;
-  const closes = (css.match(/\}/g) || []).length;
+  const cleanCss = css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
+  const opens = (cleanCss.match(/\{/g) || []).length;
+  const closes = (cleanCss.match(/\}/g) || []).length;
   if (opens !== closes) {
     return `CSS SyntaxError: Mismatched curly braces in ${fileName} (opened: ${opens}, closed: ${closes})`;
   }
@@ -60,9 +70,11 @@ export const webRuntimeAdapter: RuntimeAdapter = {
     context.onStatusChange('running', 'Building sandbox...');
 
     try {
-      const htmlFile = context.files.find((f) => f.name.endsWith('.html'));
-      const cssFiles = context.files.filter((f) => f.name.endsWith('.css'));
-      const jsFiles = context.files.filter((f) => f.name.endsWith('.js') || f.name.endsWith('.ts'));
+      const htmlFile = context.entryFile?.name.toLowerCase().endsWith('.html')
+        ? context.entryFile
+        : context.files.find((f) => f.name.toLowerCase().endsWith('.html'));
+      const cssFiles = context.files.filter((f) => f.name.toLowerCase().endsWith('.css'));
+      const jsFiles = context.files.filter((f) => f.name.toLowerCase().endsWith('.js') || f.name.toLowerCase().endsWith('.ts'));
 
       // 1. Strict Syntax Pre-Validation for CSS
       for (const c of cssFiles) {
@@ -91,7 +103,7 @@ export const webRuntimeAdapter: RuntimeAdapter = {
         }
       }
 
-      const combinedCss = cssFiles.map((c) => c.content).join('\n\n');
+      const combinedCss = cssFiles.map((c) => c.content).join('\n\n').replace(/<\/style/gi, '<\\/style');
       const combinedJs = jsFiles.map((j) => j.content).join('\n\n');
       const safeJs = combinedJs.replace(/<\/script/gi, '<\\/script');
 
@@ -127,25 +139,29 @@ export const webRuntimeAdapter: RuntimeAdapter = {
       if (htmlFile) {
         let rawHtml = htmlFile.content;
 
-        // Strip any existing local <script src="..."></script> and local <link rel="stylesheet" href="..."> tags to avoid 404
-        rawHtml = rawHtml.replace(/<script\s+src\s*=\s*["'][^"']*["']\s*>\s*<\/script>/gi, '');
-        rawHtml = rawHtml.replace(/<link\b[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'](?!https?:\/\/)[^"']*["'][^>]*>/gi, '');
+        // Strip only local relative <script src="..."> and <link rel="stylesheet" href="..."> tags (keep https:// CDNs)
+        rawHtml = rawHtml.replace(/<script\b[^>]*\bsrc\s*=\s*["'](?!https?:\/\/|\/\/)[^"']*["'][^>]*>\s*<\/script>/gi, '');
+        rawHtml = rawHtml.replace(/<link\b[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'](?!https?:\/\/|\/\/)[^"']*["'][^>]*>/gi, '');
 
-        if (rawHtml.includes('<html') || rawHtml.includes('<!DOCTYPE') || rawHtml.includes('<!doctype')) {
-          if (rawHtml.includes('<head>')) {
-            rawHtml = rawHtml.replace('<head>', '<head><script>' + interceptor + '</scr' + 'ipt>');
+        if (/<html\b|<!doctype\b/i.test(rawHtml)) {
+          if (/<head\b[^>]*>/i.test(rawHtml)) {
+            rawHtml = rawHtml.replace(/<head\b[^>]*>/i, (m) => `${m}<script>${interceptor}</scr` + 'ipt>');
           } else {
-            rawHtml = rawHtml.replace(/<html[^>]*>/, '$&<head><script>' + interceptor + '</scr' + 'ipt></head>');
+            rawHtml = rawHtml.replace(/<html\b[^>]*>/i, (m) => `${m}<head><script>${interceptor}</scr` + 'ipt></head>');
           }
 
           if (combinedCss) {
-            rawHtml = rawHtml.replace('</head>', '<style>' + combinedCss + '</style></head>');
+            if (/<\/head>/i.test(rawHtml)) {
+              rawHtml = rawHtml.replace(/<\/head>/i, () => `<style>${combinedCss}</style></head>`);
+            } else {
+              rawHtml = `<style>${combinedCss}</style>` + rawHtml;
+            }
           }
 
           if (safeJs) {
             const wrappedScript = '<script>\ntry {\n' + safeJs + '\n} catch(err) { console.error(err.name + ": " + err.message); }\n</scr' + 'ipt>';
-            if (rawHtml.includes('</body>')) {
-              rawHtml = rawHtml.replace('</body>', wrappedScript + '</body>');
+            if (/<\/body>/i.test(rawHtml)) {
+              rawHtml = rawHtml.replace(/<\/body>/i, () => wrappedScript + '</body>');
             } else {
               rawHtml += wrappedScript;
             }
