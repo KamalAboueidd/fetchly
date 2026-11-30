@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useSnapshot } from 'valtio';
 import { Search, Loader2, X, Layers, Folder, Key, ShieldCheck, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
+import { matchesExplorerSearch } from './searchUtils';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
 
 interface Props {
@@ -73,7 +74,6 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
 
   // Filtered matching items
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const allApis = Object.values(apis);
 
     return allApis.filter((api) => {
@@ -82,13 +82,8 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
       if (filterType === 'key' && api.auth !== 'key') return false;
       if (filterType === 'cors' && !api.cors_expected) return false;
 
-      // Filter by text
-      if (!q) return true;
-      const nameMatch = api.name.toLowerCase().includes(q);
-      const idMatch = api.id.toLowerCase().includes(q);
-      const catMatch = (api.category || '').toLowerCase().includes(q);
-      const noteMatch = (api.note || '').toLowerCase().includes(q);
-      return nameMatch || idMatch || catMatch || noteMatch;
+      // Filter by text (case & punctuation insensitive)
+      return matchesExplorerSearch(api, query);
     }).slice(0, 30);
   }, [apis, query, filterType]);
 

@@ -37,6 +37,7 @@ import {
   Download,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
+import { matchesExplorerSearch } from './searchUtils';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
 import { SIDEBAR_GROUP_MIN } from '../../config';
 
@@ -86,11 +87,6 @@ function getCollectionIcon(id: string) {
   return Folder;
 }
 
-// Normalize search text by ignoring case, whitespace, hyphens, underscores, dots, etc.
-function normalizeSearchText(str: string): string {
-  return (str || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
-}
-
 interface TreeItemDescriptor {
   domId: string;
   key: string;
@@ -112,10 +108,6 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
 
   // Filter APIs based on search query, auth filter, and cors filter (B4)
   const matchingApiIds = useMemo(() => {
-    const rawQ = snap.searchQuery.trim().toLowerCase();
-    const normQ = normalizeSearchText(rawQ);
-    const words = rawQ.split(/\s+/).filter(Boolean);
-
     const matches = new Set<string>();
 
     for (const api of Object.values(apis)) {
@@ -127,33 +119,8 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
       // CORS filter check
       if (snap.corsFilter && api.cors_expected !== true) continue;
 
-      // Search query check
-      if (normQ) {
-        const nameNorm = normalizeSearchText(api.name);
-        const idNorm = normalizeSearchText(api.id);
-        const catNorm = normalizeSearchText(api.category);
-        const noteNorm = api.note ? normalizeSearchText(api.note) : '';
-
-        const directMatch =
-          nameNorm.includes(normQ) ||
-          idNorm.includes(normQ) ||
-          catNorm.includes(normQ) ||
-          (api.collections && api.collections.some((col) => normalizeSearchText(col).includes(normQ))) ||
-          (normQ.length >= 3 && noteNorm.includes(normQ));
-
-        if (!directMatch) {
-          if (words.length > 1) {
-            const fullHaystack = `${api.name} ${api.category} ${api.note || ''}`.toLowerCase();
-            const normHaystack = normalizeSearchText(fullHaystack);
-            const allWords = words.every(
-              (w) => fullHaystack.includes(w) || normHaystack.includes(normalizeSearchText(w))
-            );
-            if (!allWords) continue;
-          } else {
-            continue;
-          }
-        }
-      }
+      // Search query check (case & punctuation insensitive)
+      if (!matchesExplorerSearch(api, snap.searchQuery)) continue;
 
       matches.add(api.id);
     }

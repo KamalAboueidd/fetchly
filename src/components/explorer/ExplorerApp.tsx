@@ -9,6 +9,7 @@ import { ExplorerDetail } from './ExplorerDetail';
 import { ExplorerHelpMenu } from './ExplorerHelpMenu';
 import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
 import { ExplorerSearchModal } from './ExplorerSearchModal';
+import { matchesExplorerSearch } from './searchUtils';
 import type { ExplorerProps } from './types';
 import logo from '../../assets/logo.webp';
 
@@ -160,9 +161,6 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
 
   const matchingCount = useMemo(() => {
     if (!isFilterActive) return totalApis;
-    const rawQ = snap.searchQuery.trim().toLowerCase();
-    const normQ = rawQ.replace(/[\s\-_./\\+]/g, '');
-    const words = rawQ.split(/\s+/).filter(Boolean);
 
     let count = 0;
     for (const api of Object.values(apis)) {
@@ -170,34 +168,7 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       if (snap.authFilter === 'key' && api.auth !== 'key') continue;
       if (snap.authFilter === 'service' && api.auth !== 'service') continue;
       if (snap.corsFilter && api.cors_expected !== true) continue;
-
-      if (normQ) {
-        const nameNorm = api.name.toLowerCase().replace(/[\s\-_./\\+]/g, '');
-        const idNorm = api.id.toLowerCase().replace(/[\s\-_./\\+]/g, '');
-        const catNorm = (api.category || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
-        const noteNorm = (api.note || '').toLowerCase().replace(/[\s\-_./\\+]/g, '');
-
-        const directMatch =
-          nameNorm.includes(normQ) ||
-          idNorm.includes(normQ) ||
-          catNorm.includes(normQ) ||
-          (api.collections &&
-            api.collections.some((col) => col.toLowerCase().replace(/[\s\-_./\\+]/g, '').includes(normQ))) ||
-          (normQ.length >= 3 && noteNorm.includes(normQ));
-
-        if (!directMatch) {
-          if (words.length > 1) {
-            const full = `${api.name} ${api.category} ${api.note || ''}`.toLowerCase();
-            const normFull = full.replace(/[\s\-_./\\+]/g, '');
-            const allWords = words.every(
-              (w) => full.includes(w) || normFull.includes(w.replace(/[\s\-_./\\+]/g, ''))
-            );
-            if (!allWords) continue;
-          } else {
-            continue;
-          }
-        }
-      }
+      if (!matchesExplorerSearch(api, snap.searchQuery)) continue;
       count++;
     }
     return count;
