@@ -34,16 +34,19 @@
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online.webp" alt="Fetchly Landing Page" width="100%" />
 </p>
 
-## Why Fetchly Exists
+## Why We Built Fetchly & Problems It Solves
 
-Finding a free public API usually means opening twenty browser tabs, reading outdated blog posts, discovering hidden paywalls, or getting blocked by CORS the moment you call `fetch()` from localhost.
+Finding a reliable free public API usually means opening twenty browser tabs, reading outdated blog posts, hitting dead GitHub links, discovering hidden paywalls, or getting blocked by CORS the moment you call `fetch()` from `localhost`.
 
-Fetchly solves this in one calm, fast, open-source developer workbench:
+We built Fetchly to replace fragmented API lists with one calm, fast, zero-sign-up developer workbench:
 
-- **Zero Sign-Up, Zero Friction:** Every page, endpoint runner, code snippet, and compiler runs directly in your browser without creating an account.
-- **Honest Metadata Up Front:** Every API clearly states whether it requires a key, whether it supports browser CORS, and what its free-tier limits look like.
-- **Instant Live Testing:** Edit query parameters, inspect response headers and status codes, and copy working code in JavaScript, cURL, Python, or Flutter.
-- **Type-Safe Models Out of the Box:** Generate TypeScript interfaces, Dart classes, and Zod schemas directly from real responses.
+| Common Developer Pain | How Fetchly Solves It |
+| :--- | :--- |
+| **Stale links & surprise paywalls** | Honest metadata up front for all **800 APIs** — auth requirements (`781` need no key), expected CORS, and free-tier limits. |
+| **CORS errors during quick tests** | One-click allowlisted **Cloudflare Edge CORS Proxy** lets you test read-only `GET` endpoints directly in the browser. |
+| **Slow setup just to try an endpoint** | Built-in **Live Playground** edits query params, runs requests, and generates **JS / cURL / Python / Flutter** snippets + **TS / Dart / Zod** models. |
+| **Switching tabs to test code** | Integrated **Monaco Multi-Language IDE** runs JavaScript, TypeScript, Python (WASM), HTML/CSS, C, C++, and Java in one place. |
+| **Guessing which API is better** | **Side-by-Side Compare** evaluates up to 3 APIs across auth, CORS, rate limits, and automated health checks. |
 
 ---
 
@@ -119,7 +122,7 @@ Whether you already have a stack in mind or are wondering what to build next, Fe
 Test API integrations or run standalone code immediately in [fetchhly.vercel.app/code/compiler/ide](https://fetchhly.vercel.app/code/compiler/ide) — powered by Microsoft Monaco Editor.
 
 - **In-Browser Runtimes:** JavaScript (ES2024 sandboxed iframe), TypeScript, Python 3.12 (Pyodide WebAssembly), and HTML/CSS live preview.
-- **Remote Compilation:** C and C++ powered by GCC 13.2 via Compiler Explorer, plus client-side syntax validation for Java.
+- **Remote Compilation & Smart Stdin:** C, C++ (GCC 13.2), and Java (JDK 21) via Compiler Explorer, with automatic `stdin` analysis for `cin`, `scanf`, `Scanner`, and Python `input()`.
 - **Instant Project Sharing:** Share your entire multi-file workspace as a compressed **Shareable URL** or export it as a **JSON Bundle** with one click.
 - **IDE Reference Manual:** Full runtime and execution architecture documented at [fetchhly.vercel.app/ide/docs](https://fetchhly.vercel.app/ide/docs).
 
@@ -182,6 +185,23 @@ All Fetchly pages — including the Landing Page, Collections, Project Ideas, Gu
   - `workers/proxy` — Allowlisted Cloudflare Worker CORS proxy (`fetchly-proxy`)
   - `workers/assistant` — Cloudflare Worker AI Assistant (Groq tool-calling + streaming SSE) & Community Reviews backed by Cloudflare D1 (`fetchly-reviews`)
 - **SEO & Discovery:** Automated `@astrojs/sitemap` (`sitemap-index.xml`), structured JSON-LD schemas, and `robots.txt`
+
+---
+
+## Engineering Challenges & How We Solved Them
+
+Building an all-in-one API directory, edge proxy, multi-language IDE, and bilingual AI assistant came with real technical hurdles:
+
+- **Bypassing Browser CORS Safely (Without Creating an Open Proxy):**
+  Instead of proxying arbitrary URLs, `workers/proxy` enforces a strict catalog allowlist, allows read-only `GET` requests only, blocks private/loopback/metadata IP ranges, and applies rate limiting per visitor.
+- **Running Multiple Languages Safely in One Browser Tab:**
+  JS/TS execute inside a sandboxed `allow-scripts` iframe with a configurable watchdog timer, Python runs client-side via Pyodide WebAssembly, and C/C++/Java compile remotely via Compiler Explorer — backed by a static `stdin` analyzer that detects expected inputs (`cin`, `scanf`, `Scanner`, `input()`) before execution.
+- **Keeping AI Assistant Answers Grounded & Fast on Free-Tier Limits:**
+  The assistant worker (`workers/assistant`) uses server-side tool calling against the bundled 800-API catalog to prevent invented endpoints, skips redundant second-pass streaming calls when a direct answer is already returned (cutting Groq token/request usage in half), and automatically falls back across candidate models on `429` rate limits.
+- **Clean Bilingual (Arabic + English) Rendering in Chat:**
+  Naive `dir="auto"` flipped entire Arabic sentences to LTR whenever they started with an English API name (and flipped English sentences to RTL if they contained a single Arabic word). `MarkdownRenderer` now measures prose character ratios (excluding code blocks) to keep RTL/LTR natural while locking code blocks to `LTR`.
+- **Static Scale Across 820+ Pages:**
+  Pre-rendering 800+ individual API documentation and review routes in Astro 5 keeps production page loads instant with zero database dependency for the catalog, with documented `NODE_OPTIONS` heap sizing for local Windows builds.
 
 ---
 
