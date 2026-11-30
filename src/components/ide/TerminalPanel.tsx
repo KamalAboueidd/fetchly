@@ -8,15 +8,19 @@ export const TerminalPanel: React.FC = () => {
   const isDark = snap.theme === 'dark';
   const scrollRef = useRef<HTMLDivElement>(null);
   const [stdinInput, setStdinInput] = useState('');
-  const stdinInputRef = useRef<HTMLInputElement>(null);
+  const [stdinWarning, setStdinWarning] = useState<string | null>(null);
+  const [warnedValue, setWarnedValue] = useState<string | null>(null);
+  const stdinInputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [snap.logs.length, snap.isWaitingForStdin]);
+  }, [snap.logs.length, snap.isWaitingForStdin, stdinWarning]);
 
   useEffect(() => {
-    if (snap.isWaitingForStdin && stdinInputRef.current) {
-      stdinInputRef.current.focus();
+    if (snap.isWaitingForStdin) {
+      setStdinWarning(null);
+      setWarnedValue(null);
+      if (stdinInputRef.current) stdinInputRef.current.focus();
     }
   }, [snap.isWaitingForStdin]);
 
@@ -29,11 +33,31 @@ export const TerminalPanel: React.FC = () => {
   const textFaint = isDark ? '#52525B' : '#999999';
   const text = isDark ? '#FFFFFF' : '#1A1A1A';
 
-  const handleStdinSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitCurrentStdin = () => {
+    const trimmed = stdinInput.trim();
+    const minCount = snap.stdinMinCount || 0;
+    const tokens = trimmed ? trimmed.split(/\s+/) : [];
+
+    if (minCount > 1 && tokens.length < minCount && warnedValue !== trimmed) {
+      const labelNote = snap.stdinLabels.length > 0 ? ` (${snap.stdinLabels.join(', ')})` : '';
+      setStdinWarning(
+        `This code expects ${minCount} inputs${labelNote}, but you entered ${tokens.length}. Enter all values separated by space or Shift+Enter (e.g. "2 2"), or press Enter again to run anyway.`
+      );
+      setWarnedValue(trimmed);
+      if (stdinInputRef.current) stdinInputRef.current.focus();
+      return;
+    }
+
+    setStdinWarning(null);
+    setWarnedValue(null);
     ideActions.addLog('log', `> ${stdinInput}`);
     ideActions.submitStdin(stdinInput);
     setStdinInput('');
+  };
+
+  const handleStdinSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitCurrentStdin();
   };
 
   return (
@@ -115,22 +139,47 @@ export const TerminalPanel: React.FC = () => {
 
         {/* Interactive stdin prompt */}
         {snap.isWaitingForStdin && (
-          <form onSubmit={handleStdinSubmit} className="flex items-center gap-2 py-1 px-1.5 bg-[#F2481B]/10 border border-[#F2481B]/30 rounded mt-1">
-            <span className="text-[#F2481B] font-bold font-mono">&gt;</span>
-            {snap.stdinPrompt && <span className="text-white/80 font-mono text-xs">{snap.stdinPrompt}</span>}
-            <input
-              ref={stdinInputRef}
-              type="text"
-              value={stdinInput}
-              onChange={(e) => setStdinInput(e.target.value)}
-              placeholder="Enter program input and press Enter..."
-              className="flex-1 bg-transparent border-none outline-none font-mono text-xs text-white placeholder-white/40"
-            />
-            <button type="submit" className="text-xs px-2 py-0.5 bg-[#F2481B] text-white flex items-center gap-1 font-mono">
-              <CornerDownLeft className="w-3 h-3" />
-              <span>Send</span>
-            </button>
-          </form>
+          <div className="mt-1 space-y-1">
+            <form onSubmit={handleStdinSubmit} className="flex items-start gap-2 py-1.5 px-2 bg-[#F2481B]/10 border border-[#F2481B]/30 rounded">
+              <span className="text-[#F2481B] font-bold font-mono pt-0.5">&gt;</span>
+              {snap.stdinPrompt && (
+                <span className="font-mono text-xs shrink-0 pt-0.5" style={{ color: text }}>
+                  {snap.stdinPrompt}
+                </span>
+              )}
+              <textarea
+                ref={stdinInputRef}
+                rows={1}
+                value={stdinInput}
+                onChange={(e) => {
+                  setStdinInput(e.target.value);
+                  if (stdinWarning) setStdinWarning(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitCurrentStdin();
+                  }
+                }}
+                placeholder={
+                  snap.stdinMinCount > 1
+                    ? `Enter ${snap.stdinMinCount} values separated by space (e.g. 2 2) and press Enter...`
+                    : 'Enter program input and press Enter (Shift+Enter for new line)...'
+                }
+                className="flex-1 bg-transparent border-none outline-none font-mono text-xs resize-none leading-relaxed"
+                style={{ color: text }}
+              />
+              <button type="submit" className="text-xs px-2 py-0.5 bg-[#F2481B] text-white flex items-center gap-1 font-mono shrink-0 cursor-pointer">
+                <CornerDownLeft className="w-3 h-3" />
+                <span>Send</span>
+              </button>
+            </form>
+            {stdinWarning && (
+              <div className="px-2 py-1 text-[11px] font-mono text-amber-500 bg-amber-500/10 border border-amber-500/30 rounded">
+                {stdinWarning}
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>

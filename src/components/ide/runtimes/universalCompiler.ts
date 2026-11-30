@@ -1,5 +1,6 @@
 import type { ExecutionContext, RuntimeResult } from './types';
 import { ideActions } from '../store/ideStore';
+import { analyzeExpectedStdin } from './stdinAnalyzer';
 
 export interface CompilerDiagnostic {
   file: string;
@@ -265,12 +266,13 @@ export async function executeUniversalLanguage(context: ExecutionContext): Promi
   // Step 2: Handle C, C++, and Java -> Remote Compiler Explorer
   if (lang === 'cpp' || lang === 'c' || lang === 'java') {
     let userStdinValue = '';
-    const needsInput = lang === 'java'
-      ? /\b(Scanner|System\.in|BufferedReader)\b/.test(code)
-      : /\b(scanf|cin|getline|gets|fgets)\b/.test(code);
-    if (needsInput) {
-      context.onLog('system', '[WAITING FOR INPUT] Program requires stdin...');
-      userStdinValue = await ideActions.requestStdin('Input:');
+    const stdinInfo = analyzeExpectedStdin(code, lang);
+    if (stdinInfo.required) {
+      const waitMsg = stdinInfo.expectedCount > 1 && !stdinInfo.hasLoopInput
+        ? `[WAITING FOR INPUT] Program expects ${stdinInfo.expectedCount} inputs${stdinInfo.labels.length ? ` (${stdinInfo.labels.join(', ')})` : ''}...`
+        : '[WAITING FOR INPUT] Program requires stdin...';
+      context.onLog('system', waitMsg);
+      userStdinValue = await ideActions.requestStdin(stdinInfo.promptText, stdinInfo.minCount, stdinInfo.labels);
     }
 
     context.onStatusChange('running', `Compiling ${lang.toUpperCase()} via Compiler Explorer...`);

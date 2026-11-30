@@ -7,7 +7,7 @@ export const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
 export const LIMITS = {
   MAX_TURNS: 40,
   MAX_USER_MSG_CHARS: 2000,
-  MAX_OUTPUT_TOKENS: 900,
+  MAX_OUTPUT_TOKENS: 2048,
   MAX_IMAGES: 2,
   MAX_IMAGE_BYTES: 4 * 1024 * 1024, // 4 MB
   MAX_TOOL_CALLS: 4,

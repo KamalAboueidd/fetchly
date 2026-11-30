@@ -1,5 +1,6 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
 import { ideActions } from '../store/ideStore';
+import { analyzeExpectedStdin } from './stdinAnalyzer';
 
 let pyodideInstance: any = null;
 let pyodideLoadingPromise: Promise<any> | null = null;
@@ -65,9 +66,13 @@ export const pythonRuntimeAdapter: RuntimeAdapter = {
       });
 
       // Handle interactive stdin if code uses input()
-      if (code.includes('input(')) {
-        context.onLog('system', '[WAITING FOR INPUT] Python input requested...');
-        const userInput = await ideActions.requestStdin('Python input:');
+      const stdinInfo = analyzeExpectedStdin(code, 'python');
+      if (stdinInfo.required) {
+        const waitMsg = stdinInfo.expectedCount > 1 && !stdinInfo.hasLoopInput
+          ? `[WAITING FOR INPUT] Program expects ${stdinInfo.expectedCount} inputs${stdinInfo.labels.length ? ` (${stdinInfo.labels.join(', ')})` : ''}...`
+          : '[WAITING FOR INPUT] Python input requested...';
+        context.onLog('system', waitMsg);
+        const userInput = await ideActions.requestStdin(stdinInfo.promptText, stdinInfo.minCount, stdinInfo.labels);
         const inputLines = (userInput || '').split('\n');
         let lineIdx = 0;
         pyodide.setStdin({

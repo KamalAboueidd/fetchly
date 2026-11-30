@@ -505,6 +505,7 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   let selectedModel = uniqueModels[0];
   let toolRound = 0;
   const maxToolRounds = 2; // Keep at 2 rounds to stay well within free TPM budget
+  let directAnswerMessage = null;
 
   // Multi-round non-streamed tool execution loop
   while (toolRound < maxToolRounds) {
@@ -622,9 +623,28 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
         });
       }
     } else {
-      // No more tools requested, ready to stream final answer
+      // No more tools requested; reuse message.content directly if present to avoid a redundant 2nd Groq call
+      if (typeof message.content === 'string' && message.content.trim().length > 0) {
+        directAnswerMessage = message;
+      }
       break;
     }
+  }
+
+  // If the non-streamed round already produced a complete answer without needing a 2nd API call, emit it directly!
+  if (directAnswerMessage) {
+    if (directAnswerMessage.reasoning) {
+      yield { type: 'thought', delta: directAnswerMessage.reasoning };
+    }
+    const emittedEvents = [];
+    const processor = new MarkerStreamProcessor(catalogMap, (evt) => emittedEvents.push(evt));
+    processor.feed(directAnswerMessage.content);
+    processor.finish();
+    while (emittedEvents.length > 0) {
+      yield emittedEvents.shift();
+    }
+    yield { type: 'done' };
+    return;
   }
 
   yield {
@@ -632,24 +652,36 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
     delta: 'Synthesizing response with architectural guidance...\n'
   };
 
-  // Final streaming call
-  const streamResp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model: selectedModel,
-      messages: chatMessages,
-      stream: true,
-      temperature: 0.3,
-      max_tokens: LIMITS.MAX_OUTPUT_TOKENS
-    }),
-    signal
-  });
+  // Final streaming call (with automatic model fallback on 429/4xx)
+  const streamModels = [selectedModel, ...uniqueModels.filter((m) => m !== selectedModel)];
+  let streamResp = null;
+  for (const modelCandidate of streamModels) {
+    try {
+      const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: modelCandidate,
+          messages: chatMessages,
+          stream: true,
+          temperature: 0.3,
+          max_tokens: LIMITS.MAX_OUTPUT_TOKENS
+        }),
+        signal
+      });
+      if (resp.ok) {
+        streamResp = resp;
+        break;
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+    }
+  }
 
-  if (!streamResp.ok) {
+  if (!streamResp) {
     // If rate-limited or failed on streaming, smoothly fall back to local generator
     const lastUserMsg = messages[messages.length - 1]?.content || '';
     const isArabic = /[\u0600-\u06FF]/.test(lastUserMsg);

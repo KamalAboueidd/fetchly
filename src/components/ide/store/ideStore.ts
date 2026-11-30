@@ -31,6 +31,8 @@ export interface IdeState {
   settings: IdeSettings;
   isWaitingForStdin: boolean;
   stdinPrompt: string;
+  stdinMinCount: number;
+  stdinLabels: string[];
   isApiLibraryOpen: boolean;
   isHelpModalOpen: boolean;
   isSharedProjectNoticeVisible: boolean;
@@ -76,6 +78,8 @@ export const ideStore = proxy<IdeState>({
   settings: loadIdeSettings(),
   isWaitingForStdin: false,
   stdinPrompt: '',
+  stdinMinCount: 0,
+  stdinLabels: [],
   isApiLibraryOpen: false,
   isHelpModalOpen: false,
   isSharedProjectNoticeVisible: false,
@@ -192,11 +196,13 @@ export const ideActions = {
     }
   },
 
-  requestStdin(promptText = ''): Promise<string> {
+  requestStdin(promptText = '', minCount = 1, labels: string[] = []): Promise<string> {
     return new Promise((resolve) => {
       stdinResolver = resolve;
       ideStore.isWaitingForStdin = true;
       ideStore.stdinPrompt = promptText;
+      ideStore.stdinMinCount = minCount;
+      ideStore.stdinLabels = labels;
     });
   },
 
@@ -206,6 +212,8 @@ export const ideActions = {
       stdinResolver = null;
       ideStore.isWaitingForStdin = false;
       ideStore.stdinPrompt = '';
+      ideStore.stdinMinCount = 0;
+      ideStore.stdinLabels = [];
       resolver(value);
     }
   },
@@ -216,6 +224,8 @@ export const ideActions = {
       stdinResolver = null;
       ideStore.isWaitingForStdin = false;
       ideStore.stdinPrompt = '';
+      ideStore.stdinMinCount = 0;
+      ideStore.stdinLabels = [];
       resolver('');
     }
   },
