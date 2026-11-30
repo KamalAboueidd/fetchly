@@ -127,8 +127,9 @@ export const webRuntimeAdapter: RuntimeAdapter = {
       if (htmlFile) {
         let rawHtml = htmlFile.content;
 
-        // Strip any existing <script src="..."></script> tags to avoid 404
+        // Strip any existing local <script src="..."></script> and local <link rel="stylesheet" href="..."> tags to avoid 404
         rawHtml = rawHtml.replace(/<script\s+src\s*=\s*["'][^"']*["']\s*>\s*<\/script>/gi, '');
+        rawHtml = rawHtml.replace(/<link\b[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'](?!https?:\/\/)[^"']*["'][^>]*>/gi, '');
 
         if (rawHtml.includes('<html') || rawHtml.includes('<!DOCTYPE') || rawHtml.includes('<!doctype')) {
           if (rawHtml.includes('<head>')) {
