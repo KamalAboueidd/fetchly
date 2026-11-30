@@ -186,12 +186,16 @@ All Fetchly pages — including the Landing Page, Collections, Project Ideas, Gu
   <img src="https://img.shields.io/badge/Cloudflare_D1-F38020?style=flat&logo=cloudflare&logoColor=white" alt="Cloudflare D1" />
   <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=flat&logo=webassembly&logoColor=white" alt="WebAssembly Pyodide" />
   <img src="https://img.shields.io/badge/Monaco_Editor-141413?style=flat&logo=visualstudiocode&logoColor=007ACC" alt="Monaco Editor" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Testing_Library-E33332?style=flat&logo=testinglibrary&logoColor=white" alt="React Testing Library" />
+  <img src="https://img.shields.io/badge/jsdom-141413?style=flat" alt="jsdom" />
 </p>
 
 - **Frontend Framework:** Astro 5 (static generation across 820+ routes) + React 19 interactive islands
 - **Styling & UI:** Tailwind CSS, Motion, Lucide React icons, custom warm-paper light & charcoal dark themes
 - **State Management:** Valtio reactive stores for Explorer tabs, IDE workspace files, and navigation state
 - **Code Editing & Execution:** Monaco Editor, Pyodide (Python WASM), sandboxed iframe execution, Compiler Explorer API (GCC 13.2)
+- **Testing & QA:** Vitest, React Testing Library, `@testing-library/jest-dom`, and `jsdom` across Explorer & IDE suites
 - **Edge Infrastructure:**
   - `workers/proxy` — Allowlisted Cloudflare Worker CORS proxy (`fetchly-proxy`)
   - `workers/assistant` — Cloudflare Worker AI Assistant (Groq tool-calling + streaming SSE) & Community Reviews backed by Cloudflare D1 (`fetchly-reviews`)
