@@ -155,9 +155,9 @@ export const ReviewModerationClient: React.FC = () => {
 
         <form onSubmit={handleLogin} className="mt-5 space-y-4">
           {authError && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 text-xs">
+            <p className="text-red-600 text-xs font-medium">
               {authError}
-            </div>
+            </p>
           )}
 
           <div>
