@@ -1,7 +1,5 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import Navbar from '../../../components/navbar/Navbar';
-import FooterMinimal from '../../../components/footer/FooterMinimal.astro';
 import ReviewModerationClient from '../../../components/reviews/ReviewModerationClient';
 ---
 
@@ -11,13 +9,9 @@ import ReviewModerationClient from '../../../components/reviews/ReviewModeration
   noindex={true}
   hideAssistant={true}
 >
-  <Navbar client:load isHomepage={false} hasHero={false} border={true} />
-
-  <main class="min-h-[82vh] pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+  <main class="min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
       <ReviewModerationClient client:load />
     </div>
   </main>
-
-  <FooterMinimal />
 </Layout>

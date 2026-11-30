@@ -143,11 +143,12 @@ export const ReviewModerationClient: React.FC = () => {
 
   if (!authPassword) {
     return (
-      <div className="max-w-md mx-auto my-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
-        <div className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-4">
-          <Lock size={20} />
-        </div>
-        <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">Review Moderation</h1>
+      <div className="min-h-[80vh] flex items-center justify-center px-2">
+        <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
+          <div className="text-[var(--accent)] mb-3 flex items-center">
+            <Lock size={22} />
+          </div>
+          <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">Review Moderation</h1>
         <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
           Enter your moderation password to inspect, accept, or reject community reviews.
         </p>
@@ -189,6 +190,7 @@ export const ReviewModerationClient: React.FC = () => {
             )}
           </button>
         </form>
+        </div>
       </div>
     );
   }
@@ -209,12 +211,12 @@ export const ReviewModerationClient: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex items-center gap-4 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => fetchAdminReviews(authPassword)}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] hover:border-[var(--text-muted)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 p-1 bg-transparent border-0 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
           >
             <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
             <span>Refresh</span>
@@ -223,7 +225,7 @@ export const ReviewModerationClient: React.FC = () => {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text-muted)] hover:text-red-500 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 p-1 bg-transparent border-0 text-xs font-medium text-[var(--text-muted)] hover:text-red-500 transition-colors cursor-pointer"
           >
             <LogOut size={14} />
             <span>Lock</span>
@@ -231,9 +233,9 @@ export const ReviewModerationClient: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+      {/* Filter Tabs (no backgrounds, no borders, responsive) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {(
             [
               { id: 'pending', label: 'Pending', icon: Clock },
@@ -249,21 +251,15 @@ export const ReviewModerationClient: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border-0 ${
+                className={`inline-flex items-center gap-1.5 py-1 bg-transparent border-0 text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[var(--text)] text-[var(--bg)]'
-                    : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
+                    ? 'text-[var(--accent)] font-semibold'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {Icon && <Icon size={13} />}
                 <span>{tab.label}</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
-                    active ? 'bg-white/20 text-white' : 'bg-[var(--surface-2)] text-[var(--text-muted)]'
-                  }`}
-                >
-                  {counts[tab.id]}
-                </span>
+                <span className="text-[11px] font-mono opacity-80">{counts[tab.id]}</span>
               </button>
             );
           })}
@@ -313,12 +309,12 @@ export const ReviewModerationClient: React.FC = () => {
                     </div>
 
                     <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
+                      className={`text-[10px] font-mono uppercase ${
                         rev.status === 'approved'
-                          ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
+                          ? 'text-emerald-600'
                           : rev.status === 'rejected'
-                          ? 'bg-red-500/10 text-red-600 border-red-500/20'
-                          : 'bg-amber-500/10 text-amber-600 border-amber-500/20'
+                          ? 'text-red-500'
+                          : 'text-amber-600'
                       }`}
                     >
                       {rev.status || 'pending'}
@@ -341,15 +337,15 @@ export const ReviewModerationClient: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
                     {rev.status !== 'approved' && (
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => handleModerate(rev.id, 'approve')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 disabled:opacity-50 transition-colors cursor-pointer border-0"
+                        className="inline-flex items-center gap-1 p-1 bg-transparent border-0 text-emerald-600 text-xs font-medium hover:opacity-75 disabled:opacity-50 transition-opacity cursor-pointer"
                       >
-                        <Check size={13} />
+                        <Check size={14} />
                         <span>Accept</span>
                       </button>
                     )}
@@ -359,9 +355,9 @@ export const ReviewModerationClient: React.FC = () => {
                         type="button"
                         disabled={busy}
                         onClick={() => handleModerate(rev.id, 'reject')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-700 text-xs font-medium hover:bg-amber-500/20 disabled:opacity-50 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 p-1 bg-transparent border-0 text-amber-600 text-xs font-medium hover:opacity-75 disabled:opacity-50 transition-opacity cursor-pointer"
                       >
-                        <X size={13} />
+                        <X size={14} />
                         <span>Reject</span>
                       </button>
                     )}
@@ -372,9 +368,9 @@ export const ReviewModerationClient: React.FC = () => {
                       onClick={() => handleModerate(rev.id, 'delete')}
                       title="Delete permanently"
                       aria-label="Delete review"
-                      className="inline-flex items-center justify-center p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-red-500 hover:border-red-500/30 disabled:opacity-50 transition-colors cursor-pointer bg-transparent"
+                      className="inline-flex items-center justify-center p-1 bg-transparent border-0 text-[var(--text-muted)] hover:text-red-500 disabled:opacity-50 transition-colors cursor-pointer"
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
