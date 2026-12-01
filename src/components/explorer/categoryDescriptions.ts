@@ -1,0 +1,56 @@
+const GROUP_DESCRIPTIONS: Record<string, string> = {
+  // Collections
+  booking: 'Weather forecasts, timezones, geocoding, transit, flights, and location APIs for travel & booking apps.',
+  'booking apps': 'Weather forecasts, timezones, geocoding, transit, flights, and location APIs for travel & booking apps.',
+  portfolio: 'Developer utilities, GitHub/npm stats, mock data, quotes, space, and showcase APIs for portfolio projects.',
+  'portfolio sites': 'Developer utilities, GitHub/npm stats, mock data, quotes, space, and showcase APIs for portfolio projects.',
+  flutter: 'Mobile-friendly, CORS-ready JSON endpoints for weather, food, media, prayer times, and shopping apps.',
+  'flutter apps': 'Mobile-friendly, CORS-ready JSON endpoints for weather, food, media, prayer times, and shopping apps.',
+  ecommerce: 'Fake stores, product catalogs, carts, exchange rates, barcodes, and QR code generators.',
+  'ai-chatbot': 'Knowledge bases, Wikipedia, dictionaries, scholarly papers, and NLP-ready data feeds.',
+  'ai chatbots': 'Knowledge bases, Wikipedia, dictionaries, scholarly papers, and NLP-ready data feeds.',
+
+  // Categories
+  'dev tools': 'Package registries (npm, PyPI, Crates, NuGet), GitHub/Git APIs, SVG badges, release lifecycles, and HTTP testing utilities.',
+  weather: 'Forecasts, air quality (PM2.5/AQI), marine waves, flood models, and historical climate data.',
+  science: 'Earthquakes, carbon intensity, scholarly research (OpenAlex, Crossref), and scientific datasets.',
+  reference: 'Quotes, universities, encyclopedic facts, and general developer reference lookups.',
+  finance: 'Central bank exchange rates, national debt, gold prices, stock quotes, and currency converters.',
+  database: 'Public data stores, key-value endpoints, and structured dataset query APIs.',
+  'mock data': 'DummyJSON, RandomUser, JSONPlaceholder, and realistic fake REST resources for prototyping.',
+  'images & media': 'Placeholder photography, avatars, icons, and open media asset feeds.',
+  games: 'PokéAPI, D&D 5e, Magic: The Gathering, Yu-Gi-Oh!, PC game deals, and free-to-play catalogs.',
+  entertainment: 'TV shows, cast credits, movies, pop culture, and character databases.',
+  anime: 'MyAnimeList rankings, anime search, character art, and manga metadata.',
+  animals: 'Random dog/cat/fox photography, breed lists, and animal trivia.',
+  books: 'Open Library, Project Gutenberg (Gutendex), ISBN lookups, and public domain ebooks.',
+  language: 'English dictionaries, phonetics, synonyms, rhymes, and word-finding APIs.',
+  data: 'World Bank indicators, demographic estimators, open government datasets, and statistics.',
+  network: 'DNS over HTTPS (Cloudflare/Google), RDAP WHOIS, ASN/BGP routing, and IP intelligence.',
+  calendar: 'Public holidays, astronomical events, and date/calendar utilities.',
+  location: 'IP geolocation, postal codes, and regional address lookups.',
+  'maps & geo': 'Forward/reverse geocoding, terrain elevation, OpenStreetMap Photon, and coordinates.',
+  crypto: 'Live spot prices, exchange tickers (Binance, Coinbase, Kraken, OKX), and Bitcoin mempool fees.',
+  time: 'IANA timezones, current local times, and solar sunrise/sunset calculators.',
+  space: 'SpaceX launches & rockets, Launch Library 2, ISS live telemetry, and NASA datasets.',
+  'arabic & islamic': 'Quranic surahs & reciters, prayer times (AlAdhan), Hijri calendar, and Arabic Wikipedia.',
+  'food & drink': 'Recipes, meal instructions, cocktail guides, Open Food Facts barcodes, and breweries.',
+  'ai & ml': 'Machine learning utilities, text analysis, and AI-adjacent public endpoints.',
+  'music & audio': 'iTunes search, MusicBrainz discographies, song lyrics, and live internet radio streams.',
+  'news & media': 'Hacker News, DEV.to articles, Lobste.rs, Spaceflight News, and live headlines.',
+  security: 'OSV vulnerability advisories, CISA exploited CVEs, Shodan InternetDB, and threat feeds.',
+  geography: 'REST Countries, Zippopotam postal codes, capitals, currencies, and country flags.',
+  design: 'Color palette generators, SVG avatars (DiceBear), QR codes, and UI asset APIs.',
+  'e-commerce': 'Product catalogs, categories, carts, and store prototyping endpoints.',
+  productivity: 'Todo lists, task payloads, and lightweight workflow utilities.',
+  'search & ai': 'Search endpoints, knowledge graphs, and semantic discovery APIs.',
+  knowledge: 'Wikipedia REST summaries, On This Day events, and open encyclopedic feeds.',
+  'games & fun': 'Trivia questions (OpenTDB), Chess.com, Lichess TV, jokes, and activity ideas.',
+  'art & culture': 'Metropolitan Museum of Art, Art Institute of Chicago, and Cleveland Museum open collections.',
+  health: 'openFDA drug labels, ClinicalTrials.gov studies, and Europe PMC biomedical articles.',
+};
+
+export function getGroupDescription(nameOrId: string): string {
+  const key = (nameOrId || '').trim().toLowerCase();
+  return GROUP_DESCRIPTIONS[key] || `Browse ${nameOrId} APIs in Fetchly Explorer.`;
+}

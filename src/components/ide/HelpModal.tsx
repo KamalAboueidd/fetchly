@@ -162,7 +162,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
                 <span className="font-bold text-xs tracking-tight" style={{ color: text }}>
-                  Browse 800 APIs
+                  Browse 1000+ APIs
                 </span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-blue-500/15 text-blue-400 border border-blue-500/20">
@@ -172,7 +172,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose, onOpenSho
                 </div>
               </div>
               <p className="mt-0.5 leading-snug text-[11px]" style={{ color: textMuted }}>
-                Explore 800 free public APIs in the Explorer directory with live documentation.
+                Explore 1000+ Free Public APIs in the Explorer directory with live documentation.
               </p>
             </div>
           </a>

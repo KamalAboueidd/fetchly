@@ -1,7 +1,7 @@
 import type { NavLink, MegaMenuData } from '../types/navigation';
 
 export const navLinks: NavLink[] = [
-  { label: 'Browse', href: '/browse', hasMegaMenu: true },
+  { label: 'Browse', href: '/explorer', hasMegaMenu: true },
   { label: 'Collections', href: '/collections' },
   { label: 'Explorer', href: '/explorer' },
   { label: 'Compiler', href: '/code/compiler/ide', external: true },

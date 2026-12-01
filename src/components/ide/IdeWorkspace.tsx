@@ -203,11 +203,11 @@ const IdeEmptyState: React.FC<{
           href="/explorer"
           target="_blank"
           rel="noopener noreferrer"
-          title="Browse 800 free public APIs in Explorer"
+          title="Browse 1000+ Free Public APIs in Explorer"
           className={`flex items-center gap-1.5 px-3 py-1.5 font-semibold transition-colors cursor-pointer bg-transparent border-0 no-underline ${isDark ? 'text-zinc-400 hover:text-[#F2481B]' : 'text-zinc-600 hover:text-[#F2481B]'}`}
         >
           <Globe className="w-3.5 h-3.5 text-[#F2481B]" />
-          <span>Browse 800 APIs</span>
+          <span>Browse 1000+ APIs</span>
         </a>
 
         <button

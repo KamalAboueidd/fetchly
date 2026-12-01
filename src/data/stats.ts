@@ -11,7 +11,7 @@ const categoriesCount = new Set(
 ).size;
 
 const rawStats: StatItem[] = [
-  { value: String(totalApis), label: 'APIs curated' },
+  { value: totalApis >= 1000 ? '1000+' : String(totalApis), label: 'APIs curated' },
   { value: String(noKeyCount), label: 'need no API key' },
   { value: String(categoriesCount), label: 'categories' },
   { value: '0', label: 'setup required' },

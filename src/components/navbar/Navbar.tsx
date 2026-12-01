@@ -171,12 +171,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Solid background state: when mega menu is open, mobile menu open, or on interior pages without a hero
   const isSolid = isMegaOpen || snap.isMobileMenuOpen || !hasHeroOnPage;
-  const isFramed = hasHeroOnPage && !isHeroExpanded && !isMegaOpen;
+  const isFramed = hasHeroOnPage && !isHeroExpanded && !isMegaOpen && !snap.isMobileMenuOpen;
 
   return (
     <header
       ref={navRef}
-      className={`absolute z-50 ${
+      className={`${snap.isMobileMenuOpen ? 'fixed top-0 left-0 right-0' : 'absolute'} z-50 ${
         hasHeroOnPage
           ? 'transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
           : 'transition-none duration-0'

@@ -184,7 +184,7 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search 800 APIs (weather, crypto, mock)..."
+                  placeholder="Search 1000+ APIs (weather, crypto, mock)..."
                   className="w-full bg-transparent outline-none text-xs"
                   style={{ color: text }}
                 />

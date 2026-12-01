@@ -19568,5 +19568,5323 @@
     "status": "ok",
     "last_checked": "2026-11-27T17:04:33.833Z",
     "docs": "https://github.com/npm/registry/blob/master/docs/download-counts.md"
+  },
+  {
+    "id": "packagist-laravel",
+    "name": "Packagist PHP Packages",
+    "category": "Dev Tools",
+    "description": "Fetch PHP Composer package versions and requirements from Packagist.",
+    "host": "repo.packagist.org",
+    "test_url": "https://repo.packagist.org/p2/laravel/framework.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Fetch PHP Composer package versions and requirements from Packagist.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:03.753Z",
+    "docs": "https://packagist.org/apidoc"
+  },
+  {
+    "id": "nuget-newtonsoft",
+    "name": "NuGet Package Registration",
+    "category": "Dev Tools",
+    "description": "List published versions for any .NET NuGet package.",
+    "host": "api.nuget.org",
+    "test_url": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/index.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "List published versions for any .NET NuGet package.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:03.678Z",
+    "docs": "https://learn.microsoft.com/en-us/nuget/api/overview"
+  },
+  {
+    "id": "cisa-kev-catalog",
+    "name": "CISA Known Exploited Vulnerabilities",
+    "category": "Security",
+    "description": "Official CISA feed of actively exploited CVEs and remediation due dates.",
+    "host": "www.cisa.gov",
+    "test_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Official CISA feed of actively exploited CVEs and remediation due dates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:11.725Z",
+    "docs": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+    "id": "usgs-earthquakes-day",
+    "name": "USGS Significant Earthquakes (30 Days)",
+    "category": "Science",
+    "description": "GeoJSON feed of significant earthquakes worldwide over the last 30 days.",
+    "host": "earthquake.usgs.gov",
+    "test_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "GeoJSON feed of significant earthquakes worldwide over the last 30 days.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:12.838Z",
+    "docs": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+  },
+  {
+    "id": "photon-komoot-geo",
+    "name": "Photon OpenStreetMap Geocoder",
+    "category": "Maps & Geo",
+    "description": "Fast OpenStreetMap-powered autocomplete geocoding returning GeoJSON features.",
+    "host": "photon.komoot.io",
+    "test_url": "https://photon.komoot.io/api/?q=Cairo&limit=3",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Fast OpenStreetMap-powered autocomplete geocoding returning GeoJSON features.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:14.242Z",
+    "docs": "https://photon.komoot.io/"
+  },
+  {
+    "id": "worldtimeapi-cairo",
+    "name": "TimeAPI.io Current Time",
+    "category": "Time",
+    "description": "Get current local time, DST status, and day-of-week for any IANA timezone.",
+    "host": "timeapi.io",
+    "test_url": "https://timeapi.io/api/time/current/zone?timeZone=Africa/Cairo",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Get current local time, DST status, and day-of-week for any IANA timezone.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:17.450Z",
+    "docs": "https://timeapi.io/swagger/index.html"
+  },
+  {
+    "id": "timeapi-available-zones",
+    "name": "TimeAPI.io IANA Timezones",
+    "category": "Time",
+    "description": "List all supported IANA timezone identifiers.",
+    "host": "timeapi.io",
+    "test_url": "https://timeapi.io/api/timezone/availabletimezones",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "List all supported IANA timezone identifiers.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:17.495Z",
+    "docs": "https://timeapi.io/swagger/index.html"
+  },
+  {
+    "id": "bitstamp-ticker",
+    "name": "Bitstamp Public Ticker",
+    "category": "Crypto",
+    "description": "Live orderbook ticker with open, high, low, and VWAP from Bitstamp.",
+    "host": "www.bitstamp.net",
+    "test_url": "https://www.bitstamp.net/api/v2/ticker/btcusd/",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live orderbook ticker with open, high, low, and VWAP from Bitstamp.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:23.093Z",
+    "docs": "https://www.bitstamp.net/api/"
+  },
+  {
+    "id": "okx-ticker",
+    "name": "OKX Market Ticker",
+    "category": "Crypto",
+    "description": "Spot market ticker snapshot with 24h high/low and volume on OKX.",
+    "host": "www.okx.com",
+    "test_url": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Spot market ticker snapshot with 24h high/low and volume on OKX.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:24.667Z",
+    "docs": "https://www.okx.com/docs-v5/en/"
+  },
+  {
+    "id": "blockstream-btc-tip",
+    "name": "Blockstream Esplora Block Tip",
+    "category": "Crypto",
+    "description": "Latest Bitcoin block hash from Blockstream Esplora API.",
+    "host": "blockstream.info",
+    "test_url": "https://blockstream.info/api/blocks/tip/hash",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Latest Bitcoin block hash from Blockstream Esplora API.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:25.352Z",
+    "docs": "https://github.com/Blockstream/esplora/blob/master/API.md"
+  },
+  {
+    "id": "clinicaltrials-v2",
+    "name": "ClinicalTrials.gov Studies v2",
+    "category": "Health",
+    "description": "Query global clinical research studies, statuses, and conditions.",
+    "host": "clinicaltrials.gov",
+    "test_url": "https://clinicaltrials.gov/api/v2/studies?pageSize=3",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Query global clinical research studies, statuses, and conditions.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:31.361Z",
+    "docs": "https://clinicaltrials.gov/data-api/api"
+  },
+  {
+    "id": "datamuse-words",
+    "name": "Datamuse Word-Finding API",
+    "category": "Language",
+    "description": "Find words by meaning, rhyme, spelling similarity, or context.",
+    "host": "api.datamuse.com",
+    "test_url": "https://api.datamuse.com/words?ml=fast&max=5",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Find words by meaning, rhyme, spelling similarity, or context.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:33.134Z",
+    "docs": "https://www.datamuse.com/api/"
+  },
+  {
+    "id": "aladhan-hijri-calendar",
+    "name": "AlAdhan Hijri Converter",
+    "category": "Arabic & Islamic",
+    "description": "Convert Gregorian dates to Hijri calendar dates and month names.",
+    "host": "api.aladhan.com",
+    "test_url": "https://api.aladhan.com/v1/gToH?date=01-12-2026",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Convert Gregorian dates to Hijri calendar dates and month names.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:33.934Z",
+    "docs": "https://aladhan.com/prayer-times-api"
+  },
+  {
+    "id": "quran-com-chapters",
+    "name": "Quran.com Chapters API v4",
+    "category": "Arabic & Islamic",
+    "description": "List all 114 Quran chapters with revelation place, verse counts, and translated names.",
+    "host": "api.quran.com",
+    "test_url": "https://api.quran.com/api/v4/chapters?language=en",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "List all 114 Quran chapters with revelation place, verse counts, and translated names.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:33.214Z",
+    "docs": "https://api-docs.quran.com/"
+  },
+  {
+    "id": "mp3quran-reciters",
+    "name": "MP3Quran Reciters API",
+    "category": "Arabic & Islamic",
+    "description": "Directory of Quran reciters with moshaf riwayat and audio server URLs.",
+    "host": "mp3quran.net",
+    "test_url": "https://mp3quran.net/api/v3/reciters?language=eng",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Directory of Quran reciters with moshaf riwayat and audio server URLs.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:34.020Z",
+    "docs": "https://mp3quran.net/eng/api"
+  },
+  {
+    "id": "tvmaze-shows-search",
+    "name": "TVMaze Show Search",
+    "category": "Entertainment",
+    "description": "Search TV shows, cast, episodes, schedules, and poster artwork.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=mr+robot",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Search TV shows, cast, episodes, schedules, and poster artwork.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:33.035Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "nekos-best-art",
+    "name": "Nekos.best Anime Endpoints",
+    "category": "Anime",
+    "description": "High-quality SFW anime artwork with artist attribution metadata.",
+    "host": "nekos.best",
+    "test_url": "https://nekos.best/api/v2/neko",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "High-quality SFW anime artwork with artist attribution metadata.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:33.841Z",
+    "docs": "https://docs.nekos.best/"
+  },
+  {
+    "id": "ygoprodeck-cards",
+    "name": "YGOPRODeck Yu-Gi-Oh! Cards",
+    "category": "Games",
+    "description": "Search Yu-Gi-Oh! card stats, archetypes, sets, and artwork.",
+    "host": "db.ygoprodeck.com",
+    "test_url": "https://db.ygoprodeck.com/api/v7/cardinfo.php?name=Dark%20Magician",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Search Yu-Gi-Oh! card stats, archetypes, sets, and artwork.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:34.019Z",
+    "docs": "https://ygoprodeck.com/api-guide/"
+  },
+  {
+    "id": "hn-item-sample",
+    "name": "Hacker News Item Detail",
+    "category": "News & Media",
+    "description": "Fetch story title, URL, score, author, and comment IDs from Hacker News.",
+    "host": "hacker-news.firebaseio.com",
+    "test_url": "https://hacker-news.firebaseio.com/v0/item/8863.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Fetch story title, URL, score, author, and comment IDs from Hacker News.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:34.154Z",
+    "docs": "https://github.com/HackerNews/API"
+  },
+  {
+    "id": "stackexchange-questions",
+    "name": "StackExchange Questions",
+    "category": "Dev Tools",
+    "description": "Query hot Stack Overflow questions, tags, and answer counts.",
+    "host": "api.stackexchange.com",
+    "test_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Query hot Stack Overflow questions, tags, and answer counts.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:36.981Z",
+    "docs": "https://api.stackexchange.com/docs"
+  },
+  {
+    "id": "random-dog-woof",
+    "name": "Random.dog Media",
+    "category": "Animals",
+    "description": "Random dog image or video URL with file size.",
+    "host": "random.dog",
+    "test_url": "https://random.dog/woof.json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Random dog image or video URL with file size.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:37.499Z",
+    "docs": "https://random.dog/"
+  },
+  {
+    "id": "picsum-photos-list",
+    "name": "Lorem Picsum Photo List",
+    "category": "Images & Media",
+    "description": "Paginated placeholder photography with author attribution and dimensions.",
+    "host": "picsum.photos",
+    "test_url": "https://picsum.photos/v2/list?page=1&limit=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ecommerce"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Paginated placeholder photography with author attribution and dimensions.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:36.990Z",
+    "docs": "https://picsum.photos/"
+  },
+  {
+    "id": "dicebear-avatar-info",
+    "name": "DiceBear Avatars v9 (Lorelei)",
+    "category": "Design",
+    "description": "Deterministic SVG avatars generated from any username or seed.",
+    "host": "api.dicebear.com",
+    "test_url": "https://api.dicebear.com/9.x/lorelei/svg?seed=Fetchly",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Deterministic SVG avatars generated from any username or seed.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:37.597Z",
+    "docs": "https://www.dicebear.com/how-to-use/http-api/"
+  },
+  {
+    "id": "qrserver-create",
+    "name": "goQR.me QR Code API",
+    "category": "Design",
+    "description": "Generate PNG or SVG QR codes on the fly via URL parameters.",
+    "host": "api.qrserver.com",
+    "test_url": "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Fetchly",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Generate PNG or SVG QR codes on the fly via URL parameters.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.249Z",
+    "docs": "https://goqr.me/api/"
+  },
+  {
+    "id": "npm-pkg-astro",
+    "name": "npm Package (astro)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for astro.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/astro/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for astro.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.058Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-vite",
+    "name": "npm Package (vite)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for vite.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/vite/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for vite.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.054Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-typescript",
+    "name": "npm Package (typescript)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for typescript.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/typescript/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for typescript.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.058Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-tailwindcss",
+    "name": "npm Package (tailwindcss)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for tailwindcss.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/tailwindcss/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for tailwindcss.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.041Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-zod",
+    "name": "npm Package (zod)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for zod.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/zod/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for zod.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.041Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-valtio",
+    "name": "npm Package (valtio)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for valtio.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/valtio/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for valtio.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:38.335Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-lucide-react",
+    "name": "npm Package (lucide-react)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for lucide-react.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/lucide-react/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for lucide-react.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.585Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-axios",
+    "name": "npm Package (axios)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for axios.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/axios/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for axios.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.601Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-next",
+    "name": "npm Package (next)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for next.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/next/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for next.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.340Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-vue",
+    "name": "npm Package (vue)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for vue.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/vue/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for vue.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.339Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-svelte",
+    "name": "npm Package (svelte)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for svelte.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/svelte/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for svelte.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.634Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-express",
+    "name": "npm Package (express)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for express.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/express/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for express.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.426Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-prisma",
+    "name": "npm Package (prisma)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for prisma.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/prisma/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for prisma.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.294Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-vitest",
+    "name": "npm Package (vitest)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for vitest.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/vitest/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for vitest.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.427Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-eslint",
+    "name": "npm Package (eslint)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for eslint.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/eslint/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for eslint.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.601Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "pypi-pkg-numpy",
+    "name": "PyPI Package (numpy)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for numpy.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/numpy/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for numpy.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:45.198Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-pandas",
+    "name": "PyPI Package (pandas)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for pandas.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/pandas/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for pandas.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:16.271Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-pydantic",
+    "name": "PyPI Package (pydantic)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for pydantic.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/pydantic/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for pydantic.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:17.031Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-flask",
+    "name": "PyPI Package (flask)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for flask.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/flask/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for flask.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.412Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-django",
+    "name": "PyPI Package (django)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for django.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/django/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for django.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:45.537Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-pytest",
+    "name": "PyPI Package (pytest)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for pytest.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/pytest/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for pytest.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:44.517Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-httpx",
+    "name": "PyPI Package (httpx)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for httpx.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/httpx/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for httpx.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:43:47.092Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-scikit-learn",
+    "name": "PyPI Package (scikit-learn)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for scikit-learn.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/scikit-learn/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for scikit-learn.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:28.588Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-pillow",
+    "name": "PyPI Package (pillow)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for pillow.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/pillow/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for pillow.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:43.106Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "crates-io-tokio",
+    "name": "Crates.io (tokio)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for tokio.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/tokio",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for tokio.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:18.580Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-axum",
+    "name": "Crates.io (axum)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for axum.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/axum",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for axum.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:17.716Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-clap",
+    "name": "Crates.io (clap)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for clap.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/clap",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for clap.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:18.108Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-reqwest",
+    "name": "Crates.io (reqwest)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for reqwest.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/reqwest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for reqwest.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:18.423Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-rand",
+    "name": "Crates.io (rand)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for rand.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/rand",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for rand.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:20.428Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-anyhow",
+    "name": "Crates.io (anyhow)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for anyhow.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/anyhow",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for anyhow.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:17.986Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-tracing",
+    "name": "Crates.io (tracing)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for tracing.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/tracing",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for tracing.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:18.084Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "crates-io-sqlx",
+    "name": "Crates.io (sqlx)",
+    "category": "Dev Tools",
+    "description": "Rust crate download stats, repository links, and versions for sqlx.",
+    "host": "crates.io",
+    "test_url": "https://crates.io/api/v1/crates/sqlx",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Rust crate download stats, repository links, and versions for sqlx.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:17.985Z",
+    "docs": "https://crates.io/data-access"
+  },
+  {
+    "id": "restcountries-us",
+    "name": "REST Countries (US)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for US.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/us?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for US.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.345Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-gb",
+    "name": "REST Countries (GB)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for GB.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/gb?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for GB.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.348Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-de",
+    "name": "REST Countries (DE)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for DE.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/de?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for DE.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.349Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-fr",
+    "name": "REST Countries (FR)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for FR.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/fr?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for FR.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.347Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-jp",
+    "name": "REST Countries (JP)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for JP.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/jp?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for JP.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.344Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-sa",
+    "name": "REST Countries (SA)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for SA.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/sa?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for SA.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.350Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-ae",
+    "name": "REST Countries (AE)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for AE.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/ae?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for AE.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:44.345Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-ma",
+    "name": "REST Countries (MA)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for MA.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/ma?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for MA.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.683Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-br",
+    "name": "REST Countries (BR)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for BR.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/br?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for BR.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.706Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-in",
+    "name": "REST Countries (IN)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for IN.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/in?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for IN.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.684Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-ca",
+    "name": "REST Countries (CA)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for CA.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/ca?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for CA.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.706Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "restcountries-au",
+    "name": "REST Countries (AU)",
+    "category": "Geography",
+    "description": "Country profile, capital, currency, and flag data for AU.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/au?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile, capital, currency, and flag data for AU.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.691Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "zippopotam-fr-paris",
+    "name": "Zippopotam (Paris Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Paris district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/fr/75001",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Paris district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.700Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-gb-london",
+    "name": "Zippopotam (London Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning London district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/gb/SW1A",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning London district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.670Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-ca-toronto",
+    "name": "Zippopotam (Toronto Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Toronto district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/ca/M5V",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Toronto district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.678Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-jp-tokyo",
+    "name": "Zippopotam (Tokyo Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Tokyo district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/jp/100-0001",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Tokyo district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.670Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-br-sao-paulo",
+    "name": "Zippopotam (Sao Paulo Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Sao Paulo district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/br/01000-000",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Sao Paulo district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.695Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-in-new-delhi",
+    "name": "Zippopotam (New Delhi Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning New Delhi district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/in/110001",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning New Delhi district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.670Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-es-madrid",
+    "name": "Zippopotam (Madrid Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Madrid district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/es/28001",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Madrid district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.635Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "zippopotam-au-sydney",
+    "name": "Zippopotam (Sydney Postal)",
+    "category": "Geography",
+    "description": "Postal code lookup returning Sydney district and coordinates.",
+    "host": "api.zippopotam.us",
+    "test_url": "https://api.zippopotam.us/au/2000",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "booking"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Postal code lookup returning Sydney district and coordinates.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.670Z",
+    "docs": "https://api.zippopotam.us/"
+  },
+  {
+    "id": "wiki-summary-artificial-intelligence",
+    "name": "Wikipedia (Artificial intelligence)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Artificial intelligence.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Artificial intelligence.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.576Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-quantum-computing",
+    "name": "Wikipedia (Quantum computing)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Quantum computing.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Quantum_computing",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Quantum computing.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.671Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-http",
+    "name": "Wikipedia (HTTP)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for HTTP.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/HTTP",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for HTTP.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.987Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-graphql",
+    "name": "Wikipedia (GraphQL)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for GraphQL.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/GraphQL",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for GraphQL.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:51.898Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-webassembly",
+    "name": "Wikipedia (WebAssembly)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for WebAssembly.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/WebAssembly",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for WebAssembly.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.075Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-typescript",
+    "name": "Wikipedia (TypeScript)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for TypeScript.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/TypeScript",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for TypeScript.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.075Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-rust-programming-language",
+    "name": "Wikipedia (Rust (programming language))",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Rust (programming language).",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Rust_(programming_language)",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Rust (programming language).",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.083Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-python-programming-language",
+    "name": "Wikipedia (Python (programming language))",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Python (programming language).",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Python_(programming_language)",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Python (programming language).",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.849Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-docker-software",
+    "name": "Wikipedia (Docker (software))",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Docker (software).",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Docker_(software)",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Docker (software).",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.082Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-kubernetes",
+    "name": "Wikipedia (Kubernetes)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Kubernetes.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Kubernetes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Kubernetes.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.157Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-cairo",
+    "name": "Wikipedia (Cairo)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Cairo.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cairo",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Cairo.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.850Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-alexandria",
+    "name": "Wikipedia (Alexandria)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Alexandria.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Alexandria",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Alexandria.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:53.554Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-solar-system",
+    "name": "Wikipedia (Solar System)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Solar System.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Solar_System",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Solar System.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.082Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-dna",
+    "name": "Wikipedia (DNA)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for DNA.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/DNA",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for DNA.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.083Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-linux",
+    "name": "Wikipedia (Linux)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Linux.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Linux",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Linux.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.084Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "coingecko-simple-ethereum",
+    "name": "CoinGecko Price (ethereum)",
+    "category": "Crypto",
+    "description": "Live USD and EUR price feed for ethereum from CoinGecko.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd,eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live USD and EUR price feed for ethereum from CoinGecko.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.294Z",
+    "docs": "https://docs.coingecko.com/"
+  },
+  {
+    "id": "coingecko-simple-solana",
+    "name": "CoinGecko Price (solana)",
+    "category": "Crypto",
+    "description": "Live USD and EUR price feed for solana from CoinGecko.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd,eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live USD and EUR price feed for solana from CoinGecko.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.302Z",
+    "docs": "https://docs.coingecko.com/"
+  },
+  {
+    "id": "coingecko-simple-cardano",
+    "name": "CoinGecko Price (cardano)",
+    "category": "Crypto",
+    "description": "Live USD and EUR price feed for cardano from CoinGecko.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/simple/price?ids=cardano&vs_currencies=usd,eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live USD and EUR price feed for cardano from CoinGecko.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:52.329Z",
+    "docs": "https://docs.coingecko.com/"
+  },
+  {
+    "id": "coingecko-simple-polkadot",
+    "name": "CoinGecko Price (polkadot)",
+    "category": "Crypto",
+    "description": "Live USD and EUR price feed for polkadot from CoinGecko.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/simple/price?ids=polkadot&vs_currencies=usd,eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live USD and EUR price feed for polkadot from CoinGecko.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:53.768Z",
+    "docs": "https://docs.coingecko.com/"
+  },
+  {
+    "id": "coingecko-simple-chainlink",
+    "name": "CoinGecko Price (chainlink)",
+    "category": "Crypto",
+    "description": "Live USD and EUR price feed for chainlink from CoinGecko.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/simple/price?ids=chainlink&vs_currencies=usd,eur",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live USD and EUR price feed for chainlink from CoinGecko.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:53.779Z",
+    "docs": "https://docs.coingecko.com/"
+  },
+  {
+    "id": "binance-price-ethusdt",
+    "name": "Binance Spot (ETHUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for ETHUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for ETHUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.130Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-solusdt",
+    "name": "Binance Spot (SOLUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for SOLUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for SOLUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.184Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-bnbusdt",
+    "name": "Binance Spot (BNBUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for BNBUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for BNBUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.172Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-xrpusdt",
+    "name": "Binance Spot (XRPUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for XRPUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=XRPUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for XRPUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.139Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-adausdt",
+    "name": "Binance Spot (ADAUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for ADAUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=ADAUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for ADAUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.167Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-dogeusdt",
+    "name": "Binance Spot (DOGEUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for DOGEUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=DOGEUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for DOGEUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.172Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "binance-price-avaxusdt",
+    "name": "Binance Spot (AVAXUSDT)",
+    "category": "Crypto",
+    "description": "Real-time spot ticker price for AVAXUSDT on Binance.",
+    "host": "api.binance.com",
+    "test_url": "https://api.binance.com/api/v3/ticker/price?symbol=AVAXUSDT",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Real-time spot ticker price for AVAXUSDT on Binance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:54.168Z",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+  },
+  {
+    "id": "open-meteo-cairo",
+    "name": "Open-Meteo (Cairo)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Cairo.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Cairo.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.681Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-london",
+    "name": "Open-Meteo (London)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for London.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for London.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.687Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-tokyo",
+    "name": "Open-Meteo (Tokyo)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Tokyo.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=35.6762&longitude=139.6503&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Tokyo.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.690Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-new-york",
+    "name": "Open-Meteo (New York)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for New York.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.006&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for New York.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.721Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-riyadh",
+    "name": "Open-Meteo (Riyadh)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Riyadh.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=24.7136&longitude=46.6753&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Riyadh.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.756Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-dubai",
+    "name": "Open-Meteo (Dubai)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Dubai.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=25.2048&longitude=55.2708&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Dubai.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.730Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-paris",
+    "name": "Open-Meteo (Paris)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Paris.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Paris.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.721Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-istanbul",
+    "name": "Open-Meteo (Istanbul)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Istanbul.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9784&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Istanbul.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:56.756Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "openalex-large-language-models",
+    "name": "OpenAlex (large language models)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for large language models.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=large+language+models&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for large language models.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:59.804Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-computer-vision",
+    "name": "OpenAlex (computer vision)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for computer vision.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=computer+vision&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for computer vision.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:44:58.500Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-cybersecurity",
+    "name": "OpenAlex (cybersecurity)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for cybersecurity.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=cybersecurity&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for cybersecurity.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.101Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-blockchain",
+    "name": "OpenAlex (blockchain)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for blockchain.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=blockchain&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for blockchain.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:05.700Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-bioinformatics",
+    "name": "OpenAlex (bioinformatics)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for bioinformatics.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=bioinformatics&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for bioinformatics.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.085Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-robotics",
+    "name": "OpenAlex (robotics)",
+    "category": "Science",
+    "description": "Top scholarly research papers and citation counts for robotics.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/works?search=robotics&per-page=3",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Top scholarly research papers and citation counts for robotics.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:05.750Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "dnd5e-classes",
+    "name": "D&D 5e (classes)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e classes.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/classes",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e classes.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.195Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "dnd5e-races",
+    "name": "D&D 5e (races)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e races.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/races",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e races.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.177Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "dnd5e-monsters",
+    "name": "D&D 5e (monsters)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e monsters.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/monsters",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e monsters.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.461Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "dnd5e-equipment",
+    "name": "D&D 5e (equipment)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e equipment.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/equipment",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e equipment.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.458Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "dnd5e-skills",
+    "name": "D&D 5e (skills)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e skills.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/skills",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e skills.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:05.821Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "dnd5e-conditions",
+    "name": "D&D 5e (conditions)",
+    "category": "Games",
+    "description": "SRD index of Dungeons & Dragons 5e conditions.",
+    "host": "www.dnd5eapi.co",
+    "test_url": "https://www.dnd5eapi.co/api/conditions",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "SRD index of Dungeons & Dragons 5e conditions.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:45:06.178Z",
+    "docs": "https://www.dnd5eapi.co/docs/"
+  },
+  {
+    "id": "cdnjs-jquery",
+    "name": "cdnjs (jQuery)",
+    "category": "Dev Tools",
+    "description": "Retrieve hosted jQuery CDN URLs, versions, and SRI metadata on cdnjs.",
+    "host": "api.cdnjs.com",
+    "test_url": "https://api.cdnjs.com/libraries/jquery",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Retrieve hosted jQuery CDN URLs, versions, and SRI metadata on cdnjs.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:02.185Z",
+    "docs": "https://cdnjs.com/api"
+  },
+  {
+    "id": "cloudflare-doh-dns",
+    "name": "Cloudflare DNS over HTTPS",
+    "category": "Network",
+    "description": "Resolve A, AAAA, MX, TXT, and CNAME DNS records over JSON HTTPS.",
+    "host": "cloudflare-dns.com",
+    "test_url": "https://cloudflare-dns.com/dns-query?name=example.com&type=A",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/dns-json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Resolve A, AAAA, MX, TXT, and CNAME DNS records over JSON HTTPS.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:02.182Z",
+    "docs": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/"
+  },
+  {
+    "id": "github-gitignore-list",
+    "name": "GitHub Gitignore Templates",
+    "category": "Dev Tools",
+    "description": "List all official .gitignore templates maintained on GitHub.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/gitignore/templates",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "List all official .gitignore templates maintained on GitHub.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:02.381Z",
+    "docs": "https://docs.github.com/en/rest/gitignore"
+  },
+  {
+    "id": "dummyjson-posts",
+    "name": "DummyJSON Posts",
+    "category": "Mock Data",
+    "description": "Sample blog posts with tags, reaction counts, and view metrics.",
+    "host": "dummyjson.com",
+    "test_url": "https://dummyjson.com/posts?limit=5",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Sample blog posts with tags, reaction counts, and view metrics.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:02.384Z",
+    "docs": "https://dummyjson.com/docs/posts"
+  },
+  {
+    "id": "restcountries-all-fields",
+    "name": "REST Countries (Egypt)",
+    "category": "Geography",
+    "description": "Country profile with capital, flag, languages, currencies, and population.",
+    "host": "restcountries.com",
+    "test_url": "https://restcountries.com/v3.1/alpha/eg?fields=name,capital,currencies,population,flags",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Country profile with capital, flag, languages, currencies, and population.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:02.554Z",
+    "docs": "https://restcountries.com/"
+  },
+  {
+    "id": "npm-pkg-lodash",
+    "name": "npm Package (lodash)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for lodash.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/lodash/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for lodash.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.365Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-dayjs",
+    "name": "npm Package (dayjs)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for dayjs.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/dayjs/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for dayjs.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.166Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-date-fns",
+    "name": "npm Package (date-fns)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for date-fns.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/date-fns/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for date-fns.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.182Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-framer-motion",
+    "name": "npm Package (framer-motion)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for framer-motion.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/framer-motion/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for framer-motion.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.112Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-react-router-dom",
+    "name": "npm Package (react-router-dom)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for react-router-dom.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/react-router-dom/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for react-router-dom.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.112Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-zustand",
+    "name": "npm Package (zustand)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for zustand.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/zustand/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for zustand.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.136Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-redux",
+    "name": "npm Package (redux)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for redux.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/redux/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for redux.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.136Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-prettier",
+    "name": "npm Package (prettier)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for prettier.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/prettier/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for prettier.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.099Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-jest",
+    "name": "npm Package (jest)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for jest.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/jest/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for jest.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.702Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-playwright",
+    "name": "npm Package (playwright)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for playwright.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/playwright/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for playwright.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.726Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-cypress",
+    "name": "npm Package (cypress)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for cypress.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/cypress/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for cypress.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.677Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-chart-js",
+    "name": "npm Package (chart.js)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for chart.js.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/chart.js/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for chart.js.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.684Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-recharts",
+    "name": "npm Package (recharts)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for recharts.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/recharts/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for recharts.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.700Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-three",
+    "name": "npm Package (three)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for three.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/three/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for three.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.677Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-d3",
+    "name": "npm Package (d3)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for d3.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/d3/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for d3.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.696Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-socket-io",
+    "name": "npm Package (socket.io)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for socket.io.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/socket.io/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for socket.io.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:13.696Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-dotenv",
+    "name": "npm Package (dotenv)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for dotenv.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/dotenv/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for dotenv.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.105Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-cors",
+    "name": "npm Package (cors)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for cors.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/cors/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for cors.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.128Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-helmet",
+    "name": "npm Package (helmet)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for helmet.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/helmet/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for helmet.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.090Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-nanoid",
+    "name": "npm Package (nanoid)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for nanoid.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/nanoid/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for nanoid.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.142Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "pypi-pkg-uvicorn",
+    "name": "PyPI Package (uvicorn)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for uvicorn.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/uvicorn/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for uvicorn.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.145Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-sqlalchemy",
+    "name": "PyPI Package (sqlalchemy)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for sqlalchemy.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/sqlalchemy/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for sqlalchemy.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:39.073Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-scipy",
+    "name": "PyPI Package (scipy)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for scipy.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/scipy/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for scipy.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.462Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-matplotlib",
+    "name": "PyPI Package (matplotlib)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for matplotlib.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/matplotlib/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for matplotlib.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:14.469Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-beautifulsoup4",
+    "name": "PyPI Package (beautifulsoup4)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for beautifulsoup4.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/beautifulsoup4/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for beautifulsoup4.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:39.688Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-selenium",
+    "name": "PyPI Package (selenium)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for selenium.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/selenium/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for selenium.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:39.569Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-pytest-cov",
+    "name": "PyPI Package (pytest-cov)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for pytest-cov.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/pytest-cov/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for pytest-cov.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:39.694Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-black",
+    "name": "PyPI Package (black)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for black.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/black/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for black.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:46.140Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-ruff",
+    "name": "PyPI Package (ruff)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for ruff.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/ruff/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for ruff.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:06.868Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-aiohttp",
+    "name": "PyPI Package (aiohttp)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for aiohttp.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/aiohttp/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for aiohttp.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:40.410Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-celery",
+    "name": "PyPI Package (celery)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for celery.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/celery/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for celery.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:39.748Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "pypi-pkg-redis",
+    "name": "PyPI Package (redis)",
+    "category": "Dev Tools",
+    "description": "Python Package Index JSON metadata and release files for redis.",
+    "host": "pypi.org",
+    "test_url": "https://pypi.org/pypi/redis/json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Python Package Index JSON metadata and release files for redis.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:46:41.154Z",
+    "docs": "https://warehouse.pypa.io/api-reference/json.html"
+  },
+  {
+    "id": "wiki-summary-machine-learning",
+    "name": "Wikipedia (Machine learning)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Machine learning.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Machine_learning",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Machine learning.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.512Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-javascript",
+    "name": "Wikipedia (JavaScript)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for JavaScript.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/JavaScript",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for JavaScript.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.422Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-react-software",
+    "name": "Wikipedia (React (software))",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for React (software).",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/React_(software)",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for React (software).",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.495Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-node-js",
+    "name": "Wikipedia (Node.js)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Node.js.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Node.js",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Node.js.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.494Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-cloudflare",
+    "name": "Wikipedia (Cloudflare)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Cloudflare.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cloudflare",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Cloudflare.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:08.604Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-postgresql",
+    "name": "Wikipedia (PostgreSQL)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for PostgreSQL.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/PostgreSQL",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for PostgreSQL.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:12.393Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-redis",
+    "name": "Wikipedia (Redis)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Redis.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Redis",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Redis.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.417Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-mongodb",
+    "name": "Wikipedia (MongoDB)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for MongoDB.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/MongoDB",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for MongoDB.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:07.462Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-nginx",
+    "name": "Wikipedia (Nginx)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Nginx.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Nginx",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Nginx.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:15.075Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-git",
+    "name": "Wikipedia (Git)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Git.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Git",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Git.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:13.259Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-http-2",
+    "name": "Wikipedia (HTTP/2)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for HTTP/2.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/HTTP/2",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for HTTP/2.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:13.259Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-cryptography",
+    "name": "Wikipedia (Cryptography)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Cryptography.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cryptography",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Cryptography.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:12.972Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-neural-network",
+    "name": "Wikipedia (Neural network)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Neural network.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Neural_network",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Neural network.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:13.100Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-algorithm",
+    "name": "Wikipedia (Algorithm)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Algorithm.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Algorithm",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Algorithm.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:13.790Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-data-structure",
+    "name": "Wikipedia (Data structure)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for Data structure.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/Data_structure",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for Data structure.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:13.271Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-api",
+    "name": "Wikipedia (API)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for API.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/API",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for API.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:15.215Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "wiki-summary-json",
+    "name": "Wikipedia (JSON)",
+    "category": "Knowledge",
+    "description": "Wikipedia REST summary and thumbnail for JSON.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/page/summary/JSON",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Wikipedia REST summary and thumbnail for JSON.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:15.215Z",
+    "docs": "https://en.wikipedia.org/api/rest_v1/"
+  },
+  {
+    "id": "open-meteo-alexandria",
+    "name": "Open-Meteo (Alexandria)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Alexandria.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=31.2001&longitude=29.9187&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Alexandria.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.302Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-berlin",
+    "name": "Open-Meteo (Berlin)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Berlin.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.405&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Berlin.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.305Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-madrid",
+    "name": "Open-Meteo (Madrid)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Madrid.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Madrid.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.302Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-rome",
+    "name": "Open-Meteo (Rome)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Rome.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Rome.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.302Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-singapore",
+    "name": "Open-Meteo (Singapore)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Singapore.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=1.3521&longitude=103.8198&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Singapore.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.305Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-sydney",
+    "name": "Open-Meteo (Sydney)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Sydney.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=-33.8688&longitude=151.2093&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Sydney.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.302Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-toronto",
+    "name": "Open-Meteo (Toronto)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Toronto.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=43.6532&longitude=-79.3832&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Toronto.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.304Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "open-meteo-seoul",
+    "name": "Open-Meteo (Seoul)",
+    "category": "Weather",
+    "description": "Live temperature, wind speed, and weather code forecast for Seoul.",
+    "host": "api.open-meteo.com",
+    "test_url": "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current_weather=true",
+    "auth": "none",
+    "cors": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "cors_expected": false,
+    "free_limit": "Free public tier",
+    "note": "Live temperature, wind speed, and weather code forecast for Seoul.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.304Z",
+    "docs": "https://open-meteo.com/en/docs"
+  },
+  {
+    "id": "worldbank-usa",
+    "name": "World Bank (United States)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for United States from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/USA?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for United States from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.674Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-gbr",
+    "name": "World Bank (United Kingdom)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for United Kingdom from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/GBR?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for United Kingdom from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.657Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-deu",
+    "name": "World Bank (Germany)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for Germany from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/DEU?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for Germany from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.664Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-jpn",
+    "name": "World Bank (Japan)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for Japan from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/JPN?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for Japan from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.646Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-sau",
+    "name": "World Bank (Saudi Arabia)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for Saudi Arabia from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/SAU?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for Saudi Arabia from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.652Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-are",
+    "name": "World Bank (UAE)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for UAE from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/ARE?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for UAE from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.195Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-fra",
+    "name": "World Bank (France)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for France from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/FRA?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for France from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.622Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "worldbank-bra",
+    "name": "World Bank (Brazil)",
+    "category": "Data",
+    "description": "Macroeconomic region, income level, and coordinates for Brazil from the World Bank.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/BRA?format=json",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Macroeconomic region, income level, and coordinates for Brazil from the World Bank.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:16.919Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+  },
+  {
+    "id": "tvmaze-sherlock",
+    "name": "TVMaze (Sherlock)",
+    "category": "Entertainment",
+    "description": "TVMaze metadata, episodes, and ratings for Sherlock.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=sherlock",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "TVMaze metadata, episodes, and ratings for Sherlock.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.709Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "tvmaze-dark",
+    "name": "TVMaze (Dark)",
+    "category": "Entertainment",
+    "description": "TVMaze metadata, episodes, and ratings for Dark.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=dark",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "TVMaze metadata, episodes, and ratings for Dark.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.624Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "tvmaze-severance",
+    "name": "TVMaze (Severance)",
+    "category": "Entertainment",
+    "description": "TVMaze metadata, episodes, and ratings for Severance.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=severance",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "TVMaze metadata, episodes, and ratings for Severance.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.759Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "tvmaze-stranger-things",
+    "name": "TVMaze (Stranger Things)",
+    "category": "Entertainment",
+    "description": "TVMaze metadata, episodes, and ratings for Stranger Things.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=stranger+things",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "TVMaze metadata, episodes, and ratings for Stranger Things.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.559Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "tvmaze-the-office",
+    "name": "TVMaze (The Office)",
+    "category": "Entertainment",
+    "description": "TVMaze metadata, episodes, and ratings for The Office.",
+    "host": "api.tvmaze.com",
+    "test_url": "https://api.tvmaze.com/search/shows?q=the+office",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "TVMaze metadata, episodes, and ratings for The Office.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:47:17.684Z",
+    "docs": "https://www.tvmaze.com/api"
+  },
+  {
+    "id": "npm-pkg-rx",
+    "name": "npm Package (rx)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for rx.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/rx/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for rx.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.468Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-rxjs",
+    "name": "npm Package (rxjs)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for rxjs.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/rxjs/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for rxjs.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.428Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-immer",
+    "name": "npm Package (immer)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for immer.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/immer/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for immer.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.424Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-clsx",
+    "name": "npm Package (clsx)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for clsx.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/clsx/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for clsx.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.429Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-marked",
+    "name": "npm Package (marked)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for marked.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/marked/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for marked.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.427Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-dompurify",
+    "name": "npm Package (dompurify)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for dompurify.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/dompurify/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for dompurify.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.501Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-uuid",
+    "name": "npm Package (uuid)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for uuid.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/uuid/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for uuid.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.539Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-chalk",
+    "name": "npm Package (chalk)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for chalk.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/chalk/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for chalk.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.475Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-commander",
+    "name": "npm Package (commander)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for commander.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/commander/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for commander.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.461Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-yargs",
+    "name": "npm Package (yargs)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for yargs.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/yargs/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for yargs.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.489Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-inquirer",
+    "name": "npm Package (inquirer)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for inquirer.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/inquirer/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for inquirer.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.482Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-ora",
+    "name": "npm Package (ora)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for ora.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/ora/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for ora.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.550Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-execa",
+    "name": "npm Package (execa)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for execa.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/execa/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for execa.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.452Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-glob",
+    "name": "npm Package (glob)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for glob.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/glob/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for glob.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.487Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-minimatch",
+    "name": "npm Package (minimatch)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for minimatch.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/minimatch/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for minimatch.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.505Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-semver",
+    "name": "npm Package (semver)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for semver.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/semver/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for semver.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.436Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-debug",
+    "name": "npm Package (debug)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for debug.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/debug/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for debug.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.455Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-ms",
+    "name": "npm Package (ms)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for ms.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/ms/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for ms.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.453Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-ajv",
+    "name": "npm Package (ajv)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for ajv.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/ajv/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for ajv.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.450Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "npm-pkg-yaml",
+    "name": "npm Package (yaml)",
+    "category": "Dev Tools",
+    "description": "Live npm registry metadata, dependencies, and latest version for yaml.",
+    "host": "registry.npmjs.org",
+    "test_url": "https://registry.npmjs.org/yaml/latest",
+    "auth": "none",
+    "cors": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "cors_expected": true,
+    "free_limit": "Free public tier",
+    "note": "Live npm registry metadata, dependencies, and latest version for yaml.",
+    "method": "GET",
+    "confidence": "verified",
+    "status": "active",
+    "last_checked": "2026-12-01T17:48:48.433Z",
+    "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
   }
 ]

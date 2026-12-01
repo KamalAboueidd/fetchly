@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { navLinks, megaMenuData } from '../../data/navigation';
 import { uiActions } from '../../stores/ui';
@@ -6,6 +6,17 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 export const MobileMenu: React.FC = () => {
+  useEffect(() => {
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, []);
+
   return (
     <motion.div
       id="mobile-menu"
@@ -16,7 +27,7 @@ export const MobileMenu: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="fixed inset-x-0 top-[56px] sm:top-[64px] bottom-0 bg-[var(--bg)] z-40 overflow-y-auto border-t border-[var(--border)] px-5 sm:px-6 py-5"
+      className="fixed inset-x-0 top-[56px] sm:top-[64px] bottom-0 h-[calc(100dvh-56px)] sm:h-[calc(100dvh-64px)] bg-[var(--bg)] z-50 overflow-y-auto overscroll-contain px-5 sm:px-6 py-5"
     >
       <div className="w-full max-w-[560px] mx-auto flex flex-col gap-5">
         {/* Top 2-Column Section: Main Navigation + By Stack (Side by Side) */}

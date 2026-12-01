@@ -7,14 +7,14 @@
     <strong>Every free API a developer needs — tested live in your browser, with zero setup.</strong>
   </p>
   <p>
-    800 curated public APIs · 781 requiring no API key · 37+ categories · 5 project stacks · Built-in Multi-Language IDE · Cloudflare Edge CORS Proxy
+    1000+ curated public APIs · 999+ requiring no API key · 37+ categories · 5 project stacks · Built-in Multi-Language IDE · Cloudflare Edge CORS Proxy
   </p>
   <p>
     <a href="https://fetchhly.vercel.app">
       <img src="https://img.shields.io/badge/Live_Platform-fetchhly.vercel.app-FC4628?style=flat&logo=cloudflare&logoColor=white" alt="Live Platform" />
     </a>
     <a href="https://fetchhly.vercel.app/explorer">
-      <img src="https://img.shields.io/badge/Public_APIs-800_Curated-141413?style=flat" alt="800 Public APIs" />
+      <img src="https://img.shields.io/badge/Public_APIs-1000%2B_Curated-141413?style=flat" alt="1000+ Public APIs" />
     </a>
     <a href="https://fetchhly.vercel.app/proxy">
       <img src="https://img.shields.io/badge/CORS_Proxy-Cloudflare_Edge-F38020?style=flat&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Edge CORS Proxy" />
@@ -52,7 +52,7 @@ We built **Fetchly** to bring the entire workflow into one calm, fast, zero-sign
 
 | Common Developer Pain | How Fetchly Solves It |
 | :--- | :--- |
-| **Stale links & surprise paywalls** | Honest metadata up front for all **800 APIs** — auth requirements (`781` need no key), expected CORS, and free-tier limits. |
+| **Stale links & surprise paywalls** | Honest metadata up front for all **1000+ APIs** — auth requirements (`999+` need no key), expected CORS, and free-tier limits. |
 | **CORS errors during quick tests** | One-click allowlisted **Cloudflare Edge CORS Proxy** lets you test read-only `GET` endpoints directly in the browser. |
 | **Slow setup just to try an endpoint** | Built-in **Live Playground** edits query params, runs requests, and generates **JS / cURL / Python / Flutter** snippets + **TS / Dart / Zod** models. |
 | **Switching tabs to test code** | Integrated **Monaco Multi-Language IDE** runs JavaScript, TypeScript, Python (WASM), HTML/CSS, C, C++, and Java in one place. |
@@ -63,7 +63,7 @@ We built **Fetchly** to bring the entire workflow into one calm, fast, zero-sign
 
 ## API Explorer & Live Playground
 
-Open [fetchhly.vercel.app/explorer](https://fetchhly.vercel.app/explorer) to browse all **800 APIs** organized by project collection and category, in both Light and Dark themes.
+Open [fetchhly.vercel.app/explorer](https://fetchhly.vercel.app/explorer) to browse all **1000+ APIs** organized by project collection and category, in both Light and Dark themes.
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(2).webp" alt="API Explorer Dark Mode with Documentation and Live Playground" width="100%" />

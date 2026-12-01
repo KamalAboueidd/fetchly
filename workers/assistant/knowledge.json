@@ -1,13 +1,11 @@
 {
   "platform": {
     "name": "Fetchly",
-    "purpose": "Free open directory and developer workbench for 800 public APIs, online multi-language IDE, project ideas, comparisons, and CORS-safe testing",
+    "purpose": "Directory and workspace for free public APIs for frontend and mobile developers",
     "author": "Kamal Abou Eid (@kamalaboueidd)",
-    "url": "https://fetchhly.vercel.app",
-    "apis_count": 800,
-    "no_key_count": 781,
-    "categories_count": 37,
-    "collections_count": 5
+    "apis_count": 1018,
+    "no_key_count": 999,
+    "categories_count": 37
   },
   "creator": {
     "name_en": "Kamal Abou Eid",
@@ -20,15 +18,10 @@
     "role": "Software Engineer & Front-End Architect",
     "current_work": "Works at MIXON in Alexandria, alongside freelance projects and building independent developer tools",
     "education": "Graduated in 2026 from the Faculty of Computers and Artificial Intelligence (joined 2022) with a Very Good overall grade; graduation project ITlala earned an A+ (Excellent)",
-    "training_and_awards": [
-      "Completed 3 intensive training programs at DEPI (Digital Egypt Pioneers Initiative), ITI (Information Technology Institute), and NTI (National Telecommunication Institute) with scores above 90%",
-      "Won Best Project in Alexandria award during DEPI for TaskFlow",
-      "Participated in hackathons and built multiple real-world projects"
-    ],
     "key_projects": [
       {
         "name": "Fetchly",
-        "summary": "Free open API directory, multi-language online IDE, project ideas, comparisons, and Edge CORS proxy."
+        "summary": "Free open API directory (1,018 APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Edge CORS proxy."
       },
       {
         "name": "ITlala",
@@ -42,64 +35,15 @@
         "name": "OmniShift",
         "summary": "Developer tool built alongside educational platforms, e-commerce apps, and open-source GitHub tools."
       }
-    ],
-    "problem_solving_and_content": "Active problem-solver on Codeforces and Codewars; writes technical articles on Hashnode and Medium; creates educational content and problem-solving playlists on YouTube.",
-    "philosophy": "Believes in trusting God, hard work, continuous learning, mastering fundamentals and problem-solving, and focusing on adaptability rather than social media fear about AI."
+    ]
   },
-  "pages": [
-    {
-      "path": "/explorer",
-      "name": "API Explorer",
-      "summary": "Search, filter, inspect docs, and test 800 APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models."
-    },
-    {
-      "path": "/code/compiler/ide",
-      "name": "Online IDE & Compiler",
-      "summary": "In-browser Monaco code editor executing JavaScript, TypeScript, Python 3 (Pyodide WASM), C++ (GCC), Java (JDK 21), and HTML/CSS live preview."
-    },
-    {
-      "path": "/collections",
-      "name": "Collections",
-      "summary": "5 curated project archetypes (Web & Mobile, Booking & Travel, E-Commerce, Portfolio & Showcase, AI & Chatbots) with Postman 2.1 export."
-    },
-    {
-      "path": "/ideas",
-      "name": "Project Ideas",
-      "summary": "Practical build ideas and skills to practice across every Collection and all 38 API categories."
-    },
-    {
-      "path": "/compare",
-      "name": "Side-by-Side Compare",
-      "summary": "Compare 2 or 3 APIs side by side (not limited to 3 — compare any 2, with an optional 3rd slot) across what you can build, endpoint scope, auth requirements, CORS support, rate limits, and health checks."
-    },
-    {
-      "path": "/guide",
-      "name": "Developer Guide",
-      "summary": "Step-by-step walkthrough of every Fetchly feature and how CORS works."
-    },
-    {
-      "path": "/status",
-      "name": "Status & Health Board",
-      "summary": "Automated edge health checks, response latency, and CORS verification per endpoint."
-    },
-    {
-      "path": "/proxy",
-      "name": "Cloudflare Edge CORS Proxy",
-      "summary": "Safe allowlisted proxy for calling non-CORS public APIs directly from the browser."
-    },
-    {
-      "path": "/docs",
-      "name": "Platform Docs",
-      "summary": "Technical reference and documentation for Fetchly."
-    }
-  ],
   "features": [
     {
-      "name": "API Explorer workspace (800 APIs)",
+      "name": "API Explorer workspace",
       "status": "available"
     },
     {
-      "name": "Live Playground (in-browser HTTP runner & HTML/error handling)",
+      "name": "Live Playground (in-browser endpoint runner)",
       "status": "available"
     },
     {
@@ -107,35 +51,15 @@
       "status": "available"
     },
     {
-      "name": "TypeScript, Dart, and Zod models generator",
+      "name": "TypeScript models and Zod schemas",
       "status": "available"
     },
     {
-      "name": "Cloudflare Edge CORS proxy dispatcher",
-      "status": "available"
+      "name": "CORS proxy dispatcher",
+      "status": "soon"
     },
     {
-      "name": "Online IDE & Compiler (JS, TS, Python WASM, C++ GCC, Java JDK 21, HTML/CSS)",
-      "status": "available"
-    },
-    {
-      "name": "Curated API Collections (5 archetypes + Postman 2.1 export)",
-      "status": "available"
-    },
-    {
-      "name": "Project Ideas & Practice Guide (/ideas)",
-      "status": "available"
-    },
-    {
-      "name": "Side-by-Side API Compare (/compare — compare 2 or 3 APIs)",
-      "status": "available"
-    },
-    {
-      "name": "Interactive Developer Guide (/guide)",
-      "status": "available"
-    },
-    {
-      "name": "Automated Status & Health Board (/status)",
+      "name": "Curated API Collections (Postman 2.1 export)",
       "status": "available"
     },
     {
@@ -143,7 +67,7 @@
       "status": "available"
     },
     {
-      "name": "Fetchly AI assistant",
+      "name": "Ask Fetchly AI assistant",
       "status": "available"
     },
     {
@@ -153,8 +77,59 @@
     {
       "name": "Assistant voice transcription",
       "status": "soon"
+    },
+    {
+      "name": "Daily automated health checks",
+      "status": "soon"
+    },
+    {
+      "name": "Bilingual interface localization",
+      "status": "soon"
+    },
+    {
+      "name": "Community API submission form",
+      "status": "soon"
+    },
+    {
+      "name": "Global Command Palette (Cmd+K)",
+      "status": "soon"
     }
   ],
+  "explorer": {
+    "description": "A multi-tab interactive workbench to discover, inspect, test, and copy integration code for public APIs.",
+    "capabilities": [
+      {
+        "feature": "Multi-tab workspace with URL deep-linking",
+        "file": "src/components/explorer/ExplorerTabs.tsx",
+        "details": "Tabs open per API ID, synchronize with /explorer/<id> in browser history, and persist across refreshes."
+      },
+      {
+        "feature": "Live endpoint dispatcher with real response preview",
+        "file": "src/components/explorer/ExplorerDetail.tsx",
+        "details": "Executes requests through Fetchly CORS proxy or direct CORS, measuring status code, response time, and payload headers."
+      },
+      {
+        "feature": "Instant code generation across 4 runtimes",
+        "file": "src/components/explorer/ExplorerDetail.tsx",
+        "details": "Generates ready-to-use snippets for JavaScript (fetch), cURL, Python (requests), and Dart/Flutter (http)."
+      },
+      {
+        "feature": "Structured data contracts (TypeScript & Zod)",
+        "file": "src/components/explorer/ExplorerDetail.tsx",
+        "details": "Displays generated TypeScript interfaces and Zod schemas along with sample JSON responses."
+      },
+      {
+        "feature": "Deep catalog filtering",
+        "file": "src/components/explorer/ExplorerSidebar.tsx",
+        "details": "Filters by keyword search, category, authentication type (no key, key, service), and CORS support."
+      },
+      {
+        "feature": "Theme toggle (Light & Dark)",
+        "file": "src/components/explorer/store.ts",
+        "details": "Supports seamless switching between Light and Dark mode with custom CSS custom properties."
+      }
+    ]
+  },
   "glossary": [
     {
       "term": "API",

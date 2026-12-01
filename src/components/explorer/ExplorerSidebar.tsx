@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import { matchesExplorerSearch } from './searchUtils';
+import { getGroupDescription } from './categoryDescriptions';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
 import { SIDEBAR_GROUP_MIN } from '../../config';
 
@@ -102,6 +103,28 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
   const treeContainerRef = useRef<HTMLDivElement>(null);
   const [activeTreeId, setActiveTreeId] = useState<string | null>(null);
   const [selectedTreeDomId, setSelectedTreeDomId] = useState<string | null>(null);
+  const [hoveredMeta, setHoveredMeta] = useState<{
+    title: string;
+    description: string;
+    count: number;
+    top: number;
+    left: number;
+  } | null>(null);
+
+  const showHoverMeta = useCallback(
+    (el: HTMLElement, title: string, description: string, count: number) => {
+      if (typeof window === 'undefined' || window.innerWidth < 768) return;
+      const rect = el.getBoundingClientRect();
+      setHoveredMeta({
+        title,
+        description,
+        count,
+        top: Math.max(12, Math.min(rect.top - 4, window.innerHeight - 115)),
+        left: rect.right + 10,
+      });
+    },
+    []
+  );
 
   const isFilterActive =
     snap.searchQuery.trim().length > 0 || snap.authFilter !== 'all' || snap.corsFilter;
@@ -573,6 +596,15 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               tabIndex={isColActive ? 0 : -1}
                               onFocus={() => setActiveTreeId(colDomId)}
                               onClick={() => explorerActions.toggleGroup(colKey)}
+                              onMouseEnter={(e) =>
+                                showHoverMeta(
+                                  e.currentTarget,
+                                  col.name,
+                                  getGroupDescription(col.id || col.name),
+                                  isFilterActive ? matchingIds.length : col.count
+                                )
+                              }
+                              onMouseLeave={() => setHoveredMeta(null)}
                               className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
                                 isColActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
                               }`}
@@ -824,6 +856,15 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               tabIndex={isCatActive ? 0 : -1}
                               onFocus={() => setActiveTreeId(catDomId)}
                               onClick={() => explorerActions.toggleGroup(catKey)}
+                              onMouseEnter={(e) =>
+                                showHoverMeta(
+                                  e.currentTarget,
+                                  cat.name,
+                                  getGroupDescription(cat.name || cat.id),
+                                  isFilterActive ? matchingIds.length : cat.count
+                                )
+                              }
+                              onMouseLeave={() => setHoveredMeta(null)}
                               className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
                                 isCatActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
                               }`}
@@ -909,6 +950,26 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
           </div>
         )}
       </div>
+
+      {hoveredMeta && (
+        <div
+          role="tooltip"
+          style={{ top: hoveredMeta.top, left: hoveredMeta.left }}
+          className="hidden md:block fixed z-50 w-64 pointer-events-none rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] p-3 shadow-lg"
+        >
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-xs font-semibold text-[var(--exp-text)] truncate">
+              {hoveredMeta.title}
+            </span>
+            <span className="text-[10px] font-mono text-[var(--exp-accent)] font-semibold shrink-0">
+              {hoveredMeta.count} APIs
+            </span>
+          </div>
+          <p className="text-[11px] leading-relaxed text-[var(--exp-muted)]">
+            {hoveredMeta.description}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

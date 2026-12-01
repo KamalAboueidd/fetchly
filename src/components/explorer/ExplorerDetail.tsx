@@ -164,8 +164,8 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
   return (
     <div className="rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden">
       {/* Top Bar: Tabs & Copy */}
-      <div className="min-h-9 px-3 py-1 flex items-center justify-between gap-2 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
-        <div className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3 text-xs font-mono overflow-x-auto dark-scroll">
+      <div className="min-h-8 px-2.5 py-1 flex items-center justify-between gap-1.5 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] select-none">
+        <div className="flex-1 min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] sm:text-[11px] font-mono">
           <button
             type="button"
             onClick={() => setSnippetTab('js')}
@@ -173,7 +173,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
               snippetTab === 'js' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            <Code2 size={11} aria-hidden="true" />
+            <Code2 size={10} aria-hidden="true" />
             <span>JS</span>
           </button>
           <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
@@ -214,7 +214,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
               snippetTab === 'sample' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            <FileJson size={11} aria-hidden="true" />
+            <FileJson size={10} aria-hidden="true" />
             <span>Sample</span>
           </button>
           <span className="shrink-0 text-[var(--exp-border)] select-none">|</span>
@@ -225,7 +225,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
               snippetTab === 'models' ? 'text-[var(--exp-accent)] font-bold' : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
             }`}
           >
-            <Braces size={11} aria-hidden="true" />
+            <Braces size={10} aria-hidden="true" />
             <span>Models</span>
           </button>
         </div>
@@ -234,7 +234,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
           type="button"
           onClick={onCopy}
           disabled={!hasContentToCopy}
-          className="shrink-0 ml-2 pl-2 border-l border-[var(--exp-border)]/40 inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
+          className="shrink-0 ml-1 pl-2 border-l border-[var(--exp-border)]/40 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
         >
           {copiedCode ? (
             <>
