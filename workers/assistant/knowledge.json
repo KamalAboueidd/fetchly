@@ -70,7 +70,7 @@
     {
       "path": "/compare",
       "name": "Side-by-Side Compare",
-      "summary": "Compare APIs side by side across auth requirements, CORS support, rate limits, and features."
+      "summary": "Compare 2 or 3 APIs side by side (not limited to 3 — compare any 2, with an optional 3rd slot) across what you can build, endpoint scope, auth requirements, CORS support, rate limits, and health checks."
     },
     {
       "path": "/guide",
@@ -127,7 +127,7 @@
       "status": "available"
     },
     {
-      "name": "Side-by-Side API Compare (/compare)",
+      "name": "Side-by-Side API Compare (/compare — compare 2 or 3 APIs)",
       "status": "available"
     },
     {

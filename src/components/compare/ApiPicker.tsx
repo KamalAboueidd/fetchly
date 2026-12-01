@@ -418,7 +418,7 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
         aria-label={`Select API for slot ${slotIndex + 1}. Currently: ${
           currentApi?.name || placeholder
         }`}
-        className="w-full text-xs font-semibold py-2.5 pl-3.5 pr-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]/60 focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all cursor-pointer flex items-center justify-between gap-2 shadow-xs group"
+        className="w-full text-xs font-semibold py-2.5 pl-3.5 pr-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--text-muted)]/40 focus:outline-none transition-all cursor-pointer flex items-center justify-between gap-2 shadow-xs group"
       >
         <div className="truncate text-left flex-1 min-w-0">
           <span className="block truncate font-semibold text-[var(--text)]">

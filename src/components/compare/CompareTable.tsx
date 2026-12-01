@@ -167,6 +167,42 @@ export const CompareTable: React.FC<CompareTableProps> = ({
         defaultOpen: true,
         rows: [
           {
+            id: 'endpoint_capabilities',
+            label: 'What you can build',
+            sublabel: 'Endpoint scope & use case',
+            getValueKey: (api) => `${api.description || api.note || ''}-${api.test_url || ''}`,
+            renderCell: (api) => {
+              const summary =
+                api.description ||
+                api.note ||
+                `Provides ${api.category || 'public'} data via ${api.method || 'GET'} requests.`;
+              const endpoint =
+                api.test_url ||
+                (api.host ? `https://${api.host}/` : '');
+              return (
+                <div className="space-y-2 min-w-0">
+                  <p className="text-xs leading-relaxed text-[var(--text)]">
+                    {summary}
+                  </p>
+                  {endpoint && (
+                    <div className="text-[11px] font-mono text-[var(--text-muted)] truncate" title={endpoint}>
+                      <span className="text-[var(--accent)] font-semibold mr-1.5">
+                        {(api.method || 'GET').toUpperCase()}
+                      </span>
+                      <span>{endpoint}</span>
+                    </div>
+                  )}
+                  {api.collections && api.collections.length > 0 && (
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      <span className="font-medium text-[var(--text)]">Best for:</span>{' '}
+                      {api.collections.join(' · ')}
+                    </div>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
             id: 'category',
             label: 'Category',
             getValueKey: (api) => api.category || '',
@@ -466,9 +502,9 @@ export const CompareTable: React.FC<CompareTableProps> = ({
               };
 
               return (
-                <div className="space-y-1.5">
-                  <div className={clsx('p-2', 'rounded-lg', 'bg-[var(--surface-2)]/80', 'font-mono', 'text-[11px]', 'text-[var(--text)]', 'overflow-x-auto', 'whitespace-pre', 'leading-relaxed', 'select-all')}>
-                    {`fetch("${endpoint.length > 36 ? endpoint.slice(0, 36) + '...' : endpoint}")`}
+                <div className="space-y-1.5 min-w-0">
+                  <div className={clsx('p-2.5', 'rounded-lg', 'bg-[var(--surface-2)]/80', 'font-mono', 'text-[11px]', 'text-[var(--text)]', 'whitespace-pre-wrap', 'break-all', 'leading-relaxed', 'select-all')}>
+                    {`fetch("${endpoint}")`}
                   </div>
                   <button
                     type="button"
@@ -604,7 +640,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                                 'transition-colors',
                                 selectedApis.length <= 1
                                   ? 'text-[var(--text-muted)] opacity-30 cursor-not-allowed'
-                                  : 'text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer'
+                                  : 'bg-transparent hover:bg-transparent text-[var(--text-muted)] hover:text-rose-500 cursor-pointer'
                               )}
                             >
                               <X size={15} />
@@ -731,7 +767,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                         >
                           <th
                             scope="row"
-                            className={clsx('p-0', 'border-r', 'border-[var(--border)]', 'bg-[var(--surface)]', 'align-middle')}
+                            className={clsx('p-0', 'border-r', 'border-[var(--border)]', 'bg-[var(--surface)]', 'align-top')}
                           >
                             <div
                               className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out text-xs sm:text-sm text-[var(--text)] ${
@@ -756,22 +792,16 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                           {slotsToShow.map((api, colIdx) => (
                             <td
                               key={api ? api.id : `empty-td-${colIdx}`}
-                              className={`p-0 align-middle border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)] relative hover:z-30 overflow-visible ${
-                                isDiff && api
-                                  ? 'border-l-2 border-l-amber-400 dark:border-l-amber-500'
-                                  : ''
-                              }`}
+                              className="p-0 align-top border-r border-[var(--border)] last:border-r-0 bg-[var(--surface)] relative hover:z-30"
                             >
                               <div
                                 className={`grid transition-[grid-template-rows,padding,opacity] duration-300 ease-in-out text-xs sm:text-sm text-[var(--text)] ${
                                   isOpen
-                                    ? `grid-rows-[1fr] opacity-100 p-4 sm:p-5 overflow-visible ${
-                                        isDiff && api ? 'pl-3' : ''
-                                      }`
+                                    ? 'grid-rows-[1fr] opacity-100 p-4 sm:p-5'
                                     : 'grid-rows-[0fr] opacity-0 p-0 overflow-hidden'
                                 }`}
                               >
-                                <div className={isOpen ? 'overflow-visible' : 'overflow-hidden'}>
+                                <div className={isOpen ? 'min-w-0' : 'overflow-hidden'}>
                                   {api ? (
                                     row.renderCell(
                                       api,

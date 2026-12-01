@@ -384,33 +384,6 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         </div>
       </div>
 
-      {/* ─── MORE [CATEGORY] APIS STRIP (Desktop only - hidden on mobile) ─── */}
-      {categorySiblings.length > 0 && (
-        <div className="hidden md:flex p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-[var(--text)]">
-            <span className="font-semibold">More {currentCategory} APIs:</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {categorySiblings.map((sibling) => {
-              const chipLabel =
-                selectedIds.length >= 3 ? `Replace #3 with ${sibling.name}` : sibling.name;
-              return (
-                <button
-                  key={sibling.id}
-                  type="button"
-                  onClick={() => handleSiblingChipClick(sibling.id)}
-                  className="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] hover:text-[var(--accent)] text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
-                >
-                  <Plus size={11} />
-                  <span>{chipLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       {/* ─── TOOLBAR: VERDICT LINE + CONTROLS ─── */}
       <div className="space-y-4">
         {/* Factual Verdict Line (Section C4) */}

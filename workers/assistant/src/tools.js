@@ -63,7 +63,7 @@ export const TOOL_DEFINITIONS = [
     type: 'function',
     function: {
       name: 'compare_apis',
-      description: 'Compare multiple APIs (up to 3) side-by-side by their IDs, returning auth, CORS, free limits, and categories.',
+      description: 'Compare 2 or 3 APIs side-by-side by their IDs (2 is standard, with an optional 3rd), returning auth, CORS, free limits, and categories.',
       parameters: {
         type: 'object',
         properties: {
