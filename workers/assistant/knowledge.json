@@ -1,11 +1,13 @@
 {
   "platform": {
     "name": "Fetchly",
-    "purpose": "Directory and workspace for free public APIs for frontend and mobile developers",
+    "purpose": "Free open directory and developer workbench for 1000+ public APIs, online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy",
     "author": "Kamal Abou Eid (@kamalaboueidd)",
+    "url": "https://fetchhly.vercel.app",
     "apis_count": 1018,
     "no_key_count": 999,
-    "categories_count": 37
+    "categories_count": 37,
+    "collections_count": 5
   },
   "creator": {
     "name_en": "Kamal Abou Eid",
@@ -21,7 +23,7 @@
     "key_projects": [
       {
         "name": "Fetchly",
-        "summary": "Free open API directory (1,018 APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Edge CORS proxy."
+        "summary": "Free open API directory (1000+ APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy."
       },
       {
         "name": "ITlala",
@@ -37,9 +39,56 @@
       }
     ]
   },
+  "pages": [
+    {
+      "path": "/explorer",
+      "name": "API Explorer",
+      "summary": "Search, filter, inspect docs, and test 1000+ APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models."
+    },
+    {
+      "path": "/code/compiler/ide",
+      "name": "Online IDE & Compiler",
+      "summary": "In-browser Monaco code editor executing JavaScript, TypeScript, Python 3 (Pyodide WASM), C/C++ (GCC), Java (JDK 21), and HTML/CSS live preview with smart stdin analysis."
+    },
+    {
+      "path": "/collections",
+      "name": "Collections",
+      "summary": "5 curated project archetypes (Booking, Portfolio, Flutter, E-Commerce, AI Chatbots) with Postman 2.1 export."
+    },
+    {
+      "path": "/ideas",
+      "name": "Project Ideas",
+      "summary": "Practical build ideas and skills to practice across every Collection and all 37 API categories."
+    },
+    {
+      "path": "/compare",
+      "name": "Side-by-Side Compare",
+      "summary": "Compare 2 or 3 APIs side by side across what you can build, endpoint scope, auth requirements, CORS support, rate limits, and health status."
+    },
+    {
+      "path": "/guide",
+      "name": "Developer Guide",
+      "summary": "Step-by-step walkthrough of every Fetchly feature and how CORS works."
+    },
+    {
+      "path": "/status",
+      "name": "Status & Health Board",
+      "summary": "Automated edge health checks, response latency, and CORS verification per endpoint."
+    },
+    {
+      "path": "/proxy",
+      "name": "Cloudflare Edge CORS Proxy",
+      "summary": "Safe allowlisted Cloudflare Worker proxy for calling non-CORS public APIs directly from the browser via GET."
+    },
+    {
+      "path": "/docs",
+      "name": "Platform Docs",
+      "summary": "Technical reference and documentation for Fetchly."
+    }
+  ],
   "features": [
     {
-      "name": "API Explorer workspace",
+      "name": "API Explorer workspace (1000+ APIs)",
       "status": "available"
     },
     {
@@ -51,15 +100,39 @@
       "status": "available"
     },
     {
-      "name": "TypeScript models and Zod schemas",
+      "name": "TypeScript, Dart, and Zod models generator",
       "status": "available"
     },
     {
-      "name": "CORS proxy dispatcher",
-      "status": "soon"
+      "name": "Cloudflare Edge CORS Proxy (/proxy — allowlisted GET proxy for non-CORS APIs)",
+      "status": "available"
+    },
+    {
+      "name": "Online IDE & Compiler (JS, TS, Python WASM, C/C++ GCC, Java JDK 21, HTML/CSS)",
+      "status": "available"
     },
     {
       "name": "Curated API Collections (Postman 2.1 export)",
+      "status": "available"
+    },
+    {
+      "name": "Project Ideas & Practice Guide (/ideas)",
+      "status": "available"
+    },
+    {
+      "name": "Side-by-Side API Compare (/compare — compare 2 or 3 APIs)",
+      "status": "available"
+    },
+    {
+      "name": "Interactive Developer Guide (/guide)",
+      "status": "available"
+    },
+    {
+      "name": "Status & Health Board (/status — automated health checks)",
+      "status": "available"
+    },
+    {
+      "name": "Explorer Search Modal (Ctrl+K) & IDE Command Palette (Ctrl+P)",
       "status": "available"
     },
     {
@@ -79,19 +152,11 @@
       "status": "soon"
     },
     {
-      "name": "Daily automated health checks",
-      "status": "soon"
-    },
-    {
       "name": "Bilingual interface localization",
       "status": "soon"
     },
     {
       "name": "Community API submission form",
-      "status": "soon"
-    },
-    {
-      "name": "Global Command Palette (Cmd+K)",
       "status": "soon"
     }
   ],

@@ -12,7 +12,12 @@ function extractFlag(src, name) {
   const match = src.match(new RegExp(`${name}\\s*=\\s*([^;]+);`));
   if (!match) return false;
   const val = match[1].trim();
-  return val === 'true';
+  if (val === 'true') return true;
+  if (name === 'PROXY_READY' && val.includes('PROXY_URL')) {
+    const urlMatch = src.match(/PROXY_URL\s*=\s*["']([^"']*)["']/);
+    return Boolean(urlMatch && urlMatch[1].trim().length > 0);
+  }
+  return false;
 }
 
 const explorerTryItReady = extractFlag(configSource, 'EXPLORER_TRY_IT_READY');
@@ -30,27 +35,74 @@ const categoriesCount = new Set(apis.map(a => a.category).filter(Boolean)).size;
 const knowledge = {
   platform: {
     name: 'Fetchly',
-    purpose: 'Directory and workspace for free public APIs for frontend and mobile developers',
+    purpose: 'Free open directory and developer workbench for 1000+ public APIs, online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy',
     author: 'Kamal Abou Eid (@kamalaboueidd)',
+    url: 'https://fetchhly.vercel.app',
     apis_count: totalApis,
     no_key_count: noKeyCount,
-    categories_count: categoriesCount
+    categories_count: categoriesCount,
+    collections_count: 5
   },
+  creator: {
+    name_en: 'Kamal Abou Eid',
+    name_ar: 'كمال أبو عيد (وليس كامل)',
+    github: '@kamalaboueidd (https://github.com/KamalAboueidd)',
+    email: 'kamalaboueidd@gmail.com',
+    phone: '01208481291',
+    age: 22,
+    location: 'Alexandria, Egypt',
+    role: 'Software Engineer & Front-End Architect',
+    current_work: 'Works at MIXON in Alexandria, alongside freelance projects and building independent developer tools',
+    education: 'Graduated in 2026 from the Faculty of Computers and Artificial Intelligence (joined 2022) with a Very Good overall grade; graduation project ITlala earned an A+ (Excellent)',
+    key_projects: [
+      {
+        name: 'Fetchly',
+        summary: 'Free open API directory (1000+ APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy.'
+      },
+      {
+        name: 'ITlala',
+        summary: 'A+ graduation project — AI-powered smart fashion assistant recommending outfits by weather & occasion, with virtual try-on and online wardrobe management.'
+      },
+      {
+        name: 'TaskFlow',
+        summary: 'Best Project in Alexandria (DEPI) — platform to organize daily life, manage tasks and studies, interact with friends, and use AI-powered features.'
+      },
+      {
+        name: 'OmniShift',
+        summary: 'Developer tool built alongside educational platforms, e-commerce apps, and open-source GitHub tools.'
+      }
+    ]
+  },
+  pages: [
+    { path: '/explorer', name: 'API Explorer', summary: 'Search, filter, inspect docs, and test 1000+ APIs live in the browser with generated JS/cURL/Python/Flutter snippets and TS/Dart/Zod models.' },
+    { path: '/code/compiler/ide', name: 'Online IDE & Compiler', summary: 'In-browser Monaco code editor executing JavaScript, TypeScript, Python 3 (Pyodide WASM), C/C++ (GCC), Java (JDK 21), and HTML/CSS live preview with smart stdin analysis.' },
+    { path: '/collections', name: 'Collections', summary: '5 curated project archetypes (Booking, Portfolio, Flutter, E-Commerce, AI Chatbots) with Postman 2.1 export.' },
+    { path: '/ideas', name: 'Project Ideas', summary: 'Practical build ideas and skills to practice across every Collection and all 37 API categories.' },
+    { path: '/compare', name: 'Side-by-Side Compare', summary: 'Compare 2 or 3 APIs side by side across what you can build, endpoint scope, auth requirements, CORS support, rate limits, and health status.' },
+    { path: '/guide', name: 'Developer Guide', summary: 'Step-by-step walkthrough of every Fetchly feature and how CORS works.' },
+    { path: '/status', name: 'Status & Health Board', summary: 'Automated edge health checks, response latency, and CORS verification per endpoint.' },
+    { path: '/proxy', name: 'Cloudflare Edge CORS Proxy', summary: 'Safe allowlisted Cloudflare Worker proxy for calling non-CORS public APIs directly from the browser via GET.' },
+    { path: '/docs', name: 'Platform Docs', summary: 'Technical reference and documentation for Fetchly.' }
+  ],
   features: [
-    { name: 'API Explorer workspace', status: 'available' },
+    { name: 'API Explorer workspace (1000+ APIs)', status: 'available' },
     { name: 'Live Playground (in-browser endpoint runner)', status: explorerTryItReady ? 'available' : 'soon' },
     { name: 'Code snippet generator (JS, cURL, Python, Flutter)', status: 'available' },
-    { name: 'TypeScript models and Zod schemas', status: 'available' },
-    { name: 'CORS proxy dispatcher', status: proxyReady ? 'available' : 'soon' },
+    { name: 'TypeScript, Dart, and Zod models generator', status: 'available' },
+    { name: 'Cloudflare Edge CORS Proxy (/proxy — allowlisted GET proxy for non-CORS APIs)', status: proxyReady ? 'available' : 'soon' },
+    { name: 'Online IDE & Compiler (JS, TS, Python WASM, C/C++ GCC, Java JDK 21, HTML/CSS)', status: 'available' },
     { name: 'Curated API Collections (Postman 2.1 export)', status: 'available' },
+    { name: 'Project Ideas & Practice Guide (/ideas)', status: 'available' },
+    { name: 'Side-by-Side API Compare (/compare — compare 2 or 3 APIs)', status: 'available' },
+    { name: 'Interactive Developer Guide (/guide)', status: 'available' },
+    { name: 'Status & Health Board (/status — automated health checks)', status: 'available' },
+    { name: 'Explorer Search Modal (Ctrl+K) & IDE Command Palette (Ctrl+P)', status: 'available' },
     { name: 'Dual workspace theme (Light and Dark)', status: 'available' },
     { name: 'Ask Fetchly AI assistant', status: assistantReady ? 'available' : 'soon' },
     { name: 'Assistant image attachments', status: assistantImagesReady ? 'available' : 'soon' },
     { name: 'Assistant voice transcription', status: assistantVoiceReady ? 'available' : 'soon' },
-    { name: 'Daily automated health checks', status: 'soon' },
     { name: 'Bilingual interface localization', status: 'soon' },
-    { name: 'Community API submission form', status: 'soon' },
-    { name: 'Global Command Palette (Cmd+K)', status: 'soon' }
+    { name: 'Community API submission form', status: 'soon' }
   ],
   explorer: {
     description: 'A multi-tab interactive workbench to discover, inspect, test, and copy integration code for public APIs.',
