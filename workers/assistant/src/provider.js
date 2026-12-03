@@ -631,14 +631,29 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
     }
   }
 
-  // If the non-streamed round already produced a complete answer without needing a 2nd API call, emit it directly!
+  // If the non-streamed round already produced a complete answer without needing a 2nd API call, stream it smoothly chunk by chunk!
   if (directAnswerMessage) {
     if (directAnswerMessage.reasoning) {
       yield { type: 'thought', delta: directAnswerMessage.reasoning };
     }
     const emittedEvents = [];
     const processor = new MarkerStreamProcessor(catalogMap, (evt) => emittedEvents.push(evt));
-    processor.feed(directAnswerMessage.content);
+    const chunks = directAnswerMessage.content.match(/\S+\s*|\n+/g) || [directAnswerMessage.content];
+    let buffer = '';
+    for (let i = 0; i < chunks.length; i++) {
+      if (signal?.aborted) break;
+      buffer += chunks[i];
+      if (buffer.length >= 18 || chunks[i].includes('\n') || i === chunks.length - 1) {
+        processor.feed(buffer);
+        buffer = '';
+        while (emittedEvents.length > 0) {
+          yield emittedEvents.shift();
+        }
+        if (i < chunks.length - 1) {
+          await new Promise((r) => setTimeout(r, 18));
+        }
+      }
+    }
     processor.finish();
     while (emittedEvents.length > 0) {
       yield emittedEvents.shift();
