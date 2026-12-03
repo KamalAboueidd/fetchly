@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2024-04-03"
 
 [vars]
-ALLOWED_ORIGINS = "http://localhost:4321,https://fetchhly.vercel.app,https://fetchly.kamaal.online"
+ALLOWED_ORIGINS = "http://localhost:4321,https://fetchhly.vercel.app,https://fetchly.kamalaboueid.workers.dev,https://fetchly.kamaal.online"
 
 # TODO: Cloudflare Workers Rate Limiting binding (30 requests per minute per client IP)
 # Cloudflare Workers Rate Limiting syntax depends on Cloudflare account tier and Wrangler version.
