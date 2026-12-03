@@ -2,27 +2,27 @@
  * Single source of truth for API health tones, latency thresholds, and status colors.
  */
 
-export const SLOW_MS = 500;
-export const BAD_MS = 1500;
+export const SLOW_MS = 1000;
+export const BAD_MS = 3000;
 
 export type HealthTone = 'good' | 'slow' | 'bad' | 'none';
 
 /**
- * Returns health tone based on latency benchmark and probe success.
+ * Returns health tone based on probe success and latency benchmark.
+ * - 'bad': failed check (ok === false)
  * - 'none': no latency data (null or undefined)
- * - 'bad': failed check (ok === false) or latency > 1500ms
- * - 'slow': 500ms <= latency <= 1500ms
- * - 'good': latency < 500ms and ok === true
+ * - 'slow': ok === true and latency >= SLOW_MS (1000ms)
+ * - 'good': ok === true and latency < SLOW_MS
  */
 export function toneOf(
   latency: number | null | undefined,
   ok: boolean = true
 ): HealthTone {
+  if (!ok) {
+    return 'bad';
+  }
   if (latency === null || latency === undefined) {
     return 'none';
-  }
-  if (!ok || latency > BAD_MS) {
-    return 'bad';
   }
   if (latency >= SLOW_MS) {
     return 'slow';
