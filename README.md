@@ -34,6 +34,24 @@
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online.webp" alt="Fetchly Landing Page" width="100%" />
 </p>
 
+## System Architecture & Workflow
+
+Explore the complete visual architecture of Fetchly — how the static **Astro 5 + React 19** catalog (`fetchly-apis.json`), the **Cloudflare Edge CORS Proxy** (`fetchly-proxy`), the **Online IDE** (Pyodide WASM & Compiler Explorer), and the **AI Assistant & Reviews Worker** (`fetchly-assistant` + Groq + Cloudflare D1) connect end to end.
+
+- **Interactive Excalidraw Reference:** [Open Full System Workflow Diagram on Excalidraw ↗](https://excalidraw.com/#json=hxjj-kBxjE-9nGCeAGmlT,l3TCOwGQVd2Xl3_kEwkzwA)
+
+<p align="center">
+  <a href="https://excalidraw.com/#json=hxjj-kBxjE-9nGCeAGmlT,l3TCOwGQVd2Xl3_kEwkzwA">
+    <img src="src/assets/Readme/fetchly-system-workflow.jpg" alt="Fetchly App System Workflow Diagram" width="100%" />
+  </a>
+</p>
+
+- **Project in One:** At build time, `fetchly-apis.json` compiles into static routes powering **Explorer**, **Compare**, **Online IDE**, **Docs & Status**, and **AI Assistant** — with zero runtime catalog database.
+- **CORS & Edge Proxy Flow:** Live requests always try a direct browser `fetch()` first; if blocked by CORS on a keyless (`auth === "none"`) endpoint, Fetchly offers a one-click fallback through `fetchly-proxy` (validating method, allowlisted host, scheme, and redirects) and returns the response with CORS headers.
+- **Code & Test Flow:** Pick an API, customize parameters or keys locally in the browser, inspect live responses, generate **JS / cURL / Python / Flutter** snippets and **TS / Dart / Zod** models, or run code directly inside the IDE.
+
+---
+
 ## Why We Built Fetchly & Problems It Solves
 
 For **students, beginners, self-taught developers, and hackathon builders**, learning how to work with real-world APIs is often much harder than writing the UI itself. Building a graduation project, a portfolio app, or a weekend prototype usually starts with the same frustrating loop:
