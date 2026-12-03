@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { toneOf, TONE_TEXT_COLORS, type HealthTone } from '../health';
 import { MiniBars, type DayProbe } from '../MiniBars';
+import { normalizeExplorerSearchText } from '../explorer/searchUtils';
 
 interface CustomDropdownProps {
   value: string;
@@ -186,7 +187,9 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
 
   // Filter and sort items
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const rawQ = searchQuery.trim();
+    const normQ = normalizeExplorerSearchText(rawQ);
+    const words = rawQ.split(/\s+/).map(normalizeExplorerSearchText).filter(Boolean);
 
     return items
       .filter((item) => {
@@ -199,13 +202,19 @@ export const StatusTable: React.FC<StatusTableProps> = ({ items, pageSize = 20 }
         // Category filter
         if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
 
-        // Search query
-        if (!q) return true;
-        return (
-          item.name.toLowerCase().includes(q) ||
-          item.id.toLowerCase().includes(q) ||
-          (item.category || '').toLowerCase().includes(q)
-        );
+        // Search query (ignores case, dashes, dots, underscores, spaces, and symbols)
+        if (!normQ) return true;
+        const nameNorm = normalizeExplorerSearchText(item.name);
+        const idNorm = normalizeExplorerSearchText(item.id);
+        const catNorm = normalizeExplorerSearchText(item.category || '');
+        if (nameNorm.includes(normQ) || idNorm.includes(normQ) || catNorm.includes(normQ)) {
+          return true;
+        }
+        if (words.length > 1) {
+          const fullNorm = `${nameNorm} ${idNorm} ${catNorm}`;
+          return words.every((w) => fullNorm.includes(w));
+        }
+        return false;
       })
       .sort((a, b) => {
         if (sortBy === 'latency-asc') {

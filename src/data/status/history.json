@@ -236,6 +236,7005 @@
           "c": "wildcard"
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "at": "2026-12-03T01:41:41.892Z",
+      "results": {
+        "open-meteo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1176,
+          "c": "none"
+        },
+        "github-rest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 744,
+          "c": "wildcard"
+        },
+        "wikipedia-rest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 766,
+          "c": "wildcard"
+        },
+        "frankfurter": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8002,
+          "c": null
+        },
+        "jsonplaceholder": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8001,
+          "c": null
+        },
+        "dummyjson": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 736,
+          "c": "none"
+        },
+        "fakestoreapi": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8013,
+          "c": null
+        },
+        "randomuser": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8011,
+          "c": null
+        },
+        "httpbin": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1100,
+          "c": "wildcard"
+        },
+        "picsum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 925,
+          "c": "none"
+        },
+        "pokeapi": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 790,
+          "c": null
+        },
+        "rickandmorty": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 998,
+          "c": "wildcard"
+        },
+        "jikan": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8007,
+          "c": null
+        },
+        "opentdb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1721,
+          "c": "wildcard"
+        },
+        "dog-ceo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1218,
+          "c": "wildcard"
+        },
+        "catfact": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1523,
+          "c": "wildcard"
+        },
+        "open-library": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3029,
+          "c": "none"
+        },
+        "dictionaryapi": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8004,
+          "c": null
+        },
+        "agify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2126,
+          "c": "wildcard"
+        },
+        "ipify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1662,
+          "c": "none"
+        },
+        "open-er-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 563,
+          "c": "wildcard"
+        },
+        "sunrise-sunset": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 674,
+          "c": "wildcard"
+        },
+        "nager-date": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 813,
+          "c": "none"
+        },
+        "zippopotam": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 878,
+          "c": "wildcard"
+        },
+        "open-meteo-geocoding": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 972,
+          "c": "none"
+        },
+        "open-meteo-air-quality": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "open-meteo-elevation": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 984,
+          "c": "none"
+        },
+        "nominatim": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2469,
+          "c": "none"
+        },
+        "bigdatacloud-reverse": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1279,
+          "c": "wildcard"
+        },
+        "overpass": {
+          "p": 0,
+          "s": 502,
+          "e": "HTTP 502",
+          "l": 1316,
+          "c": "wildcard"
+        },
+        "osrm": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1187,
+          "c": "wildcard"
+        },
+        "wttr-in": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1544,
+          "c": "wildcard"
+        },
+        "coingecko": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1846,
+          "c": "wildcard"
+        },
+        "coinbase-spot": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1843,
+          "c": "wildcard"
+        },
+        "kraken-public": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2678,
+          "c": "none"
+        },
+        "binance-market-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5274,
+          "c": "wildcard"
+        },
+        "coinpaprika": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2755,
+          "c": "none"
+        },
+        "fawaz-currency-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2748,
+          "c": "wildcard"
+        },
+        "ecb-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2574,
+          "c": "none"
+        },
+        "hacker-news": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1275,
+          "c": "wildcard"
+        },
+        "npm-registry": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 840,
+          "c": "wildcard"
+        },
+        "npm-downloads": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 665,
+          "c": "wildcard"
+        },
+        "pypi-json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1659,
+          "c": "wildcard"
+        },
+        "ipwho-is": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 682,
+          "c": "wildcard"
+        },
+        "ipapi-co": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1177,
+          "c": "none"
+        },
+        "timeapi-io": {
+          "p": 0,
+          "s": 502,
+          "e": "HTTP 502",
+          "l": 2460,
+          "c": "none"
+        },
+        "open-notify-iss": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1060,
+          "c": "wildcard"
+        },
+        "aladhan": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1615,
+          "c": "wildcard"
+        },
+        "alquran-cloud": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1180,
+          "c": "wildcard"
+        },
+        "tvmaze": {
+          "p": 0,
+          "s": 404,
+          "e": "HTTP 404",
+          "l": 1056,
+          "c": "wildcard"
+        },
+        "thecocktaildb": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "themealdb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1667,
+          "c": "wildcard"
+        },
+        "open-food-facts": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8002,
+          "c": null
+        },
+        "usgs-earthquakes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2995,
+          "c": "wildcard"
+        },
+        "spacex-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "wheretheiss": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2975,
+          "c": "wildcard"
+        },
+        "launch-library": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "gutendex": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1604,
+          "c": "none"
+        },
+        "poetrydb": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8002,
+          "c": null
+        },
+        "potter-db": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 768,
+          "c": "none"
+        },
+        "studio-ghibli": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 647,
+          "c": "none"
+        },
+        "animechan": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 4278,
+          "c": null
+        },
+        "ip-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 744,
+          "c": "wildcard"
+        },
+        "postman-echo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 823,
+          "c": "none"
+        },
+        "qr-server": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 916,
+          "c": "wildcard"
+        },
+        "carbon-intensity": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1216,
+          "c": "wildcard"
+        },
+        "dns-google": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1129,
+          "c": "wildcard"
+        },
+        "coincap": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 877,
+          "c": null
+        },
+        "blockchain-info": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1323,
+          "c": "wildcard"
+        },
+        "mempool-space": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1588,
+          "c": "wildcard"
+        },
+        "deck-of-cards": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2165,
+          "c": "wildcard"
+        },
+        "open-dota": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8008,
+          "c": null
+        },
+        "chess-com": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2142,
+          "c": "wildcard"
+        },
+        "bored-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2211,
+          "c": "wildcard"
+        },
+        "chucknorris": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2398,
+          "c": "none"
+        },
+        "shibe-online": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 2790,
+          "c": null
+        },
+        "zenquotes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6171,
+          "c": "none"
+        },
+        "hadith-api": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 2763,
+          "c": null
+        },
+        "quran-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2977,
+          "c": "wildcard"
+        },
+        "huggingface-hub": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3267,
+          "c": "origin"
+        },
+        "datamuse": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3273,
+          "c": "wildcard"
+        },
+        "radio-browser": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3431,
+          "c": "wildcard"
+        },
+        "musicbrainz": {
+          "p": 0,
+          "s": 503,
+          "e": "HTTP 503",
+          "l": 3494,
+          "c": "wildcard"
+        },
+        "lyrics-ovh": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 540,
+          "c": "wildcard"
+        },
+        "itunes-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 843,
+          "c": "wildcard"
+        },
+        "dev-to": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 844,
+          "c": "wildcard"
+        },
+        "lobsters": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1236,
+          "c": "none"
+        },
+        "reddit-public": {
+          "p": 0,
+          "s": 403,
+          "e": "HTTP 403",
+          "l": 846,
+          "c": "none"
+        },
+        "rss2json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1238,
+          "c": "none"
+        },
+        "pwned-passwords": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 995,
+          "c": "wildcard"
+        },
+        "cve-circl": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1098,
+          "c": "wildcard"
+        },
+        "sunrisesunset-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1323,
+          "c": "wildcard"
+        },
+        "open-topo-data": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8001,
+          "c": null
+        },
+        "open-aq": {
+          "p": 0,
+          "s": 401,
+          "e": "HTTP 401",
+          "l": 1337,
+          "c": "none"
+        },
+        "le-systeme-solaire": {
+          "p": 0,
+          "s": 401,
+          "e": "HTTP 401",
+          "l": 1611,
+          "c": "wildcard"
+        },
+        "countries-now": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8014,
+          "c": null
+        },
+        "world-bank": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1678,
+          "c": "wildcard"
+        },
+        "open-brewery-db": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2154,
+          "c": "none"
+        },
+        "coffee-api": {
+          "p": 0,
+          "s": 502,
+          "e": "HTTP 502",
+          "l": 2027,
+          "c": "none"
+        },
+        "bitfinex-ticker": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1805,
+          "c": "none"
+        },
+        "kucoin-public": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2004,
+          "c": "none"
+        },
+        "shields-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2048,
+          "c": "wildcard"
+        },
+        "bundlephobia": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2158,
+          "c": "wildcard"
+        },
+        "cdnjs-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2133,
+          "c": "wildcard"
+        },
+        "httpstat-us": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 2465,
+          "c": null
+        },
+        "cloudflare-trace": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 356,
+          "c": "wildcard"
+        },
+        "icanhazip": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 2069,
+          "c": null
+        },
+        "mp3quran-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1963,
+          "c": "wildcard"
+        },
+        "quran-tafsir": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 525,
+          "c": "wildcard"
+        },
+        "aladhan-calendar": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1985,
+          "c": "wildcard"
+        },
+        "disney-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 914,
+          "c": "wildcard"
+        },
+        "starwars-swapi": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 768,
+          "c": "none"
+        },
+        "amiibo-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8005,
+          "c": null
+        },
+        "dnd5e-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2286,
+          "c": "wildcard"
+        },
+        "freetogame": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1034,
+          "c": "wildcard"
+        },
+        "icanhazdadjoke": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1144,
+          "c": "wildcard"
+        },
+        "kanye-rest": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "random-fox": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1754,
+          "c": "wildcard"
+        },
+        "the-color-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1514,
+          "c": "wildcard"
+        },
+        "gitlab-rest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1427,
+          "c": "none"
+        },
+        "bitbucket-cloud": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1649,
+          "c": "none"
+        },
+        "crates-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1529,
+          "c": "wildcard"
+        },
+        "docker-hub-public": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1624,
+          "c": "none"
+        },
+        "packagist": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1504,
+          "c": "wildcard"
+        },
+        "rubygems": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1586,
+          "c": "wildcard"
+        },
+        "homebrew-formulae": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1724,
+          "c": "wildcard"
+        },
+        "shields-badges": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1780,
+          "c": "wildcard"
+        },
+        "js-delivr": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1666,
+          "c": "wildcard"
+        },
+        "ungh-github": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1851,
+          "c": "wildcard"
+        },
+        "platzi-fake-store": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 1606,
+          "c": null
+        },
+        "fakestore-api-users": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8013,
+          "c": null
+        },
+        "dummyjson-carts": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 375,
+          "c": "none"
+        },
+        "coinbase-currencies": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 409,
+          "c": "wildcard"
+        },
+        "binance-ticker-24hr": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 567,
+          "c": "wildcard"
+        },
+        "mempool-fees": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 367,
+          "c": "wildcard"
+        },
+        "weather-gov": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 703,
+          "c": "wildcard"
+        },
+        "world-time-api": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 424,
+          "c": null
+        },
+        "ipinfo-lite": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 567,
+          "c": "wildcard"
+        },
+        "countries-now-positions": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8013,
+          "c": null
+        },
+        "open-meteo-ensemble": {
+          "p": 0,
+          "s": 400,
+          "e": "HTTP 400",
+          "l": 699,
+          "c": "none"
+        },
+        "duckduckgo-instant": {
+          "p": 1,
+          "s": 202,
+          "e": null,
+          "l": 713,
+          "c": "wildcard"
+        },
+        "wikimedia-featured": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2106,
+          "c": "wildcard"
+        },
+        "archive-org-metadata": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3422,
+          "c": "wildcard"
+        },
+        "crossref-works": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 917,
+          "c": "wildcard"
+        },
+        "open-alex-works": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1137,
+          "c": "wildcard"
+        },
+        "open-trivia-db-categories": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 986,
+          "c": "wildcard"
+        },
+        "boardgamegeek-xml": {
+          "p": 0,
+          "s": 401,
+          "e": "HTTP 401",
+          "l": 728,
+          "c": "none"
+        },
+        "met-museum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1314,
+          "c": "none"
+        },
+        "artic-edu": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1118,
+          "c": "wildcard"
+        },
+        "rijksmuseum": {
+          "p": 0,
+          "s": 404,
+          "e": "HTTP 404",
+          "l": 1333,
+          "c": "none"
+        },
+        "gemini-market": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1316,
+          "c": "none"
+        },
+        "deribit-public": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 980,
+          "c": "wildcard"
+        },
+        "overpass-quick": {
+          "p": 0,
+          "s": 502,
+          "e": "HTTP 502",
+          "l": 425,
+          "c": "wildcard"
+        },
+        "nationalize-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 829,
+          "c": "wildcard"
+        },
+        "genderize-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 829,
+          "c": "wildcard"
+        },
+        "coingecko-ping": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 522,
+          "c": "wildcard"
+        },
+        "adviceslip": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 520,
+          "c": "wildcard"
+        },
+        "tvmaze-shows": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 460,
+          "c": "wildcard"
+        },
+        "chess-com-pubapi": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 413,
+          "c": "wildcard"
+        },
+        "usgs-earthquake": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 385,
+          "c": "wildcard"
+        },
+        "httpbin-uuid": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 745,
+          "c": "wildcard"
+        },
+        "reqres-in": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 641,
+          "c": "wildcard"
+        },
+        "dummyjson-quotes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 568,
+          "c": "none"
+        },
+        "open-fda-drug": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1529,
+          "c": "wildcard"
+        },
+        "open-fda-food": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1527,
+          "c": "wildcard"
+        },
+        "nobel-prize-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 758,
+          "c": "wildcard"
+        },
+        "binance-ticker-price": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 845,
+          "c": "wildcard"
+        },
+        "coinbase-exchange-rates": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 746,
+          "c": "wildcard"
+        },
+        "blockchain-info-stats": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 835,
+          "c": "wildcard"
+        },
+        "bybit-tickers": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1048,
+          "c": "none"
+        },
+        "quran-enc": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1085,
+          "c": "wildcard"
+        },
+        "universities-hipolabs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1070,
+          "c": "wildcard"
+        },
+        "wger-workout-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1236,
+          "c": "none"
+        },
+        "big-data-cloud-client-ip": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 310,
+          "c": "wildcard"
+        },
+        "uselessfacts": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 456,
+          "c": "wildcard"
+        },
+        "nobel-laureates-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 78,
+          "c": "wildcard"
+        },
+        "quran-ayah-endpoint": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 331,
+          "c": "wildcard"
+        },
+        "quran-surahs-list": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 332,
+          "c": "wildcard"
+        },
+        "mempool-difficulty-adjustment": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 310,
+          "c": "wildcard"
+        },
+        "blockchain-total-bitcoins": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 379,
+          "c": "none"
+        },
+        "bybit-server-time": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 283,
+          "c": "none"
+        },
+        "binance-server-time": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 279,
+          "c": "wildcard"
+        },
+        "coinbase-server-time": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 183,
+          "c": "none"
+        },
+        "kraken-server-time": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 291,
+          "c": "none"
+        },
+        "kraken-tradable-assets": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 261,
+          "c": "none"
+        },
+        "okx-server-time": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 555,
+          "c": "none"
+        },
+        "photon-komoot-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 650,
+          "c": "none"
+        },
+        "httpbin-headers-check": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 168,
+          "c": "wildcard"
+        },
+        "dummyjson-users-mock": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 177,
+          "c": "none"
+        },
+        "dummyjson-recipes-mock": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 458,
+          "c": "none"
+        },
+        "wger-exercise-categories": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 138,
+          "c": "none"
+        },
+        "wger-gym-equipment": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 437,
+          "c": "none"
+        },
+        "open-meteo-flood": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8012,
+          "c": null
+        },
+        "tvmaze-people": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 104,
+          "c": "wildcard"
+        },
+        "tvmaze-updates": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 493,
+          "c": "wildcard"
+        },
+        "openlibrary-author": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 904,
+          "c": "wildcard"
+        },
+        "openlibrary-subjects": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 942,
+          "c": "none"
+        },
+        "restcountries-currency": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 924,
+          "c": "none"
+        },
+        "restcountries-region": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 922,
+          "c": "none"
+        },
+        "quran-editions-catalog": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 439,
+          "c": "wildcard"
+        },
+        "frankfurter-historical-rates": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 565,
+          "c": "none"
+        },
+        "httpbin-user-agent-check": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 672,
+          "c": "wildcard"
+        },
+        "httpbin-client-ip": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 671,
+          "c": "wildcard"
+        },
+        "dummyjson-comments-mock": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 461,
+          "c": "none"
+        },
+        "dummyjson-todos-mock": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 500,
+          "c": "none"
+        },
+        "wger-muscles-taxonomy": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 460,
+          "c": "none"
+        },
+        "pollinations-ai": {
+          "p": 0,
+          "s": 401,
+          "e": "HTTP 401",
+          "l": 612,
+          "c": "wildcard"
+        },
+        "openf1": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 612,
+          "c": "none"
+        },
+        "quran-com-v4": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 457,
+          "c": "wildcard"
+        },
+        "opensky-network": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 607,
+          "c": "origin"
+        },
+        "jsdelivr-npm": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 574,
+          "c": "wildcard"
+        },
+        "dicebear-avatars": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 690,
+          "c": "wildcard"
+        },
+        "air-quality-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 709,
+          "c": "none"
+        },
+        "ip-geolocation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 746,
+          "c": "wildcard"
+        },
+        "ai-cats-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 743,
+          "c": "wildcard"
+        },
+        "exchange-rate-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1043,
+          "c": "wildcard"
+        },
+        "jokeapi": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 778,
+          "c": "wildcard"
+        },
+        "aare-guru-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 766,
+          "c": "wildcard"
+        },
+        "church-calendar-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 803,
+          "c": "none"
+        },
+        "ip-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 890,
+          "c": "wildcard"
+        },
+        "star-wars-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 818,
+          "c": "none"
+        },
+        "zippopotamus-zip-code-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 243,
+          "c": "wildcard"
+        },
+        "stoicism-quote-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 758,
+          "c": "none"
+        },
+        "teehee-joke-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 605,
+          "c": "none"
+        },
+        "beverage-mixing-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1251,
+          "c": "wildcard"
+        },
+        "exchange-rates-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 493,
+          "c": "wildcard"
+        },
+        "vogelwarte-schweiz": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 575,
+          "c": "none"
+        },
+        "federal-register-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 787,
+          "c": "wildcard"
+        },
+        "fuel-prices-at-spanish-gas-stations": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1377,
+          "c": "wildcard"
+        },
+        "swiss-federal-railways-sbb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 880,
+          "c": "wildcard"
+        },
+        "microlink-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 836,
+          "c": "wildcard"
+        },
+        "dutch-customer-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 918,
+          "c": "wildcard"
+        },
+        "ip-address-lookup-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 804,
+          "c": "wildcard"
+        },
+        "sumo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1791,
+          "c": "wildcard"
+        },
+        "argentinadatos-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1003,
+          "c": "wildcard"
+        },
+        "kmail-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1607,
+          "c": "none"
+        },
+        "free-meal-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1017,
+          "c": "wildcard"
+        },
+        "free-public-apis-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1148,
+          "c": "wildcard"
+        },
+        "world-bank-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1017,
+          "c": "wildcard"
+        },
+        "musicbrainz-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1428,
+          "c": "none"
+        },
+        "the-cat-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1307,
+          "c": "wildcard"
+        },
+        "extinct-animals-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1305,
+          "c": "wildcard"
+        },
+        "openfoodfacts": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2580,
+          "c": "wildcard"
+        },
+        "free-to-play-games": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1199,
+          "c": "wildcard"
+        },
+        "dragon-ball-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1350,
+          "c": "none"
+        },
+        "7timer-weather-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 451,
+          "c": "none"
+        },
+        "affirmation-generator-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 712,
+          "c": "none"
+        },
+        "cat-fact-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 542,
+          "c": "wildcard"
+        },
+        "fruityvice": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 751,
+          "c": "none"
+        },
+        "railway-station-photos": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 694,
+          "c": "wildcard"
+        },
+        "evil-insult-generator": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 706,
+          "c": "none"
+        },
+        "forex-trading-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 734,
+          "c": "none"
+        },
+        "sunset-times-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 728,
+          "c": "wildcard"
+        },
+        "tarot-card-meanings": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 889,
+          "c": "wildcard"
+        },
+        "cataas-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 907,
+          "c": "wildcard"
+        },
+        "food-hygiene-rating-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1023,
+          "c": "none"
+        },
+        "give-food-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 961,
+          "c": "wildcard"
+        },
+        "motivational-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1691,
+          "c": "wildcard"
+        },
+        "attack-on-titan-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8000,
+          "c": null
+        },
+        "nominatim-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1207,
+          "c": "none"
+        },
+        "4chan-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1570,
+          "c": "origin"
+        },
+        "digimon-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1290,
+          "c": "wildcard"
+        },
+        "valorant-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1258,
+          "c": "none"
+        },
+        "flyff-game-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1451,
+          "c": "none"
+        },
+        "healthcare-gov-content-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3081,
+          "c": "none"
+        },
+        "yahoo-finance-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1518,
+          "c": "none"
+        },
+        "ipify-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1849,
+          "c": "none"
+        },
+        "coinpaprika-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1438,
+          "c": "none"
+        },
+        "energy-radio-stations": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1639,
+          "c": "none"
+        },
+        "hypixel-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 336,
+          "c": "wildcard"
+        },
+        "remote-ok-jobs-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 973,
+          "c": "wildcard"
+        },
+        "imgflip-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 591,
+          "c": "wildcard"
+        },
+        "pony-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 618,
+          "c": "wildcard"
+        },
+        "yesno-generator": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 859,
+          "c": "wildcard"
+        },
+        "data-dragon-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1111,
+          "c": "wildcard"
+        },
+        "fortnite-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 755,
+          "c": "none"
+        },
+        "energy-charts-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 945,
+          "c": "origin"
+        },
+        "citybikes-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 815,
+          "c": "wildcard"
+        },
+        "radio-srf-1": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1276,
+          "c": "wildcard"
+        },
+        "postcodes-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 985,
+          "c": "wildcard"
+        },
+        "free-elevation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1069,
+          "c": "wildcard"
+        },
+        "autobahn-api-de": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1253,
+          "c": "wildcard"
+        },
+        "fake-json-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1290,
+          "c": "wildcard"
+        },
+        "world-cup-qualification": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1486,
+          "c": "none"
+        },
+        "first-news-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2760,
+          "c": "wildcard"
+        },
+        "virenmonitoring-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1566,
+          "c": "wildcard"
+        },
+        "chuck-norris-jokes-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1395,
+          "c": "none"
+        },
+        "the-rosary-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1621,
+          "c": "wildcard"
+        },
+        "elering-dashboard-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1735,
+          "c": "none"
+        },
+        "datamuse-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1292,
+          "c": "wildcard"
+        },
+        "newton-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2745,
+          "c": "wildcard"
+        },
+        "internetdb-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1660,
+          "c": "wildcard"
+        },
+        "stephen-king-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1772,
+          "c": "wildcard"
+        },
+        "accommodation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 541,
+          "c": "none"
+        },
+        "serialif-color-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 492,
+          "c": "none"
+        },
+        "carbon-intensity-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 626,
+          "c": "wildcard"
+        },
+        "star-trek-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 672,
+          "c": "none"
+        },
+        "real-rest-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 743,
+          "c": "none"
+        },
+        "radio-basilisk": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 772,
+          "c": "none"
+        },
+        "emojihub": {
+          "p": 0,
+          "s": null,
+          "e": "fetch failed",
+          "l": 371,
+          "c": null
+        },
+        "scryfall-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1113,
+          "c": "wildcard"
+        },
+        "keanu-whoa-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1026,
+          "c": "wildcard"
+        },
+        "ziptastic-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 889,
+          "c": "wildcard"
+        },
+        "arul-s-ip-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1884,
+          "c": "wildcard"
+        },
+        "guild-wars-2-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1025,
+          "c": "wildcard"
+        },
+        "passantenfrequenz-stadt-st-gallen": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1199,
+          "c": "wildcard"
+        },
+        "uv-index-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1157,
+          "c": "wildcard"
+        },
+        "digimon-tcg-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1754,
+          "c": "wildcard"
+        },
+        "strictly-better-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1418,
+          "c": "wildcard"
+        },
+        "bacon-ipsum-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1486,
+          "c": "wildcard"
+        },
+        "metropolitano-de-lisboa": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1451,
+          "c": "none"
+        },
+        "stadt-land-fluss": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1401,
+          "c": "wildcard"
+        },
+        "joke-father": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1716,
+          "c": "none"
+        },
+        "sla-uptime-calculator": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1700,
+          "c": "wildcard"
+        },
+        "nebulum-mars-rovers-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1878,
+          "c": "none"
+        },
+        "yes-as-a-service": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1773,
+          "c": "none"
+        },
+        "ron-swanson-quotes-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1909,
+          "c": "wildcard"
+        },
+        "temporary-email-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 455,
+          "c": "none"
+        },
+        "yugi-limit-regulation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 495,
+          "c": "wildcard"
+        },
+        "wahlumfragen-datenbank-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 777,
+          "c": "wildcard"
+        },
+        "iin-lookup-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 760,
+          "c": "wildcard"
+        },
+        "mock-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 677,
+          "c": "wildcard"
+        },
+        "xkcd-comics": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 674,
+          "c": "none"
+        },
+        "rsq-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2221,
+          "c": "wildcard"
+        },
+        "neugeborenen-vornamen-kanton-st-gallen": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 844,
+          "c": "wildcard"
+        },
+        "simpsons-character-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1037,
+          "c": "wildcard"
+        },
+        "isports-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1278,
+          "c": "none"
+        },
+        "mlb-gumbo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1279,
+          "c": "wildcard"
+        },
+        "esi-documentation": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1071,
+          "c": "wildcard"
+        },
+        "berufsbildung-daten-exporte": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1232,
+          "c": "wildcard"
+        },
+        "ip-address-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1509,
+          "c": "wildcard"
+        },
+        "nppes-npi-registry": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1451,
+          "c": "none"
+        },
+        "rest-api-beispiele": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1624,
+          "c": "none"
+        },
+        "indoor-environmental-monitoring": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1298,
+          "c": "none"
+        },
+        "mockae-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1399,
+          "c": "wildcard"
+        },
+        "radiorecord-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1520,
+          "c": "none"
+        },
+        "maplestory-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1485,
+          "c": "none"
+        },
+        "finsignals-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2014,
+          "c": "none"
+        },
+        "no-as-a-service": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1655,
+          "c": "none"
+        },
+        "bbc-web-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1712,
+          "c": "wildcard"
+        },
+        "gbif-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2060,
+          "c": "none"
+        },
+        "cryptolabel-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 701,
+          "c": "none"
+        },
+        "manual-precipitation-stations": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 609,
+          "c": "wildcard"
+        },
+        "myip-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 568,
+          "c": "none"
+        },
+        "custom-temp-mail": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 607,
+          "c": "wildcard"
+        },
+        "geoadmin-search-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 637,
+          "c": "wildcard"
+        },
+        "fastline-vpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1087,
+          "c": "none"
+        },
+        "v-gd-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 896,
+          "c": "wildcard"
+        },
+        "uuid-generator-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1501,
+          "c": "none"
+        },
+        "dw-news-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 845,
+          "c": "wildcard"
+        },
+        "waifu-finder-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1232,
+          "c": "none"
+        },
+        "blackbook-wiki-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1233,
+          "c": "none"
+        },
+        "istories-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1364,
+          "c": "none"
+        },
+        "svoboda-web-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3328,
+          "c": "none"
+        },
+        "mediazona-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8007,
+          "c": null
+        },
+        "sotaproject-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1423,
+          "c": "none"
+        },
+        "memesio-content-creation": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1608,
+          "c": "none"
+        },
+        "meduza-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1381,
+          "c": "none"
+        },
+        "lode-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1837,
+          "c": "wildcard"
+        },
+        "brewloop-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1840,
+          "c": "none"
+        },
+        "rules-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1676,
+          "c": "wildcard"
+        },
+        "points-or-cash-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1689,
+          "c": "wildcard"
+        },
+        "hexplace-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1737,
+          "c": "wildcard"
+        },
+        "myzucoins-mcp": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2264,
+          "c": "none"
+        },
+        "real-or-fake-village": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1962,
+          "c": "wildcard"
+        },
+        "vet-seo-provider-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 738,
+          "c": "none"
+        },
+        "mta-real-time-feeds": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 923,
+          "c": "wildcard"
+        },
+        "url-to-markdown": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 674,
+          "c": "wildcard"
+        },
+        "who-got-hacked-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 913,
+          "c": "wildcard"
+        },
+        "activatica-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 886,
+          "c": "none"
+        },
+        "fried-apps-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 932,
+          "c": "wildcard"
+        },
+        "laundry-price-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1053,
+          "c": "none"
+        },
+        "cme-conferences-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3734,
+          "c": "wildcard"
+        },
+        "tracevero-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1108,
+          "c": "wildcard"
+        },
+        "otherwise-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1251,
+          "c": "none"
+        },
+        "deduped-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1439,
+          "c": "wildcard"
+        },
+        "web-metadata-extractor": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1439,
+          "c": "none"
+        },
+        "jour-tempo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1438,
+          "c": "wildcard"
+        },
+        "public-time-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1492,
+          "c": "wildcard"
+        },
+        "clerkfield-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2038,
+          "c": "none"
+        },
+        "nimbo-nowcast-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1772,
+          "c": "none"
+        },
+        "signal-lab-catalog": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2990,
+          "c": "wildcard"
+        },
+        "codex-reset-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1844,
+          "c": "wildcard"
+        },
+        "united24-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2012,
+          "c": "origin"
+        },
+        "the-waterline-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2323,
+          "c": "wildcard"
+        },
+        "confined-space-price-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2193,
+          "c": "none"
+        },
+        "mark-studios-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2529,
+          "c": "wildcard"
+        },
+        "deed-page": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2340,
+          "c": "wildcard"
+        },
+        "sentiscale-fear-greed": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2513,
+          "c": "wildcard"
+        },
+        "spotwatts-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 793,
+          "c": "wildcard"
+        },
+        "chinese-ingredient-substitutes-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 817,
+          "c": "wildcard"
+        },
+        "mullvad-vpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 793,
+          "c": "none"
+        },
+        "brewpage-hosting-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1283,
+          "c": "none"
+        },
+        "seeryx-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1827,
+          "c": "none"
+        },
+        "indiainsurances-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1048,
+          "c": "wildcard"
+        },
+        "cazimi-retrogrades-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1206,
+          "c": "wildcard"
+        },
+        "settledate": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1479,
+          "c": "wildcard"
+        },
+        "taxley-corporation-tax-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1729,
+          "c": "wildcard"
+        },
+        "tarot-card-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1923,
+          "c": "wildcard"
+        },
+        "what-s-on-vegas-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1701,
+          "c": "wildcard"
+        },
+        "stophy-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1878,
+          "c": "none"
+        },
+        "belkavpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2055,
+          "c": "none"
+        },
+        "liftradar": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1942,
+          "c": "wildcard"
+        },
+        "au-conveyancing-fee-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2258,
+          "c": "none"
+        },
+        "coinxview-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2705,
+          "c": "wildcard"
+        },
+        "uk-ppc-management-fee-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2472,
+          "c": "none"
+        },
+        "know-your-onions-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2944,
+          "c": "wildcard"
+        },
+        "the-village-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2750,
+          "c": "none"
+        },
+        "compound-mint-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3017,
+          "c": "wildcard"
+        },
+        "deepstatemap-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2635,
+          "c": "none"
+        },
+        "what-s-on-miami-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2948,
+          "c": "wildcard"
+        },
+        "ipleak-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2782,
+          "c": "wildcard"
+        },
+        "rosstat-leaks-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3024,
+          "c": "none"
+        },
+        "wwe-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 618,
+          "c": "none"
+        },
+        "techvpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 744,
+          "c": "wildcard"
+        },
+        "proxyscrape-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 677,
+          "c": "wildcard"
+        },
+        "co-roof-cost-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 926,
+          "c": "none"
+        },
+        "gnome-web-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1314,
+          "c": "none"
+        },
+        "chessigma-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1053,
+          "c": "none"
+        },
+        "vergabeweiser-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1201,
+          "c": "wildcard"
+        },
+        "mangadex-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1889,
+          "c": "none"
+        },
+        "currencyfreaks-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1290,
+          "c": "none"
+        },
+        "florida-roof-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1364,
+          "c": "none"
+        },
+        "ferntool-ip-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1232,
+          "c": "wildcard"
+        },
+        "bitcoin-barometer": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1686,
+          "c": "wildcard"
+        },
+        "detection-runs-dataset": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2000,
+          "c": "wildcard"
+        },
+        "time-foo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1940,
+          "c": "wildcard"
+        },
+        "kanal24-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1833,
+          "c": "none"
+        },
+        "basepic-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1961,
+          "c": "none"
+        },
+        "freqblog-music-metadata": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1882,
+          "c": "none"
+        },
+        "x402-list-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1969,
+          "c": "wildcard"
+        },
+        "pub-mortgage-lender-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2213,
+          "c": "none"
+        },
+        "unfurlr": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2519,
+          "c": "none"
+        },
+        "w14n-open-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2186,
+          "c": "wildcard"
+        },
+        "college-roi-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2203,
+          "c": "wildcard"
+        },
+        "uk-tax-rates-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2248,
+          "c": "wildcard"
+        },
+        "fundownloader-link-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2366,
+          "c": "wildcard"
+        },
+        "geonode-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 386,
+          "c": "wildcard"
+        },
+        "409a-quote-price-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 564,
+          "c": "none"
+        },
+        "saas-price-watch": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 531,
+          "c": "wildcard"
+        },
+        "operator-licence-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 612,
+          "c": "wildcard"
+        },
+        "pearos-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 759,
+          "c": "wildcard"
+        },
+        "visa-bulletin-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1223,
+          "c": "wildcard"
+        },
+        "football-fair-odds-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 812,
+          "c": "wildcard"
+        },
+        "fastgpu-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1090,
+          "c": "wildcard"
+        },
+        "infranode-open-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 812,
+          "c": "none"
+        },
+        "plainlykit-date-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 996,
+          "c": "wildcard"
+        },
+        "rating-scheme-rules": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 983,
+          "c": "none"
+        },
+        "2026-tax-figures-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1164,
+          "c": "wildcard"
+        },
+        "nz-conveyancing-fee-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1390,
+          "c": "none"
+        },
+        "open-banking-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1402,
+          "c": "none"
+        },
+        "ankusi-wheel-fitment-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1412,
+          "c": "none"
+        },
+        "licence-fee-table": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1607,
+          "c": "none"
+        },
+        "speedtest-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1448,
+          "c": "none"
+        },
+        "getconverter-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1499,
+          "c": "none"
+        },
+        "republicmag-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1728,
+          "c": "none"
+        },
+        "listloco-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1652,
+          "c": "none"
+        },
+        "yes-or-no-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1870,
+          "c": "wildcard"
+        },
+        "headcount-labs-jobs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1696,
+          "c": "none"
+        },
+        "inkspan-document-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1932,
+          "c": "none"
+        },
+        "latest-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2331,
+          "c": "wildcard"
+        },
+        "keyless-get-tools": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 496,
+          "c": "wildcard"
+        },
+        "dorset-price-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 621,
+          "c": "none"
+        },
+        "marine-survey-fee-index": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 604,
+          "c": "none"
+        },
+        "5dollar-football-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 585,
+          "c": "none"
+        },
+        "pricing-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1532,
+          "c": "wildcard"
+        },
+        "iditena-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 633,
+          "c": "wildcard"
+        },
+        "benzokolonka-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 770,
+          "c": "none"
+        },
+        "we-ultrarich-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 919,
+          "c": "wildcard"
+        },
+        "apple-web-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1132,
+          "c": "none"
+        },
+        "fca-authorisation-fees": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 998,
+          "c": "none"
+        },
+        "wenmar-vin-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1116,
+          "c": "wildcard"
+        },
+        "seqbench-mcp-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8003,
+          "c": null
+        },
+        "hackernews-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1219,
+          "c": "wildcard"
+        },
+        "dog-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1014,
+          "c": "wildcard"
+        },
+        "profanity-filter-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1239,
+          "c": "wildcard"
+        },
+        "top-news-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1218,
+          "c": "wildcard"
+        },
+        "vat-validation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1288,
+          "c": "wildcard"
+        },
+        "scento-perfume-compendium": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1313,
+          "c": "wildcard"
+        },
+        "stumpage-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1366,
+          "c": "wildcard"
+        },
+        "cryptokeyhole-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1394,
+          "c": "none"
+        },
+        "the-ration-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1542,
+          "c": "wildcard"
+        },
+        "horse-truth-api": {
+          "p": 0,
+          "s": 404,
+          "e": "HTTP 404",
+          "l": 1591,
+          "c": "none"
+        },
+        "transport-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1543,
+          "c": "wildcard"
+        },
+        "russet-report-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2026,
+          "c": "wildcard"
+        },
+        "job-opportunities-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 580,
+          "c": "wildcard"
+        },
+        "public-holiday-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 283,
+          "c": "none"
+        },
+        "console-weather-forecast": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 380,
+          "c": "wildcard"
+        },
+        "math-function-parser": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 568,
+          "c": "wildcard"
+        },
+        "opensensemap-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 972,
+          "c": "wildcard"
+        },
+        "sharedmobility-ch-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 699,
+          "c": "none"
+        },
+        "bng2latlong-converter": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 658,
+          "c": "wildcard"
+        },
+        "github-project-issues": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 924,
+          "c": "none"
+        },
+        "k-lner-adressen-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 795,
+          "c": "none"
+        },
+        "cie-10-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1139,
+          "c": "wildcard"
+        },
+        "descent-claim-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 931,
+          "c": "none"
+        },
+        "french-address-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1157,
+          "c": "wildcard"
+        },
+        "realtime-weather-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1400,
+          "c": "wildcard"
+        },
+        "genrenator-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1586,
+          "c": "none"
+        },
+        "dungeons-and-dragons-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2595,
+          "c": "wildcard"
+        },
+        "covid-19-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1879,
+          "c": "wildcard"
+        },
+        "lucifer-quotes-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2011,
+          "c": "wildcard"
+        },
+        "phish-in-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1730,
+          "c": "none"
+        },
+        "magic-the-gathering-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1669,
+          "c": "none"
+        },
+        "makeup-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1598,
+          "c": "wildcard"
+        },
+        "close-approach-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1954,
+          "c": "none"
+        },
+        "arbeitnow": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2008,
+          "c": "wildcard"
+        },
+        "viacep-address-lookup": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2260,
+          "c": "wildcard"
+        },
+        "publibike-stations-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1880,
+          "c": "wildcard"
+        },
+        "anti-phishing-detection": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 604,
+          "c": "origin"
+        },
+        "colombia-public-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 833,
+          "c": "none"
+        },
+        "is-even-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 919,
+          "c": "wildcard"
+        },
+        "address-lookup-service": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1455,
+          "c": "wildcard"
+        },
+        "nextbike-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3034,
+          "c": "wildcard"
+        },
+        "random-fox-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1251,
+          "c": "wildcard"
+        },
+        "shame-as-a-service": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 906,
+          "c": "none"
+        },
+        "municipal-finance-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1928,
+          "c": "none"
+        },
+        "npm-registry-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1052,
+          "c": "wildcard"
+        },
+        "ctp-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1352,
+          "c": "none"
+        },
+        "represent-officials-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1689,
+          "c": "wildcard"
+        },
+        "useragent-parser-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1689,
+          "c": "wildcard"
+        },
+        "fedora-messaging-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2332,
+          "c": "none"
+        },
+        "dorognoe-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1947,
+          "c": "wildcard"
+        },
+        "vdraw-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4421,
+          "c": "none"
+        },
+        "cainiao-tracking-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2537,
+          "c": "none"
+        },
+        "proxy-checker-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2545,
+          "c": "none"
+        },
+        "sxp-vpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3053,
+          "c": "wildcard"
+        },
+        "dureza-del-agua": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2380,
+          "c": "wildcard"
+        },
+        "edgepedia-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3516,
+          "c": "wildcard"
+        },
+        "invoice-payment-validator": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2490,
+          "c": "wildcard"
+        },
+        "open-mindfulness-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2826,
+          "c": "wildcard"
+        },
+        "cork-curve-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2887,
+          "c": "none"
+        },
+        "tablejourney-agent-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3001,
+          "c": "none"
+        },
+        "vidsmaller-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1034,
+          "c": "wildcard"
+        },
+        "flyitalyadsb-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 806,
+          "c": "wildcard"
+        },
+        "canjean-exchange-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1258,
+          "c": "wildcard"
+        },
+        "clickthislink-checker": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1270,
+          "c": "wildcard"
+        },
+        "sovereign-logos-scripture": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1628,
+          "c": "wildcard"
+        },
+        "msp-software-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1782,
+          "c": "wildcard"
+        },
+        "unitly-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2466,
+          "c": "wildcard"
+        },
+        "artificialwatch-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1920,
+          "c": "wildcard"
+        },
+        "credit-market-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1791,
+          "c": "wildcard"
+        },
+        "indiarestros-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1782,
+          "c": "wildcard"
+        },
+        "readark-book-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1941,
+          "c": "none"
+        },
+        "nerf-radar-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2077,
+          "c": "none"
+        },
+        "lianex-public-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3636,
+          "c": "none"
+        },
+        "natalchart-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3777,
+          "c": "wildcard"
+        },
+        "wholesome-list-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3714,
+          "c": "none"
+        },
+        "sr-ed-tax-credit-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3618,
+          "c": "wildcard"
+        },
+        "cleverutils-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4019,
+          "c": "wildcard"
+        },
+        "veabird-beach-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3942,
+          "c": "wildcard"
+        },
+        "vitalityfit-price-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4629,
+          "c": "wildcard"
+        },
+        "rejection-reason-generator": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4060,
+          "c": "none"
+        },
+        "cyberjobs-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4408,
+          "c": "wildcard"
+        },
+        "forlab-geo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4537,
+          "c": "wildcard"
+        },
+        "viral-agent-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4233,
+          "c": "wildcard"
+        },
+        "nyc-geosearch": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4372,
+          "c": "wildcard"
+        },
+        "coinpay-p2p-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1113,
+          "c": "wildcard"
+        },
+        "femboy-vpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 689,
+          "c": "none"
+        },
+        "eyewall-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1220,
+          "c": "wildcard"
+        },
+        "nopunt-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 936,
+          "c": "wildcard"
+        },
+        "10ml-fragrance-index-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 928,
+          "c": "wildcard"
+        },
+        "xoomar-markets-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1059,
+          "c": "wildcard"
+        },
+        "company-signals-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1892,
+          "c": "wildcard"
+        },
+        "wordradar-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1435,
+          "c": "none"
+        },
+        "workforce-intelligence-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1299,
+          "c": "none"
+        },
+        "glpcompare-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1516,
+          "c": "wildcard"
+        },
+        "pogony-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1836,
+          "c": "none"
+        },
+        "ignav-flight-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1876,
+          "c": "none"
+        },
+        "ip-reputation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1756,
+          "c": "none"
+        },
+        "satellite-tle-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1978,
+          "c": "wildcard"
+        },
+        "company-search-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1914,
+          "c": "wildcard"
+        },
+        "comunicate-eu-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3257,
+          "c": "wildcard"
+        },
+        "devlifecheck-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5478,
+          "c": "none"
+        },
+        "chargingnear-me-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2221,
+          "c": "none"
+        },
+        "election-org-public-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2537,
+          "c": "wildcard"
+        },
+        "shapelessai-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2454,
+          "c": "none"
+        },
+        "worldstv-mobile-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2430,
+          "c": "wildcard"
+        },
+        "pokemon3d-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2602,
+          "c": "wildcard"
+        },
+        "autopay24hr-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3385,
+          "c": "none"
+        },
+        "dumabingo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2575,
+          "c": "none"
+        },
+        "salesjobs-now-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 804,
+          "c": "wildcard"
+        },
+        "glax-weather-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 765,
+          "c": "none"
+        },
+        "cheapshark-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 859,
+          "c": "wildcard"
+        },
+        "yummyanime-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 820,
+          "c": "wildcard"
+        },
+        "yande-re-api-v2": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 836,
+          "c": "none"
+        },
+        "open-government-portal": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1283,
+          "c": "none"
+        },
+        "the-trivia-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1504,
+          "c": "wildcard"
+        },
+        "leadgen-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 955,
+          "c": "none"
+        },
+        "docsmith-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1525,
+          "c": "wildcard"
+        },
+        "one-piece-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3133,
+          "c": "none"
+        },
+        "playstation-store-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1467,
+          "c": "wildcard"
+        },
+        "pokefact-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2754,
+          "c": "wildcard"
+        },
+        "film-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2666,
+          "c": "none"
+        },
+        "arcgis-hub-world-countries-generalized": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1482,
+          "c": "wildcard"
+        },
+        "yu-gi-oh-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1356,
+          "c": "wildcard"
+        },
+        "irail-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1524,
+          "c": "wildcard"
+        },
+        "shodan-entitydb-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2266,
+          "c": "none"
+        },
+        "chinese-medicine-clinics": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2401,
+          "c": "wildcard"
+        },
+        "korean-json-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2645,
+          "c": "wildcard"
+        },
+        "parlament-open-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2824,
+          "c": "none"
+        },
+        "phantomjscloud-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3829,
+          "c": "none"
+        },
+        "crisis-core-fusion-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3984,
+          "c": "none"
+        },
+        "passantenfrequenzen-z-rich": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2663,
+          "c": "none"
+        },
+        "fake-rest-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3403,
+          "c": "wildcard"
+        },
+        "iam-smart-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1250,
+          "c": "none"
+        },
+        "vibe-gifs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 656,
+          "c": "none"
+        },
+        "loppee-business-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1330,
+          "c": "wildcard"
+        },
+        "bucketlist-inspiration-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2053,
+          "c": "wildcard"
+        },
+        "strong-saga-gear": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1507,
+          "c": "wildcard"
+        },
+        "aplicious-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2956,
+          "c": "wildcard"
+        },
+        "tax-calculation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1655,
+          "c": "wildcard"
+        },
+        "accsly-agent-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3557,
+          "c": "none"
+        },
+        "surgeflow-member-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1463,
+          "c": "wildcard"
+        },
+        "urantia-papers-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1804,
+          "c": "wildcard"
+        },
+        "cost-segregation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1614,
+          "c": "wildcard"
+        },
+        "boxerbook-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3489,
+          "c": "wildcard"
+        },
+        "bitpont-market-data": {
+          "p": 0,
+          "s": 504,
+          "e": "HTTP 504",
+          "l": 6393,
+          "c": "none"
+        },
+        "longevity-competition-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1971,
+          "c": "none"
+        },
+        "catherine-schulman-quotes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4972,
+          "c": "none"
+        },
+        "wordle-answers-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1635,
+          "c": "wildcard"
+        },
+        "ball-ranks-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2719,
+          "c": "wildcard"
+        },
+        "carejobs-now-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4043,
+          "c": "wildcard"
+        },
+        "claude-resets-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2589,
+          "c": "wildcard"
+        },
+        "dispol": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1929,
+          "c": "wildcard"
+        },
+        "cmbs-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2274,
+          "c": "wildcard"
+        },
+        "datacircle-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2132,
+          "c": "none"
+        },
+        "insult-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2177,
+          "c": "wildcard"
+        },
+        "weathertotals-json-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 7060,
+          "c": "wildcard"
+        },
+        "fantasy-role-playing-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1664,
+          "c": "wildcard"
+        },
+        "rbf-vpn-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3378,
+          "c": "none"
+        },
+        "bytem-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2252,
+          "c": "none"
+        },
+        "celestrak-gp-data": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8009,
+          "c": null
+        },
+        "usaspending-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3465,
+          "c": "none"
+        },
+        "colorado-information-marketplace": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4151,
+          "c": "wildcard"
+        },
+        "product-page-extractor": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4323,
+          "c": "wildcard"
+        },
+        "financial-evidence-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3274,
+          "c": "none"
+        },
+        "demon-slayer-api": {
+          "p": 0,
+          "s": null,
+          "e": "Timeout",
+          "l": 8005,
+          "c": null
+        },
+        "open-elevation-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3268,
+          "c": "wildcard"
+        },
+        "real-time-bus-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5910,
+          "c": "wildcard"
+        },
+        "heat-stress-warning-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4201,
+          "c": "wildcard"
+        },
+        "free-store-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6075,
+          "c": "wildcard"
+        },
+        "cvedb-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5646,
+          "c": "none"
+        },
+        "red-tide-information": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4518,
+          "c": "none"
+        },
+        "final-space-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4045,
+          "c": "wildcard"
+        },
+        "visitor-statistics-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6493,
+          "c": "none"
+        },
+        "api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 7358,
+          "c": "none"
+        },
+        "market-data-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 7115,
+          "c": "wildcard"
+        },
+        "yagla-url-shortener": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4966,
+          "c": "none"
+        },
+        "peoplesearch-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5848,
+          "c": "wildcard"
+        },
+        "yotawarp-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 7403,
+          "c": "wildcard"
+        },
+        "kavel-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 5316,
+          "c": "none"
+        },
+        "email-verification-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6761,
+          "c": "none"
+        },
+        "remote-jobs-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 928,
+          "c": "wildcard"
+        },
+        "acousticbrainz-api": {
+          "p": 0,
+          "s": 503,
+          "e": "HTTP 503",
+          "l": 1139,
+          "c": "wildcard"
+        },
+        "refuge-restrooms-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2728,
+          "c": "none"
+        },
+        "unicum-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2188,
+          "c": "none"
+        },
+        "aptologia-datos-abiertos": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2273,
+          "c": "wildcard"
+        },
+        "iss-current-location": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3830,
+          "c": "wildcard"
+        },
+        "agent-nexus-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2227,
+          "c": "wildcard"
+        },
+        "euronews-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3564,
+          "c": "none"
+        },
+        "global-shark-attack-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2153,
+          "c": "wildcard"
+        },
+        "temp-mail-api-by-boomlify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1992,
+          "c": "wildcard"
+        },
+        "astroletra-cielo-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2358,
+          "c": "wildcard"
+        },
+        "quotes-on-design-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2957,
+          "c": "none"
+        },
+        "navalnyarchive-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2722,
+          "c": "none"
+        },
+        "jelly-belly-wiki": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3590,
+          "c": "none"
+        },
+        "crypto-data-api": {
+          "p": 0,
+          "s": 530,
+          "e": "HTTP 530",
+          "l": 2790,
+          "c": "none"
+        },
+        "xeno-canto-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3256,
+          "c": "wildcard"
+        },
+        "magic-8-ball-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3774,
+          "c": "none"
+        },
+        "civitai-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3331,
+          "c": "wildcard"
+        },
+        "piratefly-flight-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3564,
+          "c": "wildcard"
+        },
+        "paw-multiverse-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3504,
+          "c": "wildcard"
+        },
+        "mailsenpai-dns-check": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 4526,
+          "c": "wildcard"
+        },
+        "yubhub-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3469,
+          "c": "wildcard"
+        },
+        "sfxmint-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3612,
+          "c": "wildcard"
+        },
+        "notice-redundancy-scale": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3721,
+          "c": "none"
+        },
+        "bestprintondemand-data": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1956,
+          "c": "wildcard"
+        },
+        "it-support-directory-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1287,
+          "c": "wildcard"
+        },
+        "limitreset-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1689,
+          "c": "wildcard"
+        },
+        "nager-date-us": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 906,
+          "c": "none"
+        },
+        "nager-date-countries": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 935,
+          "c": "none"
+        },
+        "nager-date-next": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 933,
+          "c": "none"
+        },
+        "aladhan-hijri-today": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1290,
+          "c": "wildcard"
+        },
+        "aladhan-prayer-alex": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2005,
+          "c": "wildcard"
+        },
+        "hebcal-converter": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1371,
+          "c": "wildcard"
+        },
+        "gov-uk-bank-holidays": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1141,
+          "c": "wildcard"
+        },
+        "zippopotam-de": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1281,
+          "c": "wildcard"
+        },
+        "postcodes-io-lookup": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1148,
+          "c": "wildcard"
+        },
+        "postcodes-io-random": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1169,
+          "c": "wildcard"
+        },
+        "dummyjson-todos": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1236,
+          "c": "none"
+        },
+        "thecolorapi-id": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1508,
+          "c": "wildcard"
+        },
+        "thecolorapi-scheme": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1510,
+          "c": "wildcard"
+        },
+        "iconify-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1406,
+          "c": "wildcard"
+        },
+        "iconify-collections": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1404,
+          "c": "wildcard"
+        },
+        "qrserver-generate": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1762,
+          "c": "wildcard"
+        },
+        "artic-artworks": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1752,
+          "c": "wildcard"
+        },
+        "cleveland-art-museum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2683,
+          "c": "none"
+        },
+        "harvard-smithsonian-cooper": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1938,
+          "c": "none"
+        },
+        "picsum-list": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1750,
+          "c": "none"
+        },
+        "dicebear-adventurer": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1728,
+          "c": "wildcard"
+        },
+        "nekos-best-images": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 607,
+          "c": "none"
+        },
+        "cataas-cats-json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 579,
+          "c": "wildcard"
+        },
+        "datamuse-rhymes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 772,
+          "c": "wildcard"
+        },
+        "libretranslate-languages": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1010,
+          "c": "wildcard"
+        },
+        "random-word-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 763,
+          "c": "wildcard"
+        },
+        "urban-dictionary-define": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1085,
+          "c": "none"
+        },
+        "cheapshark-deals": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 6430,
+          "c": "wildcard"
+        },
+        "opentdb-trivia": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1303,
+          "c": "wildcard"
+        },
+        "lichess-tv-channels": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 907,
+          "c": "wildcard"
+        },
+        "dnd5e-spells": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1824,
+          "c": "wildcard"
+        },
+        "scryfall-random-card": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1386,
+          "c": "wildcard"
+        },
+        "openlibrary-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1581,
+          "c": "none"
+        },
+        "bible-api-john": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1310,
+          "c": "wildcard"
+        },
+        "wikipedia-rest-summary": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1241,
+          "c": "wildcard"
+        },
+        "wikipedia-on-this-day": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2918,
+          "c": "wildcard"
+        },
+        "wikidata-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1675,
+          "c": "wildcard"
+        },
+        "uselessfacts-today": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1241,
+          "c": "wildcard"
+        },
+        "osv-dev-vulns": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1383,
+          "c": "none"
+        },
+        "haveibeenpwned-range": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1228,
+          "c": "wildcard"
+        },
+        "dns-google-resolve": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1245,
+          "c": "wildcard"
+        },
+        "cloudflare-doh-json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1308,
+          "c": "wildcard"
+        },
+        "wikimedia-commons-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1714,
+          "c": "wildcard"
+        },
+        "openalex-works": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2087,
+          "c": "wildcard"
+        },
+        "arxiv-atom-feed": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1641,
+          "c": "none"
+        },
+        "gbif-species-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 483,
+          "c": "none"
+        },
+        "usgs-earthquakes-hour": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 397,
+          "c": "wildcard"
+        },
+        "pubchem-compound": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1090,
+          "c": "wildcard"
+        },
+        "itunes-search-music": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 878,
+          "c": "wildcard"
+        },
+        "radio-browser-top": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 752,
+          "c": "wildcard"
+        },
+        "themealdb-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 502,
+          "c": "wildcard"
+        },
+        "openfoodfacts-product": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 663,
+          "c": "wildcard"
+        },
+        "tvmaze-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 600,
+          "c": "wildcard"
+        },
+        "ghibli-api-films": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 679,
+          "c": "none"
+        },
+        "rickandmorty-chars": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 514,
+          "c": "wildcard"
+        },
+        "pypi-package-json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 891,
+          "c": "wildcard"
+        },
+        "crates-io-popular": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 992,
+          "c": "wildcard"
+        },
+        "pub-dev-flutter": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 796,
+          "c": "wildcard"
+        },
+        "jsdelivr-package-stats": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 713,
+          "c": "wildcard"
+        },
+        "shields-io-npm": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 854,
+          "c": "wildcard"
+        },
+        "github-status-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 792,
+          "c": "wildcard"
+        },
+        "cloudflare-status-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 861,
+          "c": "none"
+        },
+        "coinpaprika-tickers": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 766,
+          "c": "none"
+        },
+        "kraken-ticker-eth": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 790,
+          "c": "none"
+        },
+        "dummyjson-products": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 860,
+          "c": "none"
+        },
+        "dummyjson-users": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 862,
+          "c": "none"
+        },
+        "devto-articles": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 906,
+          "c": "wildcard"
+        },
+        "disease-sh-global": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1174,
+          "c": "wildcard"
+        },
+        "openfda-drug-event": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1605,
+          "c": "wildcard"
+        },
+        "nhtsa-car-makes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1441,
+          "c": "none"
+        },
+        "fruity-bored-activity": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 598,
+          "c": "none"
+        },
+        "agify-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 863,
+          "c": "wildcard"
+        },
+        "sunrise-sunset-cairo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 479,
+          "c": "wildcard"
+        },
+        "world-bank-egypt-pop": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 494,
+          "c": "wildcard"
+        },
+        "rest-countries-europe": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1243,
+          "c": "none"
+        },
+        "open-meteo-marine": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 723,
+          "c": "none"
+        },
+        "hugginface-models-list": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 652,
+          "c": "origin"
+        },
+        "huggingface-datasets": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 652,
+          "c": "origin"
+        },
+        "ollama-library-tags": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 651,
+          "c": "origin"
+        },
+        "wikimedia-pageviews": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3464,
+          "c": "wildcard"
+        },
+        "open-notify-astros": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1765,
+          "c": "wildcard"
+        },
+        "disney-characters-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 851,
+          "c": "wildcard"
+        },
+        "potterdb-characters": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 601,
+          "c": "none"
+        },
+        "metmuseum-departments": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 851,
+          "c": "none"
+        },
+        "europeana-or-rijks": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 970,
+          "c": "wildcard"
+        },
+        "github-emojis": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 982,
+          "c": "wildcard"
+        },
+        "github-zen": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 950,
+          "c": "wildcard"
+        },
+        "bundlephobia-size": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1034,
+          "c": "wildcard"
+        },
+        "tvmaze-schedule": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 112,
+          "c": "wildcard"
+        },
+        "archive-islamic-hadith": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 779,
+          "c": "wildcard"
+        },
+        "dummyjson-recipes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 162,
+          "c": "none"
+        },
+        "dummyjson-comments": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 179,
+          "c": "none"
+        },
+        "openlibrary-subjects-sci-fi": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1463,
+          "c": "none"
+        },
+        "github-public-events": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 549,
+          "c": "wildcard"
+        },
+        "github-licenses": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 336,
+          "c": "wildcard"
+        },
+        "jsdelivr-jsdelivr-stats": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1020,
+          "c": "wildcard"
+        },
+        "nhtsa-safety-ratings": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 759,
+          "c": "none"
+        },
+        "open-meteo-timezone-cairo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 423,
+          "c": "none"
+        },
+        "sunrise-sunset-london": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 229,
+          "c": "wildcard"
+        },
+        "npm-downloads-astro": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1102,
+          "c": "wildcard"
+        },
+        "npm-downloads-vue": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 425,
+          "c": "wildcard"
+        },
+        "packagist-laravel": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 417,
+          "c": "none"
+        },
+        "nuget-newtonsoft": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 638,
+          "c": "wildcard"
+        },
+        "cisa-kev-catalog": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 851,
+          "c": "none"
+        },
+        "usgs-earthquakes-day": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 497,
+          "c": "wildcard"
+        },
+        "photon-komoot-geo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 725,
+          "c": "none"
+        },
+        "worldtimeapi-cairo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 614,
+          "c": "none"
+        },
+        "timeapi-available-zones": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 607,
+          "c": "none"
+        },
+        "bitstamp-ticker": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 629,
+          "c": "none"
+        },
+        "okx-ticker": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 845,
+          "c": "none"
+        },
+        "blockstream-btc-tip": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1128,
+          "c": "wildcard"
+        },
+        "clinicaltrials-v2": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 843,
+          "c": "none"
+        },
+        "datamuse-words": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 678,
+          "c": "wildcard"
+        },
+        "aladhan-hijri-calendar": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1122,
+          "c": "wildcard"
+        },
+        "quran-com-chapters": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 690,
+          "c": "wildcard"
+        },
+        "mp3quran-reciters": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 950,
+          "c": "wildcard"
+        },
+        "tvmaze-shows-search": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 804,
+          "c": "wildcard"
+        },
+        "nekos-best-art": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 690,
+          "c": "none"
+        },
+        "ygoprodeck-cards": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 413,
+          "c": "wildcard"
+        },
+        "hn-item-sample": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 540,
+          "c": "wildcard"
+        },
+        "stackexchange-questions": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 699,
+          "c": "wildcard"
+        },
+        "random-dog-woof": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1317,
+          "c": "wildcard"
+        },
+        "picsum-photos-list": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 421,
+          "c": "none"
+        },
+        "dicebear-avatar-info": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 470,
+          "c": "wildcard"
+        },
+        "qrserver-create": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 521,
+          "c": "wildcard"
+        },
+        "npm-pkg-astro": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 656,
+          "c": "wildcard"
+        },
+        "npm-pkg-vite": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 656,
+          "c": "wildcard"
+        },
+        "npm-pkg-typescript": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 655,
+          "c": "wildcard"
+        },
+        "npm-pkg-tailwindcss": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 653,
+          "c": "wildcard"
+        },
+        "npm-pkg-zod": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 662,
+          "c": "wildcard"
+        },
+        "npm-pkg-valtio": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 652,
+          "c": "wildcard"
+        },
+        "npm-pkg-lucide-react": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 675,
+          "c": "wildcard"
+        },
+        "npm-pkg-axios": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 672,
+          "c": "wildcard"
+        },
+        "npm-pkg-next": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 523,
+          "c": "wildcard"
+        },
+        "npm-pkg-vue": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 741,
+          "c": "wildcard"
+        },
+        "npm-pkg-svelte": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 727,
+          "c": "wildcard"
+        },
+        "npm-pkg-express": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 783,
+          "c": "wildcard"
+        },
+        "npm-pkg-prisma": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 722,
+          "c": "wildcard"
+        },
+        "npm-pkg-vitest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 688,
+          "c": "wildcard"
+        },
+        "npm-pkg-eslint": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 852,
+          "c": "wildcard"
+        },
+        "pypi-pkg-numpy": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 411,
+          "c": "wildcard"
+        },
+        "pypi-pkg-pandas": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 337,
+          "c": "wildcard"
+        },
+        "pypi-pkg-pydantic": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 521,
+          "c": "wildcard"
+        },
+        "pypi-pkg-flask": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 341,
+          "c": "wildcard"
+        },
+        "pypi-pkg-django": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 354,
+          "c": "wildcard"
+        },
+        "pypi-pkg-pytest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 578,
+          "c": "wildcard"
+        },
+        "pypi-pkg-httpx": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 518,
+          "c": "wildcard"
+        },
+        "pypi-pkg-scikit-learn": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 353,
+          "c": "wildcard"
+        },
+        "pypi-pkg-pillow": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 339,
+          "c": "wildcard"
+        },
+        "crates-io-tokio": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 773,
+          "c": "wildcard"
+        },
+        "crates-io-axum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 935,
+          "c": "wildcard"
+        },
+        "crates-io-clap": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 770,
+          "c": "wildcard"
+        },
+        "crates-io-reqwest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 771,
+          "c": "wildcard"
+        },
+        "crates-io-rand": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 816,
+          "c": "wildcard"
+        },
+        "crates-io-anyhow": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1097,
+          "c": "wildcard"
+        },
+        "crates-io-tracing": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 700,
+          "c": "wildcard"
+        },
+        "crates-io-sqlx": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 699,
+          "c": "wildcard"
+        },
+        "restcountries-us": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1264,
+          "c": "none"
+        },
+        "restcountries-gb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1255,
+          "c": "none"
+        },
+        "restcountries-de": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1253,
+          "c": "none"
+        },
+        "restcountries-fr": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1264,
+          "c": "none"
+        },
+        "restcountries-jp": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1252,
+          "c": "none"
+        },
+        "restcountries-sa": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1254,
+          "c": "none"
+        },
+        "restcountries-ae": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1260,
+          "c": "none"
+        },
+        "restcountries-ma": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1261,
+          "c": "none"
+        },
+        "restcountries-br": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 186,
+          "c": "none"
+        },
+        "restcountries-in": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 185,
+          "c": "none"
+        },
+        "restcountries-ca": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 167,
+          "c": "none"
+        },
+        "restcountries-au": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 165,
+          "c": "none"
+        },
+        "zippopotam-fr-paris": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 488,
+          "c": "wildcard"
+        },
+        "zippopotam-gb-london": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 482,
+          "c": "wildcard"
+        },
+        "zippopotam-ca-toronto": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 518,
+          "c": "wildcard"
+        },
+        "zippopotam-jp-tokyo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 520,
+          "c": "wildcard"
+        },
+        "zippopotam-br-sao-paulo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 516,
+          "c": "wildcard"
+        },
+        "zippopotam-in-new-delhi": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 514,
+          "c": "wildcard"
+        },
+        "zippopotam-es-madrid": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 561,
+          "c": "wildcard"
+        },
+        "zippopotam-au-sydney": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 497,
+          "c": "wildcard"
+        },
+        "wiki-summary-artificial-intelligence": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 493,
+          "c": "wildcard"
+        },
+        "wiki-summary-quantum-computing": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 338,
+          "c": "wildcard"
+        },
+        "wiki-summary-http": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 966,
+          "c": "wildcard"
+        },
+        "wiki-summary-graphql": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 336,
+          "c": "wildcard"
+        },
+        "wiki-summary-webassembly": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 482,
+          "c": "wildcard"
+        },
+        "wiki-summary-typescript": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 549,
+          "c": "wildcard"
+        },
+        "wiki-summary-rust-programming-language": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 512,
+          "c": "wildcard"
+        },
+        "wiki-summary-python-programming-language": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 393,
+          "c": "wildcard"
+        },
+        "wiki-summary-docker-software": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 861,
+          "c": "wildcard"
+        },
+        "wiki-summary-kubernetes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 329,
+          "c": "wildcard"
+        },
+        "wiki-summary-cairo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3085,
+          "c": "wildcard"
+        },
+        "wiki-summary-alexandria": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 365,
+          "c": "wildcard"
+        },
+        "wiki-summary-solar-system": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 117,
+          "c": "wildcard"
+        },
+        "wiki-summary-dna": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 217,
+          "c": "wildcard"
+        },
+        "wiki-summary-linux": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 217,
+          "c": "wildcard"
+        },
+        "coingecko-simple-ethereum": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 412,
+          "c": "wildcard"
+        },
+        "coingecko-simple-solana": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 468,
+          "c": "wildcard"
+        },
+        "coingecko-simple-cardano": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 418,
+          "c": "wildcard"
+        },
+        "coingecko-simple-polkadot": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 417,
+          "c": "wildcard"
+        },
+        "coingecko-simple-chainlink": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 445,
+          "c": "wildcard"
+        },
+        "binance-price-ethusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 537,
+          "c": "wildcard"
+        },
+        "binance-price-solusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 540,
+          "c": "wildcard"
+        },
+        "binance-price-bnbusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 583,
+          "c": "wildcard"
+        },
+        "binance-price-xrpusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 576,
+          "c": "wildcard"
+        },
+        "binance-price-adausdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 578,
+          "c": "wildcard"
+        },
+        "binance-price-dogeusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 578,
+          "c": "wildcard"
+        },
+        "binance-price-avaxusdt": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 569,
+          "c": "wildcard"
+        },
+        "open-meteo-cairo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 446,
+          "c": "none"
+        },
+        "open-meteo-london": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 472,
+          "c": "none"
+        },
+        "open-meteo-tokyo": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 445,
+          "c": "none"
+        },
+        "open-meteo-new-york": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 464,
+          "c": "none"
+        },
+        "open-meteo-riyadh": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 463,
+          "c": "none"
+        },
+        "open-meteo-dubai": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 461,
+          "c": "none"
+        },
+        "open-meteo-paris": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 476,
+          "c": "none"
+        },
+        "open-meteo-istanbul": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 460,
+          "c": "none"
+        },
+        "openalex-large-language-models": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1497,
+          "c": "wildcard"
+        },
+        "openalex-computer-vision": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 685,
+          "c": "wildcard"
+        },
+        "openalex-cybersecurity": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 468,
+          "c": "wildcard"
+        },
+        "openalex-blockchain": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 755,
+          "c": "wildcard"
+        },
+        "openalex-bioinformatics": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 818,
+          "c": "wildcard"
+        },
+        "openalex-robotics": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 803,
+          "c": "wildcard"
+        },
+        "dnd5e-classes": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 882,
+          "c": "wildcard"
+        },
+        "dnd5e-races": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1227,
+          "c": "wildcard"
+        },
+        "dnd5e-monsters": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 863,
+          "c": "wildcard"
+        },
+        "dnd5e-equipment": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1113,
+          "c": "wildcard"
+        },
+        "dnd5e-skills": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 901,
+          "c": "wildcard"
+        },
+        "dnd5e-conditions": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 895,
+          "c": "wildcard"
+        },
+        "cdnjs-jquery": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 488,
+          "c": "wildcard"
+        },
+        "cloudflare-doh-dns": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 421,
+          "c": "wildcard"
+        },
+        "github-gitignore-list": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 621,
+          "c": "wildcard"
+        },
+        "dummyjson-posts": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 506,
+          "c": "none"
+        },
+        "restcountries-all-fields": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 672,
+          "c": "none"
+        },
+        "npm-pkg-lodash": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 677,
+          "c": "wildcard"
+        },
+        "npm-pkg-dayjs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 692,
+          "c": "wildcard"
+        },
+        "npm-pkg-date-fns": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 725,
+          "c": "wildcard"
+        },
+        "npm-pkg-framer-motion": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 681,
+          "c": "wildcard"
+        },
+        "npm-pkg-react-router-dom": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1278,
+          "c": "wildcard"
+        },
+        "npm-pkg-zustand": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 730,
+          "c": "wildcard"
+        },
+        "npm-pkg-redux": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 709,
+          "c": "wildcard"
+        },
+        "npm-pkg-prettier": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 671,
+          "c": "wildcard"
+        },
+        "npm-pkg-jest": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 308,
+          "c": "wildcard"
+        },
+        "npm-pkg-playwright": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 385,
+          "c": "wildcard"
+        },
+        "npm-pkg-cypress": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 299,
+          "c": "wildcard"
+        },
+        "npm-pkg-chart-js": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 302,
+          "c": "wildcard"
+        },
+        "npm-pkg-recharts": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 365,
+          "c": "wildcard"
+        },
+        "npm-pkg-three": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 100,
+          "c": "wildcard"
+        },
+        "npm-pkg-d3": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 335,
+          "c": "wildcard"
+        },
+        "npm-pkg-socket-io": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 617,
+          "c": "wildcard"
+        },
+        "npm-pkg-dotenv": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 552,
+          "c": "wildcard"
+        },
+        "npm-pkg-cors": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 550,
+          "c": "wildcard"
+        },
+        "npm-pkg-helmet": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 575,
+          "c": "wildcard"
+        },
+        "npm-pkg-nanoid": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 614,
+          "c": "wildcard"
+        },
+        "pypi-pkg-uvicorn": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 673,
+          "c": "wildcard"
+        },
+        "pypi-pkg-sqlalchemy": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 266,
+          "c": "wildcard"
+        },
+        "pypi-pkg-scipy": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 266,
+          "c": "wildcard"
+        },
+        "pypi-pkg-matplotlib": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 3070,
+          "c": "wildcard"
+        },
+        "pypi-pkg-beautifulsoup4": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 2977,
+          "c": "wildcard"
+        },
+        "pypi-pkg-selenium": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 262,
+          "c": "wildcard"
+        },
+        "pypi-pkg-pytest-cov": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 313,
+          "c": "wildcard"
+        },
+        "pypi-pkg-black": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 314,
+          "c": "wildcard"
+        },
+        "pypi-pkg-ruff": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 990,
+          "c": "wildcard"
+        },
+        "pypi-pkg-aiohttp": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 291,
+          "c": "wildcard"
+        },
+        "pypi-pkg-celery": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 262,
+          "c": "wildcard"
+        },
+        "pypi-pkg-redis": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1725,
+          "c": "wildcard"
+        },
+        "wiki-summary-machine-learning": {
+          "p": 0,
+          "s": 429,
+          "e": "HTTP 429",
+          "l": 1664,
+          "c": "wildcard"
+        },
+        "wiki-summary-javascript": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 946,
+          "c": "wildcard"
+        },
+        "wiki-summary-react-software": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 306,
+          "c": "wildcard"
+        },
+        "wiki-summary-node-js": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 300,
+          "c": "wildcard"
+        },
+        "wiki-summary-cloudflare": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 455,
+          "c": "wildcard"
+        },
+        "wiki-summary-postgresql": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 875,
+          "c": "wildcard"
+        },
+        "wiki-summary-redis": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 295,
+          "c": "wildcard"
+        },
+        "wiki-summary-mongodb": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 305,
+          "c": "wildcard"
+        },
+        "wiki-summary-nginx": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 587,
+          "c": "wildcard"
+        },
+        "wiki-summary-git": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 455,
+          "c": "wildcard"
+        },
+        "wiki-summary-http-2": {
+          "p": 0,
+          "s": 404,
+          "e": "HTTP 404",
+          "l": 1687,
+          "c": "wildcard"
+        },
+        "wiki-summary-cryptography": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 312,
+          "c": "wildcard"
+        },
+        "wiki-summary-neural-network": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 747,
+          "c": "wildcard"
+        },
+        "wiki-summary-algorithm": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 774,
+          "c": "wildcard"
+        },
+        "wiki-summary-data-structure": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 452,
+          "c": "wildcard"
+        },
+        "wiki-summary-api": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 800,
+          "c": "wildcard"
+        },
+        "wiki-summary-json": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 318,
+          "c": "wildcard"
+        },
+        "open-meteo-alexandria": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 395,
+          "c": "none"
+        },
+        "open-meteo-berlin": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 370,
+          "c": "none"
+        },
+        "open-meteo-madrid": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 376,
+          "c": "none"
+        },
+        "open-meteo-rome": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 451,
+          "c": "none"
+        },
+        "open-meteo-singapore": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 451,
+          "c": "none"
+        },
+        "open-meteo-sydney": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 367,
+          "c": "none"
+        },
+        "open-meteo-toronto": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 392,
+          "c": "none"
+        },
+        "open-meteo-seoul": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 125,
+          "c": "none"
+        },
+        "worldbank-usa": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 428,
+          "c": "wildcard"
+        },
+        "worldbank-gbr": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 404,
+          "c": "wildcard"
+        },
+        "worldbank-deu": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 404,
+          "c": "wildcard"
+        },
+        "worldbank-jpn": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 448,
+          "c": "wildcard"
+        },
+        "worldbank-sau": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 426,
+          "c": "wildcard"
+        },
+        "worldbank-are": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 372,
+          "c": "wildcard"
+        },
+        "worldbank-fra": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 381,
+          "c": "wildcard"
+        },
+        "worldbank-bra": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 425,
+          "c": "wildcard"
+        },
+        "tvmaze-sherlock": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 530,
+          "c": "wildcard"
+        },
+        "tvmaze-dark": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 609,
+          "c": "wildcard"
+        },
+        "tvmaze-severance": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 549,
+          "c": "wildcard"
+        },
+        "tvmaze-stranger-things": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 461,
+          "c": "wildcard"
+        },
+        "tvmaze-the-office": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 654,
+          "c": "wildcard"
+        },
+        "npm-pkg-rx": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 632,
+          "c": "wildcard"
+        },
+        "npm-pkg-rxjs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 639,
+          "c": "wildcard"
+        },
+        "npm-pkg-immer": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 821,
+          "c": "wildcard"
+        },
+        "npm-pkg-clsx": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 672,
+          "c": "wildcard"
+        },
+        "npm-pkg-marked": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 657,
+          "c": "wildcard"
+        },
+        "npm-pkg-dompurify": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 654,
+          "c": "wildcard"
+        },
+        "npm-pkg-uuid": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 648,
+          "c": "wildcard"
+        },
+        "npm-pkg-chalk": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 653,
+          "c": "wildcard"
+        },
+        "npm-pkg-commander": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 692,
+          "c": "wildcard"
+        },
+        "npm-pkg-yargs": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 1039,
+          "c": "wildcard"
+        },
+        "npm-pkg-inquirer": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 311,
+          "c": "wildcard"
+        },
+        "npm-pkg-ora": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 312,
+          "c": "wildcard"
+        },
+        "npm-pkg-execa": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 378,
+          "c": "wildcard"
+        },
+        "npm-pkg-glob": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 314,
+          "c": "wildcard"
+        },
+        "npm-pkg-minimatch": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 310,
+          "c": "wildcard"
+        },
+        "npm-pkg-semver": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 294,
+          "c": "wildcard"
+        },
+        "npm-pkg-debug": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 293,
+          "c": "wildcard"
+        },
+        "npm-pkg-ms": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 369,
+          "c": "wildcard"
+        },
+        "npm-pkg-ajv": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 314,
+          "c": "wildcard"
+        },
+        "npm-pkg-yaml": {
+          "p": 1,
+          "s": 200,
+          "e": null,
+          "l": 491,
+          "c": "wildcard"
+        }
+      }
     }
   ]
 }
