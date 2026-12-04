@@ -17,17 +17,17 @@ interface Props {
 }
 
 const {
-  title = 'Fetchly — Free API Directory & Developer Playground | فيتشلي',
-  description = 'Fetchly (فيتشلي) is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits.',
-  keywords = 'fetchly, فيتشلي, fetchly api, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis',
+  title = 'Fetchly APIs — Free Public API Directory & Developer Playground | فيتشلي',
+  description = 'Fetchly APIs (فيتشلي) by Kamal Abou Eid is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits.',
+  keywords = 'fetchly, فيتشلي, fetchly api, fetchly apis, fetchly kamal, fetchly kamal abou eid, fetchly.kamaal.online, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis',
   noindex = false,
-  image = 'https://fetchhly.vercel.app/favicon.png',
+  image = 'https://fetchly.kamaal.online/favicon.png',
   hideAssistant = false,
   type = 'website',
   schema,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL('https://fetchhly.vercel.app');
+const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const currentPath = Astro.url.pathname;
 const showScrollToTop =
@@ -39,30 +39,30 @@ const showScrollToTop =
 const baseSchemas = [
   {
     '@type': 'WebSite',
-    '@id': 'https://fetchhly.vercel.app/#website',
+    '@id': 'https://fetchly.kamaal.online/#website',
     'name': 'Fetchly',
-    'alternateName': ['فيتشلي', 'Fetchly API', 'Fetchly APIs'],
-    'url': 'https://fetchhly.vercel.app',
+    'alternateName': ['فيتشلي', 'Fetchly API', 'Fetchly APIs', 'Fetchly Kamal', 'Fetchly Kamal Abou Eid'],
+    'url': 'https://fetchly.kamaal.online',
     'description': description,
     'inLanguage': ['en-US', 'ar-EG'],
     'potentialAction': {
       '@type': 'SearchAction',
       'target': {
         '@type': 'EntryPoint',
-        'urlTemplate': 'https://fetchhly.vercel.app/explorer?q={search_term_string}'
+        'urlTemplate': 'https://fetchly.kamaal.online/explorer?q={search_term_string}'
       },
       'query-input': 'required name=search_term_string'
     }
   },
   {
     '@type': 'Organization',
-    '@id': 'https://fetchhly.vercel.app/#organization',
+    '@id': 'https://fetchly.kamaal.online/#organization',
     'name': 'Fetchly',
-    'alternateName': 'فيتشلي',
-    'url': 'https://fetchhly.vercel.app',
+    'alternateName': ['فيتشلي', 'Fetchly Kamal'],
+    'url': 'https://fetchly.kamaal.online',
     'logo': {
       '@type': 'ImageObject',
-      'url': 'https://fetchhly.vercel.app/favicon.png',
+      'url': 'https://fetchly.kamaal.online/favicon.png',
       'width': 64,
       'height': 64
     },
@@ -83,7 +83,7 @@ const baseSchemas = [
   },
   {
     '@type': 'WebApplication',
-    '@id': 'https://fetchhly.vercel.app/#webapp',
+    '@id': 'https://fetchly.kamaal.online/#webapp',
     'name': 'Fetchly',
     'alternateName': 'فيتشلي',
     'applicationCategory': 'DeveloperApplication',

@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://fetchhly.vercel.app">
+  <a href="https://fetchly.kamaal.online">
     <img src="public/favicon.svg" alt="Fetchly Logo" width="72" height="72" />
   </a>
   <h1>Fetchly</h1>
@@ -10,16 +10,16 @@
     1000+ curated public APIs · 999+ requiring no API key · 37+ categories · 5 project stacks · Built-in Multi-Language IDE · Cloudflare Edge CORS Proxy
   </p>
   <p>
-    <a href="https://fetchhly.vercel.app">
-      <img src="https://img.shields.io/badge/Live_Platform-fetchhly.vercel.app-FC4628?style=flat&logo=cloudflare&logoColor=white" alt="Live Platform" />
+    <a href="https://fetchly.kamaal.online">
+      <img src="https://img.shields.io/badge/Live_Platform-fetchly.kamaal.online-FC4628?style=flat&logo=cloudflare&logoColor=white" alt="Live Platform" />
     </a>
-    <a href="https://fetchhly.vercel.app/explorer">
+    <a href="https://fetchly.kamaal.online/explorer">
       <img src="https://img.shields.io/badge/Public_APIs-1000%2B_Curated-141413?style=flat" alt="1000+ Public APIs" />
     </a>
-    <a href="https://fetchhly.vercel.app/proxy">
+    <a href="https://fetchly.kamaal.online/proxy">
       <img src="https://img.shields.io/badge/CORS_Proxy-Cloudflare_Edge-F38020?style=flat&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Edge CORS Proxy" />
     </a>
-    <a href="https://fetchhly.vercel.app/privacy">
+    <a href="https://fetchly.kamaal.online/privacy">
       <img src="https://img.shields.io/badge/Privacy-Zero_Sign--Up-22C55E?style=flat" alt="Zero Sign-Up Privacy" />
     </a>
     <a href="LICENSE">
@@ -81,7 +81,7 @@ We built **Fetchly** to bring the entire workflow into one calm, fast, zero-sign
 
 ## API Explorer & Live Playground
 
-Open [fetchhly.vercel.app/explorer](https://fetchhly.vercel.app/explorer) to browse all **1000+ APIs** organized by project collection and category, in both Light and Dark themes.
+Open [fetchly.kamaal.online/explorer](https://fetchly.kamaal.online/explorer) to browse all **1000+ APIs** organized by project collection and category, in both Light and Dark themes.
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(2).webp" alt="API Explorer Dark Mode with Documentation and Live Playground" width="100%" />
@@ -100,7 +100,7 @@ Each endpoint opens in a clean workspace tab with side-by-side **Documentation &
 
 ### Built-in Cloudflare Edge CORS Proxy
 
-When an API does not send browser CORS headers, Fetchly catches the block immediately and lets you route the read-only `GET` request through our allowlisted **Cloudflare Edge Proxy** ([fetchhly.vercel.app/proxy](https://fetchhly.vercel.app/proxy)) so you can still inspect the real payload without leaving the page.
+When an API does not send browser CORS headers, Fetchly catches the block immediately and lets you route the read-only `GET` request through our allowlisted **Cloudflare Edge Proxy** ([fetchly.kamaal.online/proxy](https://fetchly.kamaal.online/proxy)) so you can still inspect the real payload without leaving the page.
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(5).webp" alt="Direct Request Blocked CORS Proxy Prompt" width="49%" />
@@ -117,7 +117,7 @@ Need a quick refresher inside the workspace? Click the help button in the Explor
 
 ## Side-by-Side API Comparison
 
-Not sure which weather, mock data, crypto, or media API fits your app best? Open [fetchhly.vercel.app/compare](https://fetchhly.vercel.app/compare) to compare up to **3 APIs side by side** across authentication requirements, CORS support, free limits, and health status — or start from a one-click preset.
+Not sure which weather, mock data, crypto, or media API fits your app best? Open [fetchly.kamaal.online/compare](https://fetchly.kamaal.online/compare) to compare up to **3 APIs side by side** across authentication requirements, CORS support, free limits, and health status — or start from a one-click preset.
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(9).webp" alt="Fetchly Compare Engine with Presets" width="49%" />
@@ -130,10 +130,10 @@ Not sure which weather, mock data, crypto, or media API fits your app best? Open
 
 Whether you already have a stack in mind or are wondering what to build next, Fetchly gives you structured starting points:
 
-- **Curated Collections** ([fetchhly.vercel.app/collections](https://fetchhly.vercel.app/collections)): Five ready-to-build project stacks (**Web & Mobile Apps**, **Booking & Travel**, **E-Commerce**, **Portfolio & Showcase**, **AI & Chatbots**) with one-click **Postman 2.1 Collection** export.
-- **Project Ideas** ([fetchhly.vercel.app/ideas](https://fetchhly.vercel.app/ideas)): Practical app ideas, skills to practice, and recommended endpoints across every collection and category.
-- **Interactive Guide** ([fetchhly.vercel.app/guide](https://fetchhly.vercel.app/guide)): Step-by-step visual walkthrough of every tool on the platform.
-- **Platform Documentation** ([fetchhly.vercel.app/docs](https://fetchhly.vercel.app/docs)): Architectural reference covering HTTP methods, API keys, CORS, rate limits, and automated checks.
+- **Curated Collections** ([fetchly.kamaal.online/collections](https://fetchly.kamaal.online/collections)): Five ready-to-build project stacks (**Web & Mobile Apps**, **Booking & Travel**, **E-Commerce**, **Portfolio & Showcase**, **AI & Chatbots**) with one-click **Postman 2.1 Collection** export.
+- **Project Ideas** ([fetchly.kamaal.online/ideas](https://fetchly.kamaal.online/ideas)): Practical app ideas, skills to practice, and recommended endpoints across every collection and category.
+- **Interactive Guide** ([fetchly.kamaal.online/guide](https://fetchly.kamaal.online/guide)): Step-by-step visual walkthrough of every tool on the platform.
+- **Platform Documentation** ([fetchly.kamaal.online/docs](https://fetchly.kamaal.online/docs)): Architectural reference covering HTTP methods, API keys, CORS, rate limits, and automated checks.
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(13).webp" alt="Fetchly Project Ideas Page" width="49%" />
@@ -148,12 +148,12 @@ Whether you already have a stack in mind or are wondering what to build next, Fe
 
 ## Online Multi-Language IDE & Compiler
 
-Test API integrations or run standalone code immediately in [fetchhly.vercel.app/code/compiler/ide](https://fetchhly.vercel.app/code/compiler/ide) — powered by Microsoft Monaco Editor.
+Test API integrations or run standalone code immediately in [fetchly.kamaal.online/code/compiler/ide](https://fetchly.kamaal.online/code/compiler/ide) — powered by Microsoft Monaco Editor.
 
 - **In-Browser Runtimes:** JavaScript (ES2024 sandboxed iframe), TypeScript, Python 3.12 (Pyodide WebAssembly), and HTML/CSS live preview.
 - **Remote Compilation & Smart Stdin:** C, C++ (GCC 13.2), and Java (JDK 21) via Compiler Explorer, with automatic `stdin` analysis for `cin`, `scanf`, `Scanner`, and Python `input()`.
 - **Instant Project Sharing:** Share your entire multi-file workspace as a compressed **Shareable URL** or export it as a **JSON Bundle** with one click.
-- **IDE Reference Manual:** Full runtime and execution architecture documented at [fetchhly.vercel.app/ide/docs](https://fetchhly.vercel.app/ide/docs).
+- **IDE Reference Manual:** Full runtime and execution architecture documented at [fetchly.kamaal.online/ide/docs](https://fetchly.kamaal.online/ide/docs).
 
 <p align="center">
   <img src="src/assets/Readme/Macbook-Air-fetchly.kamaal.online%20(16).webp" alt="Fetchly Online IDE Running JavaScript" width="49%" />
@@ -184,7 +184,7 @@ Available on every page via the floating assistant launcher, the **Fetchly AI As
 
 ## Smart Desktop Recommendation on Mobile
 
-All Fetchly pages — including the Landing Page, Collections, Project Ideas, Guide, Status Dashboard ([fetchhly.vercel.app/status](https://fetchhly.vercel.app/status)), and AI Assistant — are responsive on mobile. When opening heavy multi-pane workspaces like the **Online IDE** or **API Explorer** on a phone, Fetchly displays a helpful once-per-session **"Best Experienced on Desktop"** notice letting you know that writing code, debugging APIs, and running multi-file scripts side by side work best on larger screens, while still letting you continue directly on mobile.
+All Fetchly pages — including the Landing Page, Collections, Project Ideas, Guide, Status Dashboard ([fetchly.kamaal.online/status](https://fetchly.kamaal.online/status)), and AI Assistant — are responsive on mobile. When opening heavy multi-pane workspaces like the **Online IDE** or **API Explorer** on a phone, Fetchly displays a helpful once-per-session **"Best Experienced on Desktop"** notice letting you know that writing code, debugging APIs, and running multi-file scripts side by side work best on larger screens, while still letting you continue directly on mobile.
 
 <p align="center">
   <img src="src/assets/Readme/iPhone-14-PRO-fetchly.kamaal.online.webp" alt="Best Experienced on Desktop Prompt on Mobile" width="100%" />
@@ -306,7 +306,7 @@ npm run test:watch
 
 ## Security & License
 
-- **Security Policy:** Please review [SECURITY.md](SECURITY.md) or visit [fetchhly.vercel.app/security](https://fetchhly.vercel.app/security) to report vulnerabilities responsibly.
+- **Security Policy:** Please review [SECURITY.md](SECURITY.md) or visit [fetchly.kamaal.online/security](https://fetchly.kamaal.online/security) to report vulnerabilities responsibly.
 - **License:** Open source under the [MIT License](LICENSE).
 
 ---
@@ -315,6 +315,6 @@ npm run test:watch
   <p>
     Built by <a href="https://kamalaboueidd.site">Kamal Abou Eid</a> ·
     <a href="https://github.com/KamalAboueidd/fetchly">GitHub Repository</a> ·
-    <a href="https://fetchhly.vercel.app">fetchhly.vercel.app</a>
+    <a href="https://fetchly.kamaal.online">fetchly.kamaal.online</a>
   </p>
 </div>

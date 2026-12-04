@@ -2645,7 +2645,7 @@
     "free_limit": "Unlimited",
     "note": "Requires a custom descriptive User-Agent header according to Crates.io policy.",
     "headers": {
-      "User-Agent": "Fetchly (https://fetchhly.vercel.app)"
+      "User-Agent": "Fetchly (https://fetchly.kamaal.online)"
     },
     "collections": [
       "flutter",
@@ -2990,7 +2990,7 @@
     "free_limit": "Unlimited",
     "note": "US public domain data. Requires User-Agent identifying your application.",
     "headers": {
-      "User-Agent": "FetchlyApp (https://fetchhly.vercel.app)"
+      "User-Agent": "FetchlyApp (https://fetchly.kamaal.online)"
     },
     "collections": [
       "booking",

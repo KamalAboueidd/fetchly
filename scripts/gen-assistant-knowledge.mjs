@@ -37,7 +37,7 @@ const knowledge = {
     name: 'Fetchly',
     purpose: 'Free open directory and developer workbench for 1000+ public APIs, online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy',
     author: 'Kamal Abou Eid (@kamalaboueidd)',
-    url: 'https://fetchhly.vercel.app',
+    url: 'https://fetchly.kamaal.online',
     apis_count: totalApis,
     no_key_count: noKeyCount,
     categories_count: categoriesCount,
