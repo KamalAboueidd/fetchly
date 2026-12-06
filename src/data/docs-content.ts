@@ -120,6 +120,10 @@ export const inShortSummaries: Record<string, string> = {
     'In short: Protect your frontend application from breaking schema changes by validating API payloads with TypeScript and Zod.',
   'rate-limiting-strategies':
     'In short: Handle HTTP 429 errors gracefully with exponential backoff, client-side debouncing, and local caching.',
+  'build-with-fetchly-ai':
+    'In short: Chat with Fetchly AI inside any Explorer endpoint to design your integration, then generate clean, schema-grounded code in 7 stacks.',
+  'ai-assistant':
+    'In short: Ask Fetchly AI anywhere on the site using text, screenshots (Vision), or voice recordings (Whisper STT).',
   'faq':
     'In short: Fetchly is completely free without accounts, while individual API terms, quotas, and production rights depend on each provider.',
 };
@@ -258,6 +262,22 @@ export const docsFeaturesList: FeatureItem[] = [
     howItHelps: 'Prevents rate-limit surprises by detailing request allowances and terms before you build your application.',
   },
   {
+    id: 'build-with-ai',
+    name: 'Build with Fetchly AI',
+    ready: true,
+    whatItIs: 'A dedicated AI code-builder workspace inside every Explorer API page (desktop tab and mobile bottom nav).',
+    whyItExists: 'Static code snippets only show basic fetch calls, whereas real apps need typed models, error handling, timeouts, and framework patterns.',
+    howItHelps: 'Lets you chat about your requirements, then generate syntax-highlighted TypeScript, React, Next.js, Node, Python, or Flutter code grounded in real JSON schemas and open it in the IDE.',
+  },
+  {
+    id: 'multimodal-assistant',
+    name: 'Multimodal Fetchly AI (Vision & Voice)',
+    ready: true,
+    whatItIs: 'An always-available assistant supporting text streaming, screenshot uploads (Qwen Vision), and voice-to-text (Whisper large-v3).',
+    whyItExists: 'Developers often want to paste an error screenshot or dictate a quick question instead of typing long queries.',
+    howItHelps: 'Reads code/error screenshots accurately (with client-side EXIF stripping) and transcribes voice messages directly into the chat composer.',
+  },
+  {
     id: 'collections',
     name: 'Curated Collections',
     ready: FEATURES.collectionsPage,
@@ -373,5 +393,7 @@ export const docSectionsList: DocSection[] = [
   { id: 'how-we-test', title: 'How Automated Testing Works' },
   { id: 'typescript-and-zod', title: 'TypeScript & Zod Schemas' },
   { id: 'rate-limiting-strategies', title: 'Rate Limiting & Backoff' },
+  { id: 'build-with-fetchly-ai', title: 'Build with Fetchly AI' },
+  { id: 'ai-assistant', title: 'Fetchly AI (Vision & Voice)' },
   { id: 'faq', title: 'Frequently Asked Questions' },
 ];

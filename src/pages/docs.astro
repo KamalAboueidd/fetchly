@@ -69,26 +69,6 @@ console.log(data);`;
   <main id="main-content" class="min-h-screen pt-[100px] sm:pt-[120px] pb-20 bg-[var(--bg)] text-[var(--text)] w-full max-w-full">
     <div class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0">
       
-      {/* Mobile Table of Contents (<1024px) */}
-      <details class="lg:hidden mb-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 select-none w-full max-w-full">
-        <summary class="font-sans text-xs font-semibold text-[var(--text)] cursor-pointer outline-none">
-          On this page
-        </summary>
-        <ul class="mt-4 space-y-2.5 list-none p-0 text-sm font-sans border-t border-[var(--border)] pt-3">
-          {docSectionsList.map((sec, idx) => (
-            <li>
-              <a
-                href={`#${sec.id}`}
-                class="text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 block py-0.5 truncate"
-              >
-                <span class="text-xs text-[var(--text-muted)] mr-2 font-normal select-none">{String(idx + 1).padStart(2, '0')}</span>
-                {sec.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-
       <div class="flex flex-col lg:flex-row items-start justify-between gap-12 w-full min-w-0">
         {/* Article Column (max 720px) */}
         <article class="w-full lg:max-w-[720px] flex-1 min-w-0 overflow-x-hidden">
@@ -987,11 +967,59 @@ export async function getLiveWeather() {
             </div>
           </section>
 
-          {/* Section 14: faq */}
-          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+          {/* Section 14: build-with-fetchly-ai */}
+          <section id="build-with-fetchly-ai" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
                 <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">14</span>
+                Build with Fetchly AI
+              </span>
+              <a href="#build-with-fetchly-ai" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Build with Fetchly AI">#</a>
+            </h2>
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
+              {inShortSummaries['build-with-fetchly-ai']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
+              <p>
+                Inside every API page in the Explorer, the <strong>Build with Fetchly AI</strong> tab (available at the top on desktop and in the mobile bottom navigation bar alongside <strong>Docs</strong> and <strong>Live Run</strong>) opens a dedicated two-pane AI studio tailored to that specific endpoint.
+              </p>
+              <ul class="space-y-2 list-disc pl-6 text-[var(--text)]">
+                <li><strong>Conversational Planning:</strong> Chat naturally in English or Arabic on the left to discuss filters, caching, error handling, or data mapping before generating code.</li>
+                <li><strong>7 Target Stacks:</strong> Generate clean, boilerplate-free code for <strong>TypeScript</strong>, <strong>JavaScript (ES2024)</strong>, <strong>React Hooks</strong>, <strong>Next.js App Router</strong>, <strong>Node / Express</strong>, <strong>Python</strong>, and <strong>Flutter (Dart)</strong>.</li>
+                <li><strong>101% Schema Grounding:</strong> Output types and fields are derived strictly from the endpoint&apos;s verified metadata and saved or live JSON response—never guessed. Keyed APIs always read secrets from environment variables.</li>
+                <li><strong>IDE Syntax Coloring &amp; Handoff:</strong> Generated code is syntax-highlighted right in the output panel, persists in <code class="font-mono text-sm">sessionStorage</code> across page reloads, and can be opened directly in the <strong>Fetchly Online IDE</strong> (<code class="font-mono text-sm">/code/compiler/ide</code>) with one click.</li>
+              </ul>
+            </div>
+          </section>
+
+          {/* Section 15: ai-assistant */}
+          <section id="ai-assistant" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">15</span>
+                Fetchly AI (Vision &amp; Voice)
+              </span>
+              <a href="#ai-assistant" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Fetchly AI">#</a>
+            </h2>
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
+              {inShortSummaries['ai-assistant']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
+              <p>
+                The floating <strong>Fetchly AI</strong> assistant streams real-time answers backed by live catalog search tools (<code class="font-mono text-sm">search_apis</code>, <code class="font-mono text-sm">get_api_details</code>, <code class="font-mono text-sm">list_categories</code>) and platform knowledge—including the on-site <strong>Community Reviews &amp; Opinions</strong> form (<code class="font-mono text-sm">/#community-reviews</code>).
+              </p>
+              <ul class="space-y-2 list-disc pl-6 text-[var(--text)]">
+                <li><strong>Screenshot &amp; Image Vision:</strong> Upload or paste up to 2 PNG/JPEG/WebP screenshots. Images are re-encoded client-side on an HTML5 Canvas (stripping EXIF metadata) and analyzed by <strong>Qwen Vision</strong> (<code class="font-mono text-sm">qwen/qwen3.8-27b</code>) to read code, stack traces, and JSON payloads accurately.</li>
+                <li><strong>Voice Recording &amp; Transcription:</strong> Record voice messages directly in the composer using the browser <code class="font-mono text-sm">MediaRecorder</code> API. Audio is transcribed via Groq <strong>Whisper (<code class="font-mono text-sm">whisper-large-v3</code>)</strong> in English and Arabic and placed straight into your message box.</li>
+              </ul>
+            </div>
+          </section>
+
+          {/* Section 16: faq */}
+          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">16</span>
                 Frequently Asked Questions
               </span>
               <a href="#faq" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Frequently Asked Questions">#</a>
@@ -1088,19 +1116,132 @@ export async function getLiveWeather() {
 
   <FooterMinimal />
 
-  {/* Tiny inline IntersectionObserver script for active heading highlight */}
+  {/* Mobile Floating Contents Button + Compact Popover (<1024px) */}
+  <div class="lg:hidden fixed bottom-5 left-4 z-40 select-none" id="docs-mobile-contents-wrapper">
+    <div
+      id="docs-mobile-contents-menu"
+      class="hidden mb-2.5 w-[260px] max-w-[calc(100vw-2rem)] max-h-[58vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl p-3 docs-toc-scroll"
+      role="dialog"
+      aria-label="Documentation contents"
+    >
+      <div class="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border)]">
+        <span class="font-sans text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+          Contents
+        </span>
+        <button
+          type="button"
+          id="docs-mobile-contents-close"
+          class="text-xs text-[var(--text-muted)] hover:text-[var(--text)] bg-transparent border-0 p-1 cursor-pointer"
+          aria-label="Close contents"
+        >
+          ✕
+        </button>
+      </div>
+      <ul class="space-y-1.5 list-none p-0 m-0 text-xs font-sans">
+        {docSectionsList.map((sec, idx) => (
+          <li>
+            <a
+              href={`#${sec.id}`}
+              class="docs-nav-link docs-mobile-nav-link block py-1.5 px-2 rounded-lg no-underline truncate"
+            >
+              <span class="text-[11px] text-[var(--text-muted)] mr-1.5 opacity-70 select-none">{String(idx + 1).padStart(2, '0')}</span>
+              {sec.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <button
+      type="button"
+      id="docs-mobile-contents-btn"
+      aria-expanded="false"
+      aria-controls="docs-mobile-contents-menu"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-xs font-sans font-semibold text-[var(--text)] shadow-lg cursor-pointer active:scale-95 transition-transform duration-150"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg>
+      <span>Contents</span>
+    </button>
+  </div>
+
+  {/* Smooth Scroll, Mobile Contents Popover & Active Heading Highlight */}
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
       var links = document.querySelectorAll('.docs-nav-link');
+      var mobileBtn = document.getElementById('docs-mobile-contents-btn');
+      var mobileMenu = document.getElementById('docs-mobile-contents-menu');
+      var mobileClose = document.getElementById('docs-mobile-contents-close');
+      var mobileWrapper = document.getElementById('docs-mobile-contents-wrapper');
+
+      function closeMobileMenu() {
+        if (mobileMenu && mobileBtn) {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      if (mobileClose) {
+        mobileClose.addEventListener('click', closeMobileMenu);
+      }
+
+      document.addEventListener('click', function (e) {
+        if (mobileWrapper && !mobileWrapper.contains(e.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      // Smooth scrolling for both Desktop TOC & Mobile Contents links
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            var target = document.getElementById(href.slice(1));
+            if (target) {
+              e.preventDefault();
+              closeMobileMenu();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', href);
+              }
+            }
+          }
+        });
+      });
+
       if (!links.length) return;
 
       var sections = [];
+      var seenIds = {};
       links.forEach(function (link) {
         var href = link.getAttribute('href');
         if (href && href.startsWith('#')) {
-          var target = document.getElementById(href.slice(1));
-          if (target) {
-            sections.push(target);
+          var id = href.slice(1);
+          if (!seenIds[id]) {
+            var target = document.getElementById(id);
+            if (target) {
+              seenIds[id] = true;
+              sections.push(target);
+            }
           }
         }
       });
