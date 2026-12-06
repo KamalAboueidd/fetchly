@@ -45,9 +45,7 @@ export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
     const observer = new MutationObserver(updatePosition);
     observer.observe(document.body, { childList: true, subtree: true });
 
-    if (hideOnMobileExplorer) return null;
-
-  return () => {
+    return () => {
       window.removeEventListener('scroll', updatePosition, true);
       window.removeEventListener('resize', updatePosition);
       observer.disconnect();

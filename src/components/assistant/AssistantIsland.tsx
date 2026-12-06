@@ -96,6 +96,7 @@ export const AssistantIsland: React.FC = () => {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    let timedOut = false;
 
     try {
       const isArabic = /[\u0600-\u06FF]/.test(apiText);
@@ -156,7 +157,6 @@ export const AssistantIsland: React.FC = () => {
       let receivedContent = false;
       let receivedRecs = false;
       let receivedError = false;
-      let timedOut = false;
 
       // Inactivity timeout: abort if no chunk arrives for 45s
       let inactivityTimer: ReturnType<typeof setTimeout> | null = null;
