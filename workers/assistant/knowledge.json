@@ -84,6 +84,11 @@
       "path": "/docs",
       "name": "Platform Docs",
       "summary": "Technical reference and documentation for Fetchly."
+    },
+    {
+      "path": "/#community-reviews",
+      "name": "Community Reviews & Opinions",
+      "summary": "Section on the homepage where visitors can read developer reviews and submit their own opinion/feedback (name, role, 1-5 star rating, and comment) via an on-site form stored in Cloudflare D1 and shown after moderation."
     }
   ],
   "features": [
@@ -140,16 +145,20 @@
       "status": "available"
     },
     {
+      "name": "Community Reviews & Opinions form (homepage /#community-reviews — submit rating & opinion directly on the site)",
+      "status": "available"
+    },
+    {
       "name": "Ask Fetchly AI assistant",
       "status": "available"
     },
     {
       "name": "Assistant image attachments",
-      "status": "soon"
+      "status": "available"
     },
     {
       "name": "Assistant voice transcription",
-      "status": "soon"
+      "status": "available"
     },
     {
       "name": "Bilingual interface localization",

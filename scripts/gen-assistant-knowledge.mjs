@@ -82,7 +82,8 @@ const knowledge = {
     { path: '/guide', name: 'Developer Guide', summary: 'Step-by-step walkthrough of every Fetchly feature and how CORS works.' },
     { path: '/status', name: 'Status & Health Board', summary: 'Automated edge health checks, response latency, and CORS verification per endpoint.' },
     { path: '/proxy', name: 'Cloudflare Edge CORS Proxy', summary: 'Safe allowlisted Cloudflare Worker proxy for calling non-CORS public APIs directly from the browser via GET.' },
-    { path: '/docs', name: 'Platform Docs', summary: 'Technical reference and documentation for Fetchly.' }
+    { path: '/docs', name: 'Platform Docs', summary: 'Technical reference and documentation for Fetchly.' },
+    { path: '/#community-reviews', name: 'Community Reviews & Opinions', summary: 'Section on the homepage where visitors can read developer reviews and submit their own opinion/feedback (name, role, 1-5 star rating, and comment) via an on-site form stored in Cloudflare D1 and shown after moderation.' }
   ],
   features: [
     { name: 'API Explorer workspace (1000+ APIs)', status: 'available' },
@@ -98,6 +99,7 @@ const knowledge = {
     { name: 'Status & Health Board (/status — automated health checks)', status: 'available' },
     { name: 'Explorer Search Modal (Ctrl+K) & IDE Command Palette (Ctrl+P)', status: 'available' },
     { name: 'Dual workspace theme (Light and Dark)', status: 'available' },
+    { name: 'Community Reviews & Opinions form (homepage /#community-reviews — submit rating & opinion directly on the site)', status: 'available' },
     { name: 'Ask Fetchly AI assistant', status: assistantReady ? 'available' : 'soon' },
     { name: 'Assistant image attachments', status: assistantImagesReady ? 'available' : 'soon' },
     { name: 'Assistant voice transcription', status: assistantVoiceReady ? 'available' : 'soon' },
