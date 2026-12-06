@@ -15,8 +15,10 @@ export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
 
     const updatePosition = () => {
       const isMobile = window.innerWidth < 768;
-      const onExplorer = window.location.pathname.startsWith('/explorer');
-      setHideOnMobileExplorer(isMobile && onExplorer);
+      const onExplorerOrDocs =
+        window.location.pathname.startsWith('/explorer') ||
+        window.location.pathname.startsWith('/docs');
+      setHideOnMobileExplorer(isMobile && onExplorerOrDocs);
 
       const baseBottom = window.innerWidth < 640 ? 16 : 24;
       const footers = Array.from(document.querySelectorAll('footer'));

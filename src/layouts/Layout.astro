@@ -32,6 +32,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const currentPath = Astro.url.pathname;
 const showScrollToTop =
   !currentPath.startsWith('/explorer') &&
+  !currentPath.startsWith('/docs') &&
   !currentPath.startsWith('/code/') &&
   currentPath !== '/ide' &&
   currentPath !== '/ide/';

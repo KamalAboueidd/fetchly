@@ -798,18 +798,49 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
 
   const cat = (api.category || '').toLowerCase();
 
+  // Extract real query parameters from api.test_url so every API documents its actual working parameters
+  const extractUrlParams = (testUrl?: string | null): ApiParameter[] => {
+    if (!testUrl) return [];
+    try {
+      const u = new URL(testUrl);
+      const list: ApiParameter[] = [];
+      u.searchParams.forEach((val, key) => {
+        const isNum = val !== '' && !Number.isNaN(Number(val));
+        const isBool = val === 'true' || val === 'false';
+        list.push({
+          name: key,
+          in: 'query',
+          type: isBool ? 'boolean' : isNum ? 'number' : 'string',
+          required: false,
+          defaultValue: val || undefined,
+          description: `Query parameter "${key}" passed to ${api.name} (default sample: "${val}").`,
+        });
+      });
+      return list;
+    } catch {
+      return [];
+    }
+  };
+
+  const extractedParams = extractUrlParams(api.test_url);
+  const mergeParams = (defaults: ApiParameter[]): ApiParameter[] => {
+    // Prefer real verified query params from api.test_url so "+ Test in Playground" never injects invalid params
+    if (extractedParams.length > 0) return extractedParams;
+    return defaults;
+  };
+
   if (cat.includes('weather')) {
     return {
       whatItDoes:
         api.note ||
         'Delivers real-time atmospheric measurements, hourly forecasts, ambient temperatures, and meteorological condition codes.',
       responseFormat: 'Object with current conditions and forecast time-series data',
-      parameters: [
+      parameters: mergeParams([
         { name: 'latitude', in: 'query', type: 'number', required: true, defaultValue: '30.04', description: 'Geographic latitude coordinate (-90 to 90).' },
         { name: 'longitude', in: 'query', type: 'number', required: true, defaultValue: '31.23', description: 'Geographic longitude coordinate (-180 to 180).' },
         { name: 'current_weather', in: 'query', type: 'boolean', required: false, defaultValue: 'true', description: 'Include real-time weather observations.' },
         { name: 'units', in: 'query', type: 'string', required: false, defaultValue: 'metric', description: 'Measurement units (metric or imperial).' },
-      ],
+      ]),
       howToUse: [
         'Set location coordinates: Edit latitude and longitude in the Query Parameters table to target your city.',
         'Request weather metrics: Add hourly or daily parameters to receive temperature, humidity, or precipitation data.',
@@ -836,10 +867,10 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Real-time cryptocurrency ticker prices, 24h market trade volumes, order book snapshots, and currency exchange rates.',
       responseFormat: 'Object or Array of market quote records with 24-hour pricing stats',
-      parameters: [
+      parameters: mergeParams([
         { name: 'symbol', in: 'query', type: 'string', required: false, defaultValue: 'BTC', description: 'Ticker symbol (e.g. BTC, ETH, SOL).' },
         { name: 'currency', in: 'query', type: 'string', required: false, defaultValue: 'USD', description: 'Target fiat currency quote.' },
-      ],
+      ]),
       howToUse: [
         'Filter trading pairs: Pass symbol (e.g. BTC, ETH, SOL) in the query parameters to inspect specific assets.',
         'Compare against fiat: Pass currency (e.g. USD, EUR) to calculate real-world exchange values.',
@@ -866,11 +897,11 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Official foreign exchange benchmark rates, currency conversion calculations, and historical currency benchmark data.',
       responseFormat: 'Object with base currency, date, and currency exchange rate dictionary',
-      parameters: [
+      parameters: mergeParams([
         { name: 'base', in: 'query', type: 'string', required: false, defaultValue: 'EUR', description: 'Base ISO currency code (e.g. USD, EUR).' },
         { name: 'symbols', in: 'query', type: 'string', required: false, description: 'Comma-separated target currencies (e.g. USD,GBP,JPY).' },
         { name: 'amount', in: 'query', type: 'number', required: false, defaultValue: '1', description: 'Amount to convert.' },
-      ],
+      ]),
       howToUse: [
         'Set base currency: Pass from or base parameter (e.g. USD, EUR, GBP) to set the conversion reference.',
         'Target currencies: Pass to or symbols parameter to filter only currencies needed for your checkout.',
@@ -896,12 +927,12 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Geocoding address lookups, reverse coordinates to city names, elevation profiles, postal codes, and geographic boundaries.',
       responseFormat: 'Object or Array of geographic records with coordinates and administrative hierarchy',
-      parameters: [
+      parameters: mergeParams([
         { name: 'q', in: 'query', type: 'string', required: false, defaultValue: 'Cairo', description: 'Free-form address or place name to search.' },
         { name: 'latitude', in: 'query', type: 'number', required: false, defaultValue: '30.04', description: 'Latitude coordinate for reverse geocoding.' },
         { name: 'longitude', in: 'query', type: 'number', required: false, defaultValue: '31.23', description: 'Longitude coordinate for reverse geocoding.' },
         { name: 'format', in: 'query', type: 'string', required: false, defaultValue: 'json', description: 'Output format (json).' },
-      ],
+      ]),
       howToUse: [
         'Search city or address: Pass name or q parameter in the Query Parameters table and click "Try It".',
         'Extract coordinates: Capture latitude and longitude from the response for mapping or weather.',
@@ -928,10 +959,10 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
         api.note ||
         'Rich mock database providing realistic JSON payloads for frontend prototyping: products with images, user accounts, posts, and comments.',
       responseFormat: 'Array<Item> or paginated Object with items collection and total count',
-      parameters: [
+      parameters: mergeParams([
         { name: 'limit', in: 'query', type: 'number', required: false, defaultValue: '10', description: 'Number of items to return.' },
         { name: 'skip', in: 'query', type: 'number', required: false, defaultValue: '0', description: 'Number of items to skip (offset).' },
-      ],
+      ]),
       howToUse: [
         'Fetch collection: Send GET request to receive array of mock items for catalog prototyping.',
         'Paginate: Pass limit and skip/offset query parameters to test pagination controls.',
@@ -952,31 +983,6 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
     };
   }
 
-  // Helper: extract real query parameters from api.test_url so every API documents its actual parameters
-  const extractUrlParams = (testUrl?: string | null): ApiParameter[] => {
-    if (!testUrl) return [];
-    try {
-      const u = new URL(testUrl);
-      const list: ApiParameter[] = [];
-      u.searchParams.forEach((val, key) => {
-        const isNum = val !== '' && !Number.isNaN(Number(val));
-        const isBool = val === 'true' || val === 'false';
-        list.push({
-          name: key,
-          in: 'query',
-          type: isBool ? 'boolean' : isNum ? 'number' : 'string',
-          required: false,
-          defaultValue: val || undefined,
-          description: `Query parameter "${key}" passed to ${api.name} (default sample: "${val}").`,
-        });
-      });
-      return list;
-    } catch {
-      return [];
-    }
-  };
-
-  const extractedParams = extractUrlParams(api.test_url);
   const rawDesc =
     api.description?.trim() ||
     api.note?.trim() ||
@@ -997,12 +1003,6 @@ export function getApiInsights(api: ExplorerApiItem): ApiInsight {
   const baseDescription = `${rawDesc.replace(/\.+$/, '')}. Exposed as a ${api.method || 'GET'} JSON endpoint on ${api.host || 'its provider host'}, ${authSummary} ${corsSummary}${limitSummary}`;
 
   const defaultExamples: ExampleQuery[] = [];
-
-  const mergeParams = (defaults: ApiParameter[]): ApiParameter[] => {
-    if (extractedParams.length === 0) return defaults;
-    const seen = new Set(extractedParams.map((p) => p.name.toLowerCase()));
-    return [...extractedParams, ...defaults.filter((d) => !seen.has(d.name.toLowerCase()))];
-  };
 
   if (cat.includes('space') || cat.includes('astron')) {
     return {

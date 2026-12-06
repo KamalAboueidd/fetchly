@@ -741,15 +741,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     setIsParamsOpen(true);
   };
 
-  // Switch or update query parameter from documented parameters reference
+  // Add or update query parameter from documented parameters reference without dropping required sibling params
   const handleAddOrUpdateParam = (key: string, value: string) => {
     const existingIndex = paramsList.findIndex((p) => p.key === key);
     let updated: QueryParam[];
     if (existingIndex >= 0) {
       updated = paramsList.map((p, idx) => (idx === existingIndex ? { ...p, value, enabled: true } : p));
     } else {
-      // Switch cleanly to this test parameter instead of stacking conflicting queries
-      updated = [{ id: `param-${Date.now()}`, key, value, enabled: true }];
+      updated = [...paramsList, { id: `param-${Date.now()}`, key, value, enabled: true }];
     }
     setParamsList(updated);
     const rebuilt = buildUrlFromParams(baseUrlState, updated);

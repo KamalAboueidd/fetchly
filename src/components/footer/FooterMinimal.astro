@@ -6,9 +6,11 @@ import { SITE } from '../../config';
 interface Props {
   className?: string;
   dark?: boolean;
+  centered?: boolean;
+  showScrollToTop?: boolean;
 }
 
-const { className = '', dark = false } = Astro.props;
+const { className = '', dark = false, centered = false, showScrollToTop = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 const githubUrl = SITE.githubUrl || 'https://github.com/KamalAboueidd/fetchly';
 const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
@@ -24,7 +26,12 @@ const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
     className,
   ]}
 >
-  <div class="max-w-[1200px] mx-auto px-3 sm:px-6 py-3 sm:py-6 flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-2 sm:gap-y-3 text-[11px] sm:text-xs">
+  <div
+    class:list={[
+      "max-w-[1200px] mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-[11px] sm:text-xs",
+      centered ? "justify-center text-center" : "justify-between",
+    ]}
+  >
     {/* Left: Brand mark + Copyright */}
     <div class="flex items-center gap-1.5 sm:gap-2">
       <a
@@ -103,6 +110,20 @@ const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
         GitHub
       </a>
     </nav>
+
+    {showScrollToTop && (
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors bg-transparent border-0 p-0 cursor-pointer"
+        aria-label="Scroll to top"
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+        <span>Scroll to top</span>
+      </button>
+    )}
   </div>
 </footer>
 
