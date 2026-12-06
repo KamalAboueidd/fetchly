@@ -24,7 +24,7 @@ async function hashIp(ip, salt) {
  * 2. Workers KV (ASSISTANT_KV) if bound.
  * 3. In-memory fallback (isolated per instance).
  */
-export async function checkRateLimit(request, env) {
+export async function checkRateLimit(request, env, scope = 'chat') {
   const clientIp = request.headers.get('cf-connecting-ip') || '127.0.0.1';
   const salt = env.SALT || 'fetchly-default-salt';
   const ipHash = await hashIp(clientIp, salt);
@@ -49,7 +49,7 @@ export async function checkRateLimit(request, env) {
     }
 
     // Check visitor window
-    const visitorKey = `ip:${ipHash}`;
+    const visitorKey = `ip:${scope}:${ipHash}`;
     const currentVisitor = parseInt((await env.ASSISTANT_KV.get(visitorKey)) || '0', 10);
     if (currentVisitor >= LIMITS.PER_VISITOR_LIMIT) {
       return { allowed: false, reason: 'rate_limited', retryAfter: 300 };
@@ -73,7 +73,8 @@ export async function checkRateLimit(request, env) {
   }
 
   const now = Date.now();
-  const visitorRecord = memoryRateLimits.get(ipHash) || { count: 0, resetAt: now + LIMITS.PER_VISITOR_PERIOD_SEC * 1000 };
+  const visitorKey = `${scope}:${ipHash}`;
+  const visitorRecord = memoryRateLimits.get(visitorKey) || { count: 0, resetAt: now + LIMITS.PER_VISITOR_PERIOD_SEC * 1000 };
   if (now > visitorRecord.resetAt) {
     visitorRecord.count = 0;
     visitorRecord.resetAt = now + LIMITS.PER_VISITOR_PERIOD_SEC * 1000;
@@ -84,7 +85,7 @@ export async function checkRateLimit(request, env) {
   }
 
   visitorRecord.count += 1;
-  memoryRateLimits.set(ipHash, visitorRecord);
+  memoryRateLimits.set(visitorKey, visitorRecord);
   memoryDailyCount += 1;
 
   return { allowed: true, currentDaily: memoryDailyCount, currentVisitor: visitorRecord.count };

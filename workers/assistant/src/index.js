@@ -133,7 +133,7 @@ export default {
       }
 
       // Check abuse limits (visitor & daily)
-      const rateCheck = await checkRateLimit(request, env);
+      const rateCheck = await checkRateLimit(request, env, 'chat');
       if (!rateCheck.allowed) {
         return jsonResponse({
           error: rateCheck.reason === 'daily_cap_exceeded' 
@@ -230,7 +230,7 @@ export default {
         return jsonResponse({ error: 'Voice transcription is disabled' }, 403, corsHeaders);
       }
 
-      const rateCheck = await checkRateLimit(request, env);
+      const rateCheck = await checkRateLimit(request, env, 'transcribe');
       if (!rateCheck.allowed) {
         return jsonResponse({
           error: rateCheck.reason === 'daily_cap_exceeded'

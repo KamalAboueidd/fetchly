@@ -57,7 +57,7 @@ export const AssistantIsland: React.FC = () => {
     const trimmed = text.trim();
     if ((!trimmed && images.length === 0) || isLoading) return;
 
-    const effectiveText = trimmed || 'Inspect the attached image(s).';
+    const apiText = trimmed || (images.length > 1 ? 'Analyze the attached images.' : 'Analyze the attached image.');
 
     if (!navigator.onLine) {
       const offlineMsg: AssistantMessage = {
@@ -68,7 +68,7 @@ export const AssistantIsland: React.FC = () => {
       };
       setMessages((prev) => [
         ...prev,
-        { id: `user-${Date.now()}`, role: 'user', content: effectiveText, images: images.length ? images : undefined },
+        { id: `user-${Date.now()}`, role: 'user', content: trimmed, images: images.length ? images : undefined },
         offlineMsg
       ]);
       return;
@@ -77,7 +77,7 @@ export const AssistantIsland: React.FC = () => {
     const userMsg: AssistantMessage = {
       id: `user-${Date.now()}`,
       role: 'user',
-      content: effectiveText,
+      content: trimmed,
       images: images.length > 0 ? images : undefined
     };
 
@@ -98,13 +98,17 @@ export const AssistantIsland: React.FC = () => {
     abortControllerRef.current = controller;
 
     try {
-      const isArabic = /[\u0600-\u06FF]/.test(effectiveText);
+      const isArabic = /[\u0600-\u06FF]/.test(apiText);
       const locale = isArabic ? 'ar' : 'en';
 
       const payloadMessages = nextMessages
-        .filter((m) => m.content.trim().length > 0)
         .slice(-10)
-        .map((m) => ({ role: m.role, content: m.content }));
+        .map((m, idx, arr) => {
+          const isLastUser = idx === arr.length - 1 && m.role === 'user';
+          const content = isLastUser ? apiText : (m.content.trim() || (m.images?.length ? 'Analyze the attached image.' : ''));
+          return { role: m.role, content };
+        })
+        .filter((m) => m.content.length > 0);
 
       const payload: Record<string, unknown> = {
         messages: payloadMessages,

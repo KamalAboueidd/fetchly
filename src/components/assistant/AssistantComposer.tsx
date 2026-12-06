@@ -8,7 +8,6 @@ interface PendingImage {
   id: string;
   previewUrl: string;
   dataUrl?: string;
-  progress: number;
   status: 'uploading' | 'ready';
 }
 
@@ -88,28 +87,14 @@ export const AssistantComposer: React.FC<Props> = ({
       const id = `img-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const previewUrl = URL.createObjectURL(file);
 
-      setImages((prev) => [...prev, { id, previewUrl, progress: 15, status: 'uploading' }]);
-
-      let currentProgress = 15;
-      const progressTimer = window.setInterval(() => {
-        currentProgress = Math.min(88, currentProgress + Math.floor(Math.random() * 18) + 10);
-        setImages((prev) =>
-          prev.map((item) => (item.id === id && item.status === 'uploading' ? { ...item, progress: currentProgress } : item))
-        );
-      }, 140);
+      setImages((prev) => [...prev, { id, previewUrl, status: 'uploading' }]);
 
       try {
         const dataUrl = await processImageFile(file);
-        window.clearInterval(progressTimer);
         setImages((prev) =>
-          prev.map((item) => (item.id === id ? { ...item, progress: 100 } : item))
-        );
-        await new Promise((r) => setTimeout(r, 220));
-        setImages((prev) =>
-          prev.map((item) => (item.id === id ? { ...item, dataUrl, progress: 100, status: 'ready' } : item))
+          prev.map((item) => (item.id === id ? { ...item, dataUrl, status: 'ready' } : item))
         );
       } catch (err) {
-        window.clearInterval(progressTimer);
         URL.revokeObjectURL(previewUrl);
         setImages((prev) => prev.filter((item) => item.id !== id));
         setMediaError(err instanceof Error ? err.message : 'Failed to process image.');
@@ -278,15 +263,8 @@ export const AssistantComposer: React.FC<Props> = ({
                   }`}
                 />
                 {img.status === 'uploading' ? (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/45 text-white px-1">
-                    <Loader2 size={14} className="animate-spin mb-1" />
-                    <span className="text-[9px] font-mono leading-none">{img.progress}%</span>
-                    <div className="w-10 h-1 bg-white/25 rounded-full overflow-hidden mt-1">
-                      <div
-                        className="h-full bg-[var(--accent)] transition-all duration-150"
-                        style={{ width: `${img.progress}%` }}
-                      />
-                    </div>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/45 text-white">
+                    <Loader2 size={16} className="animate-spin" />
                   </div>
                 ) : (
                   <button
@@ -303,14 +281,14 @@ export const AssistantComposer: React.FC<Props> = ({
           </div>
         )}
 
-        {/* Media / Mic error notice */}
+        {/* Media / Mic error notice (plain inline text + X beside it, no background or border) */}
         {mediaError && (
-          <div className="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-red-500/10 border border-red-500/25 text-[11px] text-red-400">
-            <span className="truncate">{mediaError}</span>
+          <div className="inline-flex items-center gap-1.5 px-1 text-[11px] text-red-500">
+            <span>{mediaError}</span>
             <button
               type="button"
               onClick={() => setMediaError(null)}
-              className="text-red-400 hover:text-red-300 bg-transparent border-0 p-0 cursor-pointer shrink-0"
+              className="text-red-500 hover:text-red-400 bg-transparent border-0 p-0 cursor-pointer inline-flex items-center justify-center shrink-0"
               aria-label="Dismiss error"
             >
               <X size={12} />

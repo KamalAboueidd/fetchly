@@ -484,7 +484,7 @@ async function analyzeImagesWithVision(images, userPrompt, apiKey, signal) {
 - Transcribe any visible code, terminal errors, stack traces, URLs, JSON payloads, status codes, or UI labels verbatim.
 - Describe UI layouts, icons, or diagrams concisely.
 - Do NOT guess or invent text that is not clearly visible.
-User's question: ${userPrompt || 'Inspect the attached image(s).'}`
+User's question: ${userPrompt || 'Analyze the attached image.'}`
     },
     ...images.map((url) => ({
       type: 'image_url',
@@ -492,6 +492,7 @@ User's question: ${userPrompt || 'Inspect the attached image(s).'}`
     }))
   ];
 
+  const errors = [];
   for (const model of visionModels) {
     try {
       const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
@@ -512,14 +513,19 @@ User's question: ${userPrompt || 'Inspect the attached image(s).'}`
         const data = await resp.json();
         const text = data.choices?.[0]?.message?.content;
         if (typeof text === 'string' && text.trim().length > 0) {
-          return text.trim();
+          return { text: text.trim(), error: null };
         }
+        errors.push(`${model}: empty response`);
+      } else {
+        const errJson = await resp.json().catch(() => ({}));
+        errors.push(`${model}: HTTP ${resp.status} ${errJson.error?.message || ''}`);
       }
     } catch (err) {
       if (err?.name === 'AbortError') throw err;
+      errors.push(`${model}: ${err?.message || 'fetch error'}`);
     }
   }
-  return null;
+  return { text: null, error: errors.join(' | ') };
 }
 
 /**
@@ -551,20 +557,24 @@ export async function* groqToolStreamGenerator(messages, env, signal, images = [
   if (Array.isArray(images) && images.length > 0) {
     yield {
       type: 'thought',
-      delta: `Inspecting ${images.length} attached image${images.length > 1 ? 's' : ''} with Vision model...\n`
+      delta: images.length > 1 ? 'Analyzing images...\n' : 'Analyzing image...\n'
     };
     const lastUserIdx = recentMessages.map((m) => m.role).lastIndexOf('user');
     const userPrompt = lastUserIdx >= 0 ? recentMessages[lastUserIdx].content : '';
-    const visionText = await analyzeImagesWithVision(images, userPrompt, apiKey, signal);
-    if (visionText && lastUserIdx >= 0) {
+    const visionRes = await analyzeImagesWithVision(images, userPrompt, apiKey, signal);
+    if (visionRes.text && lastUserIdx >= 0) {
       recentMessages[lastUserIdx] = {
         ...recentMessages[lastUserIdx],
-        content: `${recentMessages[lastUserIdx].content}\n\n[Attached Image Analysis (verified visual extraction)]:\n${visionText}`
+        content: `${recentMessages[lastUserIdx].content}\n\n[Attached Image Analysis (verified visual extraction)]:\n${visionRes.text}`
       };
     } else if (lastUserIdx >= 0) {
+      yield {
+        type: 'thought',
+        delta: `Vision diagnostics: ${visionRes.error}\n`
+      };
       recentMessages[lastUserIdx] = {
         ...recentMessages[lastUserIdx],
-        content: `${recentMessages[lastUserIdx].content}\n\n[Note: User attached ${images.length} image(s), but the vision model could not extract details right now.]`
+        content: `${recentMessages[lastUserIdx].content}\n\n[Note: User attached ${images.length} image(s), but the vision model returned: ${visionRes.error || 'unknown error'}]`
       };
     }
   }

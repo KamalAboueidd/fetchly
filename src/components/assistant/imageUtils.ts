@@ -28,6 +28,9 @@ export async function processImageFile(file: File): Promise<string> {
             height = MAX_DIM;
           }
         }
+        // Groq Vision requires at least 32px in each dimension
+        if (width < 32) width = 32;
+        if (height < 32) height = 32;
 
         const canvas = document.createElement('canvas');
         canvas.width = width;
@@ -41,15 +44,9 @@ export async function processImageFile(file: File): Promise<string> {
         // Drawing to canvas naturally strips EXIF / geolocation metadata
         ctx.drawImage(img, 0, 0, width, height);
 
-        let quality = 0.85;
-        let mimeType = 'image/webp';
+        let quality = 0.88;
+        const mimeType = 'image/jpeg';
         let dataUrl = canvas.toDataURL(mimeType, quality);
-
-        // Fallback to jpeg if webp unsupported
-        if (!dataUrl.startsWith('data:image/webp')) {
-          mimeType = 'image/jpeg';
-          dataUrl = canvas.toDataURL(mimeType, quality);
-        }
 
         // If size is still above 4MB, scale down quality
         while (dataUrl.length * 0.75 > MAX_BYTES && quality > 0.3) {
