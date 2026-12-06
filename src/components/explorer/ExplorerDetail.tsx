@@ -1212,7 +1212,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       ) : (
         <div className="max-w-none space-y-6 animate-in fade-in duration-300">
           {/* Top Header Row */}
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5">
+          <div className={`${activeView === 'doc' ? 'flex' : 'hidden md:flex'} flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5`}>
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <ApiBrandIcon api={api} />
@@ -1226,7 +1226,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 <button
                   type="button"
                   disabled={!hasTestUrl || isLoading}
-                  onClick={() => handleExecuteTryIt()}
+                  onClick={() => {
+                    setActiveView('try');
+                    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+                    handleExecuteTryIt();
+                  }}
                   className={`md:hidden ml-auto inline-flex items-center gap-1 font-semibold rounded-md transition-opacity duration-150 h-[24px] px-2 text-[11px] shrink-0 ${
                     !hasTestUrl
                       ? 'border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent'
@@ -1349,8 +1353,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
 
-          {/* View Switcher: Documentation, Playground, and Build with AI */}
-          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono overflow-x-auto">
+          {/* View Switcher: Documentation, Playground, and Build with Fetchly AI (Desktop/Tablet) */}
+          <div className="hidden md:flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono overflow-x-auto">
             <button
               type="button"
               disabled={isLoading}
@@ -2402,7 +2406,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   </p>
                   <button
                     type="button"
-                    onClick={() => handleExecuteTryIt()}
+                    onClick={() => {
+                    setActiveView('try');
+                    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+                    handleExecuteTryIt();
+                  }}
                     className="mt-4 px-3.5 py-1.5 text-xs font-mono font-medium rounded border border-[var(--exp-border)] text-[var(--exp-text)] hover:text-[var(--exp-text)] hover:border-[var(--exp-border)] transition-colors duration-150"
                   >
                     Run Sample Request
@@ -2541,7 +2549,79 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       )}
 
       {/* Minimal Centered Footer (Only appears when scrolling all the way to the end and not loading) */}
-      {!isDetailLoading && <ExplorerStatusBar />}
+      {!isDetailLoading && (
+        <div className="pb-28 md:pb-0">
+          <ExplorerStatusBar />
+        </div>
+      )}
+
+      {/* Mobile Bottom Navigation Bar (< md) - Solid surface, no blur */}
+      {!isDetailLoading && (
+        <nav
+          data-explorer-bottom-nav="true"
+          aria-label="Explorer sections"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--exp-border)] bg-[var(--exp-surface)] pb-[env(safe-area-inset-bottom)] select-none"
+        >
+          <div className="grid grid-cols-3 h-14">
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => {
+                setActiveView('doc');
+                if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`flex flex-col items-center justify-center gap-1 bg-transparent border-0 outline-none cursor-pointer transition-colors duration-150 ${
+                isLoading ? 'opacity-40 pointer-events-none' : ''
+              } ${activeView === 'doc' ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'}`}
+            >
+              <BookOpen size={18} strokeWidth={activeView === 'doc' ? 2.2 : 1.75} />
+              <span className={`text-[10px] font-mono ${activeView === 'doc' ? 'font-bold' : 'font-medium'}`}>
+                Docs
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => {
+                setActiveView('try');
+                if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`flex flex-col items-center justify-center gap-1 bg-transparent border-0 outline-none cursor-pointer transition-colors duration-150 ${
+                isLoading ? 'opacity-40 pointer-events-none' : ''
+              } ${activeView === 'try' ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'}`}
+            >
+              <Play size={17} fill={activeView === 'try' ? 'currentColor' : 'none'} strokeWidth={1.9} />
+              <span className={`text-[10px] font-mono ${activeView === 'try' ? 'font-bold' : 'font-medium'}`}>
+                Live Run
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => {
+                setActiveView('ai');
+                if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`flex flex-col items-center justify-center gap-1 bg-transparent border-0 outline-none cursor-pointer transition-colors duration-150 ${
+                isLoading ? 'opacity-40 pointer-events-none' : ''
+              } ${activeView === 'ai' ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'}`}
+            >
+              <img
+                src={logoSrc}
+                alt=""
+                className={`w-[18px] h-[18px] rounded-sm object-contain transition-all duration-150 ${
+                  activeView === 'ai' ? 'grayscale-0 opacity-100' : 'grayscale opacity-65'
+                }`}
+              />
+              <span className={`text-[10px] font-mono ${activeView === 'ai' ? 'font-bold' : 'font-medium'}`}>
+                Fetchly AI
+              </span>
+            </button>
+          </div>
+        </nav>
+      )}
     </div>
   );
 };

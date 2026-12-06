@@ -8,11 +8,16 @@ interface Props {
 
 export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
   const [bottomOffset, setBottomOffset] = useState<number>(24);
+  const [hideOnMobileExplorer, setHideOnMobileExplorer] = useState<boolean>(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const updatePosition = () => {
+      const isMobile = window.innerWidth < 768;
+      const onExplorer = window.location.pathname.startsWith('/explorer');
+      setHideOnMobileExplorer(isMobile && onExplorer);
+
       const baseBottom = window.innerWidth < 640 ? 16 : 24;
       const footers = Array.from(document.querySelectorAll('footer'));
       const viewportHeight = window.innerHeight;
@@ -38,7 +43,9 @@ export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
     const observer = new MutationObserver(updatePosition);
     observer.observe(document.body, { childList: true, subtree: true });
 
-    return () => {
+    if (hideOnMobileExplorer) return null;
+
+  return () => {
       window.removeEventListener('scroll', updatePosition, true);
       window.removeEventListener('resize', updatePosition);
       observer.disconnect();
@@ -51,6 +58,8 @@ export const AssistantLauncher: React.FC<Props> = ({ isOpen, onToggle }) => {
     }
     onToggle();
   };
+
+  if (hideOnMobileExplorer) return null;
 
   return (
     <button

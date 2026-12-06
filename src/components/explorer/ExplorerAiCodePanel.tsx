@@ -69,6 +69,65 @@ const QUICK_PROMPTS = [
   'Add 60s in-memory caching',
 ];
 
+const TOKEN_REGEX =
+  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*|`(?:\\[\s\S]|[^`])*`|"(?:\\[\s\S]|[^"])*"|'(?:\\[\s\S]|[^'])*'|\b(?:export|import|from|async|await|function|const|let|var|return|if|else|try|catch|finally|throw|new|interface|type|class|extends|implements|def|with|as|for|in|while|raise|final|Future|void|true|false|null|undefined|None|True|False)\b|\b\d+(?:\.\d+)?\b|\b[A-Z][A-Za-z0-9_]*\b)/g;
+
+const KEYWORDS = new Set([
+  'export', 'import', 'from', 'async', 'await', 'function', 'const', 'let', 'var',
+  'return', 'if', 'else', 'try', 'catch', 'finally', 'throw', 'new', 'interface',
+  'type', 'class', 'extends', 'implements', 'def', 'with', 'as', 'for', 'in',
+  'while', 'raise', 'final', 'Future', 'void',
+]);
+
+const BOOLS = new Set(['true', 'false', 'null', 'undefined', 'None', 'True', 'False']);
+
+function HighlightedCode({ code }: { code: string }) {
+  const parts = code.split(TOKEN_REGEX);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (!part) return null;
+        if (part.startsWith('//') || part.startsWith('/*') || part.startsWith('#')) {
+          return (
+            <span key={idx} className="text-[var(--exp-muted)] italic">
+              {part}
+            </span>
+          );
+        }
+        if (part.startsWith('"') || part.startsWith("'") || part.startsWith('`')) {
+          return (
+            <span key={idx} className="text-emerald-600 dark:text-emerald-400">
+              {part}
+            </span>
+          );
+        }
+        if (KEYWORDS.has(part)) {
+          return (
+            <span key={idx} className="text-purple-600 dark:text-purple-400 font-medium">
+              {part}
+            </span>
+          );
+        }
+        if (BOOLS.has(part) || /^\d+(?:\.\d+)?$/.test(part)) {
+          return (
+            <span key={idx} className="text-amber-600 dark:text-amber-400">
+              {part}
+            </span>
+          );
+        }
+        if (/^[A-Z][A-Za-z0-9_]*$/.test(part)) {
+          return (
+            <span key={idx} className="text-sky-600 dark:text-sky-400">
+              {part}
+            </span>
+          );
+        }
+        return <React.Fragment key={idx}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
 function encodeIdeShareState(data: unknown): string {
   const json = JSON.stringify(data);
   const bytes = new TextEncoder().encode(json);
@@ -125,6 +184,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
     () => loadSessionState(api.id)?.chatByTarget || {}
   );
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const codeOutputRef = useRef<HTMLDivElement>(null);
 
   // Restore endpoint-specific session state whenever api.id changes
   useEffect(() => {
@@ -288,6 +348,12 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
           },
         ],
       }));
+
+      if (typeof window !== 'undefined' && window.innerWidth < 1280) {
+        setTimeout(() => {
+          codeOutputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not generate code.');
     } finally {
@@ -357,10 +423,10 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
       {/* Left Column: Fetchly AI Chat & Stack Controls */}
       <div className="xl:col-span-5 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] xl:min-h-[460px]">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex items-center justify-between gap-2 shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <img src={logoSrc} alt="" className="w-4 h-4 rounded-sm object-contain shrink-0" />
-            <span className="text-xs sm:text-sm font-bold text-[var(--exp-text)] truncate">
+        <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <img src={logoSrc} alt="" className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm object-contain shrink-0" />
+            <span className="text-[11px] sm:text-sm font-bold text-[var(--exp-text)] truncate">
               Fetchly AI — {api.name}
             </span>
           </div>
@@ -368,42 +434,42 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={handleResetChat}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors cursor-pointer bg-transparent border-0 shrink-0"
+              className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-text)] transition-colors cursor-pointer bg-transparent border-0 shrink-0"
               title="Clear chat & generated code for this stack"
             >
-              <RotateCcw size={11} />
+              <RotateCcw size={10} />
               <span>Reset</span>
             </button>
           )}
         </div>
 
         {/* Target Stack Pills (selected button gets full accent background + white text) */}
-        <div className="px-4 py-3 border-b border-[var(--exp-border)] space-y-2.5 shrink-0">
+        <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--exp-border)] space-y-2 sm:space-y-2.5 shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--exp-muted)] font-semibold">
+            <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[var(--exp-muted)] font-semibold">
               Target Stack
             </span>
             <button
               type="button"
               onClick={handleGenerateCode}
               disabled={isGenerating || isChatting}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[var(--exp-accent)] text-white text-[11px] font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer border-0"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-md bg-[var(--exp-accent)] text-white text-[10px] sm:text-[11px] font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer border-0"
             >
               {isGenerating ? (
                 <>
-                  <RotateCw size={11} className="animate-spin" />
+                  <RotateCw size={10} className="animate-spin" />
                   <span>Generating…</span>
                 </>
               ) : (
                 <>
-                  <Code2 size={12} />
+                  <Code2 size={11} />
                   <span>{currentResult ? 'Regenerate Code' : 'Generate Code'}</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1 sm:gap-1.5">
             {TARGET_OPTIONS.map((opt) => {
               const active = target === opt.id;
               return (
@@ -411,7 +477,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => setTarget(opt.id)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer border ${
+                  className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-xs font-mono transition-colors cursor-pointer border ${
                     active
                       ? 'bg-[var(--exp-accent)] text-white border-[var(--exp-accent)] font-semibold shadow-sm'
                       : 'bg-[var(--exp-bg)] text-[var(--exp-muted)] border-[var(--exp-border)] hover:text-[var(--exp-text)]'
@@ -423,10 +489,10 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
             })}
           </div>
 
-          {/* Grounding Status */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] font-mono">
+          {/* Grounding Status (always bold) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[10px] sm:text-[11px] font-mono font-bold">
             <span className="inline-flex items-center gap-1 text-emerald-500">
-              <ShieldCheck size={12} />
+              <ShieldCheck size={11} />
               <span>
                 {hasSchemaContext
                   ? 'Verified endpoint + JSON schema'
@@ -519,34 +585,37 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
       </div>
 
       {/* Right Column: Clean Generated Code Output */}
-      <div className="xl:col-span-7 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] xl:min-h-[460px]">
-        <div className="px-4 py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div
+        ref={codeOutputRef}
+        className="xl:col-span-7 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] xl:min-h-[460px] scroll-mt-4"
+      >
+        <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="min-w-0 flex-1">
-            <div className="text-xs sm:text-sm font-mono font-bold text-[var(--exp-text)] truncate">
+            <div className="text-[11px] sm:text-sm font-mono font-bold text-[var(--exp-text)] truncate">
               {currentResult ? currentResult.filename : `${targetLabel} Output`}
             </div>
             {currentResult && (
-              <div className="text-[11px] text-[var(--exp-muted)] truncate">
+              <div className="text-[10px] sm:text-[11px] text-[var(--exp-muted)] truncate">
                 {currentResult.summary}
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={handleCopy}
               disabled={!currentResult?.code}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--exp-border)] bg-[var(--exp-bg)] text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[10px] sm:text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check size={12} className="text-[var(--exp-accent)]" />
+                  <Check size={11} className="text-[var(--exp-accent)]" />
                   <span className="text-[var(--exp-accent)]">Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy size={12} />
+                  <Copy size={11} />
                   <span>Copy Code</span>
                 </>
               )}
@@ -556,15 +625,15 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
               type="button"
               onClick={handleOpenInIde}
               disabled={!currentResult?.code}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--exp-border)] bg-[var(--exp-bg)] text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md border border-[var(--exp-border)] bg-[var(--exp-bg)] text-[10px] sm:text-xs font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
-              <ExternalLink size={12} />
+              <ExternalLink size={11} />
               <span>Open in IDE</span>
             </button>
           </div>
         </div>
 
-        <div className="flex-1 p-4 font-mono text-xs overflow-x-auto overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
+        <div className="flex-1 p-3 sm:p-4 font-mono text-[11px] sm:text-xs overflow-x-auto overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
           {isGenerating && !currentResult ? (
             <div className="h-full min-h-[320px] flex flex-col items-center justify-center gap-2 text-[var(--exp-muted)]">
               <RotateCw size={18} className="animate-spin text-[var(--exp-accent)]" />
@@ -572,7 +641,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
             </div>
           ) : currentResult ? (
             <pre className="text-[var(--exp-text)] leading-relaxed whitespace-pre select-text">
-              {currentResult.code}
+              <HighlightedCode code={currentResult.code} />
             </pre>
           ) : (
             <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-4 text-[var(--exp-muted)] space-y-3">

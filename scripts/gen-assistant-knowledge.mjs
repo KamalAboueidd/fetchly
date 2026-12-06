@@ -100,6 +100,7 @@ const knowledge = {
     { name: 'Explorer Search Modal (Ctrl+K) & IDE Command Palette (Ctrl+P)', status: 'available' },
     { name: 'Dual workspace theme (Light and Dark)', status: 'available' },
     { name: 'Community Reviews & Opinions form (homepage /#community-reviews — submit rating & opinion directly on the site)', status: 'available' },
+    { name: 'Build with Fetchly AI (in-Explorer AI code generator & chat studio)', status: 'available' },
     { name: 'Ask Fetchly AI assistant', status: assistantReady ? 'available' : 'soon' },
     { name: 'Assistant image attachments', status: assistantImagesReady ? 'available' : 'soon' },
     { name: 'Assistant voice transcription', status: assistantVoiceReady ? 'available' : 'soon' },
@@ -133,6 +134,11 @@ const knowledge = {
         feature: 'Deep catalog filtering',
         file: 'src/components/explorer/ExplorerSidebar.tsx',
         details: 'Filters by keyword search, category, authentication type (no key, key, service), and CORS support.'
+      },
+      {
+        feature: 'Build with Fetchly AI (schema-grounded code builder)',
+        file: 'src/components/explorer/ExplorerAiCodePanel.tsx',
+        details: 'Dedicated tab inside every Explorer API page (and mobile bottom nav) with conversational AI planning, target stack selector (TypeScript, JavaScript, React Hook, Next.js, Node/Express, Python, Flutter), session persistence across reloads, one-click Copy, and Open in Fetchly IDE.'
       },
       {
         feature: 'Theme toggle (Light & Dark)',
