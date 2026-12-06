@@ -6,9 +6,9 @@ export const COMPARE_ROWS_READY = {
   deadFlagged: true,
   readyCode: true,
   tryIt: true,
-  dailyChecks: false,
+  corsProxy: true,
   collections: true,
-  bilingual: false,
+  ideAndCompare: true,
 };
 
 export const COMPARE_STICKY_LABEL = false;
