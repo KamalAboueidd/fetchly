@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { X, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, RotateCcw } from 'lucide-react';
 import logo from '../../assets/logo.webp';
 
 interface Props {
@@ -10,7 +10,6 @@ interface Props {
 }
 
 export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, children }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const logoSrc =
@@ -130,11 +129,7 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
       {/* Main Panel Box with Apple-style smooth spring-like entrance animation */}
       <div
         ref={panelRef}
-        className={`pointer-events-auto assistant-panel-enter flex flex-col w-full h-[100dvh] sm:h-[640px] border-0 sm:border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,transform] duration-300 ease-out sm:rounded-2xl overflow-hidden relative shadow-2xl ${
-          isExpanded
-            ? 'sm:fixed sm:inset-y-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[720px] sm:h-[calc(100vh-48px)]'
-            : 'sm:w-[420px]'
-        }`}
+        className="pointer-events-auto assistant-panel-enter flex flex-col w-full h-[100dvh] sm:h-[640px] sm:w-[420px] border-0 sm:border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[width,transform] duration-300 ease-out sm:rounded-2xl overflow-hidden relative shadow-2xl"
       >
         {/* Header */}
         <div className="h-12 px-4 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between shrink-0 select-none">
@@ -160,16 +155,6 @@ export const AssistantPanel: React.FC<Props> = ({ isOpen, onClose, onNewChat, ch
               title="New chat"
             >
               <RotateCcw size={15} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="hidden sm:inline-flex p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 p-0 bg-transparent border-0 cursor-pointer"
-              aria-label={isExpanded ? 'Collapse' : 'Expand'}
-              title={isExpanded ? 'Collapse' : 'Expand'}
-            >
-              {isExpanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
 
             <button

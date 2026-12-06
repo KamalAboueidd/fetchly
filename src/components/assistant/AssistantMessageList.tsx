@@ -96,6 +96,18 @@ export const AssistantMessageList: React.FC<Props> = ({ messages, isLoading, rec
                 }}
                 className="max-w-[85%] rounded-lg px-3.5 py-2.5 text-xs text-[var(--text)] bg-[var(--surface-2)] leading-relaxed select-text"
               >
+                {msg.images && msg.images.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {msg.images.map((src, idx) => (
+                      <img
+                        key={idx}
+                        src={src}
+                        alt={`Attached screenshot ${idx + 1}`}
+                        className="w-24 h-24 object-cover rounded-md border border-[var(--border)]"
+                      />
+                    ))}
+                  </div>
+                )}
                 {msg.content}
               </div>
             ) : (

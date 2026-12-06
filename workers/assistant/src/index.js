@@ -1,4 +1,4 @@
-import { LIMITS } from './config.js';
+import { LIMITS, STT_MODEL, GROQ_BASE_URL } from './config.js';
 import { checkRateLimit } from './limits.js';
 import { mockStreamGenerator, groqToolStreamGenerator } from './provider.js';
 
@@ -155,7 +155,7 @@ export default {
         return jsonResponse({ error: validation.error }, 400, corsHeaders);
       }
 
-      const { messages, locale, wantsStream } = validation;
+      const { messages, images, locale, wantsStream } = validation;
       const acceptHeader = request.headers.get('Accept') || '';
       const isStream = wantsStream || acceptHeader.includes('text/event-stream');
 
@@ -163,7 +163,7 @@ export default {
 
       const generator = isMock
         ? mockStreamGenerator(messages, locale)
-        : groqToolStreamGenerator(messages, env, request.signal);
+        : groqToolStreamGenerator(messages, env, request.signal, images);
 
       if (isStream) {
         const stream = new ReadableStream({
@@ -230,7 +230,76 @@ export default {
         return jsonResponse({ error: 'Voice transcription is disabled' }, 403, corsHeaders);
       }
 
-      return jsonResponse({ error: 'Voice transcription is not available yet' }, 403, corsHeaders);
+      const rateCheck = await checkRateLimit(request, env);
+      if (!rateCheck.allowed) {
+        return jsonResponse({
+          error: rateCheck.reason === 'daily_cap_exceeded'
+            ? 'Daily limit reached. Try again tomorrow.'
+            : 'Too many requests. Wait a few minutes.',
+          retryAfter: rateCheck.retryAfter
+        }, 429, corsHeaders);
+      }
+
+      if (!env.GROQ_API_KEY) {
+        return jsonResponse({ error: 'Voice transcription service is not configured' }, 503, corsHeaders);
+      }
+
+      let formData;
+      try {
+        formData = await request.formData();
+      } catch {
+        return jsonResponse({ error: 'Expected multipart/form-data with audio file' }, 400, corsHeaders);
+      }
+
+      const audioFile = formData.get('file');
+      if (!audioFile || typeof audioFile === 'string') {
+        return jsonResponse({ error: 'Missing audio file' }, 400, corsHeaders);
+      }
+
+      const MAX_AUDIO_BYTES = 10 * 1024 * 1024; // 10 MB
+      if (audioFile.size > MAX_AUDIO_BYTES) {
+        return jsonResponse({ error: 'Audio file exceeds 10 MB limit' }, 400, corsHeaders);
+      }
+      if (audioFile.size === 0) {
+        return jsonResponse({ error: 'Audio recording is empty' }, 400, corsHeaders);
+      }
+
+      try {
+        const groqForm = new FormData();
+        groqForm.append('file', audioFile, audioFile.name || 'recording.webm');
+        groqForm.append('model', STT_MODEL);
+        groqForm.append('response_format', 'json');
+        groqForm.append('temperature', '0');
+
+        const language = formData.get('language');
+        if (typeof language === 'string' && /^[a-z]{2}$/i.test(language.trim())) {
+          groqForm.append('language', language.trim().toLowerCase());
+        }
+
+        const sttResp = await fetch(`${GROQ_BASE_URL}/audio/transcriptions`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${env.GROQ_API_KEY}`
+          },
+          body: groqForm,
+          signal: request.signal
+        });
+
+        if (!sttResp.ok) {
+          const errJson = await sttResp.json().catch(() => ({}));
+          const errMsg = errJson.error?.message || `Transcription failed (HTTP ${sttResp.status})`;
+          return jsonResponse({ error: errMsg }, sttResp.status >= 400 && sttResp.status < 500 ? sttResp.status : 502, corsHeaders);
+        }
+
+        const sttData = await sttResp.json();
+        return jsonResponse({ text: (sttData.text || '').trim() }, 200, corsHeaders);
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return jsonResponse({ error: 'Transcription cancelled' }, 499, corsHeaders);
+        }
+        console.error('Transcription error:', err);
+        return jsonResponse({ error: 'Failed to transcribe audio' }, 502, corsHeaders);
+      }
     }
 
     // Route: GET /reviews & POST /reviews

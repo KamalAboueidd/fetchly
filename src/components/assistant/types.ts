@@ -14,6 +14,7 @@ export interface AssistantMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  images?: string[];
   thought?: string;
   recommendations?: AssistantRecommendation[];
   isStreaming?: boolean;

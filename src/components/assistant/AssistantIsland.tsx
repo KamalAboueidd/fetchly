@@ -53,9 +53,11 @@ export const AssistantIsland: React.FC = () => {
     setMessages([]);
   }, [handleStop]);
 
-  const handleSendMessage = async (text: string) => {
+  const handleSendMessage = async (text: string, images: string[] = []) => {
     const trimmed = text.trim();
-    if (!trimmed || isLoading) return;
+    if ((!trimmed && images.length === 0) || isLoading) return;
+
+    const effectiveText = trimmed || 'Inspect the attached image(s).';
 
     if (!navigator.onLine) {
       const offlineMsg: AssistantMessage = {
@@ -64,14 +66,19 @@ export const AssistantIsland: React.FC = () => {
         content: '',
         error: 'You are currently offline.'
       };
-      setMessages((prev) => [...prev, { id: `user-${Date.now()}`, role: 'user', content: trimmed }, offlineMsg]);
+      setMessages((prev) => [
+        ...prev,
+        { id: `user-${Date.now()}`, role: 'user', content: effectiveText, images: images.length ? images : undefined },
+        offlineMsg
+      ]);
       return;
     }
 
     const userMsg: AssistantMessage = {
       id: `user-${Date.now()}`,
       role: 'user',
-      content: trimmed
+      content: effectiveText,
+      images: images.length > 0 ? images : undefined
     };
 
     const assistantMsgId = `asst-${Date.now()}`;
@@ -91,7 +98,7 @@ export const AssistantIsland: React.FC = () => {
     abortControllerRef.current = controller;
 
     try {
-      const isArabic = /[\u0600-\u06FF]/.test(trimmed);
+      const isArabic = /[\u0600-\u06FF]/.test(effectiveText);
       const locale = isArabic ? 'ar' : 'en';
 
       const payloadMessages = nextMessages
@@ -99,11 +106,14 @@ export const AssistantIsland: React.FC = () => {
         .slice(-10)
         .map((m) => ({ role: m.role, content: m.content }));
 
-      const payload = {
+      const payload: Record<string, unknown> = {
         messages: payloadMessages,
         locale,
         stream: true
       };
+      if (images.length > 0) {
+        payload.images = images;
+      }
 
       const response = await fetch(`${targetAssistantUrl}/chat`, {
         method: 'POST',
@@ -310,6 +320,7 @@ export const AssistantIsland: React.FC = () => {
           onSendMessage={handleSendMessage}
           isLoading={isLoading}
           onStop={handleStop}
+          assistantUrl={targetAssistantUrl}
         />
       </AssistantPanel>
     </>

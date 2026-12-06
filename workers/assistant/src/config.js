@@ -1,5 +1,6 @@
 export const TEXT_MODEL = "openai/gpt-oss-120b";
-export const VISION_MODEL = "llama-3.2-11b-vision-preview";
+export const VISION_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
+export const VISION_FALLBACK_MODEL = "meta-llama/llama-4-maverick-17b-16e-instruct";
 export const STT_MODEL = "whisper-large-v3";
 
 export const GROQ_BASE_URL = "https://api.groq.com/openai/v1";

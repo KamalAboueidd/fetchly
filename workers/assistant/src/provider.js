@@ -1,4 +1,4 @@
-import { TEXT_MODEL, GROQ_BASE_URL, LIMITS } from './config.js';
+import { TEXT_MODEL, VISION_MODEL, VISION_FALLBACK_MODEL, GROQ_BASE_URL, LIMITS } from './config.js';
 import { TOOL_DEFINITIONS, executeTool } from './tools.js';
 import { buildSystemPrompt } from './prompt.js';
 import catalog from '../catalog.json' with { type: 'json' };
@@ -473,9 +473,59 @@ function reverseList<T>(head: ListNode<T> | null): ListNode<T> | null {
 }
 
 /**
+ * High-precision Vision extraction stage (Llama 4 Scout / Maverick on Groq)
+ */
+async function analyzeImagesWithVision(images, userPrompt, apiKey, signal) {
+  const visionModels = [VISION_MODEL, VISION_FALLBACK_MODEL].filter(Boolean);
+  const contentParts = [
+    {
+      type: 'text',
+      text: `Extract and describe everything relevant in the attached image(s) with extreme accuracy for a software developer.
+- Transcribe any visible code, terminal errors, stack traces, URLs, JSON payloads, status codes, or UI labels verbatim.
+- Describe UI layouts, icons, or diagrams concisely.
+- Do NOT guess or invent text that is not clearly visible.
+User's question: ${userPrompt || 'Inspect the attached image(s).'}`
+    },
+    ...images.map((url) => ({
+      type: 'image_url',
+      image_url: { url }
+    }))
+  ];
+
+  for (const model of visionModels) {
+    try {
+      const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: contentParts }],
+          temperature: 0.1,
+          max_tokens: 1024
+        }),
+        signal
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        const text = data.choices?.[0]?.message?.content;
+        if (typeof text === 'string' && text.trim().length > 0) {
+          return text.trim();
+        }
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+    }
+  }
+  return null;
+}
+
+/**
  * Real Groq Streaming Provider with multi-round tool calling
  */
-export async function* groqToolStreamGenerator(messages, env, signal) {
+export async function* groqToolStreamGenerator(messages, env, signal, images = []) {
   const apiKey = env.GROQ_API_KEY;
   if (!apiKey) {
     throw new Error('GROQ_API_KEY_MISSING');
@@ -496,7 +546,29 @@ export async function* groqToolStreamGenerator(messages, env, signal) {
   };
 
   const systemPrompt = buildSystemPrompt('tools');
-  const recentMessages = Array.isArray(messages) ? messages.slice(-6) : [];
+  let recentMessages = Array.isArray(messages) ? messages.slice(-6).map((m) => ({ ...m })) : [];
+
+  if (Array.isArray(images) && images.length > 0) {
+    yield {
+      type: 'thought',
+      delta: `Inspecting ${images.length} attached image${images.length > 1 ? 's' : ''} with Vision model...\n`
+    };
+    const lastUserIdx = recentMessages.map((m) => m.role).lastIndexOf('user');
+    const userPrompt = lastUserIdx >= 0 ? recentMessages[lastUserIdx].content : '';
+    const visionText = await analyzeImagesWithVision(images, userPrompt, apiKey, signal);
+    if (visionText && lastUserIdx >= 0) {
+      recentMessages[lastUserIdx] = {
+        ...recentMessages[lastUserIdx],
+        content: `${recentMessages[lastUserIdx].content}\n\n[Attached Image Analysis (verified visual extraction)]:\n${visionText}`
+      };
+    } else if (lastUserIdx >= 0) {
+      recentMessages[lastUserIdx] = {
+        ...recentMessages[lastUserIdx],
+        content: `${recentMessages[lastUserIdx].content}\n\n[Note: User attached ${images.length} image(s), but the vision model could not extract details right now.]`
+      };
+    }
+  }
+
   const chatMessages = [
     { role: 'system', content: systemPrompt },
     ...recentMessages
