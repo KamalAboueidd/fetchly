@@ -1,6 +1,6 @@
 import { LIMITS, STT_MODEL, GROQ_BASE_URL } from './config.js';
 import { checkRateLimit } from './limits.js';
-import { mockStreamGenerator, groqToolStreamGenerator } from './provider.js';
+import { mockStreamGenerator, groqToolStreamGenerator, generateApiIntegrationCode } from './provider.js';
 
 const DEFAULT_REVIEWS = [
   {
@@ -299,6 +299,48 @@ export default {
         }
         console.error('Transcription error:', err);
         return jsonResponse({ error: 'Failed to transcribe audio' }, 502, corsHeaders);
+      }
+    }
+
+    // Route: POST /generate-code
+    if (url.pathname === '/generate-code') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
+      }
+
+      const rateCheck = await checkRateLimit(request, env, 'codegen');
+      if (!rateCheck.allowed) {
+        return jsonResponse({
+          error: rateCheck.reason === 'daily_cap_exceeded'
+            ? 'Daily limit reached. Try again tomorrow.'
+            : 'Too many requests. Wait a few minutes.',
+          retryAfter: rateCheck.retryAfter
+        }, 429, corsHeaders);
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
+      }
+
+      if (!body || typeof body !== 'object' || !body.api || typeof body.api !== 'object') {
+        return jsonResponse({ error: 'Missing api object' }, 400, corsHeaders);
+      }
+      if (typeof body.api.name !== 'string' || typeof body.api.url !== 'string' || !body.api.url.trim()) {
+        return jsonResponse({ error: 'api.name and api.url are required' }, 400, corsHeaders);
+      }
+
+      try {
+        const result = await generateApiIntegrationCode(body, env, request.signal);
+        return jsonResponse(result, 200, corsHeaders);
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return jsonResponse({ error: 'Generation cancelled' }, 499, corsHeaders);
+        }
+        console.error('Code generation error:', err);
+        return jsonResponse({ error: err?.message || 'Failed to generate code' }, 502, corsHeaders);
       }
     }
 

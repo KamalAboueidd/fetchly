@@ -838,3 +838,205 @@ export async function* groqToolStreamGenerator(messages, env, signal, images = [
     reader.releaseLock();
   }
 }
+
+const TARGET_SPECS = {
+  typescript: {
+    label: 'TypeScript Fetch Client',
+    defaultFile: 'apiClient.ts',
+    ideLanguage: 'typescript',
+    guidance: 'Write a standalone, zero-dependency TypeScript module exporting typed interfaces (derived strictly from the provided schema/sample if available), an async fetch function with AbortController timeout (15s), and a typed result/error wrapper plus a usage example.'
+  },
+  javascript: {
+    label: 'JavaScript (ES2024) Module',
+    defaultFile: 'apiClient.js',
+    ideLanguage: 'javascript',
+    guidance: 'Write a modern, zero-dependency ES module (.js) with clean async/await, AbortController 15s timeout, clear HTTP error handling, and a short runnable usage example. Do NOT write JSDoc @param blocks.'
+  },
+  'react-hook': {
+    label: 'React Custom Hook (TypeScript)',
+    defaultFile: 'useApiData.ts',
+    ideLanguage: 'typescript',
+    guidance: 'Write a production-ready React custom hook (TypeScript) managing data, loading, error, and refetch() with AbortController cleanup on unmount, typed strictly from the provided schema/sample.'
+  },
+  'nextjs-route': {
+    label: 'Next.js App Router Route Handler',
+    defaultFile: 'route.ts',
+    ideLanguage: 'typescript',
+    guidance: 'Write a Next.js App Router GET route handler (app/api/.../route.ts) using NextResponse, reading any required API key from process.env on the server, forwarding safe query parameters, and returning clean JSON errors.'
+  },
+  'node-express': {
+    label: 'Node.js / Express Service & Route',
+    defaultFile: 'apiRoute.ts',
+    ideLanguage: 'typescript',
+    guidance: 'Write a clean Express router handler + typed service function in TypeScript with 15s timeout, input validation, process.env key reading (if key required), and proper HTTP status forwarding.'
+  },
+  python: {
+    label: 'Python Typed Client (requests)',
+    defaultFile: 'api_client.py',
+    ideLanguage: 'python',
+    guidance: 'Write a clean Python 3 module using requests, typing/dataclasses (if schema is known), 15s timeout, raise_for_status error handling, os.environ.get for any API key, and an `if __name__ == "__main__":` runnable example.'
+  },
+  flutter: {
+    label: 'Dart / Flutter Service',
+    defaultFile: 'api_service.dart',
+    ideLanguage: 'dart',
+    guidance: 'Write an idiomatic Dart/Flutter service class using `package:http/http.dart`, `dart:convert`, typed model class (if schema is known), 15s timeout, and clean exception handling.'
+  }
+};
+
+/**
+ * Deterministic, schema-grounded AI code generator for Explorer APIs
+ */
+export async function generateApiIntegrationCode(payload, env, signal) {
+  const apiKey = env.GROQ_API_KEY;
+  if (!apiKey) {
+    throw new Error('GROQ_API_KEY_MISSING');
+  }
+
+  const {
+    api,
+    target = 'typescript',
+    mode = 'generate',
+    customPrompt = '',
+    sampleJson = '',
+    tsSchema = '',
+    history = []
+  } = payload;
+  const spec = TARGET_SPECS[target] || TARGET_SPECS.typescript;
+
+  const isChatMode = mode === 'chat';
+
+  const systemPrompt = isChatMode
+    ? `You are Fetchly AI, a helpful developer assistant inside Fetchly's "Build with Fetchly AI" workspace for the "${api.name}" API (${spec.label} selected).
+
+STRICT CHAT RULES:
+1. ACTUALLY ANSWER THE USER: Read what the user just said and respond directly to THAT message.
+   - If they ask what you do here (e.g. "انت بتعمل اي هنا", "what do you do?"), explain simply that you help them plan and customize their integration for ${api.name}, and when they click "Generate Code" you build the full ready-to-use code in the right panel.
+   - If they describe a feature or ask a question (e.g. "عايز اعمل بحث بالشركات", "how do I filter by radius?"), discuss the approach, relevant API parameters, or fields from the schema.
+   - NEVER repeat a canned "I will prepare an ES2024 module" line unless they specifically asked about the module setup.
+2. MATCH LANGUAGE: Reply in natural, friendly Egyptian Arabic if the user writes in Arabic; otherwise reply in English.
+3. NO CODE DUMPS IN CHAT: NEVER write source code, functions, or \`\`\` code blocks inside "reply". All code belongs exclusively in the right-hand code panel when "Generate Code" is clicked.
+4. Keep replies concise (1–3 sentences).
+5. Output ONLY valid JSON:
+{
+  "reply": "Your direct conversational reply."
+}`
+    : `You are Fetchly's Senior Code Generator. Generate complete, production-ready, runnable integration code for a specific public API, incorporating ALL requirements discussed in the conversation history.
+
+STRICT ACCURACY RULES (101% GROUNDING):
+1. Use ONLY the exact URL, HTTP method, query parameters, and headers provided in the API specification below. NEVER invent endpoints, query parameters, or base URLs.
+2. If a TypeScript schema or Sample JSON response is provided, derive ALL response types/fields/keys strictly from it. Do NOT invent extra fields that are not in the schema or sample.
+3. If NO schema or sample JSON is provided, use safe generic typing (e.g., \`unknown\` or \`Record<string, unknown>\` in TS, \`dict[str, Any]\` in Python, \`Map<String, dynamic>\` in Dart) and add a brief 1-line comment.
+4. SECURITY: If auth is "key" or "service", NEVER hardcode a real or dummy secret key in client code. Always read it from environment variables (e.g., \`process.env\`, \`os.environ.get\`, \`String.fromEnvironment\`) or accept it as an explicit function parameter.
+5. CLEAN CODE STYLE (NO BLOAT): Do NOT write verbose JSDoc/docblock walls (@param, @returns, @typedef, @example). Write clean, concise, modern code with at most brief 1-line comments where genuinely helpful.
+6. Incorporate every requirement, filter, or behavior the user asked for in the conversation history.
+7. Output ONLY valid JSON matching this exact shape (no markdown fences outside JSON):
+{
+  "filename": "concise_valid_filename.ext",
+  "summary": "One concise sentence describing what the generated code does.",
+  "code": "The complete, clean, runnable source code with zero placeholders or '...' omissions."
+}`;
+
+  const apiContext = {
+    id: api.id,
+    name: api.name,
+    category: api.category,
+    url: api.url,
+    method: api.method || 'GET',
+    auth: api.auth || 'none',
+    cors_expected: api.cors_expected,
+    free_limit: api.free_limit,
+    note: api.note || undefined,
+    headers: api.headers || undefined,
+  };
+
+  let userContent = isChatMode
+    ? `Selected Target Stack: ${spec.label}
+
+API Specification:
+${JSON.stringify(apiContext, null, 2)}`
+    : `Target: ${spec.label}
+Target requirements: ${spec.guidance}
+Default filename style: ${spec.defaultFile}
+
+API Specification:
+${JSON.stringify(apiContext, null, 2)}`;
+
+  if (tsSchema) {
+    userContent += `\n\nVerified TypeScript Response Schema:\n${tsSchema.slice(0, 2500)}`;
+  }
+  if (sampleJson) {
+    userContent += `\n\nVerified Sample JSON Response:\n${sampleJson.slice(0, 3500)}`;
+  }
+  if (customPrompt && customPrompt.trim()) {
+    userContent += isChatMode
+      ? `\n\nUser Message:\n${customPrompt.trim().slice(0, 400)}`
+      : `\n\nDeveloper Custom Request:\n${customPrompt.trim().slice(0, 400)}`;
+  }
+
+  const models = [
+    env.TEXT_MODEL || 'openai/gpt-oss-120b',
+    'openai/gpt-oss-120b',
+    'openai/gpt-oss-20b',
+    'qwen/qwen3.8-27b',
+  ].filter(Boolean);
+  const uniqueModels = [...new Set(models)];
+
+  const safeHistory = Array.isArray(history)
+    ? history
+        .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+        .slice(-6)
+        .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }))
+    : [];
+
+  for (const model of uniqueModels) {
+    try {
+      const resp = await fetch(`${GROQ_BASE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...safeHistory,
+            { role: 'user', content: userContent }
+          ],
+          response_format: { type: 'json_object' },
+          temperature: 0.1,
+          max_tokens: 2048
+        }),
+        signal
+      });
+
+      if (!resp.ok) {
+        continue;
+      }
+
+      const data = await resp.json();
+      const raw = data.choices?.[0]?.message?.content;
+      if (!raw) continue;
+
+      const parsed = JSON.parse(raw);
+      if (isChatMode) {
+        if (typeof parsed.reply === 'string' && parsed.reply.trim().length > 0) {
+          return { reply: parsed.reply.trim() };
+        }
+      } else if (typeof parsed.code === 'string' && parsed.code.trim().length > 0) {
+        return {
+          filename: typeof parsed.filename === 'string' && parsed.filename.trim() ? parsed.filename.trim() : spec.defaultFile,
+          summary: typeof parsed.summary === 'string' && parsed.summary.trim() ? parsed.summary.trim() : `${spec.label} for ${api.name}`,
+          code: parsed.code.trim(),
+          ideLanguage: spec.ideLanguage,
+          groundedWithSchema: Boolean(tsSchema || sampleJson),
+        };
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+    }
+  }
+
+  throw new Error('Failed to generate integration code right now. Please try again.');
+}

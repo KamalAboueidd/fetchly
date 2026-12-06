@@ -23,11 +23,12 @@ import {
   ArrowLeftRight,
   Code2,
   FileJson,
-  Braces, HelpCircle,
+  Braces, HelpCircle, Sparkles,
 } from 'lucide-react';
 import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
+import { ExplorerAiCodePanel } from './ExplorerAiCodePanel';
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
@@ -132,6 +133,7 @@ interface ExplorerCodeAndModelBoxProps {
   copiedCode: boolean;
   onCopy: () => void;
   maxCodeHeight?: string;
+  liveResponse?: LiveResponse | null;
 }
 
 const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
@@ -147,6 +149,7 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
   copiedCode,
   onCopy,
   maxCodeHeight = 'max-h-80',
+  liveResponse = null,
 }) => {
   const currentSnippet = generateCodeSnippet(
     snippetTab === 'sample' || snippetTab === 'models' ? 'js' : snippetTab,
@@ -319,16 +322,16 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
               </p>
             </div>
           ) : snippetTab === 'sample' ? (
-            <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+            <pre className="text-[var(--exp-text)] leading-relaxed select-text">
               {modelData.sample}
             </pre>
           ) : (
-            <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+            <pre className="text-[var(--exp-text)] leading-relaxed select-text">
               {modelSubTab === 'ts' ? modelData.ts : modelSubTab === 'dart' ? modelData.dart : modelData.zod}
             </pre>
           )
         ) : (
-          <pre className="text-[var(--exp-text)] leading-relaxed select-all">
+          <pre className="text-[var(--exp-text)] leading-relaxed select-text">
             {currentSnippet}
           </pre>
         )}
@@ -509,7 +512,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   const snap = useSnapshot(explorerStore);
 
   // View state: 'doc' (Deep Documentation) or 'try' (Side-by-side Playground)
-  const [activeView, setActiveView] = useState<'doc' | 'try'>('doc');
+  const [activeView, setActiveView] = useState<'doc' | 'try' | 'ai'>('doc');
   const [snippetTab, setSnippetTab] = useState<SnippetTab>('js');
   const [modelSubTab, setModelSubTab] = useState<ModelSubTab>('ts');
   const [modelsCache, setModelsCache] = useState<Record<string, ApiModelData | null>>({});
@@ -632,6 +635,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     setShowKeyInput(false);
     setHadDirectFailure(false);
 
+    if (typeof window !== 'undefined' && snap.activeTab) {
+      try {
+        const savedView = window.sessionStorage.getItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
+        setActiveView(savedView === 'ai' ? 'ai' : 'doc');
+      } catch {
+        setActiveView('doc');
+      }
+    }
+
     if (snap.activeTab && apis[snap.activeTab]) {
       const curApi = apis[snap.activeTab];
       const curIsNoKey =
@@ -646,9 +658,23 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     return () => clearTimeout(timer);
   }, [snap.activeTab, apis]);
 
-  // Lazy fetch models when user selects 'sample' or 'models' tab
+  // Persist activeView ('ai' vs 'doc') per API in sessionStorage across reloads
   useEffect(() => {
-    if ((snippetTab === 'sample' || snippetTab === 'models') && snap.activeTab) {
+    if (typeof window === 'undefined' || !snap.activeTab) return;
+    try {
+      if (activeView === 'ai') {
+        window.sessionStorage.setItem(`fetchly_ai_active_view_v1:${snap.activeTab}`, 'ai');
+      } else {
+        window.sessionStorage.removeItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeView, snap.activeTab]);
+
+  // Lazy fetch models when user selects 'sample', 'models', or 'ai' view
+  useEffect(() => {
+    if ((snippetTab === 'sample' || snippetTab === 'models' || activeView === 'ai') && snap.activeTab) {
       const apiId = snap.activeTab;
       if (modelsCache[apiId] === undefined) {
         setIsLoadingModel(true);
@@ -715,21 +741,29 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     setIsParamsOpen(true);
   };
 
-  // Add or update query parameter from documented parameters reference
+  // Switch or update query parameter from documented parameters reference
   const handleAddOrUpdateParam = (key: string, value: string) => {
     const existingIndex = paramsList.findIndex((p) => p.key === key);
     let updated: QueryParam[];
     if (existingIndex >= 0) {
       updated = paramsList.map((p, idx) => (idx === existingIndex ? { ...p, value, enabled: true } : p));
     } else {
-      updated = [...paramsList, { id: `param-${Date.now()}`, key, value, enabled: true }];
+      // Switch cleanly to this test parameter instead of stacking conflicting queries
+      updated = [{ id: `param-${Date.now()}`, key, value, enabled: true }];
     }
     setParamsList(updated);
     const rebuilt = buildUrlFromParams(baseUrlState, updated);
     setEditableUrl(rebuilt);
     setIsParamsOpen(true);
-    if (typeof window !== 'undefined' && window.innerWidth < 1536) {
-      setActiveView('try');
+    if (typeof window !== 'undefined') {
+      if (window.innerWidth >= 1280) {
+        setActiveView('doc');
+        setTimeout(() => {
+          document.getElementById('playground-column')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 40);
+      } else {
+        setActiveView('try');
+      }
     }
   };
 
@@ -1009,6 +1043,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
       if (res.ok) {
         setHadDirectFailure(false);
+
+    if (typeof window !== 'undefined' && snap.activeTab) {
+      try {
+        const savedView = window.sessionStorage.getItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
+        setActiveView(savedView === 'ai' ? 'ai' : 'doc');
+      } catch {
+        setActiveView('doc');
+      }
+    }
       } else if (res.status === 401 || res.status === 403 || isKey) {
         triggerKeyAlert(api);
       }
@@ -1306,8 +1349,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
 
-          {/* View Switcher: Documentation vs Split Playground (Disabled during active run) */}
-          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono">
+          {/* View Switcher: Documentation, Playground, and Build with AI */}
+          <div className="flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono overflow-x-auto">
             <button
               type="button"
               disabled={isLoading}
@@ -1335,8 +1378,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               disabled={isLoading}
               onClick={() => {
                 if (typeof window !== 'undefined' && window.innerWidth >= 1280) {
-                  const el = document.getElementById('playground-column');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  setActiveView('doc');
+                  setTimeout(() => {
+                    const el = document.getElementById('playground-column');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }, 40);
                 } else {
                   setActiveView('try');
                 }
@@ -1353,10 +1399,32 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               <span>Playground</span>
               <span className="hidden sm:inline">& Live Run</span>
             </button>
+
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => setActiveView('ai')}
+              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
+                isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
+              } ${
+                activeView === 'ai'
+                  ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
+                  : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+              }`}
+            >
+              <img
+                src={logoSrc}
+                alt=""
+                className={`w-4 h-4 rounded-sm object-contain flex-shrink-0 transition-all duration-150 ${
+                  activeView === 'ai' ? 'grayscale-0 opacity-100' : 'grayscale opacity-70'
+                }`}
+              />
+              <span>Build with Fetchly AI</span>
+            </button>
           </div>
 
         {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE (SIDE-BY-SIDE ON LARGE SCREENS) ----------------- */}
-        <div className={`${activeView === 'doc' ? 'block' : 'hidden xl:block'} animate-fadeIn`}>
+        <div className={`${activeView === 'doc' ? 'block' : activeView === 'try' ? 'hidden xl:block' : 'hidden'} animate-fadeIn`}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
             {/* Left Column: Full Documentation & Reference */}
             <div className="xl:col-span-7 space-y-8 min-w-0">
@@ -1979,6 +2047,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               copiedCode={copiedCode}
               onCopy={handleCopyCode}
               maxCodeHeight="max-h-60"
+              liveResponse={liveResponse}
             />
 
             {/* Big Send Request Trigger Button */}
@@ -2012,6 +2081,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   onClear={() => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
+
+    if (typeof window !== 'undefined' && snap.activeTab) {
+      try {
+        const savedView = window.sessionStorage.getItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
+        setActiveView(savedView === 'ai' ? 'ai' : 'doc');
+      } catch {
+        setActiveView('doc');
+      }
+    }
                   }}
                   onSendViaProxy={
                     PROXY_READY && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim()
@@ -2033,6 +2111,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           </div>
         </div>
       </div>
+
+        {/* ----------------- VIEW 3: DEDICATED BUILD WITH AI WORKSPACE ----------------- */}
+        {activeView === 'ai' && (
+          <div className="animate-fadeIn mb-8">
+            <ExplorerAiCodePanel
+              api={api}
+              method={method}
+              editableUrl={editableUrl}
+              tsSchema={modelsCache[api.id]?.ts}
+              sampleJson={modelsCache[api.id]?.sample}
+              liveResponse={liveResponse}
+            />
+          </div>
+        )}
 
         {/* ----------------- VIEW 2: SPLIT PLAYGROUND & LIVE RUN (SMALL SCREENS < xl ONLY) ----------------- */}
         {activeView === 'try' && (
@@ -2249,6 +2341,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 copiedCode={copiedCode}
                 onCopy={handleCopyCode}
                 maxCodeHeight="max-h-80"
+                liveResponse={liveResponse}
               />
 
               {/* Big Send Request Trigger Button */}
@@ -2283,6 +2376,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   onClear={() => {
                     setLiveResponse(null);
                     setHadDirectFailure(false);
+
+    if (typeof window !== 'undefined' && snap.activeTab) {
+      try {
+        const savedView = window.sessionStorage.getItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
+        setActiveView(savedView === 'ai' ? 'ai' : 'doc');
+      } catch {
+        setActiveView('doc');
+      }
+    }
                   }}
                   onSendViaProxy={
                     PROXY_READY && (typeof api.auth === 'string' && api.auth.trim().toLowerCase() === 'none') && !customKey.trim()
