@@ -2134,7 +2134,7 @@
     "id": "boardgamegeek-xml",
     "name": "BoardGameGeek API",
     "category": "Games & Fun",
-    "auth": "none",
+    "auth": "key",
     "cors_expected": true,
     "collections": [
       "ai-chatbot",
@@ -2142,7 +2142,7 @@
     ],
     "docs": "https://boardgamegeek.com/wiki/page/BGG_XML_API2",
     "free_limit": "Generous rate limit",
-    "note": "Classic gaming API powering mobile companion apps."
+    "note": "Requires a free BGG Application Bearer Token (Authorization: Bearer <token>) for XML API2 requests."
   },
   {
     "id": "abstract-email-validation",

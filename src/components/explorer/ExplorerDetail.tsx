@@ -544,12 +544,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     requirement: string;
   } | null>(null);
 
-  // Auto-dismiss key alert after 4 seconds
+  // Auto-dismiss key alert after 3 seconds
   useEffect(() => {
     if (!keyToast?.visible) return;
     const timer = setTimeout(() => {
       setKeyToast((prev) => (prev ? { ...prev, visible: false } : null));
-    }, 4000);
+    }, 3000);
     return () => clearTimeout(timer);
   }, [keyToast?.visible]);
 
@@ -1042,15 +1042,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
 
       if (res.ok) {
         setHadDirectFailure(false);
-
-    if (typeof window !== 'undefined' && snap.activeTab) {
-      try {
-        const savedView = window.sessionStorage.getItem(`fetchly_ai_active_view_v1:${snap.activeTab}`);
-        setActiveView(savedView === 'ai' ? 'ai' : 'doc');
-      } catch {
-        setActiveView('doc');
-      }
-    }
+      } else if (res.status === 401 && !customKey.trim()) {
+        setShowKeyInput(true);
+        setKeyToast({
+          visible: true,
+          title: 'API Key Required',
+          message: `${api.name} returned 401 Unauthorized — enter an API key or token.`,
+          requirement: api.key_in === 'header' ? `Header: ${api.key_name || 'Authorization'}` : 'Auth Required',
+        });
       } else if (res.status === 401 || res.status === 403 || isKey) {
         triggerKeyAlert(api);
       }
