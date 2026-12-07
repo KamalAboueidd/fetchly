@@ -3,6 +3,23 @@ import type { ExecutionContext, RuntimeResult } from './types';
 // Default watchdog timeout for browser script execution
 export const JS_EXECUTION_TIMEOUT_MS = 5000;
 
+/**
+ * Strips ES module export/import statements and ensures top-level async IIFEs
+ * are awaited so `AsyncFunction` captures all async logs before exiting.
+ */
+export function prepareCodeForSandbox(code: string): string {
+  let out = code
+    .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"]\s*;?\s*$/gm, '')
+    .replace(/^\s*import\s+['"][^'"]+['"]\s*;?\s*$/gm, '')
+    .replace(/^\s*export\s+default\s+/gm, '')
+    .replace(/^\s*export\s+(?=(?:async\s+)?function\b|const\b|let\b|var\b|class\b)/gm, '')
+    .replace(/^\s*export\s*\{[^}]*\}\s*;?\s*$/gm, '');
+
+  // Ensure trailing/standalone `(async () => ...)` or `(async function ...)` is awaited
+  out = out.replace(/(^|\n)([ \t]*)(?!await\b)(\(async\s*(?:\(|function\b))/g, '$1$2await $3');
+  return out;
+}
+
 export interface SandboxExecutionOptions {
   code: string;
   fileName: string;
@@ -127,8 +144,9 @@ export function executeInSandbox({
     }, timeoutMs);
 
     // Prepare iframe HTML payload with text sanitization
+    const preparedCode = prepareCodeForSandbox(code);
     const safeExecId = JSON.stringify(executionId);
-    const safeCode = JSON.stringify(code).replace(/<\/script/gi, '<\\/script');
+    const safeCode = JSON.stringify(preparedCode).replace(/<\/script/gi, '<\\/script');
 
     const htmlContent = `<!DOCTYPE html>
 <html>

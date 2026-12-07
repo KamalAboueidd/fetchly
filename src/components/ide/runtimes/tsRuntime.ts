@@ -1,5 +1,5 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
-import { executeInSandbox } from './sandboxedRunner';
+import { executeInSandbox, prepareCodeForSandbox } from './sandboxedRunner';
 import { ideStore } from '../store/ideStore';
 
 // Browser-based TypeScript & React JSX transpiler
@@ -40,6 +40,9 @@ function transpileTypeScript(code: string): { js: string; error?: string; line?:
         return `React.createElement("${tag}", null, "${children.trim()}")`;
       });
     }
+
+    // Strip export/import syntax so sandbox executes cleanly
+    js = prepareCodeForSandbox(js);
 
     return { js };
   } catch (err: any) {

@@ -1,5 +1,5 @@
 import type { RuntimeAdapter, ExecutionContext, RuntimeResult } from './types';
-import { executeInSandbox } from './sandboxedRunner';
+import { executeInSandbox, prepareCodeForSandbox } from './sandboxedRunner';
 import { ideStore } from '../store/ideStore';
 
 function validateJsSyntax(code: string, fileName: string): { error: string; line: number; column?: number } | null {
@@ -27,35 +27,35 @@ function validateJsSyntax(code: string, fileName: string): { error: string; line
     }
   }
 
-  // Pre-validate syntax
-  if (!/^\s*(import|export)\s+/m.test(code)) {
-    try {
-      new Function(code);
-      return null;
-    } catch (err: any) {
-      const lines = code.split('\n');
-      let failedLine = lines.length;
-      for (let i = 1; i <= lines.length; i++) {
-        try {
-          new Function(lines.slice(0, i).join('\n'));
-        } catch (e: any) {
-          const msg = e.message || '';
-          if (!msg.includes('Unexpected end of input') && !msg.includes('missing )') && !msg.includes('missing }')) {
-            failedLine = i;
-            return {
-              error: `SyntaxError: ${msg}`,
-              line: failedLine,
-            };
-          }
+  // Pre-validate syntax using sandbox-prepared code
+  const prepared = prepareCodeForSandbox(code);
+  try {
+    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+    new AsyncFunction(prepared);
+    return null;
+  } catch (err: any) {
+    const lines = prepared.split('\n');
+    let failedLine = lines.length;
+    for (let i = 1; i <= lines.length; i++) {
+      try {
+        const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+        new AsyncFunction(lines.slice(0, i).join('\n'));
+      } catch (e: any) {
+        const msg = e.message || '';
+        if (!msg.includes('Unexpected end of input') && !msg.includes('missing )') && !msg.includes('missing }')) {
+          failedLine = i;
+          return {
+            error: `SyntaxError: ${msg}`,
+            line: failedLine,
+          };
         }
       }
-      return {
-        error: `SyntaxError: ${err.message || 'Invalid syntax'}`,
-        line: failedLine,
-      };
     }
+    return {
+      error: `SyntaxError: ${err.message || 'Invalid syntax'}`,
+      line: failedLine,
+    };
   }
-  return null;
 }
 
 export const jsRuntimeAdapter: RuntimeAdapter = {
