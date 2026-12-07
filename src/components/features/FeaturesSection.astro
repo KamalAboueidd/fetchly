@@ -4,6 +4,7 @@ import IllusTryLive from './IllusTryLive.astro';
 import IllusReadyCode from './IllusReadyCode.astro';
 import IllusLiveStatus from './IllusLiveStatus.astro';
 import IllusHonestData from './IllusHonestData.astro';
+import IllusBuildWithAi from './IllusBuildWithAi.astro';
 
 const data = getFeaturesData();
 ---
@@ -35,12 +36,12 @@ const data = getFeaturesData();
   <!-- Heading to grid gap: 28px - 36px -->
   <div class="h-6 lg:h-8" aria-hidden="true"></div>
 
-  <!-- The 4-cell Grid Container: 1px solid var(--border), radius 24px, bg var(--surface) -->
-  <!-- Mobile: 1 col, Tablet: 2x2 (>=640px), Desktop: 4 cols (>=1024px) -->
+  <!-- The 5-cell Grid Container: 1px solid var(--border), radius 24px, bg var(--surface) -->
+  <!-- Mobile: 1 col, Tablet: 2 cols (>=640px), Desktop: 5 cols (>=1024px) -->
   <div
     class="features-grid-container relative border border-[var(--border)] rounded-[24px] bg-[var(--surface)] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.03)]"
   >
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]">
       
       <!-- Cell 1: Try it live -->
       <div class="feature-cell flex flex-col p-5 sm:p-6 lg:p-7 text-left sm:border-r sm:border-b lg:border-b-0 border-[var(--border)]">
@@ -88,7 +89,7 @@ const data = getFeaturesData();
       </div>
 
       <!-- Cell 4: Honest data -->
-      <div class="feature-cell flex flex-col p-5 sm:p-6 lg:p-7 text-left">
+      <div class="feature-cell flex flex-col p-5 sm:p-6 lg:p-7 text-left sm:border-b lg:border-b-0 border-[var(--border)]">
         <!-- Visually hidden text for screen readers listing category counts -->
         <span class="sr-only">
           Top categories: {data.categoryStats.map((s) => `${s.category}: ${s.count} APIs`).join(', ')}
@@ -102,6 +103,21 @@ const data = getFeaturesData();
           </h3>
           <p class="text-[13px] sm:text-[13.5px] text-[var(--text-muted)] leading-[1.45] mt-2">
             Dataset numbers, rate limits, and CORS requirements are verified directly from real traffic, without sponsored bias.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cell 5: Build with AI -->
+      <div class="feature-cell flex flex-col p-5 sm:p-6 lg:p-7 text-left sm:col-span-2 lg:col-span-1">
+        <div class="w-full h-[140px] flex items-center justify-center">
+          <IllusBuildWithAi />
+        </div>
+        <div class="mt-4">
+          <h3 class="text-[20px] sm:text-[22px] font-normal tracking-[-0.02em] text-[var(--text)] leading-tight">
+            Build with AI
+          </h3>
+          <p class="text-[13px] sm:text-[13.5px] text-[var(--text-muted)] leading-[1.45] mt-2">
+            Chat with Fetchly AI about your app needs and generate schema-grounded TypeScript, React, Python, or Flutter code ready for the IDE.
           </p>
         </div>
       </div>
