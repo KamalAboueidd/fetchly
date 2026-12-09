@@ -104,7 +104,7 @@ const capabilities: CapabilityItem[] = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 border-t border-l border-[var(--border)]">
       {capabilities.map((item, idx) => (
         <div
-          class="group/feature relative flex flex-col py-9 sm:py-10 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-200"
+          class="group/feature relative flex flex-col py-7 sm:py-9 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-200"
         >
           {/* Hover gradient wash */}
           <div
@@ -118,12 +118,12 @@ const capabilities: CapabilityItem[] = [
           />
 
           {/* Icon */}
-          <div class="relative z-10 mb-4 px-7 sm:px-8 text-[var(--text-muted)] group-hover/feature:text-[var(--accent)] transition-colors duration-200">
+          <div class="relative z-10 mb-3.5 px-6 sm:px-7 text-[var(--text-muted)] group-hover/feature:text-[var(--accent)] transition-colors duration-200">
             <span class="inline-flex items-center justify-center" set:html={item.icon} />
           </div>
 
           {/* Title with growing left accent indicator */}
-          <div class="relative z-10 mb-2.5 px-7 sm:px-8 text-base sm:text-[17px] font-semibold leading-snug">
+          <div class="relative z-10 mb-2 px-6 sm:px-7 text-[17px] sm:text-[18px] font-semibold leading-snug">
             <div
               aria-hidden="true"
               class="absolute left-0 inset-y-0 my-auto h-6 group-hover/feature:h-8 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/feature:bg-[var(--accent)] transition-all duration-200 origin-center"
@@ -134,7 +134,7 @@ const capabilities: CapabilityItem[] = [
           </div>
 
           {/* Description */}
-          <p class="relative z-10 px-7 sm:px-8 text-xs sm:text-[13.5px] text-[var(--text-muted)] leading-relaxed max-w-[30ch]">
+          <p class="relative z-10 px-6 sm:px-7 text-[14.5px] sm:text-[14px] text-[var(--text-muted)] leading-relaxed max-w-none">
             {item.description}
           </p>
         </div>

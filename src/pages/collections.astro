@@ -101,23 +101,23 @@ const totalArchetypes = collectionsData.length;
   <main id="main-content" class="min-h-screen pt-24 sm:pt-28 pb-20">
     {/* Hero Section */}
     <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
-      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Collections' }]} className="mb-4" />
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Collections' }]} className="mb-5" />
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
         <div class="max-w-2xl">
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-tight">
+          <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text)] leading-[1.1]">
             Free APIs for <span class="text-[var(--accent)]">real-world projects</span>
           </h1>
-          <p class="mt-4 text-base sm:text-lg text-[var(--text)] leading-relaxed font-medium">
-            Skip the search. Pick a public APIs list for beginners or a curated stack tailored to your target app, then test endpoints live in the <a href="/explorer" class="text-[var(--accent)] hover:underline">API Explorer</a> or browse <a href="/ideas" class="text-[var(--accent)] hover:underline">project ideas</a>.
+          <p class="mt-4 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-[54ch]">
+            Skip the guesswork. Pick a curated stack tailored to what you are building, then test endpoints live in the <a href="/explorer" class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors">API Explorer</a> or browse <a href="/ideas" class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors">project ideas</a>.
           </p>
 
-          {/* Stats Summary Badges (Side-by-side on mobile & desktop, bold, compact font) */}
-          <div class="mt-6 flex items-center gap-x-2 sm:gap-x-3.5 text-[11px] sm:text-xs md:text-sm font-mono font-bold text-[var(--text)] flex-nowrap overflow-x-auto no-scrollbar py-0.5">
-            <span class="whitespace-nowrap"><strong class="text-[var(--text)] font-black">{totalArchetypes}</strong> Project Archetypes</span>
-            <span class="text-[var(--border)] select-none">•</span>
-            <span class="whitespace-nowrap"><strong class="text-[var(--accent)] font-black">100%</strong> Tested & Verified</span>
-            <span class="text-[var(--border)] select-none">•</span>
-            <span class="whitespace-nowrap">Total Library: <strong class="text-[var(--text)] font-black">{totalApisCount}</strong> APIs</span>
+          {/* Clean Monochrome Stats Strip */}
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-muted)]">
+            <span><strong class="font-mono font-semibold text-[var(--text)]">{totalArchetypes}</strong> Project stacks</span>
+            <span class="text-[var(--border)] select-none">·</span>
+            <span><strong class="font-mono font-semibold text-[var(--text)]">{totalApisCount}</strong> Curated APIs</span>
+            <span class="text-[var(--border)] select-none">·</span>
+            <span><strong class="font-mono font-semibold text-[var(--accent)]">100%</strong> Verified live</span>
           </div>
         </div>
 

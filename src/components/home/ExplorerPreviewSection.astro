@@ -16,8 +16,8 @@ const tabs = [
     description:
       'Browse 1000+ curated APIs organized into clean card grids by Collection or Category, with instant search, No-Key filtering, and desktop Postman v2.1 export.',
     image: collectionsImg,
-    width: 1024,
-    height: 618,
+    width: 2048,
+    height: 1236,
     alt: 'Fetchly API Explorer showing the Flutter apps collection card grid with No Key filters and search',
   },
   {
@@ -27,8 +27,8 @@ const tabs = [
     description:
       'Inspect every endpoint’s payload format, documented query parameters, and auth rules side-by-side with the interactive request builder.',
     image: docsPlaygroundImg,
-    width: 1024,
-    height: 592,
+    width: 2048,
+    height: 1184,
     alt: 'Fetchly API Explorer showing TheCocktailDB documentation and live request playground side-by-side',
   },
   {
@@ -38,8 +38,8 @@ const tabs = [
     description:
       'Copy quickstart JavaScript snippets, discover related APIs in the same category, and fire real HTTP requests directly from your browser.',
     image: liveRequestImg,
-    width: 1024,
-    height: 541,
+    width: 2048,
+    height: 1082,
     alt: 'Fetchly API Explorer sending a live HTTP request with quickstart code and related APIs',
   },
   {
@@ -49,8 +49,8 @@ const tabs = [
     description:
       'When an upstream API blocks browser origins, Fetchly detects it automatically and lets you route the read-only GET request through our Cloudflare Edge proxy.',
     image: corsProxyImg,
-    width: 1024,
-    height: 619,
+    width: 2048,
+    height: 1238,
     alt: 'Fetchly Cloudflare Edge CORS proxy modal seamlessly routing a blocked browser request',
   },
   {
@@ -60,8 +60,8 @@ const tabs = [
     description:
       'Inspect real HTTP 200 JSON responses, latency, payload size, and response headers right beside the documentation without leaving the page.',
     image: liveResponseImg,
-    width: 1024,
-    height: 598,
+    width: 2048,
+    height: 1196,
     alt: 'Fetchly API Explorer displaying a live 200 OK JSON response returned via the Cloudflare proxy',
   },
   {
@@ -71,8 +71,8 @@ const tabs = [
     description:
       'Chat with Fetchly AI about what you are building and generate clean, schema-grounded integration code in TypeScript, JavaScript, React, Next.js, Python, or Flutter.',
     image: buildAiImg,
-    width: 1024,
-    height: 617,
+    width: 2048,
+    height: 1234,
     alt: 'Build with Fetchly AI generating a clean JavaScript API client grounded in the verified endpoint schema',
   },
 ];
@@ -185,12 +185,12 @@ const highlights = [
               alt={tab.alt}
               width={tab.width}
               height={tab.height}
-              widths={[640, 1024]}
-              sizes="(max-width: 768px) 100vw, 1100px"
+              widths={[1024, 1600, 2048]}
+              sizes="(max-width: 768px) 100vw, 1120px"
               format="webp"
-              quality={88}
+              quality={98}
               loading="lazy"
-              class="w-full h-auto block object-cover"
+              class="w-full h-auto block object-cover [image-rendering:-webkit-optimize-contrast]"
             />
           </div>
         ))}
