@@ -8,6 +8,8 @@ import {
   ArrowRight,
   X,
   Globe,
+  Loader2,
+  Check,
 } from 'lucide-react';
 import { explorerActions, type ExplorerActiveGroup } from './store';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
@@ -95,13 +97,30 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
   const [query, setQuery] = useState('');
   const [authMode, setAuthMode] = useState<'all' | 'none' | 'key'>('all');
   const [visibleCount, setVisibleCount] = useState(48);
+  const [exportStatus, setExportStatus] = useState<'idle' | 'loading' | 'done'>('idle');
 
   // Reset local filter & pagination when switching categories/collections
   useEffect(() => {
     setQuery('');
     setAuthMode('all');
     setVisibleCount(48);
+    setExportStatus('idle');
   }, [group.type, group.id]);
+
+  const handleExportPostman = (collectionId: string) => {
+    if (exportStatus === 'loading') return;
+    setExportStatus('loading');
+    setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = `/exports/${collectionId}.postman.json`;
+      link.download = `${collectionId}.postman.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setExportStatus('done');
+      setTimeout(() => setExportStatus('idle'), 1800);
+    }, 1500);
+  };
 
   const groupObj = useMemo(() => {
     const list = group.type === 'collection' ? collections : categories;
@@ -166,14 +185,46 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
             </div>
 
             {group.type === 'collection' && groupObj && (
-              <a
-                href={`/exports/${groupObj.id}.postman.json`}
-                download={`${groupObj.id}.postman.json`}
-                className="hidden lg:inline-flex items-center gap-1.5 self-start px-3 py-2 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] hover:text-[var(--exp-accent)] transition-colors shrink-0"
-              >
-                <Download size={13} />
-                <span>Export Postman v2.1</span>
-              </a>
+              <div className="hidden lg:block relative group/postman shrink-0 self-start">
+                <button
+                  type="button"
+                  disabled={exportStatus === 'loading'}
+                  onClick={() => handleExportPostman(groupObj.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] cursor-pointer outline-none focus:outline-none disabled:cursor-wait select-none"
+                >
+                  {exportStatus === 'loading' ? (
+                    <>
+                      <Loader2 size={13} className="animate-spin text-[var(--exp-accent)]" />
+                      <span>Preparing v2.1…</span>
+                    </>
+                  ) : exportStatus === 'done' ? (
+                    <>
+                      <Check size={13} className="text-emerald-500" />
+                      <span>Downloaded</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download size={13} />
+                      <span>Export Postman v2.1</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Hover Explanatory Tooltip (no hover effect on button itself) */}
+                <div
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 group-hover/postman:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-2 w-72 z-30 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] p-3.5 shadow-xl text-left"
+                >
+                  <p className="text-xs font-bold text-[var(--exp-text)] mb-1">
+                    Export Postman v2.1 (.postman.json)
+                  </p>
+                  <p className="text-[11px] text-[var(--exp-muted)] leading-relaxed">
+                    Downloads a ready-to-import JSON collection containing all testable endpoints, headers, and{' '}
+                    <code className="font-mono text-[var(--exp-text)]">{'{{apiKey}}'}</code> variables from{' '}
+                    <strong className="text-[var(--exp-text)]">{groupObj.name}</strong> for Postman, Insomnia, or Bruno.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
 

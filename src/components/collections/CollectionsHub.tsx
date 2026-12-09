@@ -252,25 +252,41 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
           {/* Quick Actions & Export */}
           <div className="flex flex-col gap-2.5 flex-shrink-0 lg:w-72">
             <div className="flex flex-col gap-2 sm:gap-2.5">
-              <button
-                type="button"
-                disabled={isExporting}
-                onClick={handleExportPostman}
-                className="hidden lg:inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-2)] text-[var(--text)] text-xs sm:text-sm font-mono font-bold transition-colors duration-150 disabled:opacity-75 select-none cursor-pointer"
-                title={`Download ${activeCollection.name} Postman v2.1 collection`}
-              >
-                {isExporting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 text-[var(--accent)] spin-loader shrink-0" />
-                    <span className="truncate">Exporting v2.1...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                    <span className="truncate">Export Postman v2.1</span>
-                  </>
-                )}
-              </button>
+              <div className="hidden lg:block relative group/postman">
+                <button
+                  type="button"
+                  disabled={isExporting}
+                  onClick={handleExportPostman}
+                  className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] text-xs sm:text-sm font-mono font-bold disabled:cursor-wait select-none cursor-pointer outline-none focus:outline-none"
+                >
+                  {isExporting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 text-[var(--accent)] spin-loader shrink-0" />
+                      <span className="truncate">Preparing v2.1…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                      <span className="truncate">Export Postman v2.1</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Hover Explanatory Tooltip */}
+                <div
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 group-hover/postman:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-2 w-72 z-30 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-xl text-left"
+                >
+                  <p className="text-xs font-bold text-[var(--text)] mb-1">
+                    Export Postman v2.1 (.postman.json)
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)] leading-relaxed font-sans font-normal">
+                    Downloads a ready-to-import JSON collection with all testable endpoints, headers, and{' '}
+                    <code className="font-mono text-[var(--text)]">{'{{apiKey}}'}</code> variables from{' '}
+                    <strong className="text-[var(--text)]">{activeCollection.name}</strong> for Postman, Insomnia, or Bruno.
+                  </p>
+                </div>
+              </div>
 
               <a
                 href={`/explorer/${firstApiId}`}
