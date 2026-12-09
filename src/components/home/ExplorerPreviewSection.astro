@@ -112,10 +112,10 @@ const highlights = [
     </p>
   </div>
 
-  {/* Interactive Tabbed Product Showcase Frame */}
+  {/* Interactive Tabbed Product Showcase (Directly on page background, no outer white box) */}
   <div
     data-preview-showcase
-    class="mt-10 sm:mt-12 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 lg:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
+    class="mt-10 sm:mt-12"
   >
     {/* Horizontal Tab Bar */}
     <div
@@ -132,7 +132,7 @@ const highlights = [
           data-preview-url={tab.url}
           aria-selected={idx === 0 ? 'true' : 'false'}
           class:list={[
-            'preview-tab-btn px-3.5 py-2 rounded-full text-xs sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer border-0 outline-none focus:outline-none',
+            'preview-tab-btn px-4 py-2 rounded-full text-[13.5px] sm:text-[15px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer border-0 outline-none focus:outline-none',
             idx === 0
               ? 'bg-[var(--text)] text-[var(--surface)] font-semibold'
               : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/70',
@@ -146,7 +146,7 @@ const highlights = [
     {/* Dynamic Tab Description */}
     <p
       data-preview-description
-      class="mt-4 mb-6 text-center text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-[64ch] mx-auto min-h-[2.6rem]"
+      class="mt-4 mb-7 text-center text-sm sm:text-base font-medium text-[var(--text-muted)] leading-relaxed max-w-[66ch] mx-auto min-h-[3rem]"
     >
       {tabs[0].description}
     </p>
