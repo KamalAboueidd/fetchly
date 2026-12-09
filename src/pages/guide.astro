@@ -11,6 +11,9 @@ import { IdeasHairlineFigure } from '../components/ideas/IdeasHairlineFigure';
 import explorerScreen from '../assets/preview/docs-playground.webp';
 import liveResponseScreen from '../assets/preview/live-response.webp';
 import collectionsScreen from '../assets/preview/collections.webp';
+import compareScreen from '../assets/preview/compare.webp';
+import ideScreen from '../assets/preview/ide.webp';
+import statusScreen from '../assets/preview/status.webp';
 import corsProxyScreen from '../assets/preview/cors-proxy.webp';
 
 // JSON-LD HowTo schema
@@ -383,9 +386,27 @@ const faqSchema = {
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
-          {/* Interactive Hairline Sieve Figure */}
-          <div class="order-2 lg:col-span-6 lg:order-1 flex items-center justify-center py-6 select-none">
-            <IdeasHairlineFigure client:visible figure="sieve" size="lg" label="Side-by-side API comparison" />
+          {/* Real Compare Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">fetchly.kamaal.online/compare</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
+            <Image
+              src={compareScreen}
+              alt="Fetchly API Comparison Engine — side-by-side comparison of Open-Meteo and GitHub REST APIs"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
+              loading="lazy"
+            />
           </div>
 
           {/* Text */}
@@ -485,9 +506,27 @@ const faqSchema = {
             </div>
           </div>
 
-          {/* Interactive Hairline Terminal Figure */}
-          <div class="order-2 lg:col-span-6 lg:order-2 flex items-center justify-center py-6 select-none">
-            <IdeasHairlineFigure client:visible figure="terminal" size="lg" label="Fetchly Browser IDE & Compiler" />
+          {/* Real IDE Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">fetchly.kamaal.online/code/compiler/ide</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
+            <Image
+              src={ideScreen}
+              alt="Fetchly Browser IDE — write and execute JavaScript, TypeScript, Python, C++, or Java online"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
@@ -501,9 +540,27 @@ const faqSchema = {
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
-          {/* Interactive Hairline Plot Figure */}
-          <div class="order-2 lg:col-span-6 lg:order-1 flex items-center justify-center py-6 select-none">
-            <IdeasHairlineFigure client:visible figure="plot" size="lg" label="Automated API health monitoring" />
+          {/* Real Status Board Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">fetchly.kamaal.online/status</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
+            <Image
+              src={statusScreen}
+              alt="Fetchly System & API Health Dashboard showing 60-day uptime history, latency, and live endpoint probes"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
+              loading="lazy"
+            />
           </div>
 
           {/* Text */}
