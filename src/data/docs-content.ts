@@ -124,6 +124,8 @@ export const inShortSummaries: Record<string, string> = {
     'In short: Chat with Fetchly AI inside any Explorer endpoint to design your integration, then generate clean, schema-grounded code in 7 stacks.',
   'ai-assistant':
     'In short: Ask Fetchly AI anywhere on the site using text, screenshots (Vision), or voice recordings (Whisper STT).',
+  'postman-export':
+    'In short: Export any curated Fetchly Collection as a standard Postman v2.1 JSON file ready to import into Postman, Insomnia, Bruno, or Thunder Client on desktop.',
   'faq':
     'In short: Fetchly is completely free without accounts, while individual API terms, quotas, and production rights depend on each provider.',
 };
@@ -395,5 +397,6 @@ export const docSectionsList: DocSection[] = [
   { id: 'rate-limiting-strategies', title: 'Rate Limiting & Backoff' },
   { id: 'build-with-fetchly-ai', title: 'Build with Fetchly AI' },
   { id: 'ai-assistant', title: 'Fetchly AI (Vision & Voice)' },
+  { id: 'postman-export', title: 'Export Postman v2.1' },
   { id: 'faq', title: 'Frequently Asked Questions' },
 ];

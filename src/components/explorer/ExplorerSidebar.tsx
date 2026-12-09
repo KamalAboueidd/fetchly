@@ -635,16 +635,6 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 </span>
                               </div>
                               <div className="flex items-center gap-1 flex-shrink-0">
-                                <a
-                                  href={`/exports/${col.id}.postman.json`}
-                                  download={`${col.id}.postman.json`}
-                                  aria-label={`Download ${col.name} for Postman`}
-                                  title={`Download ${col.name} for Postman`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="p-1 rounded text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-bg)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)]"
-                                >
-                                  <Download size={12} aria-hidden="true" />
-                                </a>
                                 <span
                                   className={`text-[10px] font-mono font-bold ${
                                     isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'

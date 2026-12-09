@@ -1021,11 +1021,49 @@ export async function getLiveWeather() {
             </div>
           </section>
 
-          {/* Section 16: faq */}
-          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+          {/* Section 16: postman-export */}
+          <section id="postman-export" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
               <span>
                 <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">16</span>
+                Export Postman v2.1
+              </span>
+              <a href="#postman-export" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Export Postman v2.1">#</a>
+            </h2>
+            <p class="text-sm font-medium text-[var(--text)] italic mb-4 leading-relaxed">
+              {inShortSummaries['postman-export']}
+            </p>
+            <div class="space-y-[var(--docs-p-gap)] text-[16.5px] font-medium leading-[1.7] text-[var(--text)]">
+              <p>
+                <strong>Export Postman v2.1</strong> downloads a single <code class="font-mono text-sm">*.postman.json</code> file formatted according to the official <strong>Postman Collection Schema v2.1.0</strong>. Instead of manually copying URLs, headers, and query parameters one by one into your API client, you can load an entire curated Fetchly <strong>Collection</strong> (such as <em>Web &amp; Mobile</em>, <em>Booking &amp; Travel</em>, <em>E-Commerce</em>, <em>Portfolio</em>, or <em>AI Chatbots</em>) in one click.
+              </p>
+
+              <h3 class="text-lg font-bold text-[var(--text)] pt-2">What is inside the exported file?</h3>
+              <ul class="space-y-2 list-disc pl-6 text-[var(--text)]">
+                <li><strong>Only testable endpoints from that Collection:</strong> Fetchly includes every active, testable API belonging to the selected project stack (it exports the curated Collection—not unrelated categories).</li>
+                <li><strong>Pre-configured URLs &amp; HTTP methods:</strong> Each request comes with its real <code class="font-mono text-sm">test_url</code>, query parameters, and HTTP method ready to send.</li>
+                <li><strong>Automatic <code class="font-mono text-sm">{'{{apiKey}}'}</code> variables:</strong> Any API that requires a key automatically converts placeholders into Postman&apos;s <code class="font-mono text-sm">{'{{apiKey}}'}</code> collection variable (in headers or query params) so you can paste your key once in Postman Environments without editing URLs.</li>
+                <li><strong>Embedded notes &amp; official docs:</strong> Each request description carries its usage notes, key placement details, signup link, and official documentation URL.</li>
+              </ul>
+
+              <h3 class="text-lg font-bold text-[var(--text)] pt-2">How to import it (Desktop)</h3>
+              <ol class="space-y-2 list-decimal pl-6 text-[var(--text)]">
+                <li>On desktop, open a Collection on the <a href="/collections" class="text-[var(--accent)] hover:underline">Collections</a> page or inside the <a href="/explorer" class="text-[var(--accent)] hover:underline">API Explorer</a> and click <strong>Export Postman v2.1</strong>.</li>
+                <li>Open <strong>Postman</strong> (or compatible desktop clients like <strong>Insomnia</strong>, <strong>Bruno</strong>, <strong>Hoppscotch</strong>, or VS Code <strong>Thunder Client</strong>).</li>
+                <li>Click <strong>Import</strong>, drop the downloaded <code class="font-mono text-sm">.postman.json</code> file, and every endpoint appears immediately in your sidebar ready to run.</li>
+              </ol>
+
+              <p class="text-sm text-[var(--text-muted)]">
+                Note: The Export Postman v2.1 button is intentionally shown on desktop viewports only, since Postman and local API clients are desktop developer workflows.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 17: faq */}
+          <section id="faq" class="mb-16 pt-[var(--docs-section-pt-mobile)] lg:pt-[var(--docs-section-pt-desktop)] border-t border-[var(--border)] scroll-mt-[88px]">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mb-3 flex items-center justify-between group scroll-mt-[88px]">
+              <span>
+                <span class="text-sm font-mono font-bold text-[var(--accent)] mr-2.5 select-none">17</span>
                 Frequently Asked Questions
               </span>
               <a href="#faq" class="text-xs font-sans text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity duration-150" aria-label="Permalink to Frequently Asked Questions">#</a>

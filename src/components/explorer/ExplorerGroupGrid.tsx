@@ -169,10 +169,10 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
               <a
                 href={`/exports/${groupObj.id}.postman.json`}
                 download={`${groupObj.id}.postman.json`}
-                className="inline-flex items-center gap-1.5 self-start px-3 py-2 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] hover:text-[var(--exp-accent)] transition-colors shrink-0"
+                className="hidden lg:inline-flex items-center gap-1.5 self-start px-3 py-2 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] hover:text-[var(--exp-accent)] transition-colors shrink-0"
               >
                 <Download size={13} />
-                <span>Postman v2.1</span>
+                <span>Export Postman v2.1</span>
               </a>
             )}
           </div>

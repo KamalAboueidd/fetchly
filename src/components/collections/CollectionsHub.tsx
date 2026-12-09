@@ -251,12 +251,12 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
 
           {/* Quick Actions & Export */}
           <div className="flex flex-col gap-2.5 flex-shrink-0 lg:w-72">
-            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:flex lg:flex-col">
+            <div className="flex flex-col gap-2 sm:gap-2.5">
               <button
                 type="button"
                 disabled={isExporting}
                 onClick={handleExportPostman}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-2)] text-[var(--text)] text-xs sm:text-sm font-mono font-bold transition-colors duration-150 disabled:opacity-75 select-none cursor-pointer"
+                className="hidden lg:inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface-2)] text-[var(--text)] text-xs sm:text-sm font-mono font-bold transition-colors duration-150 disabled:opacity-75 select-none cursor-pointer"
                 title={`Download ${activeCollection.name} Postman v2.1 collection`}
               >
                 {isExporting ? (
