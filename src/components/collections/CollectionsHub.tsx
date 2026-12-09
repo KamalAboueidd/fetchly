@@ -251,11 +251,11 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
 
                 {/* Top Row: Index + Count */}
                 <div className="flex items-center justify-between gap-2 w-full mb-4">
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  <span className="font-mono text-xs text-[var(--text-muted)]">
                     0{idx + 1}
                   </span>
                   <span
-                    className={`font-mono text-[11px] font-semibold ${
+                    className={`font-mono text-xs font-semibold ${
                       isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
                     }`}
                   >
@@ -271,13 +271,13 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                 {/* Stack Name & Tagline */}
                 <div className="mt-4">
                   <h2
-                    className={`text-[15px] font-semibold tracking-tight leading-snug transition-colors ${
-                      isActive ? 'text-[var(--text)]' : 'text-[var(--text)]/80 group-hover:text-[var(--text)]'
+                    className={`text-base font-semibold tracking-tight leading-snug transition-colors ${
+                      isActive ? 'text-[var(--text)]' : 'text-[var(--text)]/85 group-hover:text-[var(--text)]'
                     }`}
                   >
                     {col.name}
                   </h2>
-                  <p className="mt-1 text-xs text-[var(--text-muted)] line-clamp-1">
+                  <p className="mt-1 text-[13px] text-[var(--text-muted)] line-clamp-1">
                     {col.tagline}
                   </p>
                 </div>
@@ -291,19 +291,19 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
       <div className="space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-6 border-b border-[var(--border)]">
           <div className="max-w-2xl space-y-2.5">
-            <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-              <span className="font-medium text-[var(--accent)]">{activeCollection.tagline}</span>
+            <div className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+              <span className="font-semibold text-[var(--accent)]">{activeCollection.tagline}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono">{stats.noKey} zero-key</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono">{stats.keyReq} key-based</span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[var(--text)] leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[var(--text)] leading-tight">
               {activeCollection.name}
             </h3>
 
-            <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed">
               {activeCollection.description}
             </p>
           </div>
@@ -458,30 +458,30 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                         <div className="flex items-center gap-2.5 min-w-0">
                           <ApiRowIcon api={api} />
                           <div className="min-w-0">
-                            <h4 className="text-[15px] font-semibold tracking-tight text-[var(--text)] group-hover/item:translate-x-1 transition-transform duration-200 truncate">
+                            <h4 className="text-base font-semibold tracking-tight text-[var(--text)] group-hover/item:translate-x-1 transition-transform duration-200 truncate">
                               {api.name}
                             </h4>
-                            <span className="block text-xs text-[var(--text-muted)] truncate">
+                            <span className="block text-[13px] text-[var(--text-muted)] truncate">
                               {api.category}
                             </span>
                           </div>
                         </div>
 
-                        <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)] shrink-0 pt-0.5">
+                        <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)] shrink-0 pt-0.5">
                           {isNoKey ? 'No key' : 'API key'}
                         </span>
                       </div>
 
-                      <p className="mt-3 text-[13px] text-[var(--text-muted)] leading-relaxed line-clamp-2 min-h-[2.5rem]">
+                      <p className="mt-3 text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 min-h-[2.75rem]">
                         {api.description || 'Verified public API endpoint ready for live testing on Fetchly.'}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-mono text-[11px] text-[var(--text-muted)] truncate max-w-[170px]" title={api.host}>
+                    <div className="mt-5 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between gap-2 text-[13px]">
+                      <span className="font-mono text-xs text-[var(--text-muted)] truncate max-w-[170px]" title={api.host}>
                         {api.host || api.id}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-[var(--text)] group-hover/item:text-[var(--accent)] transition-colors shrink-0">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[var(--text)] group-hover/item:text-[var(--accent)] transition-colors shrink-0">
                         <span>Inspect</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover/item:translate-x-0.5 transition-transform" />
                       </span>

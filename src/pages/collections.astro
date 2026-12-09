@@ -101,16 +101,16 @@ const totalArchetypes = collectionsData.length;
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Collections' }]} className="mb-5" />
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 lg:gap-12">
         <div class="max-w-2xl">
-          <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text)] leading-[1.1]">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] text-[var(--text)] leading-[1.08]">
             Free APIs for <span class="text-[var(--accent)]">real-world projects</span>
           </h1>
-          <p class="mt-4 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-[54ch]">
+          <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-[54ch]">
             Skip the guesswork. Pick a curated stack tailored to what you are building, then test endpoints live in the <a href="/explorer" class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors">API Explorer</a> or browse <a href="/ideas" class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors">project ideas</a>.
           </p>
 
-          {/* Clean Monochrome Stats Strip */}
-          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-muted)]">
-            <span><strong class="font-mono font-semibold text-[var(--text)]">{totalArchetypes}</strong> Project stacks</span>
+          {/* Clean Monochrome Stats Strip (Single line on mobile & desktop) */}
+          <div class="mt-6 flex flex-nowrap items-center gap-x-2.5 sm:gap-x-4 text-[11.5px] sm:text-sm text-[var(--text-muted)] whitespace-nowrap overflow-x-auto no-scrollbar">
+            <span><strong class="font-mono font-semibold text-[var(--text)]">{totalArchetypes}</strong> Stacks</span>
             <span class="text-[var(--border)] select-none">·</span>
             <span><strong class="font-mono font-semibold text-[var(--text)]">{totalApisCount}</strong> Curated APIs</span>
             <span class="text-[var(--border)] select-none">·</span>
