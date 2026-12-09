@@ -1322,11 +1322,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 type="button"
                 disabled={!hasTestUrl || isLoading}
                 onClick={() => {
-                  if (activeView !== 'try') {
-                    handleExecuteTryIt();
+                  const isDesktopSplit = typeof window !== 'undefined' && window.innerWidth >= 1280;
+                  if (isDesktopSplit) {
+                    if (activeView === 'ai') setActiveView('doc');
+                    setTimeout(() => {
+                      const runEl = document.getElementById('live-playground-run');
+                      runEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 50);
                   } else {
-                    handleExecuteTryIt();
+                    setActiveView('try');
+                    setTimeout(() => {
+                      const runEl = document.getElementById('live-playground-run-mobile');
+                      runEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 50);
                   }
+                  handleExecuteTryIt();
                 }}
                 className={`hidden md:inline-flex items-center gap-1.5 font-semibold rounded-md transition-opacity duration-150 ${
                   !hasTestUrl
@@ -1369,7 +1379,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
 
-          {/* View Switcher: Documentation, Playground, and Build with Fetchly AI (Desktop/Tablet) */}
+          {/* View Switcher: Documentation & Live Run + Build with Fetchly AI (Desktop); 3 tabs on Tablet */}
           <div className="hidden md:flex items-center gap-3 sm:gap-6 border-b border-[var(--exp-border)] text-xs sm:text-sm font-mono overflow-x-auto">
             <button
               type="button"
@@ -1383,31 +1393,21 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
-                activeView === 'doc'
+                activeView === 'doc' || (activeView === 'try' && typeof window !== 'undefined' && window.innerWidth >= 1280)
                   ? 'border-[var(--exp-accent)] text-[var(--exp-accent)]'
                   : 'border-transparent text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
               }`}
             >
               <BookOpen size={14} className="flex-shrink-0" />
-              <span>Documentation</span>
-              <span className="hidden sm:inline">& Reference</span>
+              <span className="xl:hidden">Documentation &amp; Reference</span>
+              <span className="hidden xl:inline">Documentation &amp; Live Run</span>
             </button>
 
             <button
               type="button"
               disabled={isLoading}
-              onClick={() => {
-                if (typeof window !== 'undefined' && window.innerWidth >= 1280) {
-                  setActiveView('doc');
-                  setTimeout(() => {
-                    const el = document.getElementById('playground-column');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }, 40);
-                } else {
-                  setActiveView('try');
-                }
-              }}
-              className={`pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
+              onClick={() => setActiveView('try')}
+              className={`xl:hidden pb-2.5 sm:pb-3 flex items-center gap-1.5 sm:gap-2 border-b-2 font-bold transition-colors duration-150 whitespace-nowrap ${
                 isLoading ? 'opacity-40 cursor-not-allowed pointer-events-none' : ''
               } ${
                 activeView === 'try'
@@ -1417,7 +1417,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             >
               <Play size={12} fill="currentColor" className="flex-shrink-0" />
               <span>Playground</span>
-              <span className="hidden sm:inline">& Live Run</span>
+              <span className="hidden sm:inline">&amp; Live Run</span>
             </button>
 
             <button
@@ -1443,10 +1443,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </button>
           </div>
 
-        {/* ----------------- VIEW 1: DOCUMENTATION & REFERENCE (SIDE-BY-SIDE ON LARGE SCREENS) ----------------- */}
+        {/* ----------------- VIEW 1: DOCUMENTATION & LIVE RUN (SIDE-BY-SIDE ON XL) ----------------- */}
         <div className={`${activeView === 'doc' ? 'block' : activeView === 'try' ? 'hidden xl:block' : 'hidden'} animate-fadeIn`}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Full Documentation & Reference */}
+            {/* Left Column: Full Documentation & Reference (Natural full-page scroll) */}
             <div className="xl:col-span-7 space-y-8 min-w-0">
               {/* Developer Insights & Documentation Content */}
             <div className="space-y-6 text-sm font-sans">
@@ -1883,8 +1883,11 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Live Interactive Playground (Active on Large Screens >= xl) */}
-          <div id="playground-column" className="hidden xl:block xl:col-span-5 sticky top-4 space-y-4 min-w-0">
+          {/* Right Column: Live Interactive Playground (Sticky & independently scrollable on hover, no visible scrollbar) */}
+          <div
+            id="playground-column"
+            className="hidden xl:block xl:col-span-5 xl:sticky xl:top-4 xl:max-h-[calc(100vh-110px)] xl:overflow-y-auto space-y-4 min-w-0 pb-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
             <div className="flex items-center justify-between border-b border-[var(--exp-border)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Play size={12} fill="currentColor" className="text-[var(--exp-accent)]" />
@@ -2111,25 +2114,27 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             />
 
             {/* Big Send Request Trigger Button */}
-            {!hasTestUrl ? (
-              <button
-                type="button"
-                disabled
-                className="w-full justify-center border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent rounded-[10px] h-[36px] text-[14px] font-semibold inline-flex items-center gap-2.5"
-              >
-                Send Live Request
-              </button>
-            ) : isLoading ? (
-              <Button variant="accent" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
-                <RotateCw size={14} className="animate-spin" aria-hidden="true" />
-                <span>Sending…</span>
-              </Button>
-            ) : (
-              <Button variant="accent" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
-                <Play size={12} fill="currentColor" aria-hidden="true" />
-                <span>Send Live Request</span>
-              </Button>
-            )}
+            <div id="live-playground-run" className="scroll-mt-4">
+              {!hasTestUrl ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full justify-center border border-[var(--exp-border)] text-[var(--exp-muted)] opacity-50 cursor-not-allowed bg-transparent rounded-[10px] h-[36px] text-[14px] font-semibold inline-flex items-center gap-2.5"
+                >
+                  Send Live Request
+                </button>
+              ) : isLoading ? (
+                <Button variant="accent" size="sm" className="w-full justify-center gap-2.5 opacity-80 cursor-wait" disabled>
+                  <RotateCw size={14} className="animate-spin" aria-hidden="true" />
+                  <span>Sending…</span>
+                </Button>
+              ) : (
+                <Button variant="accent" size="sm" className="w-full justify-center gap-2.5" onClick={() => handleExecuteTryIt()}>
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                  <span>Send Live Request</span>
+                </Button>
+              )}
+            </div>
 
             {/* Live Response Output Panel */}
             <div className="space-y-4 pt-1">
@@ -2604,9 +2609,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
         </div>
       )}
 
-      {/* Minimal Centered Footer (Only appears when scrolling all the way to the end and not loading) */}
+      {/* Minimal Centered Footer (Pushed well below initial viewport height) */}
       {!isDetailLoading && (
-        <div className="pb-28 md:pb-0">
+        <div className="mt-24 pt-6 pb-28 md:pb-6">
           <ExplorerStatusBar />
         </div>
       )}
