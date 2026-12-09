@@ -337,6 +337,15 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
         [target]: result,
       }));
 
+      const latestUserMsg =
+        promptInput.trim() ||
+        [...chatHistory].reverse().find((t) => t.role === 'user')?.text ||
+        '';
+      const isArabicConv = /[\u0600-\u06FF]/.test(latestUserMsg);
+      const confirmationText = isArabicConv
+        ? `تم توليد ${result.filename} على اليمين — ${result.summary}`
+        : `Generated ${result.filename} on the right — ${result.summary}`;
+
       setChatByTarget((prev) => ({
         ...prev,
         [target]: [
@@ -344,7 +353,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
           {
             id: `a-${Date.now()}`,
             role: 'assistant',
-            text: `Generated ${result.filename} on the right — ${result.summary}`,
+            text: confirmationText,
           },
         ],
       }));

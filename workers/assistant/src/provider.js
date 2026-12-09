@@ -906,6 +906,16 @@ export async function generateApiIntegrationCode(payload, env, signal) {
 
   const isChatMode = mode === 'chat';
 
+  const latestUserText =
+    (customPrompt && customPrompt.trim()) ||
+    (Array.isArray(history)
+      ? [...history].reverse().find((m) => m && m.role === 'user' && typeof m.content === 'string')?.content || ''
+      : '');
+  const isArabicConversation = /[\u0600-\u06FF]/.test(latestUserText);
+  const replyLangRule = isArabicConversation
+    ? 'STRICT LANGUAGE RULE: The user is speaking Arabic. You MUST reply strictly in clear, natural Arabic. Never switch to English unless the user switches to English.'
+    : 'STRICT LANGUAGE RULE: The user is speaking English. You MUST reply strictly in English. Never switch to Arabic unless the user switches to Arabic.';
+
   const systemPrompt = isChatMode
     ? `You are Fetchly AI, a helpful developer assistant inside Fetchly's "Build with Fetchly AI" workspace for the "${api.name}" API (${spec.label} selected).
 
@@ -914,7 +924,7 @@ STRICT CHAT RULES:
    - If they ask what you do here (e.g. "انت بتعمل اي هنا", "what do you do?"), explain simply that you help them plan and customize their integration for ${api.name}, and when they click "Generate Code" you build the full ready-to-use code in the right panel.
    - If they describe a feature or ask a question (e.g. "عايز اعمل بحث بالشركات", "how do I filter by radius?"), discuss the approach, relevant API parameters, or fields from the schema.
    - NEVER repeat a canned "I will prepare an ES2024 module" line unless they specifically asked about the module setup.
-2. MATCH LANGUAGE: Reply in natural, friendly Egyptian Arabic if the user writes in Arabic; otherwise reply in English.
+2. ${replyLangRule}
 3. NO CODE DUMPS IN CHAT: NEVER write source code, functions, or \`\`\` code blocks inside "reply". All code belongs exclusively in the right-hand code panel when "Generate Code" is clicked.
 4. Keep replies concise (1–3 sentences).
 5. Output ONLY valid JSON:
@@ -929,11 +939,12 @@ STRICT ACCURACY RULES (101% GROUNDING):
 3. If NO schema or sample JSON is provided, use safe generic typing (e.g., \`unknown\` or \`Record<string, unknown>\` in TS, \`dict[str, Any]\` in Python, \`Map<String, dynamic>\` in Dart) and add a brief 1-line comment.
 4. SECURITY: If auth is "key" or "service", NEVER hardcode a real or dummy secret key in client code. Always read it from environment variables (e.g., \`process.env\`, \`os.environ.get\`, \`String.fromEnvironment\`) or accept it as an explicit function parameter.
 5. CLEAN CODE STYLE (NO BLOAT): Do NOT write verbose JSDoc/docblock walls (@param, @returns, @typedef, @example). Write clean, concise, modern code with at most brief 1-line comments where genuinely helpful.
-6. Incorporate every requirement, filter, or behavior the user asked for in the conversation history.
-7. Output ONLY valid JSON matching this exact shape (no markdown fences outside JSON):
+6. Incorporate every requirement, filter, language override (e.g. if the user explicitly asked for plain JavaScript instead of TypeScript), or behavior the user asked for in the conversation history.
+7. ${replyLangRule} Write the "summary" field strictly in ${isArabicConversation ? 'Arabic' : 'English'}.
+8. Output ONLY valid JSON matching this exact shape (no markdown fences outside JSON):
 {
   "filename": "concise_valid_filename.ext",
-  "summary": "One concise sentence describing what the generated code does.",
+  "summary": "One concise sentence in ${isArabicConversation ? 'Arabic' : 'English'} describing what the generated code does.",
   "code": "The complete, clean, runnable source code with zero placeholders or '...' omissions."
 }`;
 
