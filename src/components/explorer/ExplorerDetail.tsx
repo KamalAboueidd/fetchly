@@ -502,6 +502,10 @@ const ApiBrandIcon: React.FC<{ api: ExplorerApiItem }> = ({ api }) => {
   );
 };
 
+// Session-level cache so previously visited API tabs open instantaneously with zero skeleton flash
+const visitedApiCache = new Set<string>();
+const liveResponseCache = new Map<string, LiveResponse>();
+
 export const ExplorerDetail: React.FC<DetailProps> = ({
   apis,
   totalApis,
@@ -593,11 +597,19 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       ? (logo as { src: string }).src
       : (logo as unknown as string);
 
-  // Reset states whenever user selects a different tab/API (1.5s skeleton display, zero initial flash)
+  // Reset states whenever user selects a different tab/API; use cache for already-visited APIs (0ms instant switch)
   useEffect(() => {
     setShowProxyModal(false);
     const currentId = snap.activeTab;
-    const timer = setTimeout(() => setLoadedApiId(currentId), 1500);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    if (currentId && visitedApiCache.has(currentId)) {
+      setLoadedApiId(currentId);
+    } else {
+      timer = setTimeout(() => {
+        if (currentId) visitedApiCache.add(currentId);
+        setLoadedApiId(currentId);
+      }, 650);
+    }
 
     if (snap.activeTab && apis[snap.activeTab]) {
       const initialUrl = apis[snap.activeTab].test_url || '';
@@ -629,7 +641,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       setParamsList([]);
       setIsParamsOpen(false);
     }
-    setLiveResponse(null);
+    setLiveResponse(currentId ? (liveResponseCache.get(currentId) ?? null) : null);
     setIsLoading(false);
     setCustomKey('');
     setShowKeyInput(false);
@@ -655,8 +667,20 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       }
     }
 
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [snap.activeTab, apis]);
+
+  // Keep liveResponseCache in sync when a live response is received or cleared
+  useEffect(() => {
+    if (!snap.activeTab) return;
+    if (liveResponse) {
+      liveResponseCache.set(snap.activeTab, liveResponse);
+    } else {
+      liveResponseCache.delete(snap.activeTab);
+    }
+  }, [snap.activeTab, liveResponse]);
 
   // Persist activeView ('ai' vs 'doc') per API in sessionStorage across reloads
   useEffect(() => {
@@ -714,7 +738,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   }
 
   const api = apis[snap.activeTab];
-  const isDetailLoading = loadedApiId !== api.id;
+  const isDetailLoading = !visitedApiCache.has(api.id) && loadedApiId !== api.id;
   const insights = getApiInsights(api);
 
   // Handle URL change from raw text input
