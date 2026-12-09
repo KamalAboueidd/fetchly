@@ -13,7 +13,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/404') &&
-        !page.includes('/review/fetchly/') &&
+        !page.includes('/review/') &&
         !page.includes('/support/fetchly/') &&
         !page.includes('/fetchlyy/'),
       changefreq: 'daily',
