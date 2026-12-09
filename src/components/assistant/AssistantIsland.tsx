@@ -6,6 +6,7 @@ import { AssistantEmptyState } from './AssistantEmptyState.tsx';
 import { AssistantMessageList } from './AssistantMessageList.tsx';
 import { AssistantComposer } from './AssistantComposer.tsx';
 import { ASSISTANT_URL } from '../../config.ts';
+import { unlockAssistantAudio, playAssistantReplySound } from './soundUtils.ts';
 
 // Always ensure valid endpoint for both desktop & mobile
 const LIVE_ASSISTANT_URL = 'https://fetchly-assistant.kamalaboueid.workers.dev';
@@ -57,6 +58,8 @@ export const AssistantIsland: React.FC = () => {
     const trimmed = text.trim();
     if ((!trimmed && images.length === 0) || isLoading) return;
 
+    unlockAssistantAudio();
+
     const apiText = trimmed || (images.length > 1 ? 'Analyze the attached images.' : 'Analyze the attached image.');
 
     if (!navigator.onLine) {
@@ -97,6 +100,13 @@ export const AssistantIsland: React.FC = () => {
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let timedOut = false;
+    let hasPlayedReplySound = false;
+    const triggerReplySoundOnce = () => {
+      if (!hasPlayedReplySound) {
+        hasPlayedReplySound = true;
+        playAssistantReplySound();
+      }
+    };
 
     try {
       const isArabic = /[\u0600-\u06FF]/.test(apiText);
@@ -184,7 +194,10 @@ export const AssistantIsland: React.FC = () => {
               )
             );
           } else if (event.type === 'text') {
-            if (event.delta) receivedContent = true;
+            if (event.delta) {
+              receivedContent = true;
+              triggerReplySoundOnce();
+            }
             setMessages((prev) =>
               prev.map((m) =>
                 m.id === assistantMsgId
@@ -196,7 +209,10 @@ export const AssistantIsland: React.FC = () => {
             setRecsPending(true);
           } else if (event.type === 'recs') {
             setRecsPending(false);
-            if (event.items && event.items.length > 0) receivedRecs = true;
+            if (event.items && event.items.length > 0) {
+              receivedRecs = true;
+              triggerReplySoundOnce();
+            }
             setMessages((prev) =>
               prev.map((m) =>
                 m.id === assistantMsgId
