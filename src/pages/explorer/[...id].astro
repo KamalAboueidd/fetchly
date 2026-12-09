@@ -81,16 +81,16 @@ const isIndividualApi = Boolean(initialApiId && apis[initialApiId]);
 const currentApi = isIndividualApi ? apis[initialApiId] : null;
 
 const pageTitle = currentApi
-  ? `${currentApi.name} Free API — Endpoints, CORS & Code Examples | Fetchly (فيتشلي)`
-  : 'Fetchly API Explorer — Live Free API Testing Playground | فيتشلي اي بي اي';
+  ? `Free ${currentApi.name} API – Fetchly`
+  : 'Fetchly API Explorer — Test REST APIs Online for Free';
 
 const pageDescription = currentApi
-  ? `${currentApi.name} (${currentApi.category}) free API reference, live test playground, CORS configuration, authentication details (${currentApi.auth || 'None'}), and copy-ready code snippets on Fetchly (فيتشلي).`
-  : 'Search, filter, and test all verified free APIs with live in-browser requests, headers, query parameters, and instant code generation on Fetchly API Explorer (فيتشلي).';
+  ? `Test the free ${currentApi.name} API online in Fetchly. Inspect live ${currentApi.category} endpoints, CORS status, auth details (${currentApi.auth || 'None'}), and code snippets.`
+  : 'Use the Fetchly API explorer online to search 1000+ endpoints, test any REST API in your browser, check CORS headers, and generate instant code snippets.';
 
 const pageKeywords = currentApi
-  ? `${currentApi.name}, ${currentApi.name} api, ${currentApi.category} api, fetchly api, فيتشلي اي بي اي, ${currentApi.name} free api, ${currentApi.name} cors, ${currentApi.name} endpoint, free public apis`
-  : 'fetchly api, فيتشلي اي بي اي, fetchly all free apis, فيتشلي فري اي بي ايز, api explorer, test apis online, free rest apis, public apis catalog, test api in browser';
+  ? `${currentApi.name}, Free ${currentApi.name} API, ${currentApi.category} API, test API online, Fetchly API explorer, تجربة API أونلاين`
+  : 'Fetchly API explorer, API explorer online, test API online, REST API playground, تجربة API أونلاين, free public APIs';
 
 const breadcrumbSchema = currentApi
   ? {
@@ -143,6 +143,17 @@ const breadcrumbSchema = currentApi
 >
   <div class="h-screen w-screen flex flex-col overflow-hidden bg-black" data-page="explorer">
     <main class="flex-1 min-h-0 w-full h-full">
+      <div class="sr-only">
+        <h1>{currentApi ? `Free ${currentApi.name} API` : 'Fetchly API Explorer — Test Public APIs Online'}</h1>
+        <p>{pageDescription}</p>
+        <nav aria-label="Related Fetchly resources">
+          <a href="/explorer">Fetchly API Explorer</a>
+          <a href="/collections">Free APIs for Projects</a>
+          <a href="/docs">How to Use Fetch API in JavaScript</a>
+          <a href="/ideas">API Project Ideas for Beginners</a>
+          <a href="/code/compiler/ide">Online Compiler</a>
+        </nav>
+      </div>
       <ExplorerApp
         client:only="react"
         collections={collections}

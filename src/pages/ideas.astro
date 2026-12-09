@@ -278,9 +278,13 @@ const categoryGroups = [
 ---
 
 <Layout
-  title="What Can You Build? — API Project Ideas & Practice Guide | Fetchly"
-  description="Don't know what to build? Explore real project ideas, practice exercises, and ready-to-run APIs across every Fetchly collection and category."
-  keywords="api project ideas, what to build with apis, practice apis, public api projects, fetchly collections ideas, frontend portfolio projects"
+  title="API Project Ideas for Beginners & Practice | Fetchly"
+  description="Explore API project ideas for beginners and free APIs for practice. Learn what to build with real JSON endpoints and test every project idea live."
+  keywords="API project ideas for beginners, project ideas using APIs, free APIs for practice, أفكار مشاريع باستخدام API, APIs مجانية للتدريب, fetchly ideas"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Project Ideas', url: '/ideas' },
+  ]}
 >
   <Navbar client:load />
 
@@ -294,12 +298,11 @@ const categoryGroups = [
           <div class="contents lg:block lg:col-span-6">
             <div class="order-1">
               <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[20ch]">
-                Not sure what to build? Start with an API.
+                Project ideas using APIs — start practicing today.
               </h1>
               <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[48ch]">
-                Knowing how <strong>fetch()</strong> works is easy — finding a real project to practice on is the hard part.
-                Pick a <strong>Collection</strong> or <strong>Category</strong> below to see exactly what you can build,
-                what skills you'll practice, and which live APIs to use right now.
+                Knowing how <a href="/docs" class="text-[var(--accent)] hover:underline"><strong>fetch()</strong></a> works is easy — finding free APIs for practice is the hard part.
+                Pick a <a href="/collections" class="text-[var(--accent)] hover:underline"><strong>Collection</strong></a> or test endpoints in the <a href="/explorer" class="text-[var(--accent)] hover:underline"><strong>API Explorer</strong></a> to start building right now.
               </p>
             </div>
 
