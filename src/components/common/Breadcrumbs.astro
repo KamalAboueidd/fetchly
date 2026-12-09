@@ -1,0 +1,50 @@
+---
+export interface BreadcrumbItem {
+  name: string;
+  url?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  className?: string;
+  dark?: boolean;
+}
+
+const { items, className = '', dark = false } = Astro.props;
+---
+
+<nav
+  aria-label="Breadcrumb"
+  class:list={[
+    'flex flex-wrap items-center gap-1.5 text-xs font-medium',
+    dark ? 'text-white/60' : 'text-[var(--text-muted)]',
+    className,
+  ]}
+>
+  {items.map((item, idx) => {
+    const isLast = idx === items.length - 1;
+    return (
+      <>
+        {idx > 0 && <span aria-hidden="true" class="opacity-50">/</span>}
+        {item.url && !isLast ? (
+          <a
+            href={item.url}
+            class:list={[
+              'transition-colors hover:text-[var(--accent)]',
+              dark ? 'text-white/75' : 'text-[var(--text-muted)]',
+            ]}
+          >
+            {item.name}
+          </a>
+        ) : (
+          <span
+            aria-current={isLast ? 'page' : undefined}
+            class:list={[dark ? 'text-white font-semibold' : 'text-[var(--text)] font-semibold']}
+          >
+            {item.name}
+          </span>
+        )}
+      </>
+    );
+  })}
+</nav>

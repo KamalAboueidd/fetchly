@@ -2,11 +2,11 @@ import { type StatItem, StatItemSchema } from '../types/stats';
 import { z } from 'zod';
 import apisRaw from './fetchly-apis.json';
 
-const totalApis = apisRaw.length;
-const noKeyCount = (apisRaw as Array<{ auth?: string }>).filter(
+export const totalApis = apisRaw.length;
+export const noKeyCount = (apisRaw as Array<{ auth?: string }>).filter(
   (api) => typeof api.auth === 'string' && api.auth.toLowerCase() === 'none'
 ).length;
-const categoriesCount = new Set(
+export const categoriesCount = new Set(
   (apisRaw as Array<{ category?: string }>).map((api) => api.category).filter(Boolean)
 ).size;
 
