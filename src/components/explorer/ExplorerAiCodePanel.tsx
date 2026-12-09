@@ -424,7 +424,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         {/* Compact Target Stack Pills */}
         <div className="flex flex-wrap items-center gap-1">
-          <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[var(--exp-muted)] font-semibold mr-1.5">
+          <span className="text-[9px] font-mono uppercase tracking-wider text-[var(--exp-muted)] font-semibold mr-1">
             Stack
           </span>
           {TARGET_OPTIONS.map((opt) => {
@@ -434,7 +434,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
                 key={opt.id}
                 type="button"
                 onClick={() => setTarget(opt.id)}
-                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono transition-colors cursor-pointer border outline-none focus:outline-none ${
+                className={`px-1.5 py-[2px] rounded text-[9.5px] sm:text-[10px] leading-tight font-mono transition-colors cursor-pointer border outline-none focus:outline-none ${
                   active
                     ? 'bg-[var(--exp-accent)] text-white border-transparent font-semibold'
                     : 'bg-[var(--exp-surface)] text-[var(--exp-muted)] border-[var(--exp-border)] hover:text-[var(--exp-text)]'
