@@ -9,10 +9,7 @@ import apisRaw from '../data/fetchly-apis.json';
 import { COLLECTIONS } from '../data/collections';
 import { EXPLORER_PAGE } from '../config';
 import { CollectionsHub } from '../components/collections/CollectionsHub';
-import { ensureTransparentHero } from '../lib/transparentHero';
-
-// Process and ensure the 3D illustration has its fake checkerboard background completely removed
-const heroImageUrl = await ensureTransparentHero();
+import { CollectionsTerrainFigure } from '../components/collections/CollectionsTerrainFigure';
 
 // Collection definitions with rich archetype metadata
 const COLLECTION_METADATA: Record<
@@ -121,16 +118,9 @@ const totalArchetypes = collectionsData.length;
           </div>
         </div>
 
-        {/* Hero Illustration (Visible on mobile centered & desktop on the right, transparent background) */}
-        <div class="flex items-center justify-center md:justify-end flex-shrink-0 w-full md:w-[420px] lg:w-[480px] max-w-[280px] sm:max-w-[340px] md:max-w-none mx-auto md:mx-0">
-          <img
-            src={heroImageUrl}
-            alt="Fetchly Starter Stacks Illustration"
-            width={560}
-            height={420}
-            loading="eager"
-            class="w-full h-auto object-contain select-none drop-shadow-sm"
-          />
+        {/* Interactive Hairline Terrain Figure */}
+        <div class="flex items-center justify-center md:justify-end flex-shrink-0 w-full md:w-[380px] lg:w-[440px] mx-auto md:mx-0">
+          <CollectionsTerrainFigure client:load />
         </div>
       </div>
     </section>

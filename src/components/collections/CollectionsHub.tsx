@@ -8,6 +8,12 @@ import {
   Loader2,
   ArrowRight,
   Check,
+  Smartphone,
+  Compass,
+  ShoppingBag,
+  Briefcase,
+  Bot,
+  Layers,
 } from 'lucide-react';
 import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
@@ -41,90 +47,19 @@ interface CollectionsHubProps {
 const PAGE_SIZE = 12;
 
 /**
- * Bespoke animated architectural hairline SVG per Collection archetype.
- * Matches Fetchly's minimalist stroke language (#1E2028 + #FC4628 signal dot).
+ * Clean, unmistakable semantic icon per Collection archetype.
  */
-const ArchetypeIllustration: React.FC<{ id: string; active: boolean }> = ({ id, active }) => {
-  const stroke = active ? 'var(--text)' : 'var(--text-muted)';
-  const accent = 'var(--accent)';
+const ArchetypeIcon: React.FC<{ id: string; active: boolean }> = ({ id, active }) => {
+  const cls = `w-5 h-5 transition-colors duration-200 ${
+    active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] group-hover:text-[var(--text)]'
+  }`;
 
-  if (id === 'flutter') {
-    // Web & Mobile: Desktop + Phone synced by an animated signal pulse
-    return (
-      <svg viewBox="0 0 88 52" fill="none" className="w-[74px] h-[44px] shrink-0" aria-hidden="true">
-        <rect x="6" y="8" width="40" height="28" rx="4" stroke={stroke} strokeWidth="1.4" />
-        <line x1="6" y1="15" x2="46" y2="15" stroke={stroke} strokeWidth="1.2" strokeOpacity="0.45" />
-        <rect x="60" y="10" width="20" height="34" rx="4" stroke={stroke} strokeWidth="1.4" />
-        <line x1="67" y1="39" x2="73" y2="39" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-        <path id="path-flutter" d="M 46 24 C 52 24, 54 24, 60 24" stroke={stroke} strokeWidth="1.2" strokeDasharray="2.5 2.5" />
-        <circle r="2.6" fill={accent}>
-          <animateMotion dur="2.2s" repeatCount="indefinite" path="M 46 24 L 60 24" />
-        </circle>
-      </svg>
-    );
-  }
-
-  if (id === 'booking') {
-    // Booking & Travel: Curved route arc between two coordinates
-    return (
-      <svg viewBox="0 0 88 52" fill="none" className="w-[74px] h-[44px] shrink-0" aria-hidden="true">
-        <circle cx="16" cy="34" r="4" stroke={stroke} strokeWidth="1.4" />
-        <circle cx="72" cy="18" r="4" stroke={stroke} strokeWidth="1.4" />
-        <path d="M 20 32 Q 44 4 68 18" stroke={stroke} strokeWidth="1.3" strokeDasharray="3 3" />
-        <circle r="2.8" fill={accent}>
-          <animateMotion dur="2.6s" repeatCount="indefinite" path="M 20 32 Q 44 4 68 18" />
-        </circle>
-      </svg>
-    );
-  }
-
-  if (id === 'ecommerce') {
-    // E-Commerce: Storefront catalog grid + checkout flow dot
-    return (
-      <svg viewBox="0 0 88 52" fill="none" className="w-[74px] h-[44px] shrink-0" aria-hidden="true">
-        <rect x="8" y="10" width="22" height="14" rx="3" stroke={stroke} strokeWidth="1.35" />
-        <rect x="8" y="29" width="22" height="14" rx="3" stroke={stroke} strokeWidth="1.35" />
-        <rect x="52" y="14" width="28" height="24" rx="4" stroke={stroke} strokeWidth="1.4" />
-        <line x1="58" y1="22" x2="74" y2="22" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-        <line x1="58" y1="28" x2="68" y2="28" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.55" />
-        <path d="M 30 17 C 40 17, 42 26, 52 26" stroke={stroke} strokeWidth="1.2" strokeDasharray="2.5 2.5" />
-        <circle r="2.6" fill={accent}>
-          <animateMotion dur="2.4s" repeatCount="indefinite" path="M 30 17 C 40 17, 42 26, 52 26" />
-        </circle>
-      </svg>
-    );
-  }
-
-  if (id === 'portfolio') {
-    // Portfolio: Live metric bars + orbiting highlight
-    return (
-      <svg viewBox="0 0 88 52" fill="none" className="w-[74px] h-[44px] shrink-0" aria-hidden="true">
-        <rect x="14" y="26" width="10" height="16" rx="2" stroke={stroke} strokeWidth="1.35" />
-        <rect x="30" y="18" width="10" height="24" rx="2" stroke={stroke} strokeWidth="1.35" />
-        <rect x="46" y="22" width="10" height="20" rx="2" stroke={stroke} strokeWidth="1.35" />
-        <rect x="62" y="10" width="10" height="32" rx="2" stroke={accent} strokeWidth="1.4" />
-        <circle cx="67" cy="10" r="2.6" fill={accent}>
-          <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
-        </circle>
-      </svg>
-    );
-  }
-
-  // AI Chatbots: Neural node constellation with animated pulse
-  return (
-    <svg viewBox="0 0 88 52" fill="none" className="w-[74px] h-[44px] shrink-0" aria-hidden="true">
-      <circle cx="20" cy="16" r="4" stroke={stroke} strokeWidth="1.35" />
-      <circle cx="20" cy="36" r="4" stroke={stroke} strokeWidth="1.35" />
-      <circle cx="48" cy="26" r="5" stroke={stroke} strokeWidth="1.4" />
-      <circle cx="72" cy="26" r="4" stroke={accent} strokeWidth="1.4" />
-      <line x1="24" y1="18" x2="43" y2="25" stroke={stroke} strokeWidth="1.2" />
-      <line x1="24" y1="34" x2="43" y2="27" stroke={stroke} strokeWidth="1.2" />
-      <line x1="53" y1="26" x2="68" y2="26" stroke={stroke} strokeWidth="1.2" strokeDasharray="2.5 2.5" />
-      <circle r="2.6" fill={accent}>
-        <animateMotion dur="2s" repeatCount="indefinite" path="M 24 18 L 48 26 L 68 26" />
-      </circle>
-    </svg>
-  );
+  if (id === 'flutter') return <Smartphone className={cls} strokeWidth={1.75} />;
+  if (id === 'booking') return <Compass className={cls} strokeWidth={1.75} />;
+  if (id === 'ecommerce') return <ShoppingBag className={cls} strokeWidth={1.75} />;
+  if (id === 'portfolio') return <Briefcase className={cls} strokeWidth={1.75} />;
+  if (id === 'ai-chatbot') return <Bot className={cls} strokeWidth={1.75} />;
+  return <Layers className={cls} strokeWidth={1.75} />;
 };
 
 const ApiRowIcon: React.FC<{ api: CollectionApiItem }> = ({ api }) => {
@@ -328,9 +263,9 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                   </span>
                 </div>
 
-                {/* Animated Hairline Micro-Illustration */}
+                {/* Semantic Icon */}
                 <div className="my-1">
-                  <ArchetypeIllustration id={col.id} active={isActive} />
+                  <ArchetypeIcon id={col.id} active={isActive} />
                 </div>
 
                 {/* Stack Name & Tagline */}
