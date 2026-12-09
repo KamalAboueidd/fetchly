@@ -3,6 +3,7 @@ import { useSnapshot } from 'valtio';
 import { X, Search, Plus, Play, ExternalLink, Code2, Check, ArrowRight, ArrowLeft, Compass } from 'lucide-react';
 import { ideStore, ideActions } from './store/ideStore';
 import apisRaw from '../../data/fetchly-apis.json';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface ApiLibraryModalProps {
   isOpen: boolean;
@@ -213,8 +214,9 @@ export const ApiLibraryModal: React.FC<ApiLibraryModalProps> = ({ isOpen, onClos
             {/* APIs Scroll list */}
             <div className="flex-1 overflow-y-auto p-2 space-y-1 ide-scrollbar">
               {filteredApis.length === 0 ? (
-                <div className="p-6 text-center text-xs" style={{ color: textMuted }}>
-                  No matching APIs found.
+                <div className="p-6 flex flex-col items-center text-center text-xs gap-2" style={{ color: textMuted }}>
+                  <EmptyPlugFigure size="md" />
+                  <span>No matching APIs found.</span>
                 </div>
               ) : (
                 filteredApis.map((api: any) => {

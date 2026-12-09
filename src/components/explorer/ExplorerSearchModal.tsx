@@ -4,6 +4,7 @@ import { Search, Loader2, X, Layers, Folder, Key, ShieldCheck, ArrowRight, Corne
 import { explorerStore, explorerActions } from './store';
 import { matchesExplorerSearch } from './searchUtils';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface Props {
   apis: Record<string, ExplorerApiItem>;
@@ -237,8 +238,9 @@ export const ExplorerSearchModal: React.FC<Props> = ({ apis, collections, catego
           role="listbox"
         >
           {results.length === 0 ? (
-            <div className="py-12 px-4 text-center space-y-2">
-              <p className="text-xs font-medium text-[var(--exp-text)]">No APIs found</p>
+            <div className="py-8 px-4 text-center flex flex-col items-center space-y-1.5">
+              <EmptyPlugFigure size="md" className="mb-1" />
+              <p className="text-xs font-semibold text-[var(--exp-text)]">No APIs found</p>
               <p className="text-[11px] text-[var(--exp-muted)]">
                 Try searching by different keyword, category, or clear active filter.
               </p>

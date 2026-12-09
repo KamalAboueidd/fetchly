@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { ChevronDown, Search, Check, Key, ShieldCheck, X } from 'lucide-react';
 import type { ApiEntry } from '../../types/api';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 import type { StatusHistory } from '../../lib/status';
 import { toneOf, TONE_BAR_COLORS } from '../health';
 
@@ -272,8 +273,9 @@ export const ApiPicker: React.FC<ApiPickerProps> = ({
         className="flex-1 overflow-y-auto p-1.5 space-y-3 dark-scroll"
       >
         {flatList.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[var(--text-muted)]">
-            No APIs match "{searchQuery}"
+          <div className="py-6 flex flex-col items-center text-center text-xs text-[var(--text-muted)] gap-1.5">
+            <EmptyPlugFigure size="sm" />
+            <span>No APIs match &quot;{searchQuery}&quot;</span>
           </div>
         ) : (
           groupedApis.map((group) => {

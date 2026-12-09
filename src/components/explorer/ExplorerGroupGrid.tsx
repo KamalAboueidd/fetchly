@@ -13,6 +13,7 @@ import { explorerActions, type ExplorerActiveGroup } from './store';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
 import { getGroupDescription } from './categoryDescriptions';
 import { safeExternalHref } from '../../lib/external-link';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface ExplorerGroupGridProps {
   group: ExplorerActiveGroup;
@@ -188,7 +189,7 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${groupApis.length} APIs in ${groupObj?.name || group.name}...`}
-                className="w-full h-9 pl-9 pr-8 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs text-[var(--exp-text)] placeholder:text-[var(--exp-muted)] focus:outline-none focus:border-[var(--exp-accent)] transition-colors"
+                className="w-full h-9 pl-9 pr-8 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs text-[var(--exp-text)] placeholder:text-[var(--exp-muted)] outline-none focus:outline-none focus:ring-0 focus:border-[var(--exp-border)] transition-colors"
               />
               {query && (
                 <button
@@ -214,9 +215,9 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
                   key={pill.id}
                   type="button"
                   onClick={() => setAuthMode(pill.id)}
-                  className={`h-9 px-3 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-9 px-3 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap outline-none focus:outline-none ${
                     authMode === pill.id
-                      ? 'border-[var(--exp-accent)] bg-[var(--exp-accent)]/10 text-[var(--exp-accent)] font-semibold'
+                      ? 'border-transparent bg-[var(--exp-accent)] text-white font-semibold'
                       : 'border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
                   }`}
                 >
@@ -229,8 +230,9 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
 
         {/* Cards Grid */}
         {displayedApis.length === 0 ? (
-          <div className="py-16 text-center rounded-2xl border border-dashed border-[var(--exp-border)] bg-[var(--exp-surface)]/40">
-            <p className="text-sm font-medium text-[var(--exp-text)]">No matching APIs found.</p>
+          <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-[var(--exp-border)] bg-[var(--exp-surface)]/40 flex flex-col items-center">
+            <EmptyPlugFigure size="lg" className="mb-2" />
+            <p className="text-sm font-semibold text-[var(--exp-text)]">No matching APIs found.</p>
             <p className="text-xs text-[var(--exp-muted)] mt-1">
               Try clearing your search or switching the auth filter.
             </p>
@@ -240,7 +242,7 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
                 setQuery('');
                 setAuthMode('all');
               }}
-              className="mt-4 px-3.5 py-1.5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] cursor-pointer"
+              className="mt-4 px-3.5 py-1.5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:bg-[var(--exp-surface-elevated)] transition-colors cursor-pointer outline-none focus:outline-none"
             >
               Reset filters
             </button>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { ChevronDown, Search, Check, X } from 'lucide-react';
 import type { ApiEntry } from '../../types/api';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface CompareApiDropdownProps {
   currentApi: ApiEntry;
@@ -192,8 +193,9 @@ export const CompareApiDropdown: React.FC<CompareApiDropdownProps> = ({
                   );
                 })
               ) : (
-                <div className="py-8 text-center text-xs text-[var(--text-muted)]">
-                  No APIs matching &quot;{searchQuery}&quot;
+                <div className="py-6 flex flex-col items-center text-center text-xs text-[var(--text-muted)] gap-1.5">
+                  <EmptyPlugFigure size="sm" />
+                  <span>No APIs matching &quot;{searchQuery}&quot;</span>
                 </div>
               )
             ) : (

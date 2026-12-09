@@ -41,6 +41,7 @@ import { matchesExplorerSearch } from './searchUtils';
 import { getGroupDescription } from './categoryDescriptions';
 import type { ExplorerGroupItem, ExplorerApiItem } from './types';
 import { SIDEBAR_GROUP_MIN } from '../../config';
+import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface SidebarProps {
   collections: ExplorerGroupItem[];
@@ -524,7 +525,8 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
       >
         {/* Empty State when filters yield 0 results (B4) */}
         {isFilterActive && matchingApiIds.size === 0 ? (
-          <div className="px-4 py-10 flex flex-col items-center justify-center text-center space-y-3">
+          <div className="px-4 py-8 flex flex-col items-center justify-center text-center space-y-2.5">
+            <EmptyPlugFigure size="sm" />
             <p className="text-xs text-[var(--exp-muted)] leading-relaxed">
               No APIs match your current filters.
             </p>
