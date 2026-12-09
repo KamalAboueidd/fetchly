@@ -60,9 +60,13 @@ const faqSchema = {
 ---
 
 <Layout
-  title="Fetchly Guide — How to Use Every Feature | دليل فيتشلي الكامل"
-  description="Complete walkthrough of every Fetchly feature: Explorer, live API runner, Collections, Compare, IDE, CORS checking, and production code snippets. Zero account needed."
-  keywords="fetchly guide, how to use fetchly, fetchly tutorial, api explorer guide, fetchly collections, fetchly compare, fetchly ide, cors check, free api guide"
+  title="Fetchly API Explorer Guide — REST Playground | Fetchly"
+  description="Learn how to use Fetchly API explorer and REST API playground: run live browser requests, compare endpoints, check CORS, and export production code."
+  keywords="REST API playground, Fetchly API explorer, fetchly guide, how to use fetchly, api explorer guide, fetchly collections, fetchly compare, fetchly ide"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guide', url: '/guide' },
+  ]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -80,7 +84,7 @@ const faqSchema = {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-y-0 lg:gap-x-12 items-center">
           <div class="lg:col-span-6">
             <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] 2xl:text-[3.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08] max-w-[22ch]">
-              Everything Fetchly can do — and how to use it.
+              Fetchly API Explorer &amp; REST Playground Guide
             </h1>
 
             <p class="mt-5 text-base sm:text-xl text-[var(--text)] font-medium leading-relaxed max-w-[54ch]">

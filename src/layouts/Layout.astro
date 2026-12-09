@@ -14,22 +14,25 @@ interface Props {
   hideAssistant?: boolean;
   type?: 'website' | 'article';
   schema?: Record<string, any> | Array<Record<string, any>>;
+  breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
 const {
-  title = 'Fetchly APIs — Free Public API Directory & Developer Playground | فيتشلي',
-  description = 'Fetchly APIs (فيتشلي) by Kamal Abou Eid is the global developer directory for free, verified public APIs. Test endpoints directly in the browser with zero CORS friction, copy instant React & Flutter code, and inspect honest rate limits.',
-  keywords = 'fetchly, فيتشلي, fetchly api, fetchly apis, fetchly kamal, fetchly kamal abou eid, fetchly.kamaal.online, فيتشلي اي بي اي, fetchly compare, فيتشلي كومبير, fetchly api collections, فيتشلي كولكشنز, fetchly all free apis, فيتشلي فري اي بي ايز, free apis for developers, public apis, flutter apis, react apis, cors free api, kamal abou eid, كمال أبو عيد, api directory, mock apis, rest apis',
+  title = 'Fetchly — Free Public APIs Directory & Playground Online',
+  description = 'Discover 1000+ free public APIs on Fetchly. Test REST endpoints live in your browser, inspect CORS & rate limits, and copy ready-to-use JavaScript code.',
+  keywords = 'fetchly, فيتشلي, fetchly api explorer, free public apis, free apis for practice, free apis for projects, api explorer online, test api online, rest api playground, public apis list for beginners',
   noindex = false,
   image = 'https://fetchly.kamaal.online/favicon.png',
   hideAssistant = false,
   type = 'website',
   schema,
+  breadcrumbs,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://fetchly.kamaal.online');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const currentPath = Astro.url.pathname;
+const isHomepage = currentPath === '/' || currentPath === '';
 const showScrollToTop =
   !currentPath.startsWith('/explorer') &&
   !currentPath.startsWith('/docs') &&
@@ -37,72 +40,95 @@ const showScrollToTop =
   currentPath !== '/ide' &&
   currentPath !== '/ide/';
 
-const baseSchemas = [
-  {
-    '@type': 'WebSite',
-    '@id': 'https://fetchly.kamaal.online/#website',
-    'name': 'Fetchly',
-    'alternateName': ['فيتشلي', 'Fetchly API', 'Fetchly APIs', 'Fetchly Kamal', 'Fetchly Kamal Abou Eid'],
-    'url': 'https://fetchly.kamaal.online',
-    'description': description,
-    'inLanguage': ['en-US', 'ar-EG'],
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': {
-        '@type': 'EntryPoint',
-        'urlTemplate': 'https://fetchly.kamaal.online/explorer?q={search_term_string}'
-      },
-      'query-input': 'required name=search_term_string'
-    }
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': 'https://fetchly.kamaal.online/#organization',
+  'name': 'Fetchly',
+  'alternateName': ['فيتشلي', 'Fetchly Kamal'],
+  'url': 'https://fetchly.kamaal.online',
+  'logo': {
+    '@type': 'ImageObject',
+    'url': 'https://fetchly.kamaal.online/favicon.png',
+    'width': 64,
+    'height': 64
   },
-  {
-    '@type': 'Organization',
-    '@id': 'https://fetchly.kamaal.online/#organization',
-    'name': 'Fetchly',
-    'alternateName': ['فيتشلي', 'Fetchly Kamal'],
-    'url': 'https://fetchly.kamaal.online',
-    'logo': {
-      '@type': 'ImageObject',
-      'url': 'https://fetchly.kamaal.online/favicon.png',
-      'width': 64,
-      'height': 64
-    },
-    'founder': {
-      '@type': 'Person',
-      'name': 'Kamal Abou Eid',
-      'alternateName': 'كمال أبو عيد',
-      'url': 'https://github.com/kamalaboueidd',
-      'sameAs': [
-        'https://github.com/kamalaboueidd',
-        'https://twitter.com/kamalaboueidd'
-      ]
-    },
+  'founder': {
+    '@type': 'Person',
+    'name': 'Kamal Abou Eid',
+    'alternateName': 'كمال أبو عيد',
+    'url': 'https://github.com/kamalaboueidd',
     'sameAs': [
-      'https://github.com/kamalaboueidd/fetchly',
+      'https://github.com/kamalaboueidd',
       'https://twitter.com/kamalaboueidd'
     ]
   },
-  {
-    '@type': 'WebApplication',
-    '@id': 'https://fetchly.kamaal.online/#webapp',
-    'name': 'Fetchly',
-    'alternateName': 'فيتشلي',
-    'applicationCategory': 'DeveloperApplication',
-    'operatingSystem': 'All (Web, Mobile, Desktop)',
-    'browserRequirements': 'Requires JavaScript. Requires HTML5.',
-    'offers': {
-      '@type': 'Offer',
-      'price': '0',
-      'priceCurrency': 'USD'
+  'sameAs': [
+    'https://github.com/kamalaboueidd/fetchly',
+    'https://twitter.com/kamalaboueidd'
+  ]
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': 'https://fetchly.kamaal.online/#website',
+  'name': 'Fetchly',
+  'alternateName': ['فيتشلي', 'Fetchly API Explorer', 'Fetchly APIs', 'Fetchly Kamal'],
+  'url': 'https://fetchly.kamaal.online',
+  'description': description,
+  'inLanguage': ['en-US', 'ar-EG'],
+  'potentialAction': {
+    '@type': 'SearchAction',
+    'target': {
+      '@type': 'EntryPoint',
+      'urlTemplate': 'https://fetchly.kamaal.online/explorer?q={search_term_string}'
     },
-    'description': 'Global directory and developer playground for free, verified public APIs with zero CORS surprises, in-browser live testing, and copy-paste code snippets.'
+    'query-input': 'required name=search_term_string'
   }
-];
+};
+
+const baseSchemas: Array<Record<string, any>> = isHomepage
+  ? [websiteSchema, organizationSchema]
+  : [organizationSchema];
 
 const customSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const hasCustomBreadcrumb = customSchemas.some((s) => s && s['@type'] === 'BreadcrumbList');
+
+let breadcrumbSchema: Record<string, any> | null = null;
+if (!isHomepage && !noindex && !hasCustomBreadcrumb) {
+  const crumbItems =
+    breadcrumbs && breadcrumbs.length > 0
+      ? breadcrumbs
+      : [
+          { name: 'Home', url: '/' },
+          {
+            name: currentPath
+              .replace(/^\/|\/$/g, '')
+              .split('/')
+              .pop()!
+              .replace(/[-_]/g, ' ')
+              .replace(/\b\w/g, (c) => c.toUpperCase()),
+            url: currentPath,
+          },
+        ];
+
+  breadcrumbSchema = {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url.startsWith('http') ? item.url : new URL(item.url, siteUrl).href,
+    })),
+  };
+}
+
 const fullJsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [...baseSchemas, ...customSchemas]
+  '@graph': [
+    ...baseSchemas,
+    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+    ...customSchemas,
+  ],
 };
 ---
 

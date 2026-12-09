@@ -1214,9 +1214,9 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <ApiBrandIcon api={api} />
-                <h1 className="text-xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
                   {api.name}
-                </h1>
+                </h2>
                 <span className="font-mono text-xs font-bold text-[var(--exp-accent)]">
                   {method}
                 </span>
