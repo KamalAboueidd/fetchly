@@ -2,9 +2,16 @@ import { proxy } from 'valtio';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
 import { SIDEBAR_GROUP_MIN } from '../../config';
 
+export interface ExplorerActiveGroup {
+  type: 'collection' | 'category';
+  id: string;
+  name: string;
+}
+
 export interface ExplorerStore {
   openTabs: string[];
   activeTab: string | null;
+  activeGroup: ExplorerActiveGroup | null;
   expandedGroups: Record<string, boolean>;
   isMobileSidebarOpen: boolean;
   isSidebarCollapsed: boolean;
@@ -29,9 +36,10 @@ function getInitialTheme(): 'light' | 'dark' {
 export const explorerStore = proxy<ExplorerStore>({
   openTabs: [],
   activeTab: null,
+  activeGroup: null,
   expandedGroups: {
     'root:collections': true,
-    'root:categories': false,
+    'root:categories': true,
   },
   isMobileSidebarOpen: false,
   isSidebarCollapsed: false,
@@ -103,6 +111,22 @@ export const explorerActions = {
         }
       }
     }
+  },
+  openGroup(type: 'collection' | 'category', id: string, name: string, syncUrl = true) {
+    if (explorerStore.isRunning) return;
+    explorerStore.activeGroup = { type, id, name };
+    explorerStore.activeTab = null;
+    explorerStore.isMobileSidebarOpen = false;
+    if (syncUrl && typeof window !== 'undefined') {
+      const paramKey = type === 'collection' ? 'collection' : 'category';
+      const targetUrl = `/explorer?${paramKey}=${encodeURIComponent(id)}`;
+      if (window.location.pathname + window.location.search !== targetUrl) {
+        window.history.pushState(null, '', targetUrl);
+      }
+    }
+  },
+  clearActiveGroup() {
+    explorerStore.activeGroup = null;
   },
   openApi(
     id: string,

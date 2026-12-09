@@ -63,6 +63,8 @@ for (const a of apisRaw as any[]) {
     id: a.id,
     name: a.name,
     category: a.category,
+    description: a.description ?? null,
+    host: a.host ?? null,
     auth: a.auth,
     method: a.method ?? 'GET',
     cors_expected: a.cors_expected ?? null,

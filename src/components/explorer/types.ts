@@ -2,6 +2,8 @@ export interface ExplorerApiItem {
   id: string;
   name: string;
   category: string;
+  description?: string | null;
+  host?: string | null;
   auth: string;
   method?: string | null;
   cors_expected: boolean | null;

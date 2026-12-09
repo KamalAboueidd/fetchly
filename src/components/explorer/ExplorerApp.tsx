@@ -6,6 +6,7 @@ import { ExplorerTitlebar } from './ExplorerTitlebar';
 import { ExplorerSidebar } from './ExplorerSidebar';
 import { ExplorerTabs } from './ExplorerTabs';
 import { ExplorerDetail } from './ExplorerDetail';
+import { ExplorerGroupGrid } from './ExplorerGroupGrid';
 import { ExplorerHelpMenu } from './ExplorerHelpMenu';
 import { ExplorerWorkspaceSkeleton } from './ExplorerWorkspaceSkeleton';
 import { ExplorerSearchModal } from './ExplorerSearchModal';
@@ -107,20 +108,17 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           const matchedCat = categories.find(
             (c) => c.name.toLowerCase() === catParam.toLowerCase() || c.id.toLowerCase() === catParam.toLowerCase()
           );
-          if (matchedCat && matchedCat.apiIds.length > 0) {
-            explorerStore.expandedGroups['root:collections'] = false;
+          if (matchedCat) {
             explorerStore.expandedGroups['root:categories'] = true;
-            explorerStore.expandedGroups[`cat:${matchedCat.id}`] = true;
-            targetId = matchedCat.apiIds[0];
+            explorerActions.openGroup('category', matchedCat.id, matchedCat.name, false);
           }
         } else if (colParam) {
           const matchedCol = collections.find(
             (c) => c.id.toLowerCase() === colParam.toLowerCase() || c.name.toLowerCase() === colParam.toLowerCase()
           );
-          if (matchedCol && matchedCol.apiIds.length > 0) {
+          if (matchedCol) {
             explorerStore.expandedGroups['root:collections'] = true;
-            explorerStore.expandedGroups[`col:${matchedCol.id}`] = true;
-            targetId = matchedCol.apiIds[0];
+            explorerActions.openGroup('collection', matchedCol.id, matchedCol.name, false);
           }
         }
       }
@@ -134,6 +132,27 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       if (pathParts[0] === 'explorer' && pathParts[1] && apis[pathParts[1]]) {
         explorerActions.openApi(pathParts[1], false, apis, collections, categories);
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      const colParam = params.get('collection');
+      if (catParam) {
+        const matchedCat = categories.find(
+          (c) => c.name.toLowerCase() === catParam.toLowerCase() || c.id.toLowerCase() === catParam.toLowerCase()
+        );
+        if (matchedCat) {
+          explorerActions.openGroup('category', matchedCat.id, matchedCat.name, false);
+          return;
+        }
+      }
+      if (colParam) {
+        const matchedCol = collections.find(
+          (c) => c.id.toLowerCase() === colParam.toLowerCase() || c.name.toLowerCase() === colParam.toLowerCase()
+        );
+        if (matchedCol) {
+          explorerActions.openGroup('collection', matchedCol.id, matchedCol.name, false);
+        }
       }
     };
 
@@ -252,12 +271,21 @@ export const ExplorerApp: React.FC<ExplorerProps> = ({
           {/* Tab Bar */}
           <ExplorerTabs apis={apis} />
 
-          {/* Active Detail View */}
-          <ExplorerDetail
-            apis={apis}
-            explorerTryItReady={explorerTryItReady}
-            onOpenHelp={() => setIsHelpOpen((prev) => !prev)}
-          />
+          {/* Active Detail View or Group Cards Grid */}
+          {!snap.activeTab && snap.activeGroup ? (
+            <ExplorerGroupGrid
+              group={snap.activeGroup}
+              collections={collections}
+              categories={categories}
+              apis={apis}
+            />
+          ) : (
+            <ExplorerDetail
+              apis={apis}
+              explorerTryItReady={explorerTryItReady}
+              onOpenHelp={() => setIsHelpOpen((prev) => !prev)}
+            />
+          )}
         </div>
       </div>
 

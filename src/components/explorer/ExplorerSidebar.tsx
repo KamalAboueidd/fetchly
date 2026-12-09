@@ -581,21 +581,25 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                     <div role="group">
                       {processedCollections.map(({ col, matchingIds, hasSubgroups, flatApis, subgroups }) => {
                         const colKey = `col:${col.id}`;
-                        const isColExpanded = isFilterActive || !!snap.expandedGroups[colKey];
+                        const isColExpanded = isFilterActive;
                         const colDomId = `tree:${colKey}`;
-                        const isColActive = activeTreeId === colDomId;
+                        const isGroupSelected =
+                          !snap.activeTab &&
+                          snap.activeGroup?.type === 'collection' &&
+                          snap.activeGroup?.id === col.id;
+                        const isColActive = activeTreeId === colDomId || isGroupSelected;
                         const ColIcon = getCollectionIcon(col.id);
 
                         return (
                           <div key={col.id}>
-                            {/* Collection Item (Level 1: pl-5) */}
+                            {/* Collection Item (Level 1: pl-5) — Opens API Cards Grid in Main Workspace */}
                             <div
                               id={colDomId}
                               role="treeitem"
-                              aria-expanded={isColExpanded}
+                              aria-selected={isGroupSelected}
                               tabIndex={isColActive ? 0 : -1}
                               onFocus={() => setActiveTreeId(colDomId)}
-                              onClick={() => explorerActions.toggleGroup(colKey)}
+                              onClick={() => explorerActions.openGroup('collection', col.id, col.name)}
                               onMouseEnter={(e) =>
                                 showHoverMeta(
                                   e.currentTarget,
@@ -606,18 +610,25 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               }
                               onMouseLeave={() => setHoveredMeta(null)}
                               className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-                                isColActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
+                                isGroupSelected
+                                  ? 'bg-[var(--exp-accent)]/10 text-[var(--exp-accent)]'
+                                  : isColActive
+                                  ? 'bg-[var(--exp-bg)]'
+                                  : 'hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <div className="flex items-center gap-1.5 truncate">
-                                <ChevronRight
-                                  size={12}
-                                  className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
-                                    isColExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                              <div className="flex items-center gap-2 truncate">
+                                <ColIcon
+                                  size={13}
+                                  className={`flex-shrink-0 ${
+                                    isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'
                                   }`}
                                 />
-                                <ColIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                                <span className="text-[var(--exp-text)] font-semibold truncate">
+                                <span
+                                  className={`font-semibold truncate ${
+                                    isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'
+                                  }`}
+                                >
                                   {col.name}
                                 </span>
                               </div>
@@ -632,7 +643,11 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                                 >
                                   <Download size={12} aria-hidden="true" />
                                 </a>
-                                <span className="text-[10px] font-mono text-[var(--exp-text)] font-bold">
+                                <span
+                                  className={`text-[10px] font-mono font-bold ${
+                                    isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'
+                                  }`}
+                                >
                                   {isFilterActive ? matchingIds.length : col.count}
                                 </span>
                               </div>
@@ -841,21 +856,25 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                     <div role="group">
                       {processedCategories.map(({ cat, matchingIds, apis: catApis }) => {
                         const catKey = `cat:${cat.id}`;
-                        const isCatExpanded = isFilterActive || !!snap.expandedGroups[catKey];
+                        const isCatExpanded = isFilterActive;
                         const catDomId = `tree:${catKey}`;
-                        const isCatActive = activeTreeId === catDomId;
+                        const isGroupSelected =
+                          !snap.activeTab &&
+                          snap.activeGroup?.type === 'category' &&
+                          snap.activeGroup?.id === cat.id;
+                        const isCatActive = activeTreeId === catDomId || isGroupSelected;
                         const CatIcon = getCategoryIcon(cat.name || cat.id);
 
                         return (
                           <div key={cat.id}>
-                            {/* Category Item (Level 1: pl-5) */}
+                            {/* Category Item (Level 1: pl-5) — Opens API Cards Grid in Main Workspace */}
                             <div
                               id={catDomId}
                               role="treeitem"
-                              aria-expanded={isCatExpanded}
+                              aria-selected={isGroupSelected}
                               tabIndex={isCatActive ? 0 : -1}
                               onFocus={() => setActiveTreeId(catDomId)}
-                              onClick={() => explorerActions.toggleGroup(catKey)}
+                              onClick={() => explorerActions.openGroup('category', cat.id, cat.name)}
                               onMouseEnter={(e) =>
                                 showHoverMeta(
                                   e.currentTarget,
@@ -866,22 +885,33 @@ export const ExplorerSidebar: React.FC<SidebarProps> = ({ collections, categorie
                               }
                               onMouseLeave={() => setHoveredMeta(null)}
                               className={`h-7 pl-5 pr-2 flex items-center justify-between cursor-pointer rounded transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--exp-accent)] ${
-                                isCatActive ? 'bg-[var(--exp-bg)]' : 'hover:bg-[var(--exp-bg)]'
+                                isGroupSelected
+                                  ? 'bg-[var(--exp-accent)]/10 text-[var(--exp-accent)]'
+                                  : isCatActive
+                                  ? 'bg-[var(--exp-bg)]'
+                                  : 'hover:bg-[var(--exp-bg)]'
                               }`}
                             >
-                              <div className="flex items-center gap-1.5 truncate">
-                                <ChevronRight
-                                  size={12}
-                                  className={`text-[var(--exp-muted)] transition-transform duration-150 flex-shrink-0 ${
-                                    isCatExpanded ? 'rotate-90 text-[var(--exp-text)]' : ''
+                              <div className="flex items-center gap-2 truncate">
+                                <CatIcon
+                                  size={13}
+                                  className={`flex-shrink-0 ${
+                                    isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-muted)]'
                                   }`}
                                 />
-                                <CatIcon size={13} className="text-[var(--exp-muted)] flex-shrink-0" />
-                                <span className="text-[var(--exp-text)] font-semibold truncate">
+                                <span
+                                  className={`font-semibold truncate ${
+                                    isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'
+                                  }`}
+                                >
                                   {cat.name}
                                 </span>
                               </div>
-                              <span className="text-[10px] font-mono text-[var(--exp-text)] font-bold ml-1 flex-shrink-0">
+                              <span
+                                className={`text-[10px] font-mono font-bold ml-1 flex-shrink-0 ${
+                                  isGroupSelected ? 'text-[var(--exp-accent)]' : 'text-[var(--exp-text)]'
+                                }`}
+                              >
                                 {isFilterActive ? matchingIds.length : cat.count}
                               </span>
                             </div>
