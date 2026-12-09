@@ -8,16 +8,29 @@ export type HairlineFigureName =
   | 'turntable'
   | 'dish'
   | 'riffle'
-  | 'stack';
+  | 'stack'
+  | 'hub'
+  | 'terminal'
+  | 'branches'
+  | 'sieve'
+  | 'query';
 
 interface IdeasHairlineFigureProps {
   figure: HairlineFigureName;
   label?: string;
+  size?: 'sm' | 'md' | 'lg';
 }
+
+const FIGURE_SIZES: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'w-[140px] sm:w-[165px]',
+  md: 'w-[240px] sm:w-[300px]',
+  lg: 'w-[280px] sm:w-[360px] lg:w-[400px]',
+};
 
 export const IdeasHairlineFigure: React.FC<IdeasHairlineFigureProps> = ({
   figure,
   label,
+  size = 'sm',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +72,7 @@ export const IdeasHairlineFigure: React.FC<IdeasHairlineFigureProps> = ({
       `}</style>
       <div
         ref={containerRef}
-        className="hairline-ideas-clean w-[140px] sm:w-[165px] aspect-[5/4] cursor-pointer [&_svg]:w-full [&_svg]:h-full [&_svg]:block"
+        className={`hairline-ideas-clean ${FIGURE_SIZES[size]} aspect-[5/4] cursor-pointer [&_svg]:w-full [&_svg]:h-full [&_svg]:block`}
       />
     </div>
   );

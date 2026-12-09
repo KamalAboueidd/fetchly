@@ -5,16 +5,13 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../config';
+import { IdeasHairlineFigure } from '../components/ideas/IdeasHairlineFigure';
 
-// Generated brand-matched illustrations from src/assets/Guide/Guideee/
-import guideHeroImg from '../assets/guide-hero.webp';
-import explorerImg from '../assets/Guide/Guideee/لوحة تحكم بست بطاقات وأيقونات حديثة.webp';
-import tryItImg from '../assets/Guide/Guideee/واجهة برمجة حديثة_ طلب واستجابة.webp';
-import collectionsImg from '../assets/Guide/Guideee/شبكة تقنية ثلاثية الأبعاد بشعار F.webp';
-import compareImg from '../assets/Guide/Guideee/مقارنة الخيارات بتصميم ثلاثي الأبعاد.webp';
-import ideImg from '../assets/Guide/Guideee/واجهة محرر أكواد ثلاثية الأبعاد.webp';
-import statusImg from '../assets/Guide/Guideee/لوحة مراقبة الشبكات الآمنة.webp';
-import corsImg from '../assets/Guide/Guideee/تدفق أمان الويب إلى الخادم.webp';
+// Real high-res Fetchly platform screenshots
+import explorerScreen from '../assets/preview/docs-playground.webp';
+import liveResponseScreen from '../assets/preview/live-response.webp';
+import collectionsScreen from '../assets/preview/collections.webp';
+import corsProxyScreen from '../assets/preview/cors-proxy.webp';
 
 // JSON-LD HowTo schema
 const howToSchema = {
@@ -79,8 +76,8 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         HERO
     ───────────────────────────────────────────────────────────────────── */}
-    <section class="border-b border-[var(--border)] pt-24 sm:pt-32 pb-16 sm:pb-20">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="pt-24 sm:pt-32 bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 border-b border-[var(--border)]/70">
         <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Guide' }]} className="mb-5" />
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-y-0 lg:gap-x-12 items-center">
@@ -127,15 +124,8 @@ const faqSchema = {
             </nav>
           </div>
 
-          <div class="lg:col-span-6 select-none">
-            <Image
-              src={guideHeroImg}
-              alt="Fetchly Guide — API Directory, Live Runner, Code Examples, and CORS-Safe Proxy"
-              widths={[600, 960, 1280]}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              class="w-full h-auto mix-blend-multiply"
-              loading="eager"
-            />
+          <div class="lg:col-span-6 flex items-center justify-center lg:justify-end select-none">
+            <IdeasHairlineFigure client:load figure="hub" size="lg" label="Fetchly Platform Hub" />
           </div>
         </div>
       </div>
@@ -144,8 +134,8 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 01 — EXPLORER
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="explorer" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="explorer" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
@@ -196,12 +186,25 @@ const faqSchema = {
             </div>
           </div>
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+          {/* Real Explorer Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">fetchly.kamaal.online/explorer</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
             <Image
-              src={explorerImg}
-              alt="Fetchly Explorer — grid of verified public API cards with live status indicators"
-              class="w-full h-auto object-cover"
+              src={explorerScreen}
+              alt="Fetchly API Explorer showing endpoint documentation, parameters, and live playground"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
               loading="eager"
             />
           </div>
@@ -212,17 +215,30 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 02 — LIVE API RUNNER (Try It)
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="try-it" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="try-it" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
+          {/* Real Live Response Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">200 OK · Live JSON Response</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
             <Image
-              src={tryItImg}
+              src={liveResponseScreen}
               alt="Fetchly Live API Runner — send a GET request and inspect the live 200 OK JSON response"
-              class="w-full h-auto object-cover"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
               loading="lazy"
             />
           </div>
@@ -279,8 +295,8 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 03 — COLLECTIONS
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="collections" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="collections" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
@@ -333,12 +349,25 @@ const faqSchema = {
             </div>
           </div>
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+          {/* Real Collections Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">fetchly.kamaal.online/collections</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
             <Image
-              src={collectionsImg}
-              alt="Fetchly Collections — 5 curated API stacks connected to the Fetchly hub"
-              class="w-full h-auto object-cover"
+              src={collectionsScreen}
+              alt="Fetchly Collections — curated API cards grid with No-Key filters and Postman v2.1 export"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
               loading="lazy"
             />
           </div>
@@ -349,19 +378,14 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 04 — COMPARE
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="compare" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="compare" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
-            <Image
-              src={compareImg}
-              alt="Fetchly Compare — side-by-side comparison of APIs by rate limits, CORS, and auth"
-              class="w-full h-auto object-cover"
-              loading="lazy"
-            />
+          {/* Interactive Hairline Sieve Figure */}
+          <div class="order-2 lg:col-span-6 lg:order-1 flex items-center justify-center py-6 select-none">
+            <IdeasHairlineFigure client:visible figure="sieve" size="lg" label="Side-by-side API comparison" />
           </div>
 
           {/* Text */}
@@ -412,8 +436,8 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 05 — IDE
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="ide" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="ide" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
@@ -461,14 +485,9 @@ const faqSchema = {
             </div>
           </div>
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
-            <Image
-              src={ideImg}
-              alt="Fetchly IDE — dark code editor running JavaScript, Python, and C++ in the browser"
-              class="w-full h-auto object-cover"
-              loading="lazy"
-            />
+          {/* Interactive Hairline Terminal Figure */}
+          <div class="order-2 lg:col-span-6 lg:order-2 flex items-center justify-center py-6 select-none">
+            <IdeasHairlineFigure client:visible figure="terminal" size="lg" label="Fetchly Browser IDE & Compiler" />
           </div>
         </div>
       </div>
@@ -477,19 +496,14 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 06 — STATUS & HEALTH
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="status" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="status" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-1 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] select-none">
-            <Image
-              src={statusImg}
-              alt="Fetchly Status — automated edge workers probing APIs for uptime, latency, and CORS"
-              class="w-full h-auto object-cover"
-              loading="lazy"
-            />
+          {/* Interactive Hairline Plot Figure */}
+          <div class="order-2 lg:col-span-6 lg:order-1 flex items-center justify-center py-6 select-none">
+            <IdeasHairlineFigure client:visible figure="plot" size="lg" label="Automated API health monitoring" />
           </div>
 
           {/* Text */}
@@ -516,7 +530,7 @@ const faqSchema = {
                   { label: 'CORS verification', desc: 'Access-Control-Allow-Origin headers checked on every probe.' },
                   { label: 'Uptime history', desc: 'Historical availability visible per endpoint.' },
                 ].map((item) => (
-                  <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+                  <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                     <p class="text-sm font-bold text-[var(--text)]">{item.label}</p>
                     <p class="mt-1 text-xs text-[var(--text-muted)] font-medium leading-relaxed">{item.desc}</p>
                   </div>
@@ -539,8 +553,8 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FEATURE 07 — CORS EXPLAINED
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="cors" class="border-b border-[var(--border)] py-16 sm:py-24">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="cors" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-0 lg:gap-x-16 items-center">
 
@@ -597,12 +611,25 @@ const faqSchema = {
             </div>
           </div>
 
-          {/* Illustration */}
-          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] select-none">
+          {/* Real Cloudflare CORS Proxy Screenshot Frame */}
+          <div class="order-2 lg:col-span-6 lg:order-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_32px_rgba(0,0,0,0.05)] select-none">
+            <div class="h-8 px-3.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>
+              </div>
+              <span class="text-[10px] font-mono text-[var(--text-muted)]">Cloudflare Edge CORS Proxy</span>
+              <span class="w-6" aria-hidden="true"></span>
+            </div>
             <Image
-              src={corsImg}
-              alt="CORS architecture — browser request passing security check to reach the API server"
-              class="w-full h-auto object-cover"
+              src={corsProxyScreen}
+              alt="Fetchly Cloudflare Edge CORS proxy routing a blocked browser request"
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              format="webp"
+              quality={96}
+              class="w-full h-auto block object-cover"
               loading="lazy"
             />
           </div>
@@ -613,15 +640,18 @@ const faqSchema = {
     {/* ─────────────────────────────────────────────────────────────────────
         FAQ
     ───────────────────────────────────────────────────────────────────── */}
-    <section id="faq" class="border-b border-[var(--border)] py-16 sm:py-24 bg-[var(--surface)]">
-      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" class="bg-[var(--bg)]">
+      <div class="max-w-[1280px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-4 flex flex-col items-start">
             <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[var(--accent)]">FAQ</span>
             <h2 class="mt-3 text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[var(--text)]">
               Common questions.
             </h2>
+            <div class="mt-8 w-full flex justify-start">
+              <IdeasHairlineFigure client:visible figure="query" size="md" label="Common questions" />
+            </div>
           </div>
           <div class="lg:col-span-8 flex flex-col divide-y divide-[var(--border)]">
             {[
