@@ -302,9 +302,15 @@ export const AssistantComposer: React.FC<Props> = ({
             <div className="flex items-center gap-2 min-w-0">
               {isRecording ? (
                 <>
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
-                  <span className="text-xs font-mono text-[var(--text)]">
-                    Recording {formatTimer(recordingSec)}
+                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-60" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent)]" />
+                  </span>
+                  <span className="text-[13px] font-sans font-bold tracking-tight text-[var(--text)]">
+                    Recording
+                  </span>
+                  <span className="text-xs font-sans font-semibold tabular-nums text-[var(--text-muted)]">
+                    {formatTimer(recordingSec)}
                   </span>
                 </>
               ) : (
