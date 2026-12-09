@@ -1,0 +1,142 @@
+---
+import { totalApis, noKeyCount, categoriesCount } from '../../data/stats';
+import { SITE } from '../../config';
+
+const githubUrl = SITE.githubUrl ? SITE.githubUrl.replace(/\/+$/, '') : 'https://github.com/KamalAboueidd/fetchly';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is Fetchly?',
+    answer: `Fetchly is a curated developer directory and live API workbench featuring ${totalApis} public endpoints across ${categoriesCount} categories. You can search APIs, inspect CORS and rate-limit notes, send real browser requests, and copy production-ready code without leaving the page.`,
+  },
+  {
+    question: 'Is Fetchly completely free to use, and do I need an account?',
+    answer:
+      'Yes. Fetchly is 100% free with zero paywalls, zero sign-up walls, and no account required. Open the Explorer, run live requests, compare endpoints, or use the online compiler immediately.',
+  },
+  {
+    question: 'How many APIs require no API key?',
+    answer: `Out of ${totalApis} cataloged APIs, ${noKeyCount} require no API key or registration at all so you can start prototyping right away. APIs that require a key are clearly marked with their auth method, header or query placement, and signup details.`,
+  },
+  {
+    question: 'How does the Live Playground & Explorer work?',
+    answer:
+      'Pick any API in the Explorer to view its documented parameters, test URL, and headers, then click Send Live Request to execute a real HTTP call directly from your browser and inspect the formatted JSON response and headers.',
+  },
+  {
+    question: 'How does Fetchly handle browser CORS errors?',
+    answer:
+      'Every entry notes whether the upstream endpoint allows direct browser CORS requests. When an API blocks browser origins, Fetchly routes the test request through our distributed Cloudflare Workers edge proxy with zero payload logging.',
+  },
+  {
+    question: 'What is "Build with Fetchly AI"?',
+    answer:
+      'Inside every API page in the Explorer, Build with Fetchly AI lets you chat about what you are building—such as filtering fields, caching, or error handling—and generates a clean, runnable integration module tailored to your chosen stack.',
+  },
+  {
+    question: 'Which languages and frameworks are supported for code snippets?',
+    answer:
+      'You can copy instant, ready-to-run request snippets for JavaScript, TypeScript, React, Next.js, Node/Express, Flutter/Dart, Python, and cURL, along with generated TypeScript interfaces from live JSON responses.',
+  },
+  {
+    question: 'What can I run inside the Fetchly Online Compiler & IDE?',
+    answer:
+      'Fetchly includes a full in-browser Monaco IDE where you can open any API snippet and run JavaScript, TypeScript, HTML/CSS, Python (via WebAssembly), C++, Rust, Go, and Dart with an integrated terminal and shareable URLs.',
+  },
+  {
+    question: 'Are my API keys or test payloads stored on Fetchly servers?',
+    answer:
+      'No. API keys you enter for testing stay strictly in your browser session and are never persisted on our servers. Our Cloudflare CORS proxy streams responses ephemerally without logging request or response bodies.',
+  },
+  {
+    question: 'How do I know if an API is still working?',
+    answer:
+      'Fetchly runs automated health probes that track HTTP status codes and response latency across the catalog. You can inspect live uptime history on the Status page or compare endpoints side by side before choosing one.',
+  },
+  {
+    question: 'Can I export collections to Postman or compare APIs?',
+    answer:
+      'Yes. Browse starter stacks on the Collections page (Web & Mobile, Booking, E-Commerce, Portfolio, and AI) and export any stack as a Postman v2.1 JSON file with one click, or compare multiple APIs on the Compare page.',
+  },
+  {
+    question: 'Is Fetchly open source, and can I suggest or report an API?',
+    answer:
+      'Yes. Fetchly is open source on GitHub. You can suggest a new free public API, report a broken or changed endpoint, or contribute improvements directly through our GitHub repository issues and pull requests.',
+  },
+];
+---
+
+<section
+  id="faq"
+  aria-labelledby="faq-heading"
+  class="w-full py-16 sm:py-24 [content-visibility:auto]"
+>
+  <div class="w-full max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* Centered Heading */}
+    <div class="text-center mb-10 sm:mb-14">
+      <h2
+        id="faq-heading"
+        class="text-[clamp(28px,3.6vw,44px)] font-medium tracking-[-0.03em] leading-[1.12] text-[var(--text)]"
+      >
+        Frequently asked questions
+      </h2>
+      <p class="mt-3 text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed max-w-[60ch] mx-auto">
+        If you can't find what you're looking for, open an issue on our{' '}
+        <a
+          href={`${githubUrl}/issues`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors"
+        >
+          GitHub repository
+        </a>{' '}
+        or read the{' '}
+        <a
+          href="/docs"
+          class="text-[var(--text)] underline underline-offset-4 decoration-[var(--border)] hover:text-[var(--accent)] transition-colors"
+        >
+          documentation
+        </a>.
+      </p>
+    </div>
+
+    {/* Minimalist border-divided FAQ list (no card bg, simple + / - toggle) */}
+    <div class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+      {faqs.map((item) => (
+        <details class="faq-item group">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none select-none text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm">
+            <span class="text-sm sm:text-[15.5px] font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150">
+              {item.question}
+            </span>
+            <span
+              aria-hidden="true"
+              class="relative w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors duration-150"
+            >
+              {/* Horizontal line (always visible -> becomes minus when open) */}
+              <span class="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-[1.5px] bg-current rounded-full"></span>
+              {/* Vertical line (hides smoothly when open) */}
+              <span class="faq-plus-v absolute top-0 left-1/2 -translate-x-1/2 w-[1.5px] h-4 bg-current rounded-full transition-transform duration-200"></span>
+            </span>
+          </summary>
+          <div class="pb-5 pr-8 text-xs sm:text-[14px] text-[var(--text-muted)] leading-relaxed">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] .faq-plus-v {
+    transform: translateX(-50%) scaleY(0);
+  }
+</style>

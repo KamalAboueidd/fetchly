@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
 import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import { PROXY_URL } from '../config';
 ---
 
@@ -13,6 +14,7 @@ import { PROXY_URL } from '../config';
 
   <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Proxy' }]} className="mb-4" />
       {/* Header */}
       <header class="border-b border-[var(--border)] pb-8 mb-10">
         <div class="mb-2">

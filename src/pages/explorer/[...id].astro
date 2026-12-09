@@ -4,6 +4,13 @@ import ExplorerApp from '../../components/explorer/ExplorerApp';
 import apisRaw from '../../data/fetchly-apis.json';
 import { COLLECTIONS } from '../../data/collections';
 import { EXPLORER_TRY_IT_READY } from '../../config';
+import {
+  buildApiTitle,
+  buildApiDescription,
+  getRelatedApis,
+  slugifyCategory,
+  type CatalogApi,
+} from '../../lib/categories';
 
 export async function getStaticPaths() {
   return [
@@ -78,21 +85,26 @@ const totalCollections = collections.length;
 const totalCategories = categories.length;
 
 const isIndividualApi = Boolean(initialApiId && apis[initialApiId]);
-const currentApi = isIndividualApi ? apis[initialApiId] : null;
+const currentApi = isIndividualApi ? (apis[initialApiId] as CatalogApi & { description?: string; cors?: boolean }) : null;
+const rawCurrentApi = currentApi
+  ? (apisRaw as CatalogApi[]).find((a) => a.id === currentApi.id) || currentApi
+  : null;
+const categorySlug = rawCurrentApi ? slugifyCategory(rawCurrentApi.category) : '';
+const relatedApis = rawCurrentApi ? getRelatedApis(rawCurrentApi, 5) : [];
 
-const pageTitle = currentApi
-  ? `Free ${currentApi.name} API – Fetchly`
+const pageTitle = rawCurrentApi
+  ? buildApiTitle(rawCurrentApi.name)
   : 'Fetchly API Explorer — Test REST APIs Online for Free';
 
-const pageDescription = currentApi
-  ? `Test the free ${currentApi.name} API online in Fetchly. Inspect live ${currentApi.category} endpoints, CORS status, auth details (${currentApi.auth || 'None'}), and code snippets.`
+const pageDescription = rawCurrentApi
+  ? buildApiDescription(rawCurrentApi)
   : 'Use the Fetchly API explorer online to search 1000+ endpoints, test any REST API in your browser, check CORS headers, and generate instant code snippets.';
 
-const pageKeywords = currentApi
-  ? `${currentApi.name}, Free ${currentApi.name} API, ${currentApi.category} API, test API online, Fetchly API explorer, تجربة API أونلاين`
-  : 'Fetchly API explorer, API explorer online, test API online, REST API playground, تجربة API أونلاين, free public APIs';
+const pageKeywords = rawCurrentApi
+  ? `${rawCurrentApi.name}, Free ${rawCurrentApi.name} API, ${rawCurrentApi.category} API, test API online, Fetchly API explorer`
+  : 'Fetchly API explorer, API explorer online, test API online, REST API playground, free public APIs';
 
-const breadcrumbSchema = currentApi
+const breadcrumbSchema = rawCurrentApi
   ? {
       '@type': 'BreadcrumbList',
       'itemListElement': [
@@ -111,8 +123,14 @@ const breadcrumbSchema = currentApi
         {
           '@type': 'ListItem',
           'position': 3,
-          'name': currentApi.name,
-          'item': `https://fetchly.kamaal.online/explorer/${currentApi.id}`
+          'name': rawCurrentApi.category,
+          'item': `https://fetchly.kamaal.online/categories/${categorySlug}`
+        },
+        {
+          '@type': 'ListItem',
+          'position': 4,
+          'name': rawCurrentApi.name,
+          'item': `https://fetchly.kamaal.online/explorer/${rawCurrentApi.id}`
         }
       ]
     }
@@ -144,14 +162,20 @@ const breadcrumbSchema = currentApi
   <div class="h-screen w-screen flex flex-col overflow-hidden bg-black" data-page="explorer">
     <main class="flex-1 min-h-0 w-full h-full">
       <div class="sr-only">
-        <h1>{currentApi ? `Free ${currentApi.name} API` : 'Fetchly API Explorer — Test Public APIs Online'}</h1>
+        <h1>{rawCurrentApi ? `Free ${rawCurrentApi.name} API` : 'Fetchly API Explorer — Test Public APIs Online'}</h1>
         <p>{pageDescription}</p>
         <nav aria-label="Related Fetchly resources">
-          <a href="/explorer">Fetchly API Explorer</a>
+          <a href="/">Home</a>
+          <a href="/explorer">API Explorer</a>
+          {rawCurrentApi && (
+            <a href={`/categories/${categorySlug}`}>Free {rawCurrentApi.category} APIs</a>
+          )}
           <a href="/collections">Free APIs for Projects</a>
           <a href="/docs">How to Use Fetch API in JavaScript</a>
           <a href="/ideas">API Project Ideas for Beginners</a>
-          <a href="/code/compiler/ide">Online Compiler</a>
+          {relatedApis.map((rel) => (
+            <a href={`/explorer/${rel.id}`}>Free {rel.name} API</a>
+          ))}
         </nav>
       </div>
       <ExplorerApp

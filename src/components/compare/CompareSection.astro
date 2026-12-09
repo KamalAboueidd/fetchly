@@ -8,8 +8,7 @@ const rows = getCompareRowsData();
 <section
   id="how-fetchly-compares"
   aria-labelledby="compare-heading"
-  style="--surface-2: #F3F1EE;"
-  class="w-full bg-[#F3F1EE] py-[80px] md:py-[120px] [content-visibility:auto] [contain-intrinsic-size:1px_850px]"
+  class="w-full bg-[var(--bg)] border-y border-[var(--border)] py-[80px] md:py-[120px] [content-visibility:auto] [contain-intrinsic-size:1px_850px]"
 >
   <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Heading (h2, left) -->
@@ -48,7 +47,7 @@ const rows = getCompareRowsData();
             <th
               scope="col"
               class={`pb-[16px] md:pb-[18px] ${
-                COMPARE_STICKY_LABEL ? 'md:static sticky left-0 bg-[#F3F1EE] z-[1] border-r border-[var(--border)]' : ''
+                COMPARE_STICKY_LABEL ? 'md:static sticky left-0 bg-[var(--bg)] z-[1] border-r border-[var(--border)]' : ''
               }`}
             >
               <span class="sr-only">Feature</span>
@@ -80,7 +79,7 @@ const rows = getCompareRowsData();
                   scope="row"
                   class={`align-top md:align-middle py-[18px] pr-4 text-[16px] md:text-[17px] leading-[1.4] md:leading-normal font-medium text-[var(--text)] tracking-normal [white-space:normal] ${
                     COMPARE_STICKY_LABEL
-                      ? 'md:static sticky left-0 bg-[#F3F1EE] z-[1] border-r border-[var(--border)]'
+                      ? 'md:static sticky left-0 bg-[var(--bg)] z-[1] border-r border-[var(--border)]'
                       : ''
                   }`}
                 >

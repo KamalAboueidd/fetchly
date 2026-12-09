@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
 import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import apisRaw from '../data/fetchly-apis.json';
 import { readHistory } from '../lib/status';
 import { CompareApp } from '../components/compare/CompareApp';
@@ -20,6 +21,7 @@ const apis = apisRaw as ApiEntry[];
   <Navbar client:load />
   <main data-page="compare" class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Compare' }]} className="mb-4" />
       <CompareApp client:load apis={apis} statusHistory={history} />
     </div>
   </main>

@@ -6,13 +6,20 @@ import CodeSection from '../components/code-card/CodeSection.astro';
 import FeaturesSection from '../components/features/FeaturesSection.astro';
 import ApiLogosStrip from '../components/logos/ApiLogosStrip.astro';
 import ProductCards from '../components/cards/ProductCards.astro';
-import StepperSection from '../components/stepper/StepperSection.astro';
+import CapabilitiesGrid from '../components/features/CapabilitiesGrid.astro';
 import CompareSection from '../components/compare/CompareSection.astro';
 import SummaryRow from '../components/summary/SummaryRow.astro';
 import ReviewsSection from '../components/reviews/ReviewsSection.astro';
+import ExplorerPreviewSection from '../components/home/ExplorerPreviewSection.astro';
+import FaqSection from '../components/home/FaqSection.astro';
 import CtaSection from '../components/cta/CtaSection.astro';
 import Footer from '../components/footer/Footer.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
+import { totalApis, noKeyCount, categoriesCount } from '../data/stats';
+
+const apiDisplayCount = totalApis >= 1000 ? '1000+' : String(totalApis);
+const homeTitle = `Fetchly – ${apiDisplayCount} Free APIs for Developers, No API Key`;
+const homeDescription = `Browse ${apiDisplayCount} free public APIs (${noKeyCount} need no API key) across ${categoriesCount} categories with live examples, React & Flutter code, and CORS & rate limit notes.`;
 
 const homeSchema = [
   {
@@ -38,8 +45,8 @@ const homeSchema = [
 ---
 
 <Layout
-  title="Fetchly — Free Public APIs Directory & Playground Online"
-  description="Discover 1000+ free public APIs on Fetchly. Test REST endpoints live in your browser, inspect CORS & rate limits, and copy ready-to-use JavaScript code."
+  title={homeTitle}
+  description={homeDescription}
   keywords="fetchly, free public apis, fetchly api explorer, apis مجانية للتدريب, free apis for developers, public apis, cors free api, kamal abou eid"
   schema={homeSchema}
 >
@@ -62,8 +69,8 @@ const homeSchema = [
     <!-- Part B: Two big product cards (rendered only if SHOW_PRODUCT_CARDS is true) -->
     {SHOW_PRODUCT_CARDS && <ProductCards />}
 
-    <!-- "How it works" 5-step interactive stepper section -->
-    <StepperSection />
+    <!-- Capabilities 4x3 Feature Grid (Static Astro, zero JS) -->
+    <CapabilitiesGrid />
 
     <!-- "How Fetchly compares" section (Static Astro, zero JS) -->
     <CompareSection />
@@ -73,6 +80,12 @@ const homeSchema = [
 
     <!-- Community Reviews Section (Interactive Minimal Island) -->
     <ReviewsSection />
+
+    <!-- API Explorer Product Preview Section -->
+    <ExplorerPreviewSection />
+
+    <!-- Frequently Asked Questions (Static Astro, zero JS) -->
+    <FaqSection />
 
     <!-- Final CTA Section (Static Astro, zero JS) -->
     <CtaSection />

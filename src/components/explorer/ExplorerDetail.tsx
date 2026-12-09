@@ -1212,6 +1212,24 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
           {/* Top Header Row */}
           <div className={`${activeView === 'doc' ? 'flex' : 'hidden md:flex'} flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5`}>
             <div className="space-y-2">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--exp-muted)]">
+                <a href="/" className="hover:text-[var(--exp-accent)] transition-colors">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="/explorer" className="hover:text-[var(--exp-accent)] transition-colors">Explorer</a>
+                {api.category && (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <a
+                      href={`/categories/${api.category.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}
+                      className="hover:text-[var(--exp-accent)] transition-colors"
+                    >
+                      {api.category}
+                    </a>
+                  </>
+                )}
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" className="text-[var(--exp-text)] font-semibold">{api.name}</span>
+              </nav>
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <ApiBrandIcon api={api} />
                 <h2 className="text-xl sm:text-3xl font-black tracking-tight text-[var(--exp-text)]">
@@ -1777,6 +1795,46 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 </pre>
               </div>
             </div>
+
+            {/* Related APIs in same category */}
+            {(() => {
+              const catSlug = (api.category || 'Other')
+                .toLowerCase()
+                .trim()
+                .replace(/&/g, 'and')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+              const related = Object.values(apis)
+                .filter((item) => item.category === api.category && item.id !== api.id)
+                .slice(0, 5);
+              if (related.length === 0) return null;
+              return (
+                <div className="pt-5 border-t border-[var(--exp-border)] space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
+                      Related {api.category} APIs
+                    </span>
+                    <a
+                      href={`/categories/${catSlug}`}
+                      className="text-xs font-medium text-[var(--exp-accent)] hover:underline"
+                    >
+                      All {api.category} APIs
+                    </a>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {related.map((rel) => (
+                      <a
+                        key={rel.id}
+                        href={`/explorer/${rel.id}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:border-[var(--exp-accent)] hover:text-[var(--exp-accent)] transition-colors"
+                      >
+                        <span>{rel.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Documentation Bottom Links: Compare & Suggestions (Only under Documentation) */}
             <div className="pt-6 pb-2 border-t border-[var(--exp-border)] flex items-center gap-3 text-xs text-[var(--exp-muted)] font-sans flex-wrap">

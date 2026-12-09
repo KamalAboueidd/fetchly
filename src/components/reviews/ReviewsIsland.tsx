@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Star, MessageSquarePlus, X, Check, Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Star, MessageSquarePlus, X, Check, Loader2 } from 'lucide-react';
 
 export interface ReviewItem {
   id: string;
@@ -8,6 +8,35 @@ export interface ReviewItem {
   rating: number;
   comment: string;
   created_at?: string;
+}
+
+// Deterministic colorful gradient avatars matching Fetchly's visual polish
+const AVATAR_GRADIENTS = [
+  'linear-gradient(135deg, #FC4628 0%, #FB923C 100%)',
+  'linear-gradient(135deg, #84CC16 0%, #14B8A6 100%)',
+  'linear-gradient(135deg, #3B82F6 0%, #D946EF 100%)',
+  'linear-gradient(135deg, #9333EA 0%, #F97316 100%)',
+  'linear-gradient(135deg, #10B981 0%, #0EA5E9 100%)',
+  'linear-gradient(135deg, #F43F5E 0%, #F59E0B 100%)',
+  'linear-gradient(135deg, #22C55E 0%, #2563EB 100%)',
+  'linear-gradient(135deg, #EC4899 0%, #6366F1 100%)',
+];
+
+function getAvatarGradient(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length];
+}
+
+function formatHandle(rev: ReviewItem): string {
+  if (rev.role && rev.role.trim()) return rev.role.trim();
+  const slug = rev.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+    .slice(0, 16);
+  return `@${slug || 'developer'}`;
 }
 
 const INITIAL_REVIEWS: ReviewItem[] = [
@@ -38,6 +67,20 @@ const INITIAL_REVIEWS: ReviewItem[] = [
     role: 'Open Source Builder',
     rating: 5,
     comment: 'The archetypes collection (booking, e-commerce, ai-chatbots) makes assembling demo projects for hackathons effortless.'
+  },
+  {
+    id: 'rev-5',
+    name: 'Nadia Hassan',
+    role: 'React Developer',
+    rating: 5,
+    comment: 'Knowing which endpoints need no API key before writing a single fetch call has saved our team so much trial and error.'
+  },
+  {
+    id: 'rev-6',
+    name: 'Daniel Park',
+    role: 'Indie Maker',
+    rating: 5,
+    comment: 'Testing live JSON responses and opening snippets right inside the Fetchly Compiler feels effortless. Zero friction.'
   }
 ];
 
@@ -55,9 +98,6 @@ export const ReviewsIsland: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -78,31 +118,22 @@ export const ReviewsIsland: React.FC = () => {
     return () => { isMounted = false; };
   }, []);
 
-  // Sideways carousel auto-scroll (advances smoothly every 3.5s, pauses on hover / touch)
-  useEffect(() => {
-    if (isPaused) return;
+  // Build two balanced rows for the dual-row marquee
+  const sourceList = reviews.length >= 4 ? reviews : [...reviews, ...INITIAL_REVIEWS.slice(0, Math.max(0, 6 - reviews.length))];
+  const mid = Math.ceil(sourceList.length / 2);
+  const rowOneBase = sourceList.slice(0, mid);
+  const rowTwoBase = sourceList.slice(mid).length > 0 ? sourceList.slice(mid) : sourceList;
 
-    const timer = setInterval(() => {
-      const el = scrollRef.current;
-      if (!el) return;
-
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      if (el.scrollLeft >= maxScroll - 12) {
-        el.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        el.scrollBy({ left: 340, behavior: 'smooth' });
-      }
-    }, 3500);
-
-    return () => clearInterval(timer);
-  }, [isPaused, reviews.length]);
-
-  const handleScroll = (direction: 'left' | 'right') => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const amount = direction === 'left' ? -340 : 340;
-    el.scrollBy({ left: amount, behavior: 'smooth' });
+  const ensureFilled = (items: ReviewItem[]) => {
+    const out: ReviewItem[] = [];
+    while (out.length < 6) {
+      out.push(...items);
+    }
+    return out;
   };
+
+  const rowOne = ensureFilled(rowOneBase);
+  const rowTwo = ensureFilled(rowTwoBase);
 
   const handleOpenModal = () => {
     setRating(0);
@@ -169,8 +200,39 @@ export const ReviewsIsland: React.FC = () => {
 
   return (
     <div className="w-full">
+      <style>{`
+        @keyframes fetchlyMarqueeLeft {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes fetchlyMarqueeRight {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
+        }
+        .fetchly-marquee-track-left {
+          display: flex;
+          width: max-content;
+          animation: fetchlyMarqueeLeft 42s linear infinite;
+        }
+        .fetchly-marquee-track-right {
+          display: flex;
+          width: max-content;
+          animation: fetchlyMarqueeRight 46s linear infinite;
+        }
+        .fetchly-marquee-wrap:hover .fetchly-marquee-track-left,
+        .fetchly-marquee-wrap:hover .fetchly-marquee-track-right {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fetchly-marquee-track-left,
+          .fetchly-marquee-track-right {
+            animation: none;
+          }
+        }
+      `}</style>
+
       {/* Action Bar Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
             Built for builders, proven in practice
@@ -180,98 +242,83 @@ export const ReviewsIsland: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 self-end sm:self-auto">
-          {/* Sideways Navigation Controls (Borderless) */}
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => handleScroll('left')}
-              className="w-8 h-8 rounded-xl border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center cursor-pointer active:scale-90"
-              aria-label="Previous review"
-              title="Previous"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleScroll('right')}
-              className="w-8 h-8 rounded-xl border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center cursor-pointer active:scale-90"
-              aria-label="Next review"
-              title="Next"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleOpenModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-150 text-xs font-semibold select-none cursor-pointer shadow-sm active:scale-95"
-          >
-            <MessageSquarePlus size={15} />
-            <span>Leave a Review</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleOpenModal}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-150 text-xs font-semibold select-none cursor-pointer shadow-sm active:scale-95 self-end sm:self-auto"
+        >
+          <MessageSquarePlus size={15} />
+          <span>Leave a Review</span>
+        </button>
       </div>
 
-      {/* Horizontal Carousel Track */}
-      <div
-        className="relative -mx-4 px-4 sm:mx-0 sm:px-0"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onTouchStart={() => setIsPaused(true)}
-        onTouchEnd={() => setIsPaused(false)}
-      >
+      {/* Dual-Row Marquee Wall with Soft Edge Fade */}
+      <div className="fetchly-marquee-wrap relative overflow-hidden space-y-4 py-1">
+        {/* Left & Right edge fades matching Fetchly's background */}
         <div
-          ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 pb-4 focus-visible:outline-none"
-          style={{
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none'
-          }}
-        >
-          {reviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="group flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/40 transition-all duration-200 shadow-sm w-[280px] sm:w-[320px] md:w-[340px] shrink-0 snap-start h-[190px]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 z-10 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/80 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 z-10 bg-gradient-to-l from-[var(--bg)] via-[var(--bg)]/80 to-transparent"
+        />
+
+        {/* Row 1 (scrolls left) */}
+        <div className="fetchly-marquee-track-left gap-4">
+          {[...rowOne, ...rowOne].map((rev, idx) => (
+            <article
+              key={`r1-${rev.id}-${idx}`}
+              className="flex flex-col gap-3.5 p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/35 transition-colors duration-200 w-[290px] sm:w-[330px] shrink-0 shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
             >
-              <div>
-                {/* Star Rating */}
-                <div className="flex items-center gap-1 mb-2.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={13}
-                      className={
-                        i < rev.rating
-                          ? 'fill-[#FC4628] text-[#FC4628]'
-                          : 'fill-transparent text-[var(--border)]'
-                      }
-                    />
-                  ))}
-                </div>
-
-                {/* Review Text */}
-                <p className="text-xs text-[var(--text)] leading-relaxed font-sans line-clamp-3">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
-              </div>
-
-              {/* Author Meta */}
-              <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
-                <div>
-                  <h4 className="text-xs font-semibold text-[var(--text)] tracking-tight">
+              <div className="flex items-center gap-3">
+                <div
+                  aria-hidden="true"
+                  className="w-9 h-9 rounded-full shrink-0 shadow-inner"
+                  style={{ background: getAvatarGradient(`${rev.id}-${rev.name}`) }}
+                />
+                <div className="min-w-0">
+                  <h4 className="text-sm font-semibold text-[var(--text)] leading-tight truncate">
                     {rev.name}
                   </h4>
-                  <p className="text-[11px] text-[var(--text-muted)] font-sans">
-                    {rev.role || 'Developer'}
+                  <p className="text-xs text-[var(--text-muted)] leading-tight mt-0.5 truncate">
+                    {formatHandle(rev)}
                   </p>
                 </div>
-                <div className="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold text-[var(--text-muted)] uppercase">
-                  {rev.name.charAt(0)}
+              </div>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text)]/90 leading-relaxed font-medium line-clamp-4">
+                {rev.comment}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        {/* Row 2 (scrolls right) */}
+        <div className="fetchly-marquee-track-right gap-4">
+          {[...rowTwo, ...rowTwo].map((rev, idx) => (
+            <article
+              key={`r2-${rev.id}-${idx}`}
+              className="flex flex-col gap-3.5 p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/35 transition-colors duration-200 w-[290px] sm:w-[330px] shrink-0 shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  aria-hidden="true"
+                  className="w-9 h-9 rounded-full shrink-0 shadow-inner"
+                  style={{ background: getAvatarGradient(`${rev.name}-${rev.id}-alt`) }}
+                />
+                <div className="min-w-0">
+                  <h4 className="text-sm font-semibold text-[var(--text)] leading-tight truncate">
+                    {rev.name}
+                  </h4>
+                  <p className="text-xs text-[var(--text-muted)] leading-tight mt-0.5 truncate">
+                    {formatHandle(rev)}
+                  </p>
                 </div>
               </div>
-            </div>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text)]/90 leading-relaxed font-medium line-clamp-4">
+                {rev.comment}
+              </p>
+            </article>
           ))}
         </div>
       </div>

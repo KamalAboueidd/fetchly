@@ -1,0 +1,144 @@
+---
+interface CapabilityItem {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const capabilities: CapabilityItem[] = [
+  {
+    title: 'Instant API Search',
+    description:
+      'Filter 1000+ curated public APIs by name, category, auth mode, or CORS status in milliseconds.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  },
+  {
+    title: 'Live In-Browser Runner',
+    description:
+      'Send real HTTP requests directly from the Explorer and inspect formatted JSON bodies, status codes, and headers.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+  },
+  {
+    title: 'Build with Fetchly AI',
+    description:
+      'Generate clean, runnable API integration code tailored to TypeScript, React, Next.js, Python, or Flutter.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/></svg>`,
+  },
+  {
+    title: 'Zero-Key Transparency',
+    description:
+      'Know upfront which endpoints need no API key, which require signup, and exact free-tier limits before you commit.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  },
+  {
+    title: 'Cloudflare Edge CORS Proxy',
+    description:
+      'Test browser-blocked endpoints smoothly through our distributed Cloudflare Workers proxy with zero payload logging.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+  },
+  {
+    title: 'Copy-Ready Code Snippets',
+    description:
+      'Copy production-ready requests in JavaScript, React, Flutter, Python, and cURL plus generated TypeScript models.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  },
+  {
+    title: 'Curated Project Stacks',
+    description:
+      'Pick ready-made API collections grouped by real apps: Web & Mobile, Booking, E-Commerce, Portfolio, and AI.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>`,
+  },
+  {
+    title: 'Side-by-Side API Compare',
+    description:
+      'Compare multiple endpoints side by side across CORS readiness, rate limits, auth type, and live latency.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
+  },
+  {
+    title: 'In-Browser Multi-Lang IDE',
+    description:
+      'Open any snippet directly in Fetchly Compiler to run JavaScript, TypeScript, Python WASM, C++, Rust, or Go.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>`,
+  },
+  {
+    title: 'Automated Health Monitoring',
+    description:
+      'Scheduled probes check endpoint availability and response times so dead or flaky APIs are clearly flagged.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+  },
+  {
+    title: 'Postman v2.1 Export',
+    description:
+      'Download any curated Fetchly collection as a standard Postman v2.1 JSON file ready for your team workspace.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`,
+  },
+  {
+    title: 'Free & Open Reference',
+    description:
+      'Zero accounts, zero paywalls, and open GitHub contributions to suggest new APIs or report broken endpoints.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
+  },
+];
+---
+
+<section
+  id="capabilities-grid"
+  aria-labelledby="capabilities-heading"
+  class="w-full py-16 sm:py-24 [content-visibility:auto]"
+>
+  <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    {/* Centered Heading */}
+    <div class="text-center max-w-[680px] mx-auto mb-12 sm:mb-16">
+      <h2
+        id="capabilities-heading"
+        class="text-[clamp(28px,3.6vw,44px)] font-medium tracking-[-0.03em] leading-[1.12] text-[var(--text)]"
+      >
+        Everything You Need to Ship Faster
+      </h2>
+      <p class="mt-3.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+        From discovering zero-key endpoints to live browser testing, AI code generation, and in-browser execution — built for real developer workflows.
+      </p>
+    </div>
+
+    {/* 4x3 Hairline Feature Grid with left-bar hover indicator */}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 border-t border-l border-[var(--border)]">
+      {capabilities.map((item, idx) => (
+        <div
+          class="group/feature relative flex flex-col py-9 sm:py-10 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-200"
+        >
+          {/* Hover gradient wash */}
+          <div
+            aria-hidden="true"
+            class:list={[
+              'pointer-events-none absolute inset-0 h-full w-full opacity-0 group-hover/feature:opacity-100 transition-opacity duration-200',
+              idx < 4
+                ? 'bg-gradient-to-t from-[var(--surface-2)]/85 to-transparent'
+                : 'bg-gradient-to-b from-[var(--surface-2)]/85 to-transparent',
+            ]}
+          />
+
+          {/* Icon */}
+          <div class="relative z-10 mb-4 px-7 sm:px-8 text-[var(--text-muted)] group-hover/feature:text-[var(--accent)] transition-colors duration-200">
+            <span class="inline-flex items-center justify-center" set:html={item.icon} />
+          </div>
+
+          {/* Title with growing left accent indicator */}
+          <div class="relative z-10 mb-2.5 px-7 sm:px-8 text-base sm:text-[17px] font-semibold leading-snug">
+            <div
+              aria-hidden="true"
+              class="absolute left-0 inset-y-0 my-auto h-6 group-hover/feature:h-8 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/feature:bg-[var(--accent)] transition-all duration-200 origin-center"
+            />
+            <h3 class="inline-block text-[var(--text)] group-hover/feature:translate-x-2 transition-transform duration-200">
+              {item.title}
+            </h3>
+          </div>
+
+          {/* Description */}
+          <p class="relative z-10 px-7 sm:px-8 text-xs sm:text-[13.5px] text-[var(--text-muted)] leading-relaxed max-w-[30ch]">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
