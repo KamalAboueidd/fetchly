@@ -1232,10 +1232,10 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       {isDetailLoading ? (
         <DetailSkeleton />
       ) : (
-        <div className="max-w-none space-y-6 animate-in fade-in duration-300">
+        <div className="max-w-none space-y-4 animate-in fade-in duration-300">
           {/* Top Header Row */}
-          <div className={`${activeView === 'doc' ? 'flex' : 'hidden md:flex'} flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-[var(--exp-border)] pb-5`}>
-            <div className="space-y-2">
+          <div className={`${activeView === 'doc' ? 'flex' : 'hidden md:flex'} flex-col md:flex-row md:items-center md:justify-between gap-3 pb-1`}>
+            <div className="space-y-1.5">
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[var(--exp-muted)]">
                 <a href="/" className="hover:text-[var(--exp-accent)] transition-colors">Home</a>
                 <span aria-hidden="true">/</span>
@@ -1297,24 +1297,18 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--exp-text)]">
-                <span className="text-[var(--exp-text)] font-bold">{api.category}</span>
-                {api.collections.length > 0 && (
-                  <>
-                    <span>·</span>
-                    <div className="flex items-center gap-2">
-                      {api.collections.map((col) => (
-                        <span
-                          key={col}
-                          className="text-[11px] font-mono font-semibold text-[var(--exp-accent)]"
-                        >
-                          #{col}
-                        </span>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
+              {api.collections.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {api.collections.map((col) => (
+                    <span
+                      key={col}
+                      className="text-[11px] font-mono font-semibold text-[var(--exp-accent)]"
+                    >
+                      #{col}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Header Action Buttons */}
