@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import { JsonCurlWorkbench } from '../components/tools/JsonCurlWorkbench';
+---
+
+<Layout
+  title="JSON to TypeScript, Zod & Dart + cURL Converter | Fetchly"
+  description="Paste any JSON response to generate TypeScript interfaces, Zod schemas, and Flutter Dart models, or convert any cURL command to JavaScript, React, Flutter, or Python."
+  keywords="json to typescript, json to zod, json to dart, curl to fetch, curl to flutter, curl to python, fetchly devtools"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Tools', url: '/tools' },
+  ]}
+>
+  <Navbar client:load />
+
+  <main id="main-content" class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-32 pb-20 sm:pb-28">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'DevTools' }]} className="mb-5" />
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+          DevTools Workbench
+        </span>
+        <h1 class="mt-2.5 text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08]">
+          JSON &amp; cURL Converter.
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-[var(--text-muted)] font-medium leading-relaxed max-w-[58ch]">
+          Paste any JSON payload to generate typed TypeScript, Zod, and Flutter Dart models — or drop in any cURL command to convert it into clean JavaScript, React, Flutter, or Python code. Runs 100% locally in your browser.
+        </p>
+      </div>
+
+      <JsonCurlWorkbench client:load />
+    </div>
+  </main>
+
+  <FooterMinimal />
+</Layout>
