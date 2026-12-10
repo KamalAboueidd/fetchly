@@ -1901,6 +1901,7 @@ npm run test:watch
 
 ## Security & License
 
+- **Community Discussions & Q&A:** Have a question about an API, CORS, or integration? Ask in [GitHub Discussions ↗](https://github.com/KamalAboueidd/fetchly/discussions).
 - **Security Policy:** Please review [SECURITY.md](SECURITY.md) or visit [fetchly.kamaal.online/security](https://fetchly.kamaal.online/security) to report vulnerabilities responsibly.
 - **License:** Open source under the [MIT License](LICENSE).
 
