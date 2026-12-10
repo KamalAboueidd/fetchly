@@ -85,7 +85,7 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
                 className={`px-2.5 py-1 text-[13px] transition-colors duration-150 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[6px] ${
                   isSelected
                     ? 'text-white font-semibold'
-                    : 'text-[var(--code-muted)]/70 font-medium hover:text-[var(--code-text)]'
+                    : 'text-[var(--code-muted)] font-medium hover:text-[var(--code-text)]'
                 }`}
               >
                 {tab.label}
