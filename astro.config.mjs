@@ -14,6 +14,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/404') &&
         !page.includes('/review/') &&
+        !page.includes('/admin/') &&
         !page.includes('/support/fetchly/') &&
         !page.includes('/fetchlyy/'),
       changefreq: 'daily',

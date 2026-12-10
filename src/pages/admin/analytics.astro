@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { AdminAnalyticsDashboard } from '../../components/admin/AdminAnalyticsDashboard';
+import { totalApis, categoriesCount } from '../../data/stats';
+---
+
+<Layout
+  title="Fetchly Admin Console — Private Telemetry"
+  description="Private Fetchly observability dashboard."
+  noindex={true}
+  hideAssistant={true}
+>
+  <AdminAnalyticsDashboard
+    client:only="react"
+    totalCatalogApis={totalApis}
+    totalCategories={categoriesCount}
+  />
+</Layout>
