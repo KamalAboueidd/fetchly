@@ -30,6 +30,7 @@ import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
 import { ExplorerAiCodePanel } from './ExplorerAiCodePanel';
 import { generateCodeSnippet } from './snippetGenerator';
+import { reportApiTelemetry } from './telemetry';
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
@@ -1091,6 +1092,15 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       const text = await res.text();
       const processed = buildProcessedResponse(res, text, timeMs, targetUrl);
       setLiveResponse(processed);
+      reportApiTelemetry({
+        api_id: api.id,
+        api_name: api.name,
+        category: api.category || 'Other',
+        status_code: res.status,
+        latency_ms: timeMs,
+        is_error: !res.ok || Boolean(processed.isHtml),
+        via_proxy: false,
+      });
 
       if (res.ok) {
         setHadDirectFailure(false);
