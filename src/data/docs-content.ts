@@ -398,5 +398,6 @@ export const docSectionsList: DocSection[] = [
   { id: 'build-with-fetchly-ai', title: 'Build with Fetchly AI' },
   { id: 'ai-assistant', title: 'Fetchly AI (Vision & Voice)' },
   { id: 'postman-export', title: 'Export Postman v2.1' },
+  { id: 'advanced-workbench', title: 'Diagram Studio, Retry & Tools' },
   { id: 'faq', title: 'Frequently Asked Questions' },
 ];
