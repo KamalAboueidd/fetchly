@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { useSnapshot } from 'valtio';
 import {
   X,
   ZoomIn,
@@ -11,6 +12,7 @@ import {
   Download,
   GitBranch,
 } from 'lucide-react';
+import { explorerState } from './store';
 import {
   HEADER_HEIGHT,
   ROW_HEIGHT,
@@ -36,6 +38,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
   layout,
   apiName,
 }) => {
+  const snap = useSnapshot(explorerState);
   const canvasRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -106,9 +109,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
 
   if (!open || typeof document === 'undefined') return null;
 
-  const explorerTheme =
-    document.querySelector('.explorer-workspace')?.getAttribute('data-theme') ||
-    (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const explorerTheme = snap.theme === 'dark' ? 'dark' : 'light';
   const isDark = explorerTheme === 'dark';
 
   const palette = isDark
@@ -164,14 +165,13 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
   };
 
   const handleExportSvg = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    const bg = isDark ? '#0f1115' : '#fafaf8';
-    const cardBg = isDark ? '#161920' : '#ffffff';
-    const border = isDark ? '#2a2f3a' : '#e5e5e0';
-    const text = isDark ? '#f3f4f6' : '#141413';
-    const muted = isDark ? '#9ca3af' : '#6b6b66';
-    const accent = '#FC4628';
-    const ok = '#10b981';
+    const bg = palette.canvas;
+    const cardBg = palette.bg;
+    const border = palette.border;
+    const text = palette.text;
+    const muted = palette.muted;
+    const accent = palette.accent;
+    const ok = palette.ok;
 
     const esc = (s: string) =>
       String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -352,11 +352,11 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
               <span className="hidden sm:inline">SVG</span>
             </button>
 
-            {/* Close Modal */}
+            {/* Close Modal — color change only on hover, zero background */}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:bg-[var(--exp-surface)] transition-colors cursor-pointer"
+              className="p-1.5 text-[var(--exp-muted)] hover:text-[var(--exp-text)] bg-transparent transition-colors cursor-pointer"
               aria-label="Close diagram studio"
               title="Close (Esc)"
             >
