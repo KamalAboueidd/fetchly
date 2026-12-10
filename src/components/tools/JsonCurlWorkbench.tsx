@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Copy, Check, Download, AlertCircle, Braces, Terminal } from 'lucide-react';
+import { Copy, Check, Download, AlertCircle, Braces, Terminal, Sparkles, Trash2 } from 'lucide-react';
 import { toTypeScript, toZod, toDart } from '../../lib/models';
 import { parseCurlCommand, generateCodeFromCurl, type CodeTarget } from './curlParser';
 
@@ -27,7 +27,7 @@ const JSON_SAMPLES: { label: string; root: string; json: string }[] = [
     ),
   },
   {
-    label: 'E-Commerce',
+    label: 'Product',
     root: 'Product',
     json: JSON.stringify(
       {
@@ -43,7 +43,7 @@ const JSON_SAMPLES: { label: string; root: string; json: string }[] = [
     ),
   },
   {
-    label: 'User Profile',
+    label: 'User',
     root: 'UserProfile',
     json: JSON.stringify(
       {
@@ -61,7 +61,7 @@ const JSON_SAMPLES: { label: string; root: string; json: string }[] = [
 
 const CURL_SAMPLES: { label: string; cmd: string }[] = [
   {
-    label: 'GET Weather',
+    label: 'GET Request',
     cmd: `curl -X GET "https://api.open-meteo.com/v1/forecast?latitude=31.2001&longitude=29.9187&current_weather=true" -H "Accept: application/json"`,
   },
   {
@@ -69,10 +69,20 @@ const CURL_SAMPLES: { label: string; cmd: string }[] = [
     cmd: `curl -X POST "https://jsonplaceholder.typicode.com/posts" \\\n  -H "Content-Type: application/json" \\\n  -d '{"title":"Fetchly","body":"Hello world","userId":1}'`,
   },
   {
-    label: 'Bearer Auth',
+    label: 'With API Token',
     cmd: `curl "https://api.github.com/user/repos?per_page=10" \\\n  -H "Authorization: Bearer YOUR_TOKEN" \\\n  -H "Accept: application/vnd.github+json"`,
   },
 ];
+
+const OUTPUT_HINTS: Record<ModelTarget | CodeTarget, string> = {
+  typescript: 'Paste into a .ts file for full editor autocomplete and type safety.',
+  zod: 'Runtime validation schema — safely validates incoming API data.',
+  dart: 'Ready-to-use Flutter/Dart model class with automatic fromJson() parsing.',
+  javascript: 'Modern native fetch() snippet — works in browsers and Node.js 18+.',
+  react: 'Reusable React hook with loading, error state, and AbortController cleanup.',
+  flutter: 'Async Dart function using package:http — ready for your Flutter repository.',
+  python: 'Clean Python requests snippet with status checking and timeout.',
+};
 
 export const JsonCurlWorkbench: React.FC = () => {
   const [mode, setMode] = useState<WorkbenchMode>('json');
@@ -90,7 +100,9 @@ export const JsonCurlWorkbench: React.FC = () => {
 
   const modelOutput = useMemo(() => {
     const trimmed = jsonInput.trim();
-    if (!trimmed) return { ok: false as const, error: 'Paste valid JSON to generate models.' };
+    if (!trimmed) {
+      return { ok: false as const, error: 'Paste any JSON response on the left — or click a sample button above.' };
+    }
     try {
       const parsed = JSON.parse(trimmed);
       const safeRoot = (rootName.trim() || 'ApiResponse').replace(/[^a-zA-Z0-9_]/g, '') || 'ApiResponse';
@@ -104,7 +116,7 @@ export const JsonCurlWorkbench: React.FC = () => {
     } catch (err) {
       return {
         ok: false as const,
-        error: err instanceof Error ? `Invalid JSON: ${err.message}` : 'Invalid JSON payload.',
+        error: err instanceof Error ? `Invalid JSON: ${err.message}` : 'Invalid JSON format.',
       };
     }
   }, [jsonInput, rootName, modelTarget]);
@@ -127,6 +139,17 @@ export const JsonCurlWorkbench: React.FC = () => {
       : curlOutput.ok
       ? curlOutput.code
       : '';
+
+  const activeHint = mode === 'json' ? OUTPUT_HINTS[modelTarget] : OUTPUT_HINTS[codeTarget];
+
+  const handleFormatJson = () => {
+    try {
+      const parsed = JSON.parse(jsonInput);
+      setJsonInput(JSON.stringify(parsed, null, 2));
+    } catch {
+      // ignore invalid json
+    }
+  };
 
   const handleCopy = async () => {
     if (!activeCode) return;
@@ -168,90 +191,132 @@ export const JsonCurlWorkbench: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Mode Switcher Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <div className="inline-flex items-center gap-5" role="tablist" aria-label="Converter mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'json'}
-            onClick={() => setMode('json')}
-            className={`inline-flex items-center gap-2 text-sm font-semibold pb-1 border-b-2 transition-colors cursor-pointer ${
-              mode === 'json'
-                ? 'border-[var(--accent)] text-[var(--text)]'
-                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Braces size={15} className={mode === 'json' ? 'text-[var(--accent)]' : ''} />
-            <span>JSON → Models</span>
-          </button>
+      {/* Clear Visual Mode Selector (Explains each tool in plain English) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="tablist" aria-label="Choose converter tool">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'json'}
+          onClick={() => setMode('json')}
+          className={`text-left p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+            mode === 'json'
+              ? 'border-[var(--accent)] bg-[var(--surface)]'
+              : 'border-[var(--border)] bg-[var(--surface)]/60 hover:border-[var(--text)]/25'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-bold text-[var(--text)]">
+              <Braces size={16} className={mode === 'json' ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'} />
+              <span>JSON → Data Models</span>
+            </span>
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">TS · Zod · Dart</span>
+          </div>
+          <p className="mt-1.5 text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
+            Have a JSON response from an API? Paste it here to generate clean TypeScript interfaces, Zod schemas, or Flutter Dart classes automatically.
+          </p>
+        </button>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'curl'}
-            onClick={() => setMode('curl')}
-            className={`inline-flex items-center gap-2 text-sm font-semibold pb-1 border-b-2 transition-colors cursor-pointer ${
-              mode === 'curl'
-                ? 'border-[var(--accent)] text-[var(--text)]'
-                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            <Terminal size={15} className={mode === 'curl' ? 'text-[var(--accent)]' : ''} />
-            <span>cURL → Code</span>
-          </button>
-        </div>
-
-        {/* Sample Presets */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase">Samples:</span>
-          {mode === 'json'
-            ? JSON_SAMPLES.map((s) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() => {
-                    setJsonInput(s.json);
-                    setRootName(s.root);
-                  }}
-                  className="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] font-medium transition-colors cursor-pointer"
-                >
-                  {s.label}
-                </button>
-              ))
-            : CURL_SAMPLES.map((s) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() => setCurlInput(s.cmd)}
-                  className="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] font-medium transition-colors cursor-pointer"
-                >
-                  {s.label}
-                </button>
-              ))}
-        </div>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'curl'}
+          onClick={() => setMode('curl')}
+          className={`text-left p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer ${
+            mode === 'curl'
+              ? 'border-[var(--accent)] bg-[var(--surface)]'
+              : 'border-[var(--border)] bg-[var(--surface)]/60 hover:border-[var(--text)]/25'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-bold text-[var(--text)]">
+              <Terminal size={16} className={mode === 'curl' ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'} />
+              <span>cURL → Working App Code</span>
+            </span>
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">JS · React · Flutter · Py</span>
+          </div>
+          <p className="mt-1.5 text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
+            Copied a terminal <code className="font-mono text-[var(--text)]">curl</code> example from API docs? Convert it into ready-to-run code for your app.
+          </p>
+        </button>
       </div>
 
-      {/* Main 2-Column Responsive Workbench */}
+      {/* Main 2-Step Responsive Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* Left Pane: Input */}
+        {/* STEP 1: Input Pane */}
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex flex-col">
-          <div className="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              {mode === 'json' ? 'Input JSON' : 'Input cURL Command'}
-            </span>
+          <div className="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono font-bold text-[var(--accent)]">STEP 1</span>
+              <span className="text-xs font-semibold text-[var(--text)]">
+                {mode === 'json' ? 'Paste your JSON' : 'Paste your cURL command'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 text-[11.5px] font-mono">
+              {mode === 'json' && (
+                <button
+                  type="button"
+                  onClick={handleFormatJson}
+                  className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  title="Prettify JSON"
+                >
+                  <Sparkles size={12} />
+                  <span>Format</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => (mode === 'json' ? setJsonInput('') : setCurlInput(''))}
+                className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-red-600 transition-colors cursor-pointer"
+                title="Clear input"
+              >
+                <Trash2 size={12} />
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Try a Sample + Optional Class Name Strip */}
+          <div className="px-4 py-2.5 border-b border-[var(--border)]/70 bg-[var(--bg)]/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] text-[var(--text-muted)] font-medium mr-1">Try example:</span>
+              {mode === 'json'
+                ? JSON_SAMPLES.map((s) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      onClick={() => {
+                        setJsonInput(s.json);
+                        setRootName(s.root);
+                      }}
+                      className="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                    >
+                      {s.label}
+                    </button>
+                  ))
+                : CURL_SAMPLES.map((s) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      onClick={() => setCurlInput(s.cmd)}
+                      className="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+            </div>
 
             {mode === 'json' && (
-              <div className="flex items-center gap-2">
-                <label htmlFor="root-type-name" className="text-[11px] font-mono text-[var(--text-muted)]">
-                  Root:
+              <div className="flex items-center gap-1.5">
+                <label htmlFor="root-type-name" className="text-[11px] text-[var(--text-muted)]">
+                  Model name:
                 </label>
                 <input
                   id="root-type-name"
                   type="text"
                   value={rootName}
                   onChange={(e) => setRootName(e.target.value)}
-                  className="w-36 h-7 px-2.5 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-xs font-mono text-[var(--text)] focus:outline-none focus:border-[var(--text)]/40"
+                  className="w-32 h-6 px-2 rounded-md bg-[var(--surface)] border border-[var(--border)] text-[11px] font-mono text-[var(--text)] focus:outline-none focus:border-[var(--text)]/40"
                 />
               </div>
             )}
@@ -265,10 +330,10 @@ export const JsonCurlWorkbench: React.FC = () => {
             aria-label={mode === 'json' ? 'JSON input' : 'cURL command input'}
             placeholder={
               mode === 'json'
-                ? '{\n  "id": 1,\n  "name": "Fetchly"\n}'
-                : 'curl -X GET "https://api.example.com/v1/data" -H "Accept: application/json"'
+                ? 'Paste any JSON response here, e.g.:\n{\n  "id": 1,\n  "name": "Fetchly"\n}'
+                : 'Paste any cURL command here, e.g.:\ncurl -X GET "https://api.example.com/v1/data"'
             }
-            className="flex-1 w-full p-4 bg-transparent font-mono text-xs sm:text-[13px] text-[var(--text)] leading-relaxed focus:outline-none resize-none min-h-[300px] lg:min-h-[420px]"
+            className="flex-1 w-full p-4 bg-transparent font-mono text-xs sm:text-[13px] text-[var(--text)] leading-relaxed focus:outline-none resize-none min-h-[280px] lg:min-h-[390px]"
           />
 
           {/* Parsed summary bar for cURL */}
@@ -279,16 +344,16 @@ export const JsonCurlWorkbench: React.FC = () => {
                 {curlOutput.parsed.url}
               </span>
               <span>· {Object.keys(curlOutput.parsed.headers).length} headers</span>
-              {curlOutput.parsed.body && <span>· body</span>}
+              {curlOutput.parsed.body && <span>· JSON body</span>}
             </div>
           )}
         </div>
 
-        {/* Right Pane: Generated Output (Dark Code Surface) */}
+        {/* STEP 2: Output Pane (Dark Code Surface) */}
         <div className="rounded-2xl border border-[var(--code-border)] bg-[var(--code-bg)] overflow-hidden flex flex-col">
           <div className="px-4 py-3 border-b border-[var(--code-border)] flex flex-wrap items-center justify-between gap-3">
-            {/* Language Tabs — clean text-only active state */}
             <div className="flex items-center gap-3.5 text-xs font-mono">
+              <span className="text-[11px] font-bold text-[var(--accent)]">STEP 2</span>
               {mode === 'json'
                 ? ([
                     { id: 'typescript', label: 'TypeScript' },
@@ -329,7 +394,6 @@ export const JsonCurlWorkbench: React.FC = () => {
                   ))}
             </div>
 
-            {/* Copy + Download */}
             <div className="flex items-center gap-3 text-xs font-mono">
               <button
                 type="button"
@@ -338,7 +402,9 @@ export const JsonCurlWorkbench: React.FC = () => {
                 className="inline-flex items-center gap-1.5 text-[var(--code-muted)] hover:text-white disabled:opacity-40 transition-colors cursor-pointer"
               >
                 {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
-                <span className={copied ? 'text-emerald-400' : ''}>{copied ? 'Copied' : 'Copy'}</span>
+                <span className={copied ? 'text-emerald-400 font-semibold' : ''}>
+                  {copied ? 'Copied!' : 'Copy Code'}
+                </span>
               </button>
               <button
                 type="button"
@@ -353,7 +419,12 @@ export const JsonCurlWorkbench: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex-1 p-4 overflow-auto dark-scroll min-h-[300px] lg:min-h-[420px]">
+          {/* Plain-English explanation of what this output does */}
+          <div className="px-4 py-2 border-b border-[var(--code-border)]/70 text-[11.5px] text-[var(--code-muted)]">
+            {activeHint}
+          </div>
+
+          <div className="flex-1 p-4 overflow-auto dark-scroll min-h-[280px] lg:min-h-[390px]">
             {mode === 'json' && !modelOutput.ok ? (
               <p className="text-xs font-mono text-red-400 flex items-center gap-1.5">
                 <AlertCircle size={14} className="flex-shrink-0" />

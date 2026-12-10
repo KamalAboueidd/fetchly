@@ -5,7 +5,6 @@ export const navLinks: NavLink[] = [
   { label: 'Collections', href: '/collections' },
   { label: 'Explorer', href: '/explorer' },
   { label: 'Compiler', href: '/code/compiler/ide', external: true },
-  { label: 'Tools', href: '/tools' },
   { label: 'Ideas', href: '/ideas' },
   { label: 'Guide', href: '/guide' },
   { label: 'Docs', href: '/docs' },
