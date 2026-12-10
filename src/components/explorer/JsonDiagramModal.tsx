@@ -83,6 +83,33 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
 
   if (!open || typeof document === 'undefined') return null;
 
+  const explorerTheme =
+    document.querySelector('.explorer-workspace')?.getAttribute('data-theme') ||
+    (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const isDark = explorerTheme === 'dark';
+
+  const palette = isDark
+    ? {
+        bg: '#0D1117',
+        surface: '#161B22',
+        canvas: '#0A0D12',
+        border: '#2B313C',
+        text: '#F0F6FC',
+        muted: '#8B949E',
+        accent: '#FC4628',
+        ok: '#34D399',
+      }
+    : {
+        bg: '#FFFFFF',
+        surface: '#F7F7F4',
+        canvas: '#FAFAF8',
+        border: '#E5E5E0',
+        text: '#141413',
+        muted: '#6B6B66',
+        accent: '#FC4628',
+        ok: '#059669',
+      };
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.1 : -0.1;
@@ -177,9 +204,9 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
   };
 
   const valueColor = (kind: NodeRow['kind']) => {
-    if (kind === 'string') return 'var(--ok, #10b981)';
-    if (kind === 'number' || kind === 'boolean') return 'var(--exp-accent, #FC4628)';
-    return 'var(--exp-muted, #8c8c85)';
+    if (kind === 'string') return palette.ok;
+    if (kind === 'number' || kind === 'boolean') return palette.accent;
+    return palette.muted;
   };
 
   const hasSearch = search.trim().length > 0;
@@ -189,7 +216,19 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-5 bg-black/55 backdrop-blur-[2px]"
+      className="explorer-workspace fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-5 bg-black/60 backdrop-blur-[2px]"
+      data-theme={explorerTheme}
+      style={
+        {
+          '--exp-bg': palette.bg,
+          '--exp-surface': palette.surface,
+          '--exp-border': palette.border,
+          '--exp-text': palette.text,
+          '--exp-muted': palette.muted,
+          '--exp-accent': palette.accent,
+          '--ok': palette.ok,
+        } as React.CSSProperties
+      }
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -197,9 +236,15 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
       aria-modal="true"
       aria-label="JSON Response Diagram Studio"
     >
-      <div className="w-[98vw] sm:w-[94vw] max-w-[1440px] h-[92vh] sm:h-[88vh] rounded-2xl border border-[var(--exp-border)] bg-[var(--exp-bg)] shadow-[0_24px_80px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col select-none">
+      <div
+        className="w-[98vw] sm:w-[94vw] max-w-[1440px] h-[92vh] sm:h-[88vh] rounded-2xl border shadow-[0_24px_80px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col select-none"
+        style={{ backgroundColor: palette.bg, borderColor: palette.border, color: palette.text }}
+      >
         {/* Top Studio Bar */}
-        <div className="px-4 sm:px-5 py-3 border-b border-[var(--exp-border)] bg-[var(--exp-bg)] flex flex-wrap items-center justify-between gap-3">
+        <div
+          className="px-4 sm:px-5 py-3 border-b flex flex-wrap items-center justify-between gap-3"
+          style={{ backgroundColor: palette.bg, borderColor: palette.border }}
+        >
           <div className="flex items-center gap-2.5 min-w-0">
             <GitBranch size={16} className="text-[var(--exp-accent)] flex-shrink-0" />
             <div className="min-w-0">
@@ -311,11 +356,12 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className={`relative flex-1 min-h-0 overflow-hidden bg-[var(--exp-surface)]/35 touch-none ${
+            className={`relative flex-1 min-h-0 overflow-hidden touch-none ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             style={{
-              backgroundImage: 'radial-gradient(var(--exp-border) 1px, transparent 1px)',
+              backgroundColor: palette.canvas,
+              backgroundImage: `radial-gradient(${palette.border} 1px, transparent 1px)`,
               backgroundSize: '20px 20px',
             }}
           >
@@ -338,11 +384,11 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                       <path
                         d={d}
                         fill="none"
-                        stroke={isSelectedEdge ? 'var(--exp-accent)' : 'var(--exp-border)'}
+                        stroke={isSelectedEdge ? palette.accent : palette.border}
                         strokeWidth={isSelectedEdge ? 2 : 1.5}
                       />
-                      <circle cx={e.fromX} cy={e.fromY} r={2.8} fill="var(--exp-accent)" />
-                      <circle cx={e.toX} cy={e.toY} r={2.8} fill="var(--exp-muted)" />
+                      <circle cx={e.fromX} cy={e.fromY} r={2.8} fill={palette.accent} />
+                      <circle cx={e.toX} cy={e.toY} r={2.8} fill={palette.muted} />
                     </g>
                   );
                 })}
@@ -369,11 +415,11 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                         width={node.width}
                         height={node.height}
                         rx={10}
-                        fill="var(--exp-bg)"
+                        fill={palette.bg}
                         stroke={
                           isSelected || (hasSearch && isMatch) || node.path.length === 0
-                            ? 'var(--exp-accent)'
-                            : 'var(--exp-border)'
+                            ? palette.accent
+                            : palette.border
                         }
                         strokeWidth={isSelected || (hasSearch && isMatch) ? 2 : node.path.length === 0 ? 1.5 : 1}
                       />
@@ -382,7 +428,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                         y1={HEADER_HEIGHT}
                         x2={node.width}
                         y2={HEADER_HEIGHT}
-                        stroke="var(--exp-border)"
+                        stroke={palette.border}
                         strokeWidth={1}
                       />
                       <text
@@ -393,8 +439,8 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                         fontFamily="JetBrains Mono, ui-monospace, monospace"
                         fill={
                           isSelected || node.path.length === 0
-                            ? 'var(--exp-accent)'
-                            : 'var(--exp-text)'
+                            ? palette.accent
+                            : palette.text
                         }
                       >
                         {node.title}
@@ -406,7 +452,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                           textAnchor="end"
                           fontSize={10}
                           fontFamily="JetBrains Mono, ui-monospace, monospace"
-                          fill="var(--exp-muted)"
+                          fill={palette.muted}
                         >
                           {node.badge}
                         </text>
@@ -421,7 +467,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
                               y={y}
                               fontSize={10.5}
                               fontFamily="JetBrains Mono, ui-monospace, monospace"
-                              fill="var(--exp-muted)"
+                              fill={palette.muted}
                             >
                               {truncateText(row.key, 14)}:
                             </text>
