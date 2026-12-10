@@ -30,7 +30,7 @@ function getInitialTheme(): 'light' | 'dark' {
       if (saved === 'dark' || saved === 'light') return saved;
     } catch {}
   }
-  return 'light';
+  return 'dark';
 }
 
 export const explorerStore = proxy<ExplorerStore>({
