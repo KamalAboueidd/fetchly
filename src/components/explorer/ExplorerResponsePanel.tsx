@@ -15,6 +15,7 @@ import { Button } from '../ui/Button';
 import { PROXY_READY } from '../../config';
 import { safeExternalHref } from '../../lib/external-link';
 import { JsonTreeViewer } from './JsonTreeViewer';
+import { JsonDiagramViewer } from './JsonDiagramViewer';
 import { tryParseJson } from './jsonPathUtils';
 
 export interface LiveResponse {
@@ -50,7 +51,7 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   onSendViaProxy,
   onResetUrl,
 }) => {
-  const [activeTab, setActiveTab] = useState<'body' | 'tree' | 'headers'>('body');
+  const [activeTab, setActiveTab] = useState<'body' | 'tree' | 'diagram' | 'headers'>('body');
   const [copied, setCopied] = useState(false);
   const [copiedCurl, setCopiedCurl] = useState(false);
   const [showRawHtml, setShowRawHtml] = useState(false);
@@ -196,6 +197,18 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
                   >
                     Tree
                   </button>
+                  <span className="text-[var(--exp-border)] font-bold">/</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('diagram')}
+                    className={`text-[11px] font-mono transition-colors duration-150 cursor-pointer ${
+                      activeTab === 'diagram'
+                        ? 'text-[var(--exp-accent)] font-bold'
+                        : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
+                    }`}
+                  >
+                    Diagram
+                  </button>
                 </>
               )}
               <span className="text-[var(--exp-border)] font-bold">/</span>
@@ -246,7 +259,11 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
       </div>
 
       {/* Panel Content Body */}
-      <div className="p-4 font-mono text-xs max-h-[420px] overflow-y-auto dark-scroll select-all">
+      <div
+        className={`p-4 font-mono text-xs overflow-y-auto dark-scroll ${
+          activeTab === 'diagram' ? 'max-h-none select-none' : 'max-h-[420px] select-all'
+        }`}
+      >
         {isLoading ? (
           <div className="space-y-3 font-mono text-xs select-none">
             <div className="text-[var(--exp-accent)] font-semibold text-[11px]">
@@ -453,9 +470,11 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               </div>
             )}
 
-            {activeTab === 'tree' && parsedJson !== null ? (
+            {activeTab === 'diagram' && parsedJson !== null ? (
+              <JsonDiagramViewer data={parsedJson} />
+            ) : activeTab === 'tree' && parsedJson !== null ? (
               <JsonTreeViewer data={parsedJson} />
-            ) : activeTab === 'body' || (activeTab === 'tree' && parsedJson === null) ? (
+            ) : activeTab === 'body' || ((activeTab === 'tree' || activeTab === 'diagram') && parsedJson === null) ? (
               isValidationFail ? null : isHtmlResponse && !showRawHtml ? null : (
                 <pre className="text-[var(--exp-text)] whitespace-pre-wrap break-words leading-relaxed">
                   {response.body.length > 150000
