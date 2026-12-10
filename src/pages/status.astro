@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar/Navbar';
 import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import StatusTable from '../components/status/StatusTable';
 import { StatusHeroBanner } from '../components/status/StatusHeroBanner';
+import { IdeasHairlineFigure } from '../components/ideas/IdeasHairlineFigure';
 import apisRaw from '../data/fetchly-apis.json';
 import { readHistory, isVerified, recentRuns, latestResult } from '../lib/status';
 import type { ApiEntry } from '../types/api';
@@ -101,39 +103,51 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
 
 <Layout
   title="Fetchly Status & Live API Health Dashboard | حالة فيتشلي"
-  description="Real-time global health status, automated synthetic edge probes, latency benchmarks, and CORS verification across 800 public APIs."
+  description={`Real-time global health status, automated synthetic edge probes, latency benchmarks, and CORS verification across ${totalApis} free public APIs.`}
   keywords="fetchly status, حالة فيتشلي, public api status, api health dashboard, api uptime, api latency test, fetchly api"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Status', url: '/status' },
+  ]}
 >
   <Navbar client:load />
 
-  <main class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-28 sm:pt-36 pb-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      
-      {/* Top Header */}
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-b border-[var(--border)] pb-8">
-        <div class="max-w-xl">
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)] font-sans">
-            System & API Health Dashboard
-          </h1>
-          <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
-            Automated synthetic probes run across our global edge network to verify uptime, CORS headers, latency benchmarks, and payload schemas for every public API in the catalog.
-          </p>
-        </div>
+  <main id="main-content" class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-32 pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-        {/* Right Column: Workflow Illustration above Explorer button */}
-        <div class="flex flex-col items-center md:items-end gap-2 shrink-0">
-          <img
-            src="/status-workflow.png"
-            alt="API live testing flow: Send request -> 200 OK -> Copy code"
-            class="w-60 sm:w-72 md:w-80 object-contain pointer-events-none"
-          />
-          <a
-            href="/explorer"
-            class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 transition-all shadow-md shadow-orange-500/20 no-underline inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>Open Explorer</span>
-            <span>&rarr;</span>
-          </a>
+      {/* Top Header */}
+      <div class="border-b border-[var(--border)]/70 pb-10">
+        <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Status' }]} className="mb-5" />
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+              Live Health &amp; Uptime
+            </span>
+            <h1 class="mt-2.5 text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08]">
+              System &amp; API Health
+            </h1>
+            <p class="mt-3.5 text-sm sm:text-base text-[var(--text-muted)] font-medium leading-relaxed">
+              Automated synthetic probes run across our global edge network to verify uptime, CORS headers, latency benchmarks, and payload schemas for all {totalApis.toLocaleString('en-US')} curated APIs.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/explorer"
+                class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-[#111111] text-white text-xs sm:text-sm font-semibold hover:bg-[#2A2A2A] transition-colors no-underline"
+              >
+                <span>Open Explorer</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <span class="text-xs font-mono text-[var(--text-muted)]">
+                Last sync · {lastUpdated}
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Hairline Telemetry Plot Figure */}
+          <div class="flex items-center justify-center md:justify-end shrink-0 select-none">
+            <IdeasHairlineFigure client:load figure="plot" size="md" label="Live API telemetry plot" />
+          </div>
         </div>
       </div>
 
@@ -146,19 +160,19 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
         avgLatency={avgLatency}
       />
 
-      {/* 4 Metric Stats (No background, no card border, simple divider lines) */}
-      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-y border-[var(--border)] py-6">
+      {/* 4 Metric Stats (Clean Responsive Hairline Grid) */}
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-[var(--border)]">
         {/* Metric 1 */}
-        <div class="py-2 px-4 sm:px-6 first:pl-0 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+        <div class="py-5 pr-4 sm:px-6 lg:pl-0 border-r border-b lg:border-b-0 border-[var(--border)] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
               Monitored APIs
             </span>
-            <span class="text-[11px] font-mono font-bold text-[var(--accent)]">
+            <span class="text-[10.5px] font-mono font-bold text-[var(--accent)]">
               Catalog
             </span>
           </div>
-          <div class="text-3xl font-extrabold tracking-tight text-[var(--text)] font-mono">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-mono">
             {totalApis}
           </div>
           <p class="text-xs text-[var(--text-muted)]">
@@ -167,17 +181,17 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
         </div>
 
         {/* Metric 2 */}
-        <div class="py-2 px-4 sm:px-6 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+        <div class="py-5 pl-4 sm:px-6 border-b lg:border-b-0 lg:border-r border-[var(--border)] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
               Health Rate
             </span>
-            <span class="text-[11px] font-mono font-bold text-emerald-500">
+            <span class="text-[10.5px] font-mono font-bold text-emerald-600">
               Verified
             </span>
           </div>
-          <div class="text-3xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono">
-            {passingCount}<span class="text-lg text-[var(--text-muted)] font-normal">/{totalApis}</span>
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-emerald-600 font-mono">
+            {passingCount}<span class="text-base sm:text-lg text-[var(--text-muted)] font-normal">/{totalApis}</span>
           </div>
           <p class="text-xs text-[var(--text-muted)]">
             Healthy live HTTP endpoints
@@ -185,16 +199,16 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
         </div>
 
         {/* Metric 3 */}
-        <div class="py-2 px-4 sm:px-6 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+        <div class="py-5 pr-4 sm:px-6 border-r border-[var(--border)] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
               Global Latency
             </span>
-            <span class="text-[11px] font-mono font-bold text-blue-500">
+            <span class="text-[10.5px] font-mono font-bold text-[var(--text-muted)]">
               Edge
             </span>
           </div>
-          <div class="text-3xl font-extrabold tracking-tight text-[var(--text)] font-mono">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-mono">
             {avgLatency} <span class="text-sm font-normal text-[var(--text-muted)]">ms</span>
           </div>
           <p class="text-xs text-[var(--text-muted)]">
@@ -203,16 +217,16 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
         </div>
 
         {/* Metric 4 */}
-        <div class="py-2 px-4 sm:px-6 last:pr-0 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+        <div class="py-5 pl-4 sm:px-6 lg:pr-0 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
               Zero-Auth Public
             </span>
-            <span class="text-[11px] font-mono font-bold text-amber-500">
-              Free Access
+            <span class="text-[10.5px] font-mono font-bold text-[var(--accent)]">
+              No Key
             </span>
           </div>
-          <div class="text-3xl font-extrabold tracking-tight text-[var(--text)] font-mono">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-mono">
             {noAuthCount}
           </div>
           <p class="text-xs text-[var(--text-muted)]">
@@ -278,10 +292,34 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
           {/* Service 4 */}
           <div class="py-3.5 flex items-center justify-between">
             <div class="space-y-0.5">
+              <div class="font-semibold text-[var(--text)]">Build with Fetchly AI &amp; Code Generator</div>
+              <div class="text-[11px] text-[var(--text-muted)]">Schema-grounded multi-stack integration code synthesis</div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Operational
+            </span>
+          </div>
+
+          {/* Service 5 */}
+          <div class="py-3.5 flex items-center justify-between">
+            <div class="space-y-0.5">
+              <div class="font-semibold text-[var(--text)]">Fetchly Online IDE &amp; Compiler</div>
+              <div class="text-[11px] text-[var(--text-muted)]">In-browser JS/TS, Pyodide WASM, and GCC/JDK execution</div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Operational
+            </span>
+          </div>
+
+          {/* Service 6 */}
+          <div class="py-3.5 flex items-center justify-between">
+            <div class="space-y-0.5">
               <div class="font-semibold text-[var(--text)]">Synthetic Health Check Automation</div>
               <div class="text-[11px] text-[var(--text-muted)]">Scheduled daily endpoint verification bots</div>
             </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-500">
+            <span class="inline-flex items-center gap-1.5 text-xs font-sans font-bold text-emerald-600">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
               Operational
             </span>
@@ -312,32 +350,40 @@ const uptimeDays = Array.from({ length: 60 }).map((_, idx) => {
         <StatusTable client:load items={apiStats} pageSize={25} />
       </section>
 
-      {/* System Methodology & Transparency FAQ Box */}
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4 text-xs text-[var(--text-muted)] leading-relaxed">
-        <h3 class="text-sm font-bold text-[var(--text)] uppercase tracking-wider font-mono">
-          Synthetic Probing Methodology
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <h4 class="font-semibold text-[var(--text)] mb-1">How probes run</h4>
-            <p>
-              Automated synthetic HTTP requests are dispatched on scheduled cycles from distributed Cloudflare edge workers, validating HTTP response codes, response latency, and CORS headers.
+      {/* System Methodology & Transparency (Clean 3-Column Hairline Grid) */}
+      <section class="pt-4 space-y-5">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+            Methodology
+          </span>
+          <h3 class="mt-1.5 text-xl font-bold tracking-tight text-[var(--text)]">
+            How we verify every endpoint
+          </h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--border)]">
+          <div class="p-6 border-r border-b border-[var(--border)] bg-[var(--bg)] space-y-2">
+            <span class="text-[11px] font-mono font-bold text-[var(--accent)]">01</span>
+            <h4 class="text-sm font-bold text-[var(--text)]">How probes run</h4>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              Automated synthetic HTTP requests run on scheduled cycles from distributed Cloudflare edge workers, validating HTTP status codes, latency, and CORS headers.
             </p>
           </div>
-          <div>
-            <h4 class="font-semibold text-[var(--text)] mb-1">Verified status rule</h4>
-            <p>
-              An API earns the <strong>Verified</strong> badge only when it succeeds across multiple consecutive automated runs on distinct days with zero downtime or payload failures.
+          <div class="p-6 border-r border-b border-[var(--border)] bg-[var(--bg)] space-y-2">
+            <span class="text-[11px] font-mono font-bold text-[var(--accent)]">02</span>
+            <h4 class="text-sm font-bold text-[var(--text)]">Verified status rule</h4>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              An API earns the <strong class="text-[var(--text)]">Verified</strong> badge only when it succeeds across consecutive automated runs on distinct days with zero payload failures.
             </p>
           </div>
-          <div>
-            <h4 class="font-semibold text-[var(--text)] mb-1">Rate limit safety</h4>
-            <p>
-              All synthetic tests adhere to documented provider rate limits and execute read-only GET requests without submitting state-changing payloads or exceeding free quotas.
+          <div class="p-6 border-r border-b border-[var(--border)] bg-[var(--bg)] space-y-2">
+            <span class="text-[11px] font-mono font-bold text-[var(--accent)]">03</span>
+            <h4 class="text-sm font-bold text-[var(--text)]">Rate limit safety</h4>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              All synthetic tests respect documented provider rate limits and execute read-only GET requests without submitting state-changing payloads or exceeding free quotas.
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
     </div>
   </main>

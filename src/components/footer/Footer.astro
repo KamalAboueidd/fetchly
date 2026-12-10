@@ -7,7 +7,7 @@ const cleanGithub = SITE.githubUrl ? SITE.githubUrl.replace(/\/+$/, '') : 'https
 const suggestUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml';
 const deadReportUrl = 'https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml';
 const licenseUrl = 'https://github.com/KamalAboueidd/fetchly/blob/main/LICENSE';
-const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
+const contactUrl = SITE.contactUrl || '/contact';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -249,8 +249,6 @@ const currentYear = new Date().getFullYear();
             <li>
               <a
                 href={contactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
                 Contact Maintainers
@@ -328,7 +326,7 @@ const currentYear = new Date().getFullYear();
       {SITE.supportUrl ? (
         <a href={SITE.supportUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
       ) : null}
-      <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
+      <a href={contactUrl} class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
       <a href={cleanGithub} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
     </div>
 

@@ -13,7 +13,7 @@ interface Props {
 const { className = '', dark = false, centered = false, showScrollToTop = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 const githubUrl = SITE.githubUrl || 'https://github.com/KamalAboueidd/fetchly';
-const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
+const contactUrl = SITE.contactUrl || '/contact';
 ---
 
 <footer
@@ -95,8 +95,6 @@ const contactUrl = SITE.contactUrl || 'https://www.kamalaboueidd.site/#contact';
       </a>
       <a
         href={contactUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         class="hover:text-[var(--accent)] transition-colors"
       >
         Contact

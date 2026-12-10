@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar/Navbar';
+import FooterMinimal from '../components/footer/FooterMinimal.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import { ContactForm } from '../components/contact/ContactForm';
+import { SITE } from '../config';
+---
+
+<Layout
+  title="Contact Fetchly — Suggest an API or Get in Touch | Fetchly"
+  description="Contact Kamal Abou Eid and the Fetchly team. Suggest a free public API, report a broken endpoint, share feedback, or reach out directly."
+  keywords="contact fetchly, suggest public api, report broken api, kamal abou eid contact, fetchly support"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact' },
+  ]}
+>
+  <Navbar client:load />
+
+  <main id="main-content" class="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-32 pb-20 sm:pb-28">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Contact' }]} className="mb-6" />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Left Column: Minimal Info & Direct Channels */}
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+              Contact
+            </span>
+            <h1 class="mt-2.5 text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.08]">
+              Get in touch.
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-[var(--text-muted)] font-medium leading-relaxed max-w-[40ch]">
+              Have a free API worth adding, spotted a broken endpoint, or want to collaborate? Pick how you&apos;d like us to reply and drop a note — it goes straight to Kamal&apos;s inbox.
+            </p>
+          </div>
+
+          {/* Direct Channels List (Clean Hairlines, No Heavy Boxes) */}
+          <div class="divide-y divide-[var(--border)] border-y border-[var(--border)] text-sm">
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                  Direct Email
+                </p>
+                <a
+                  href="mailto:kamalaboueidd@gmail.com"
+                  class="mt-0.5 inline-block font-mono text-xs sm:text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+                >
+                  kamalaboueidd@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                id="copy-contact-email"
+                class="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                  GitHub Repository
+                </p>
+                <a
+                  href={`${SITE.githubUrl}/issues`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-0.5 inline-block text-xs sm:text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+                >
+                  Open an Issue or Suggest an API ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="py-4">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold">
+                Typical Response
+              </p>
+              <p class="mt-0.5 text-xs sm:text-sm font-medium text-[var(--text)]">
+                Usually within 24–48 hours · Alexandria, Egypt
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Minimal Interactive Contact Form */}
+        <div class="lg:col-span-7">
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <FooterMinimal />
+
+  <script>
+    const btn = document.getElementById('copy-contact-email');
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('kamalaboueidd@gmail.com');
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+          }, 1800);
+        } catch {
+          // ignore
+        }
+      });
+    }
+  </script>
+</Layout>
