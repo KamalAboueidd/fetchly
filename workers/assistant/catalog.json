@@ -14291,5 +14291,1662 @@
     "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md",
     "free_limit": "Free public tier",
     "note": "Live npm registry metadata, dependencies, and latest version for yaml."
+  },
+  {
+    "id": "openf1-sessions",
+    "name": "OpenF1 Telemetry & Sessions",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://openf1.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openf1-drivers",
+    "name": "OpenF1 Drivers Directory",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://openf1.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "mlb-stats-teams",
+    "name": "MLB Official Stats API",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://statsapi.mlb.com/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nhl-web-standings",
+    "name": "NHL Official Standings API",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://github.com/Zmalski/NHL-API-Reference",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "chesscom-leaderboards",
+    "name": "Chess.com Leaderboards",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://www.chess.com/news/view/published-data-api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "chesscom-titled-gm",
+    "name": "Chess.com Grandmasters List",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.chess.com/news/view/published-data-api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "lichess-top-players",
+    "name": "Lichess Top Players",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://lichess.org/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "lichess-daily-puzzle",
+    "name": "Lichess Daily Chess Puzzle",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://lichess.org/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "worldbank-countries",
+    "name": "World Bank Countries Directory",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "worldbank-population",
+    "name": "World Bank Population Stats",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "uk-police-forces",
+    "name": "UK Police Forces API",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://data.police.uk/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "uk-police-crime-categories",
+    "name": "UK Police Crime Categories",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://data.police.uk/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "us-treasury-debt",
+    "name": "US Treasury Debt to the Penny",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "us-treasury-exchange-rates",
+    "name": "US Treasury Reporting Rates",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "us-federal-register",
+    "name": "US Federal Register Documents",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "brazil-ibge-states",
+    "name": "Brazil IBGE States & Regions",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "docs": "https://servicodados.ibge.gov.br/api/docs/localidades",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nhtsa-vin-decoder",
+    "name": "US NHTSA VIN Decoder",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "docs": "https://vpic.nhtsa.dot.gov/api/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openalex-institutions",
+    "name": "OpenAlex Universities & Institutions",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://docs.openalex.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "pubmed-esearch",
+    "name": "NIH PubMed E-Utilities",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "orcid-public-search",
+    "name": "ORCID Researcher Registry",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://info.orcid.org/documentation/api-tutorials/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "zenodo-records",
+    "name": "CERN Zenodo Research Records",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://developers.zenodo.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "gbif-species",
+    "name": "GBIF Global Biodiversity API",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.gbif.org/developer/summary",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "inaturalist-taxa",
+    "name": "iNaturalist Species & Observations",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://api.inaturalist.org/v1/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "tfl-tube-status",
+    "name": "Transport for London Tube Status",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://api.tfl.gov.uk/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "tfl-bikepoint",
+    "name": "London Santander BikePoints",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://api.tfl.gov.uk/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "citybikes-networks",
+    "name": "CityBikes Global Bike-Share",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://api.citybik.es/v2/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "irail-stations",
+    "name": "iRail Belgian Railway Stations",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://docs.irail.be/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "swiss-transport-stations",
+    "name": "Swiss Public Transport API",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://transport.opendata.ch/docs.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "aviationweather-metar",
+    "name": "NOAA Aviation Weather METAR",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "docs": "https://aviationweather.gov/data/api/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "aviationweather-airport",
+    "name": "NOAA Global Airports Info",
+    "category": "Aviation & Transit",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://aviationweather.gov/data/api/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "vercel-status-api",
+    "name": "Vercel Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.vercel-status.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "discord-status-api",
+    "name": "Discord Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://discordstatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openai-status-api",
+    "name": "OpenAI Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://status.openai.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "anthropic-status-api",
+    "name": "Anthropic Claude Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://status.anthropic.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "npm-status-api",
+    "name": "npm Registry Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.npmjs.org/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "netlify-status-api",
+    "name": "Netlify Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.netlifystatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "supabase-status-api",
+    "name": "Supabase Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.supabase.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "digitalocean-status-api",
+    "name": "DigitalOcean Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.digitalocean.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "render-status-api",
+    "name": "Render Cloud Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.render.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "atlassian-status-api",
+    "name": "Atlassian Jira & Bitbucket Status",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.atlassian.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "reddit-status-api",
+    "name": "Reddit Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.redditstatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "twilio-status-api",
+    "name": "Twilio Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.twilio.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "figma-status-api",
+    "name": "Figma Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.figma.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openbeautyfacts-product",
+    "name": "Open Beauty Facts API",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "docs": "https://world.openbeautyfacts.org/data",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nih-rxnorm-drugs",
+    "name": "NIH RxNorm Medication API",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "docs": "https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nih-clinical-tables-conditions",
+    "name": "NIH Medical Conditions API",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/conditions/v3/doc.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nih-clinical-tables-icd10",
+    "name": "NIH ICD-10-CM Codes API",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/icd10cm/v3/doc.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openfda-food-recalls",
+    "name": "openFDA Food Enforcement Recalls",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://open.fda.gov/apis/food/enforcement/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openfda-device-events",
+    "name": "openFDA Medical Device Recalls",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://open.fda.gov/apis/device/recall/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "who-gho-indicators",
+    "name": "WHO Global Health Observatory",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://www.who.int/data/gho/info/gho-odata-api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "musicbrainz-artists",
+    "name": "MusicBrainz Open Music Encyclopedia",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://musicbrainz.org/doc/MusicBrainz_API",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "itunes-search-api",
+    "name": "Apple iTunes Search API",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "docs": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "deezer-chart-api",
+    "name": "Deezer Public Charts API",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "docs": "https://developers.deezer.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "lrclib-lyrics",
+    "name": "LRCLIB Synced Lyrics API",
+    "category": "Music & Audio",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "docs": "https://lrclib.net/docs",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "wikipedia-onthisday",
+    "name": "Wikipedia On This Day in History",
+    "category": "Language",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter",
+      "ai-chatbot"
+    ],
+    "docs": "https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "languagetool-languages",
+    "name": "LanguageTool Supported Languages",
+    "category": "Language",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot"
+    ],
+    "docs": "https://languagetool.org/http-api/swagger-ui/#!/default/get_languages",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "packagist-php-api",
+    "name": "Packagist Composer PHP Registry",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://packagist.org/apidoc",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nuget-search-api",
+    "name": "NuGet .NET Package Search API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://learn.microsoft.com/en-us/nuget/api/overview",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "gitlab-public-projects",
+    "name": "GitLab Public Projects API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://docs.gitlab.com/ee/api/projects.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "hn-algolia-search",
+    "name": "Hacker News Algolia Search",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter",
+      "ai-chatbot"
+    ],
+    "docs": "https://hn.algolia.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "stackoverflow-questions",
+    "name": "Stack Exchange Questions API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://api.stackexchange.com/docs",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "cloudflare-dns-doh",
+    "name": "Cloudflare DNS-over-HTTPS JSON",
+    "category": "Network",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "rdap-domain-lookup",
+    "name": "RDAP Official Domain WHOIS",
+    "category": "Security",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://about.rdap.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "cheapshark-stores",
+    "name": "CheapShark Digital Stores List",
+    "category": "E-Commerce",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "docs": "https://apidocs.cheapshark.com/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "defillama-protocols",
+    "name": "DeFiLlama TVL & Protocols",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://defillama.com/docs/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "themealdb-categories",
+    "name": "TheMealDB Meal Categories",
+    "category": "Food & Drink",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "docs": "https://www.themealdb.com/api.php",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "scryfall-cards",
+    "name": "Scryfall Magic: The Gathering API",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://scryfall.com/docs/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "archive-org-search",
+    "name": "Internet Archive Advanced Search",
+    "category": "Images & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://archive.org/developers/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "wikimedia-featured-image",
+    "name": "Wikimedia Picture of the Day",
+    "category": "Images & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://api.wikimedia.org/wiki/Feed_API/Reference/Featured_content",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "hebcal-holidays",
+    "name": "Hebcal Public Holidays & Calendar",
+    "category": "Calendar",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://www.hebcal.com/home/developer-apis",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openholidays-api",
+    "name": "OpenHolidays European Public Holidays",
+    "category": "Calendar",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "docs": "https://openholidaysapi.org/swagger/index.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "ip-api-json",
+    "name": "ipwho.is Geolocation & ASN",
+    "category": "Location",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "flutter",
+      "portfolio"
+    ],
+    "docs": "https://ipwhois.io/documentation",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "microlink-metadata",
+    "name": "Microlink URL Metadata & OG Preview",
+    "category": "Productivity",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://microlink.io/docs/api/getting-started/overview",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "noaa-space-weather-kp",
+    "name": "NOAA Planetary K-Index Space Weather",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.swpc.noaa.gov/content/data-access",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nasa-eonet-events",
+    "name": "NASA EONET Natural Events Tracker",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "docs": "https://eonet.gsfc.nasa.gov/docs/v3",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nasa-images-search",
+    "name": "NASA Image and Video Library",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "dropbox-status-api",
+    "name": "Dropbox Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.dropbox.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "zoom-status-api",
+    "name": "Zoom Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.zoom.us/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "sentry-status-api",
+    "name": "Sentry Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.sentry.io/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "mongodb-status-api",
+    "name": "MongoDB Atlas Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.mongodb.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "planetscale-status-api",
+    "name": "PlanetScale Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://www.planetscalestatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "upstash-status-api",
+    "name": "Upstash Redis Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.upstash.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "groq-status-api",
+    "name": "Groq Cloud Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://groqstatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "clerk-status-api",
+    "name": "Clerk Auth Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.clerk.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "resend-status-api",
+    "name": "Resend Email Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://resend-status.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "postman-status-api",
+    "name": "Postman Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://status.postman.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "linear-status-api",
+    "name": "Linear Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://linearstatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "shopify-status-api",
+    "name": "Shopify Status API",
+    "category": "Cloud & Status",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "docs": "https://www.shopifystatus.com/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "homebrew-formulae-api",
+    "name": "Homebrew macOS Formulae API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://formulae.brew.sh/docs/api/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "homebrew-casks-api",
+    "name": "Homebrew Casks Apps API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://formulae.brew.sh/docs/api/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "go-proxy-module-api",
+    "name": "Go Module Proxy (proxy.golang.org)",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://go.dev/ref/mod#goproxy-protocol",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "wordpress-plugins-api",
+    "name": "WordPress.org Plugins Directory API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://codex.wordpress.org/WordPress.org_API",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "vscode-marketplace-health",
+    "name": "Open VSX Extensions Registry",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://open-vsx.org/swagger-ui/index.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "docker-hub-official",
+    "name": "Docker Hub Public Repositories API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://docs.docker.com/docker-hub/api/latest/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "mozilla-mdn-search",
+    "name": "MDN Web Docs Search API",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://developer.mozilla.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "github-octocat-repos",
+    "name": "GitHub Public Repositories Search",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://docs.github.com/en/rest/search/search",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nodejs-releases-index",
+    "name": "Node.js Official Releases Index",
+    "category": "Dev Tools",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://nodejs.org/en/download",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openrouter-models-api",
+    "name": "OpenRouter LLM Models Directory",
+    "category": "AI & ML",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://openrouter.ai/docs/api-reference/list-available-models",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "wikidata-sparql-entities",
+    "name": "Wikimedia Commons Media Search",
+    "category": "Images & Media",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://www.mediawiki.org/wiki/API:Main_page",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openalex-authors",
+    "name": "OpenAlex Researchers & Authors",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://docs.openalex.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openalex-topics",
+    "name": "OpenAlex Scientific Topics",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://docs.openalex.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "datacite-dois",
+    "name": "DataCite Research Datasets DOI",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://support.datacite.org/docs/api",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "doaj-journals",
+    "name": "DOAJ Open Access Journals API",
+    "category": "Academic & Research",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "docs": "https://doaj.org/api/docs",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nih-clinical-tables-drugs",
+    "name": "NIH Prescription Drugs Autocomplete",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/rxterms/v3/doc.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nih-clinical-tables-hospitals",
+    "name": "NIH US Hospitals Directory API",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/npi_org/v3/doc.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openfda-drug-ndc",
+    "name": "openFDA National Drug Code Directory",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "docs": "https://open.fda.gov/apis/drug/ndc/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openfda-animal-events",
+    "name": "openFDA Veterinary Drug Events",
+    "category": "Health",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://open.fda.gov/apis/animalandveterinary/event/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "openf1-meetings",
+    "name": "OpenF1 Grand Prix Meetings",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://openf1.org/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "mlb-stats-standings",
+    "name": "MLB Live Division Standings",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://statsapi.mlb.com/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nhl-web-schedule",
+    "name": "NHL Official Live Schedule",
+    "category": "Sports",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://github.com/Zmalski/NHL-API-Reference",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "worldbank-topics",
+    "name": "World Bank Development Topics",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "us-treasury-interest-rates",
+    "name": "US Treasury Average Interest Rates",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nhtsa-recalls-vehicle",
+    "name": "US NHTSA Vehicle Safety Recalls",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "docs": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "uk-carbon-generation-mix",
+    "name": "UK Live Electricity Generation Mix",
+    "category": "Government & Open Data",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://carbon-intensity.github.io/api-definitions/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nasa-neo-earth-objects",
+    "name": "NASA JPL Close-Approach Asteroids",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://ssd-api.jpl.nasa.gov/doc/cad.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "nasa-fireball-meteors",
+    "name": "NASA JPL Fireball & Bolide Data",
+    "category": "Space",
+    "auth": "none",
+    "cors_expected": false,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://ssd-api.jpl.nasa.gov/doc/fireball.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "coingecko-global-market",
+    "name": "CoinGecko Global Crypto Market",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://docs.coingecko.com/reference/crypto-global",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "coingecko-trending",
+    "name": "CoinGecko Trending Coins",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "docs": "https://docs.coingecko.com/reference/trending-search",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "mempool-space-blocks",
+    "name": "Mempool.space Latest Bitcoin Blocks",
+    "category": "Crypto",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://mempool.space/docs/api/rest",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "harvard-met-chicago-exhibitions",
+    "name": "Art Institute of Chicago Exhibitions",
+    "category": "Art & Culture",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "docs": "https://api.artic.edu/docs/",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "europeana-va-galleries",
+    "name": "Victoria & Albert Museum Clusters",
+    "category": "Art & Culture",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://developers.vam.ac.uk/guide/v2/welcome.html",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
+  },
+  {
+    "id": "scryfall-sets",
+    "name": "Scryfall Magic Card Sets",
+    "category": "Games",
+    "auth": "none",
+    "cors_expected": true,
+    "collections": [
+      "portfolio"
+    ],
+    "docs": "https://scryfall.com/docs/api/sets",
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK"
   }
 ]

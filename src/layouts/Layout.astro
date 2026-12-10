@@ -16,9 +16,10 @@ interface Props {
   breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
+import { roundedApisCount } from '../data/stats';
 const {
   title = 'Fetchly — Free Public APIs Directory & Playground Online',
-  description = 'Discover 1000+ free public APIs on Fetchly. Test REST endpoints live in your browser, inspect CORS & rate limits, and copy ready-to-use JavaScript code.',
+  description = `Discover ${roundedApisCount}+ free public APIs on Fetchly. Test REST endpoints live in your browser, inspect CORS & rate limits, and copy ready-to-use JavaScript code.`,
   keywords = 'fetchly, فيتشلي, fetchly api explorer, free public apis, free apis for practice, free apis for projects, api explorer online, test api online, rest api playground, public apis list for beginners',
   noindex = false,
   image = 'https://fetchly.kamaal.online/favicon.png',

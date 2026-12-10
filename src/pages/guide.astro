@@ -5,6 +5,7 @@ import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import { EXPLORER_PAGE, COLLECTIONS_PAGE, COMPARE_PAGE } from '../config';
+import { roundedApisCount } from '../data/stats';
 import { IdeasHairlineFigure } from '../components/ideas/IdeasHairlineFigure';
 
 // Real high-res Fetchly platform screenshots
@@ -24,7 +25,7 @@ const howToSchema = {
   description:
     'Step-by-step guide to every Fetchly feature: Explorer, Live API Runner, Collections, Compare, IDE, Status, CORS checking, and code snippets.',
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Open the Explorer', text: 'Search and filter 1000+ verified public APIs by category, auth type, and CORS status.' },
+    { '@type': 'HowToStep', position: 1, name: 'Open the Explorer', text: `Search and filter ${roundedApisCount}+ verified public APIs by category, auth type, and CORS status.` },
     { '@type': 'HowToStep', position: 2, name: 'Run a live request', text: 'Hit Try It to execute a real HTTP request directly from your browser with zero setup.' },
     { '@type': 'HowToStep', position: 3, name: 'Browse Collections', text: 'Pick a curated API stack that matches your project archetype.' },
     { '@type': 'HowToStep', position: 4, name: 'Compare APIs', text: 'View side-by-side feature comparisons between similar endpoints.' },
@@ -96,7 +97,7 @@ const faqSchema = {
 
             {/* Stats */}
             <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-sans font-semibold text-[var(--text-muted)]">
-              <span><strong class="text-[var(--accent)] font-bold">1000+</strong> Verified APIs</span>
+              <span><strong class="text-[var(--accent)] font-bold">{roundedApisCount}+</strong> Verified APIs</span>
               <span class="text-[var(--border)] select-none">·</span>
               <span><strong class="text-[var(--accent)] font-bold">Zero</strong> Sign-up</span>
               <span class="text-[var(--border)] select-none">·</span>

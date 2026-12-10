@@ -1,6 +1,7 @@
 ---
 // High-craft 2x2 Bento Architecture Pillars (Real HTML/Tailwind UI Stages — zero blurry SVG text)
 import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
+import { noKeyCount } from '../../data/stats';
 ---
 
 <section class="bg-[var(--bg)] relative overflow-hidden">
@@ -124,7 +125,7 @@ import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
                 </span>
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-[var(--text)]">Auth: Zero Secret Key</p>
-                  <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">998 endpoints with no signup</p>
+                  <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">{noKeyCount.toLocaleString('en-US')} endpoints with no signup</p>
                 </div>
               </div>
               <span class="text-[10.5px] font-mono font-bold text-[var(--accent)] flex-shrink-0">ZERO GATES</span>

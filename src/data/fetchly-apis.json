@@ -24888,5 +24888,3004 @@
     "status": "active",
     "last_checked": "2026-12-01T17:48:48.433Z",
     "docs": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
+  },
+  {
+    "id": "openf1-sessions",
+    "name": "OpenF1 Telemetry & Sessions",
+    "category": "Sports",
+    "description": "Real-time and historical Formula 1 session schedules, car telemetry, lap times, and pit stops.",
+    "host": "api.openf1.org",
+    "test_url": "https://api.openf1.org/v1/sessions?year=2024&session_name=Race",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:39.225Z",
+    "docs": "https://openf1.org/"
+  },
+  {
+    "id": "openf1-drivers",
+    "name": "OpenF1 Drivers Directory",
+    "category": "Sports",
+    "description": "Formula 1 driver profiles, headshots, team colors, and racing numbers.",
+    "host": "api.openf1.org",
+    "test_url": "https://api.openf1.org/v1/drivers?session_key=9158",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:39.308Z",
+    "docs": "https://openf1.org/"
+  },
+  {
+    "id": "mlb-stats-teams",
+    "name": "MLB Official Stats API",
+    "category": "Sports",
+    "description": "Official Major League Baseball teams, divisions, venues, and rosters.",
+    "host": "statsapi.mlb.com",
+    "test_url": "https://statsapi.mlb.com/api/v1/teams?sportId=1",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.680Z",
+    "docs": "https://statsapi.mlb.com/docs/"
+  },
+  {
+    "id": "nhl-web-standings",
+    "name": "NHL Official Standings API",
+    "category": "Sports",
+    "description": "Official NHL conference and division standings with points, wins, and streaks.",
+    "host": "api-web.nhle.com",
+    "test_url": "https://api-web.nhle.com/v1/standings/now",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.978Z",
+    "docs": "https://github.com/Zmalski/NHL-API-Reference"
+  },
+  {
+    "id": "chesscom-leaderboards",
+    "name": "Chess.com Leaderboards",
+    "category": "Sports",
+    "description": "Live global Chess.com leaderboards across blitz, bullet, rapid, and daily formats.",
+    "host": "api.chess.com",
+    "test_url": "https://api.chess.com/pub/leaderboards",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.815Z",
+    "docs": "https://www.chess.com/news/view/published-data-api"
+  },
+  {
+    "id": "chesscom-titled-gm",
+    "name": "Chess.com Grandmasters List",
+    "category": "Sports",
+    "description": "Directory of titled Grandmaster (GM) players on Chess.com.",
+    "host": "api.chess.com",
+    "test_url": "https://api.chess.com/pub/titled/GM",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.471Z",
+    "docs": "https://www.chess.com/news/view/published-data-api"
+  },
+  {
+    "id": "lichess-top-players",
+    "name": "Lichess Top Players",
+    "category": "Sports",
+    "description": "Top-rated chess players on Lichess across bullet, blitz, rapid, and classical.",
+    "host": "lichess.org",
+    "test_url": "https://lichess.org/api/player",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.476Z",
+    "docs": "https://lichess.org/api"
+  },
+  {
+    "id": "lichess-daily-puzzle",
+    "name": "Lichess Daily Chess Puzzle",
+    "category": "Sports",
+    "description": "Daily tactical chess puzzle with PGN moves, rating, and themes.",
+    "host": "lichess.org",
+    "test_url": "https://lichess.org/api/puzzle/daily",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.494Z",
+    "docs": "https://lichess.org/api"
+  },
+  {
+    "id": "worldbank-countries",
+    "name": "World Bank Countries Directory",
+    "category": "Government & Open Data",
+    "description": "World Bank sovereign countries, income levels, regions, and capital coordinates.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country?format=json&per_page=25",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:48.696Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589"
+  },
+  {
+    "id": "worldbank-population",
+    "name": "World Bank Population Stats",
+    "category": "Government & Open Data",
+    "description": "Annual national population time series for countries worldwide.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&per_page=10",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:47.771Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589"
+  },
+  {
+    "id": "uk-police-forces",
+    "name": "UK Police Forces API",
+    "category": "Government & Open Data",
+    "description": "Official UK Home Office list of police forces, neighborhoods, and open crime datasets.",
+    "host": "data.police.uk",
+    "test_url": "https://data.police.uk/api/forces",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:56.971Z",
+    "docs": "https://data.police.uk/docs/"
+  },
+  {
+    "id": "uk-police-crime-categories",
+    "name": "UK Police Crime Categories",
+    "category": "Government & Open Data",
+    "description": "Official taxonomy of UK street-level crime categories for civic data visualization.",
+    "host": "data.police.uk",
+    "test_url": "https://data.police.uk/api/crime-categories",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:56.971Z",
+    "docs": "https://data.police.uk/docs/"
+  },
+  {
+    "id": "us-treasury-debt",
+    "name": "US Treasury Debt to the Penny",
+    "category": "Government & Open Data",
+    "description": "Official daily US national debt figures published by the US Department of the Treasury.",
+    "host": "api.fiscaldata.treasury.gov",
+    "test_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:58.377Z",
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/"
+  },
+  {
+    "id": "us-treasury-exchange-rates",
+    "name": "US Treasury Reporting Rates",
+    "category": "Government & Open Data",
+    "description": "Official quarterly foreign currency exchange rates published by the US Treasury.",
+    "host": "api.fiscaldata.treasury.gov",
+    "test_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?sort=-record_date&page[size]=10",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:57.438Z",
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/"
+  },
+  {
+    "id": "us-federal-register",
+    "name": "US Federal Register Documents",
+    "category": "Government & Open Data",
+    "description": "Daily journal of US government rules, proposed regulations, and executive orders.",
+    "host": "www.federalregister.gov",
+    "test_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=10",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:57.187Z",
+    "docs": "https://www.federalregister.gov/developers/documentation/api/v1"
+  },
+  {
+    "id": "brazil-ibge-states",
+    "name": "Brazil IBGE States & Regions",
+    "category": "Government & Open Data",
+    "description": "Official Brazilian Institute of Geography and Statistics states and regions API.",
+    "host": "servicodados.ibge.gov.br",
+    "test_url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:57.345Z",
+    "docs": "https://servicodados.ibge.gov.br/api/docs/localidades"
+  },
+  {
+    "id": "nhtsa-vin-decoder",
+    "name": "US NHTSA VIN Decoder",
+    "category": "Government & Open Data",
+    "description": "Decode any vehicle identification number (VIN) into make, model, year, and engine specs.",
+    "host": "vpic.nhtsa.dot.gov",
+    "test_url": "https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/5UXWX7C5*BA?format=json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:58.171Z",
+    "docs": "https://vpic.nhtsa.dot.gov/api/"
+  },
+  {
+    "id": "openalex-institutions",
+    "name": "OpenAlex Universities & Institutions",
+    "category": "Academic & Research",
+    "description": "Global directory of universities and research institutions with citation metrics.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/institutions?search=Alexandria&per-page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:30:58.318Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "pubmed-esearch",
+    "name": "NIH PubMed E-Utilities",
+    "category": "Academic & Research",
+    "description": "Official US National Library of Medicine biomedical literature search API.",
+    "host": "eutils.ncbi.nlm.nih.gov",
+    "test_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=diabetes&retmode=json&retmax=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.736Z",
+    "docs": "https://www.ncbi.nlm.nih.gov/books/NBK25501/"
+  },
+  {
+    "id": "orcid-public-search",
+    "name": "ORCID Researcher Registry",
+    "category": "Academic & Research",
+    "description": "Public registry of unique researcher identifiers and academic affiliations.",
+    "host": "pub.orcid.org",
+    "test_url": "https://pub.orcid.org/v3.0/search/?q=machine+learning&rows=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.657Z",
+    "docs": "https://info.orcid.org/documentation/api-tutorials/"
+  },
+  {
+    "id": "zenodo-records",
+    "name": "CERN Zenodo Research Records",
+    "category": "Academic & Research",
+    "description": "Open scientific datasets, software releases, and research papers hosted by CERN.",
+    "host": "zenodo.org",
+    "test_url": "https://zenodo.org/api/records?q=climate&size=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.979Z",
+    "docs": "https://developers.zenodo.org/"
+  },
+  {
+    "id": "gbif-species",
+    "name": "GBIF Global Biodiversity API",
+    "category": "Academic & Research",
+    "description": "Global Biodiversity Information Facility species taxonomy and wildlife occurrence records.",
+    "host": "api.gbif.org",
+    "test_url": "https://api.gbif.org/v1/species/search?q=Panthera&limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.600Z",
+    "docs": "https://www.gbif.org/developer/summary"
+  },
+  {
+    "id": "inaturalist-taxa",
+    "name": "iNaturalist Species & Observations",
+    "category": "Academic & Research",
+    "description": "Community-verified wildlife observations, species taxonomy, and nature photography.",
+    "host": "api.inaturalist.org",
+    "test_url": "https://api.inaturalist.org/v1/taxa?q=monarch&per_page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:06.145Z",
+    "docs": "https://api.inaturalist.org/v1/docs/"
+  },
+  {
+    "id": "tfl-tube-status",
+    "name": "Transport for London Tube Status",
+    "category": "Aviation & Transit",
+    "description": "Real-time London Underground line status, disruptions, and service updates.",
+    "host": "api.tfl.gov.uk",
+    "test_url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.930Z",
+    "docs": "https://api.tfl.gov.uk/"
+  },
+  {
+    "id": "tfl-bikepoint",
+    "name": "London Santander BikePoints",
+    "category": "Aviation & Transit",
+    "description": "Live London bike-sharing docking station availability and coordinates.",
+    "host": "api.tfl.gov.uk",
+    "test_url": "https://api.tfl.gov.uk/BikePoint/BikePoints_1",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:05.747Z",
+    "docs": "https://api.tfl.gov.uk/"
+  },
+  {
+    "id": "citybikes-networks",
+    "name": "CityBikes Global Bike-Share",
+    "category": "Aviation & Transit",
+    "description": "Live bike-sharing networks and station availability across 400+ cities worldwide.",
+    "host": "api.citybik.es",
+    "test_url": "https://api.citybik.es/v2/networks?fields=id,name,location",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:06.083Z",
+    "docs": "https://api.citybik.es/v2/"
+  },
+  {
+    "id": "irail-stations",
+    "name": "iRail Belgian Railway Stations",
+    "category": "Aviation & Transit",
+    "description": "Live train departures, station locations, and route planning for Belgian railways.",
+    "host": "api.irail.be",
+    "test_url": "https://api.irail.be/stations/?format=json&lang=en",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:06.318Z",
+    "docs": "https://docs.irail.be/"
+  },
+  {
+    "id": "swiss-transport-stations",
+    "name": "Swiss Public Transport API",
+    "category": "Aviation & Transit",
+    "description": "Real-time Swiss train, tram, and bus connections, stationboards, and locations.",
+    "host": "transport.opendata.ch",
+    "test_url": "https://transport.opendata.ch/v1/locations?query=Zurich",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:06.408Z",
+    "docs": "https://transport.opendata.ch/docs.html"
+  },
+  {
+    "id": "aviationweather-metar",
+    "name": "NOAA Aviation Weather METAR",
+    "category": "Aviation & Transit",
+    "description": "Live airport METAR aviation weather observations worldwide (ICAO codes like HECA, KJFK).",
+    "host": "aviationweather.gov",
+    "test_url": "https://aviationweather.gov/api/data/metar?ids=KJFK,EGLL,HECA&format=json",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:14.831Z",
+    "docs": "https://aviationweather.gov/data/api/"
+  },
+  {
+    "id": "aviationweather-airport",
+    "name": "NOAA Global Airports Info",
+    "category": "Aviation & Transit",
+    "description": "Global airport elevation, coordinates, runways, and ICAO metadata.",
+    "host": "aviationweather.gov",
+    "test_url": "https://aviationweather.gov/api/data/airport?ids=KJFK,EGLL,OMDB&format=json",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:14.561Z",
+    "docs": "https://aviationweather.gov/data/api/"
+  },
+  {
+    "id": "vercel-status-api",
+    "name": "Vercel Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time operational health of Vercel Edge Network, Builds, and Serverless Functions.",
+    "host": "www.vercel-status.com",
+    "test_url": "https://www.vercel-status.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:14.554Z",
+    "docs": "https://www.vercel-status.com/api"
+  },
+  {
+    "id": "discord-status-api",
+    "name": "Discord Status API",
+    "category": "Cloud & Status",
+    "description": "Live status of Discord API, Gateway, Voice servers, and Push Notifications.",
+    "host": "discordstatus.com",
+    "test_url": "https://discordstatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:14.989Z",
+    "docs": "https://discordstatus.com/api"
+  },
+  {
+    "id": "openai-status-api",
+    "name": "OpenAI Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational status of OpenAI API, ChatGPT, and Playground endpoints.",
+    "host": "status.openai.com",
+    "test_url": "https://status.openai.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:14.811Z",
+    "docs": "https://status.openai.com/api"
+  },
+  {
+    "id": "anthropic-status-api",
+    "name": "Anthropic Claude Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time health of Claude API, Claude.ai web app, and Console services.",
+    "host": "status.anthropic.com",
+    "test_url": "https://status.anthropic.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.669Z",
+    "docs": "https://status.anthropic.com/api"
+  },
+  {
+    "id": "npm-status-api",
+    "name": "npm Registry Status API",
+    "category": "Cloud & Status",
+    "description": "Live status of the npm package registry, website, and publishing pipeline.",
+    "host": "status.npmjs.org",
+    "test_url": "https://status.npmjs.org/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.100Z",
+    "docs": "https://status.npmjs.org/api"
+  },
+  {
+    "id": "netlify-status-api",
+    "name": "Netlify Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational status of Netlify CDN, Functions, and Build infrastructure.",
+    "host": "www.netlifystatus.com",
+    "test_url": "https://www.netlifystatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.030Z",
+    "docs": "https://www.netlifystatus.com/api"
+  },
+  {
+    "id": "supabase-status-api",
+    "name": "Supabase Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time operational health of Supabase Postgres, Auth, Storage, and Edge Functions.",
+    "host": "status.supabase.com",
+    "test_url": "https://status.supabase.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.041Z",
+    "docs": "https://status.supabase.com/api"
+  },
+  {
+    "id": "digitalocean-status-api",
+    "name": "DigitalOcean Status API",
+    "category": "Cloud & Status",
+    "description": "Live status across DigitalOcean cloud regions, Droplets, Kubernetes, and Spaces.",
+    "host": "status.digitalocean.com",
+    "test_url": "https://status.digitalocean.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.453Z",
+    "docs": "https://status.digitalocean.com/api"
+  },
+  {
+    "id": "render-status-api",
+    "name": "Render Cloud Status API",
+    "category": "Cloud & Status",
+    "description": "Operational status of Render web services, Postgres clusters, and builds.",
+    "host": "status.render.com",
+    "test_url": "https://status.render.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:15.394Z",
+    "docs": "https://status.render.com/api"
+  },
+  {
+    "id": "atlassian-status-api",
+    "name": "Atlassian Jira & Bitbucket Status",
+    "category": "Cloud & Status",
+    "description": "Operational status of Atlassian Cloud products including Jira and Confluence.",
+    "host": "status.atlassian.com",
+    "test_url": "https://status.atlassian.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:25.566Z",
+    "docs": "https://status.atlassian.com/api"
+  },
+  {
+    "id": "reddit-status-api",
+    "name": "Reddit Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational metrics and incident status for Reddit web and mobile APIs.",
+    "host": "www.redditstatus.com",
+    "test_url": "https://www.redditstatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:26.116Z",
+    "docs": "https://www.redditstatus.com/api"
+  },
+  {
+    "id": "twilio-status-api",
+    "name": "Twilio Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time status of Twilio SMS, Voice, Verify, and SendGrid APIs.",
+    "host": "status.twilio.com",
+    "test_url": "https://status.twilio.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:26.374Z",
+    "docs": "https://status.twilio.com/api"
+  },
+  {
+    "id": "figma-status-api",
+    "name": "Figma Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational health of Figma Editor, FigJam, and Figma REST API.",
+    "host": "status.figma.com",
+    "test_url": "https://status.figma.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:26.283Z",
+    "docs": "https://status.figma.com/api"
+  },
+  {
+    "id": "openbeautyfacts-product",
+    "name": "Open Beauty Facts API",
+    "category": "Health",
+    "description": "Open cosmetics and personal care ingredients database queryable by barcode.",
+    "host": "world.openbeautyfacts.org",
+    "test_url": "https://world.openbeautyfacts.org/api/v2/product/3600550964707.json?fields=product_name,brands,ingredients_text",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ecommerce"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.315Z",
+    "docs": "https://world.openbeautyfacts.org/data"
+  },
+  {
+    "id": "nih-rxnorm-drugs",
+    "name": "NIH RxNorm Medication API",
+    "category": "Health",
+    "description": "US National Library of Medicine normalized drug names, dosages, and clinical identifiers.",
+    "host": "rxnav.nlm.nih.gov",
+    "test_url": "https://rxnav.nlm.nih.gov/REST/drugs.json?name=ibuprofen",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.540Z",
+    "docs": "https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html"
+  },
+  {
+    "id": "nih-clinical-tables-conditions",
+    "name": "NIH Medical Conditions API",
+    "category": "Health",
+    "description": "Search 2,400+ medical conditions, ICD-10 codes, and synonyms from NIH Clinical Tables.",
+    "host": "clinicaltables.nlm.nih.gov",
+    "test_url": "https://clinicaltables.nlm.nih.gov/api/conditions/v3/search?terms=asthma&maxList=7",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.326Z",
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/conditions/v3/doc.html"
+  },
+  {
+    "id": "nih-clinical-tables-icd10",
+    "name": "NIH ICD-10-CM Codes API",
+    "category": "Health",
+    "description": "Autocomplete and lookup official ICD-10-CM clinical diagnosis codes.",
+    "host": "clinicaltables.nlm.nih.gov",
+    "test_url": "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search?sf=code,name&terms=migraine&maxList=7",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.335Z",
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/icd10cm/v3/doc.html"
+  },
+  {
+    "id": "openfda-food-recalls",
+    "name": "openFDA Food Enforcement Recalls",
+    "category": "Health",
+    "description": "Official US FDA food recall enforcement reports, reasons, and distribution regions.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/food/enforcement.json?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.668Z",
+    "docs": "https://open.fda.gov/apis/food/enforcement/"
+  },
+  {
+    "id": "openfda-device-events",
+    "name": "openFDA Medical Device Recalls",
+    "category": "Health",
+    "description": "US FDA medical device recalls, classifications, and manufacturer details.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/device/recall.json?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.694Z",
+    "docs": "https://open.fda.gov/apis/device/recall/"
+  },
+  {
+    "id": "who-gho-indicators",
+    "name": "WHO Global Health Observatory",
+    "category": "Health",
+    "description": "World Health Organization global health indicators and public epidemiology datasets.",
+    "host": "ghoapi.azureedge.net",
+    "test_url": "https://ghoapi.azureedge.net/api/Indicator?$top=10",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:27.251Z",
+    "docs": "https://www.who.int/data/gho/info/gho-odata-api"
+  },
+  {
+    "id": "musicbrainz-artists",
+    "name": "MusicBrainz Open Music Encyclopedia",
+    "category": "Music & Audio",
+    "description": "Open-source music metadata database for artists, albums, recordings, and ISRCs.",
+    "host": "musicbrainz.org",
+    "test_url": "https://musicbrainz.org/ws/2/artist/?query=artist:coldplay&fmt=json&limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:28.239Z",
+    "docs": "https://musicbrainz.org/doc/MusicBrainz_API"
+  },
+  {
+    "id": "itunes-search-api",
+    "name": "Apple iTunes Search API",
+    "category": "Music & Audio",
+    "description": "Search songs, albums, podcasts, audiobooks, movies, and 30-second audio previews.",
+    "host": "itunes.apple.com",
+    "test_url": "https://itunes.apple.com/search?term=daft+punk&media=music&limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:28.664Z",
+    "docs": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/"
+  },
+  {
+    "id": "deezer-chart-api",
+    "name": "Deezer Public Charts API",
+    "category": "Music & Audio",
+    "description": "Top trending tracks, albums, artists, and podcasts with 30-second MP3 preview URLs.",
+    "host": "api.deezer.com",
+    "test_url": "https://api.deezer.com/chart/0/tracks?limit=5",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:28.978Z",
+    "docs": "https://developers.deezer.com/api"
+  },
+  {
+    "id": "lrclib-lyrics",
+    "name": "LRCLIB Synced Lyrics API",
+    "category": "Music & Audio",
+    "description": "Free time-synced (LRC) and plain song lyrics database for music players.",
+    "host": "lrclib.net",
+    "test_url": "https://lrclib.net/api/search?q=bohemian+rhapsody",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:28.670Z",
+    "docs": "https://lrclib.net/docs"
+  },
+  {
+    "id": "wikipedia-onthisday",
+    "name": "Wikipedia On This Day in History",
+    "category": "Language",
+    "description": "Historical events, births, deaths, and holidays for any calendar day of the year.",
+    "host": "en.wikipedia.org",
+    "test_url": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/08/04",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:30.427Z",
+    "docs": "https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day"
+  },
+  {
+    "id": "languagetool-languages",
+    "name": "LanguageTool Supported Languages",
+    "category": "Language",
+    "description": "List of languages and grammar-checking variants supported by the open-source LanguageTool engine.",
+    "host": "api.languagetool.org",
+    "test_url": "https://api.languagetool.org/v2/languages",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:28.986Z",
+    "docs": "https://languagetool.org/http-api/swagger-ui/#!/default/get_languages"
+  },
+  {
+    "id": "packagist-php-api",
+    "name": "Packagist Composer PHP Registry",
+    "category": "Dev Tools",
+    "description": "Official PHP Composer package metadata, download stats, and release versions.",
+    "host": "packagist.org",
+    "test_url": "https://packagist.org/packages/laravel/framework.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:29.100Z",
+    "docs": "https://packagist.org/apidoc"
+  },
+  {
+    "id": "nuget-search-api",
+    "name": "NuGet .NET Package Search API",
+    "category": "Dev Tools",
+    "description": "Search .NET and C# NuGet packages with download counts and version metadata.",
+    "host": "azuresearch-usnc.nuget.org",
+    "test_url": "https://azuresearch-usnc.nuget.org/query?q=Newtonsoft.Json&take=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:29.111Z",
+    "docs": "https://learn.microsoft.com/en-us/nuget/api/overview"
+  },
+  {
+    "id": "gitlab-public-projects",
+    "name": "GitLab Public Projects API",
+    "category": "Dev Tools",
+    "description": "Browse public GitLab repositories, stars, forks, and open-source project metadata.",
+    "host": "gitlab.com",
+    "test_url": "https://gitlab.com/api/v4/projects?visibility=public&order_by=star_count&per_page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:37.496Z",
+    "docs": "https://docs.gitlab.com/ee/api/projects.html"
+  },
+  {
+    "id": "hn-algolia-search",
+    "name": "Hacker News Algolia Search",
+    "category": "Dev Tools",
+    "description": "Full-text instant search across all Hacker News stories, Ask HN, and Show HN posts.",
+    "host": "hn.algolia.com",
+    "test_url": "https://hn.algolia.com/api/v1/search?query=astro&hitsPerPage=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:37.550Z",
+    "docs": "https://hn.algolia.com/api"
+  },
+  {
+    "id": "stackoverflow-questions",
+    "name": "Stack Exchange Questions API",
+    "category": "Dev Tools",
+    "description": "Query top programming questions, tags, and accepted answers from Stack Overflow.",
+    "host": "api.stackexchange.com",
+    "test_url": "https://api.stackexchange.com/2.3/questions?order=desc&sort=votes&tagged=typescript&site=stackoverflow&pagesize=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:37.521Z",
+    "docs": "https://api.stackexchange.com/docs"
+  },
+  {
+    "id": "cloudflare-dns-doh",
+    "name": "Cloudflare DNS-over-HTTPS JSON",
+    "category": "Network",
+    "description": "Query live A, AAAA, MX, TXT, and NS DNS records over HTTPS JSON.",
+    "host": "cloudflare-dns.com",
+    "test_url": "https://cloudflare-dns.com/dns-query?name=fetchly.kamaal.online&type=A",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/dns-json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:37.739Z",
+    "docs": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/"
+  },
+  {
+    "id": "rdap-domain-lookup",
+    "name": "RDAP Official Domain WHOIS",
+    "category": "Security",
+    "description": "Modern JSON replacement for WHOIS returning domain registrar, status, and expiration dates.",
+    "host": "rdap.verisign.com",
+    "test_url": "https://rdap.verisign.com/com/v1/domain/github.com",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:37.442Z",
+    "docs": "https://about.rdap.org/"
+  },
+  {
+    "id": "cheapshark-stores",
+    "name": "CheapShark Digital Stores List",
+    "category": "E-Commerce",
+    "description": "List of tracked digital PC game storefronts with banners and icons.",
+    "host": "www.cheapshark.com",
+    "test_url": "https://www.cheapshark.com/api/1.0/stores",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:39.088Z",
+    "docs": "https://apidocs.cheapshark.com/"
+  },
+  {
+    "id": "defillama-protocols",
+    "name": "DeFiLlama TVL & Protocols",
+    "category": "Crypto",
+    "description": "Total Value Locked (TVL) across DeFi protocols and blockchains worldwide.",
+    "host": "api.llama.fi",
+    "test_url": "https://api.llama.fi/v2/chains",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:38.078Z",
+    "docs": "https://defillama.com/docs/api"
+  },
+  {
+    "id": "themealdb-categories",
+    "name": "TheMealDB Meal Categories",
+    "category": "Food & Drink",
+    "description": "Browse all meal categories with thumbnails and culinary descriptions.",
+    "host": "www.themealdb.com",
+    "test_url": "https://www.themealdb.com/api/json/v1/1/categories.php",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:48.126Z",
+    "docs": "https://www.themealdb.com/api.php"
+  },
+  {
+    "id": "scryfall-cards",
+    "name": "Scryfall Magic: The Gathering API",
+    "category": "Games",
+    "description": "Fast card search, high-res artwork, legalities, and pricing for Magic: The Gathering.",
+    "host": "api.scryfall.com",
+    "test_url": "https://api.scryfall.com/cards/named?fuzzy=black+lotus",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.520Z",
+    "docs": "https://scryfall.com/docs/api"
+  },
+  {
+    "id": "archive-org-search",
+    "name": "Internet Archive Advanced Search",
+    "category": "Images & Media",
+    "description": "Search millions of free books, movies, software, music, and historical web archives.",
+    "host": "archive.org",
+    "test_url": "https://archive.org/advancedsearch.php?q=mediatype:movies+AND+nasa&fl[]=identifier&fl[]=title&rows=5&output=json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:47.019Z",
+    "docs": "https://archive.org/developers/"
+  },
+  {
+    "id": "wikimedia-featured-image",
+    "name": "Wikimedia Picture of the Day",
+    "category": "Images & Media",
+    "description": "Daily curated featured high-resolution photography and captions from Wikimedia Commons.",
+    "host": "api.wikimedia.org",
+    "test_url": "https://api.wikimedia.org/feed/v1/wikipedia/en/featured/2025/01/01",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:49.071Z",
+    "docs": "https://api.wikimedia.org/wiki/Feed_API/Reference/Featured_content"
+  },
+  {
+    "id": "hebcal-holidays",
+    "name": "Hebcal Public Holidays & Calendar",
+    "category": "Calendar",
+    "description": "Annual international calendar dates, holidays, and astronomical sunset times.",
+    "host": "www.hebcal.com",
+    "test_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&year=2026",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.609Z",
+    "docs": "https://www.hebcal.com/home/developer-apis"
+  },
+  {
+    "id": "openholidays-api",
+    "name": "OpenHolidays European Public Holidays",
+    "category": "Calendar",
+    "description": "Public and school holidays across European countries in multiple languages.",
+    "host": "openholidaysapi.org",
+    "test_url": "https://openholidaysapi.org/PublicHolidays?countryIsoCode=DE&validFrom=2026-01-01&validTo=2026-12-31&languageIsoCode=EN",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.481Z",
+    "docs": "https://openholidaysapi.org/swagger/index.html"
+  },
+  {
+    "id": "ip-api-json",
+    "name": "ipwho.is Geolocation & ASN",
+    "category": "Location",
+    "description": "Free IP geolocation returning country, city, timezone, currency, and ISP metadata.",
+    "host": "ipwho.is",
+    "test_url": "https://ipwho.is/8.8.8.8",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "flutter",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.445Z",
+    "docs": "https://ipwhois.io/documentation"
+  },
+  {
+    "id": "microlink-metadata",
+    "name": "Microlink URL Metadata & OG Preview",
+    "category": "Productivity",
+    "description": "Extract Open Graph title, description, logo, and preview image from any web URL.",
+    "host": "api.microlink.io",
+    "test_url": "https://api.microlink.io/?url=https://github.com",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.861Z",
+    "docs": "https://microlink.io/docs/api/getting-started/overview"
+  },
+  {
+    "id": "noaa-space-weather-kp",
+    "name": "NOAA Planetary K-Index Space Weather",
+    "category": "Space",
+    "description": "Real-time geomagnetic storm K-index data from NOAA Space Weather Prediction Center.",
+    "host": "services.swpc.noaa.gov",
+    "test_url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:46.533Z",
+    "docs": "https://www.swpc.noaa.gov/content/data-access"
+  },
+  {
+    "id": "nasa-eonet-events",
+    "name": "NASA EONET Natural Events Tracker",
+    "category": "Space",
+    "description": "Live Earth Observatory tracking of wildfires, volcanic eruptions, storms, and icebergs.",
+    "host": "eonet.gsfc.nasa.gov",
+    "test_url": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=5&status=open",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:47.885Z",
+    "docs": "https://eonet.gsfc.nasa.gov/docs/v3"
+  },
+  {
+    "id": "nasa-images-search",
+    "name": "NASA Image and Video Library",
+    "category": "Space",
+    "description": "Search NASA public domain space photography, mission videos, and audio archives.",
+    "host": "images-api.nasa.gov",
+    "test_url": "https://images-api.nasa.gov/search?q=apollo+11&media_type=image&page_size=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:31:55.942Z",
+    "docs": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf"
+  },
+  {
+    "id": "dropbox-status-api",
+    "name": "Dropbox Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational status of Dropbox sync, web, mobile, and API services.",
+    "host": "status.dropbox.com",
+    "test_url": "https://status.dropbox.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:30.587Z",
+    "docs": "https://status.dropbox.com/api"
+  },
+  {
+    "id": "zoom-status-api",
+    "name": "Zoom Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time operational health of Zoom Meetings, Webinars, and Video SDK.",
+    "host": "status.zoom.us",
+    "test_url": "https://status.zoom.us/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:34.335Z",
+    "docs": "https://status.zoom.us/api"
+  },
+  {
+    "id": "sentry-status-api",
+    "name": "Sentry Status API",
+    "category": "Cloud & Status",
+    "description": "Operational health of Sentry error ingestion, alerts, and dashboard services.",
+    "host": "status.sentry.io",
+    "test_url": "https://status.sentry.io/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:31.189Z",
+    "docs": "https://status.sentry.io/api"
+  },
+  {
+    "id": "mongodb-status-api",
+    "name": "MongoDB Atlas Status API",
+    "category": "Cloud & Status",
+    "description": "Live health of MongoDB Atlas cloud clusters, Charts, and Data API.",
+    "host": "status.mongodb.com",
+    "test_url": "https://status.mongodb.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:31.780Z",
+    "docs": "https://status.mongodb.com/api"
+  },
+  {
+    "id": "planetscale-status-api",
+    "name": "PlanetScale Status API",
+    "category": "Cloud & Status",
+    "description": "Live status of PlanetScale MySQL database regions and branching.",
+    "host": "www.planetscalestatus.com",
+    "test_url": "https://www.planetscalestatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:31.575Z",
+    "docs": "https://www.planetscalestatus.com/api"
+  },
+  {
+    "id": "upstash-status-api",
+    "name": "Upstash Redis Status API",
+    "category": "Cloud & Status",
+    "description": "Operational health of Upstash serverless Redis, Kafka, and QStash.",
+    "host": "status.upstash.com",
+    "test_url": "https://status.upstash.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:32.620Z",
+    "docs": "https://status.upstash.com/api"
+  },
+  {
+    "id": "groq-status-api",
+    "name": "Groq Cloud Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time operational status of Groq LPU inference API and console.",
+    "host": "groqstatus.com",
+    "test_url": "https://groqstatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:32.714Z",
+    "docs": "https://groqstatus.com/api"
+  },
+  {
+    "id": "clerk-status-api",
+    "name": "Clerk Auth Status API",
+    "category": "Cloud & Status",
+    "description": "Live status of Clerk authentication APIs, webhooks, and dashboard.",
+    "host": "status.clerk.com",
+    "test_url": "https://status.clerk.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:32.887Z",
+    "docs": "https://status.clerk.com/api"
+  },
+  {
+    "id": "resend-status-api",
+    "name": "Resend Email Status API",
+    "category": "Cloud & Status",
+    "description": "Operational status of Resend transactional email delivery and webhooks.",
+    "host": "resend-status.com",
+    "test_url": "https://resend-status.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:33.234Z",
+    "docs": "https://resend-status.com/api"
+  },
+  {
+    "id": "postman-status-api",
+    "name": "Postman Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational health of Postman cloud workspaces, sync, and monitors.",
+    "host": "status.postman.com",
+    "test_url": "https://status.postman.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:34.278Z",
+    "docs": "https://status.postman.com/api"
+  },
+  {
+    "id": "linear-status-api",
+    "name": "Linear Status API",
+    "category": "Cloud & Status",
+    "description": "Real-time operational health of Linear issue tracking, sync, and GraphQL API.",
+    "host": "linearstatus.com",
+    "test_url": "https://linearstatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:35.695Z",
+    "docs": "https://linearstatus.com/api"
+  },
+  {
+    "id": "shopify-status-api",
+    "name": "Shopify Status API",
+    "category": "Cloud & Status",
+    "description": "Live operational health of Shopify storefronts, checkout, and Admin API.",
+    "host": "www.shopifystatus.com",
+    "test_url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:35.837Z",
+    "docs": "https://www.shopifystatus.com/api"
+  },
+  {
+    "id": "homebrew-formulae-api",
+    "name": "Homebrew macOS Formulae API",
+    "category": "Dev Tools",
+    "description": "Official Homebrew JSON metadata for macOS/Linux packages, versions, and install analytics.",
+    "host": "formulae.brew.sh",
+    "test_url": "https://formulae.brew.sh/api/formula/node.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.930Z",
+    "docs": "https://formulae.brew.sh/docs/api/"
+  },
+  {
+    "id": "homebrew-casks-api",
+    "name": "Homebrew Casks Apps API",
+    "category": "Dev Tools",
+    "description": "Metadata, download URLs, and versions for macOS desktop apps distributed via Homebrew Cask.",
+    "host": "formulae.brew.sh",
+    "test_url": "https://formulae.brew.sh/api/cask/visual-studio-code.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:35.714Z",
+    "docs": "https://formulae.brew.sh/docs/api/"
+  },
+  {
+    "id": "go-proxy-module-api",
+    "name": "Go Module Proxy (proxy.golang.org)",
+    "category": "Dev Tools",
+    "description": "Official Go module version and release timestamp lookup from proxy.golang.org.",
+    "host": "proxy.golang.org",
+    "test_url": "https://proxy.golang.org/github.com/gin-gonic/gin/@latest",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:35.725Z",
+    "docs": "https://go.dev/ref/mod#goproxy-protocol"
+  },
+  {
+    "id": "wordpress-plugins-api",
+    "name": "WordPress.org Plugins Directory API",
+    "category": "Dev Tools",
+    "description": "Official WordPress plugin metadata, active installs, ratings, and download links.",
+    "host": "api.wordpress.org",
+    "test_url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=5&request[browse]=popular",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.210Z",
+    "docs": "https://codex.wordpress.org/WordPress.org_API"
+  },
+  {
+    "id": "vscode-marketplace-health",
+    "name": "Open VSX Extensions Registry",
+    "category": "Dev Tools",
+    "description": "Open-source VS Code extension registry API for searching extensions, versions, and downloads.",
+    "host": "open-vsx.org",
+    "test_url": "https://open-vsx.org/api/-/search?query=astro&size=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:35.856Z",
+    "docs": "https://open-vsx.org/swagger-ui/index.html"
+  },
+  {
+    "id": "docker-hub-official",
+    "name": "Docker Hub Public Repositories API",
+    "category": "Dev Tools",
+    "description": "Query Docker Hub official image tags, pull counts, and architecture manifests.",
+    "host": "hub.docker.com",
+    "test_url": "https://hub.docker.com/v2/repositories/library/node/tags?page_size=5",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.046Z",
+    "docs": "https://docs.docker.com/docker-hub/api/latest/"
+  },
+  {
+    "id": "mozilla-mdn-search",
+    "name": "MDN Web Docs Search API",
+    "category": "Dev Tools",
+    "description": "Search Mozilla Developer Network web documentation for HTML, CSS, and JavaScript APIs.",
+    "host": "developer.mozilla.org",
+    "test_url": "https://developer.mozilla.org/api/v1/search?q=fetch&locale=en-US&size=5",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.640Z",
+    "docs": "https://developer.mozilla.org/"
+  },
+  {
+    "id": "github-octocat-repos",
+    "name": "GitHub Public Repositories Search",
+    "category": "Dev Tools",
+    "description": "Search trending open-source GitHub repositories by language, topic, and stars.",
+    "host": "api.github.com",
+    "test_url": "https://api.github.com/search/repositories?q=language:typescript+stars:>10000&sort=stars&per_page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.377Z",
+    "docs": "https://docs.github.com/en/rest/search/search"
+  },
+  {
+    "id": "nodejs-releases-index",
+    "name": "Node.js Official Releases Index",
+    "category": "Dev Tools",
+    "description": "Complete official JSON index of all Node.js versions, LTS codenames, and V8 versions.",
+    "host": "nodejs.org",
+    "test_url": "https://nodejs.org/dist/index.json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.596Z",
+    "docs": "https://nodejs.org/en/download"
+  },
+  {
+    "id": "openrouter-models-api",
+    "name": "OpenRouter LLM Models Directory",
+    "category": "AI & ML",
+    "description": "Live catalog of 200+ LLMs with context lengths, pricing per token, and modalities.",
+    "host": "openrouter.ai",
+    "test_url": "https://openrouter.ai/api/v1/models",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.678Z",
+    "docs": "https://openrouter.ai/docs/api-reference/list-available-models"
+  },
+  {
+    "id": "wikidata-sparql-entities",
+    "name": "Wikimedia Commons Media Search",
+    "category": "Images & Media",
+    "description": "Search public-domain and Creative Commons media files directly from Wikimedia Commons.",
+    "host": "commons.wikimedia.org",
+    "test_url": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=pyramids&srnamespace=6&srlimit=5&format=json&origin=*",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:36.819Z",
+    "docs": "https://www.mediawiki.org/wiki/API:Main_page"
+  },
+  {
+    "id": "openalex-authors",
+    "name": "OpenAlex Researchers & Authors",
+    "category": "Academic & Research",
+    "description": "Search academic researchers, h-index metrics, affiliations, and publication counts.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/authors?search=Hinton&per-page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.286Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "openalex-topics",
+    "name": "OpenAlex Scientific Topics",
+    "category": "Academic & Research",
+    "description": "Taxonomy of global research fields, domains, and trending scientific topics.",
+    "host": "api.openalex.org",
+    "test_url": "https://api.openalex.org/topics?per-page=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:37.981Z",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "datacite-dois",
+    "name": "DataCite Research Datasets DOI",
+    "category": "Academic & Research",
+    "description": "Search open scientific datasets, software DOIs, and research citations via DataCite.",
+    "host": "api.datacite.org",
+    "test_url": "https://api.datacite.org/dois?query=climate&page[size]=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:40.869Z",
+    "docs": "https://support.datacite.org/docs/api"
+  },
+  {
+    "id": "doaj-journals",
+    "name": "DOAJ Open Access Journals API",
+    "category": "Academic & Research",
+    "description": "Directory of Open Access Journals searching peer-reviewed open-access articles.",
+    "host": "doaj.org",
+    "test_url": "https://doaj.org/api/search/articles/machine%20learning?pageSize=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ai-chatbot",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:37.813Z",
+    "docs": "https://doaj.org/api/docs"
+  },
+  {
+    "id": "nih-clinical-tables-drugs",
+    "name": "NIH Prescription Drugs Autocomplete",
+    "category": "Health",
+    "description": "Official NIH RxTerms prescription drug lookup with strengths and dosage forms.",
+    "host": "clinicaltables.nlm.nih.gov",
+    "test_url": "https://clinicaltables.nlm.nih.gov/api/rxterms/v3/search?terms=amoxicillin&maxList=7",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "flutter",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:37.864Z",
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/rxterms/v3/doc.html"
+  },
+  {
+    "id": "nih-clinical-tables-hospitals",
+    "name": "NIH US Hospitals Directory API",
+    "category": "Health",
+    "description": "Search US hospitals with addresses, types, and geographic metadata.",
+    "host": "clinicaltables.nlm.nih.gov",
+    "test_url": "https://clinicaltables.nlm.nih.gov/api/npi_org/v3/search?terms=Mayo%20Clinic&maxList=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "booking",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:37.867Z",
+    "docs": "https://clinicaltables.nlm.nih.gov/apidoc/npi_org/v3/doc.html"
+  },
+  {
+    "id": "openfda-drug-ndc",
+    "name": "openFDA National Drug Code Directory",
+    "category": "Health",
+    "description": "Official US FDA National Drug Code (NDC) product database with active ingredients.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/drug/ndc.json?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "ai-chatbot"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.914Z",
+    "docs": "https://open.fda.gov/apis/drug/ndc/"
+  },
+  {
+    "id": "openfda-animal-events",
+    "name": "openFDA Veterinary Drug Events",
+    "category": "Health",
+    "description": "US FDA Center for Veterinary Medicine animal health and adverse event datasets.",
+    "host": "api.fda.gov",
+    "test_url": "https://api.fda.gov/animalandveterinary/event.json?limit=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:39.167Z",
+    "docs": "https://open.fda.gov/apis/animalandveterinary/event/"
+  },
+  {
+    "id": "openf1-meetings",
+    "name": "OpenF1 Grand Prix Meetings",
+    "category": "Sports",
+    "description": "Formula 1 Grand Prix weekend schedules, circuits, countries, and GMT offsets.",
+    "host": "api.openf1.org",
+    "test_url": "https://api.openf1.org/v1/meetings?year=2024",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:37.846Z",
+    "docs": "https://openf1.org/"
+  },
+  {
+    "id": "mlb-stats-standings",
+    "name": "MLB Live Division Standings",
+    "category": "Sports",
+    "description": "Official Major League Baseball AL and NL division standings and win percentages.",
+    "host": "statsapi.mlb.com",
+    "test_url": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2024",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.543Z",
+    "docs": "https://statsapi.mlb.com/docs/"
+  },
+  {
+    "id": "nhl-web-schedule",
+    "name": "NHL Official Live Schedule",
+    "category": "Sports",
+    "description": "Official NHL weekly game schedules, venues, and live scores.",
+    "host": "api-web.nhle.com",
+    "test_url": "https://api-web.nhle.com/v1/schedule/now",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.676Z",
+    "docs": "https://github.com/Zmalski/NHL-API-Reference"
+  },
+  {
+    "id": "worldbank-topics",
+    "name": "World Bank Development Topics",
+    "category": "Government & Open Data",
+    "description": "Browse World Bank global development research topics and dataset categories.",
+    "host": "api.worldbank.org",
+    "test_url": "https://api.worldbank.org/v2/topic?format=json",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.422Z",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589"
+  },
+  {
+    "id": "us-treasury-interest-rates",
+    "name": "US Treasury Average Interest Rates",
+    "category": "Government & Open Data",
+    "description": "Monthly average interest rates on US Treasury securities directly from Fiscal Data.",
+    "host": "api.fiscaldata.treasury.gov",
+    "test_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.976Z",
+    "docs": "https://fiscaldata.treasury.gov/api-documentation/"
+  },
+  {
+    "id": "nhtsa-recalls-vehicle",
+    "name": "US NHTSA Vehicle Safety Recalls",
+    "category": "Government & Open Data",
+    "description": "Official US vehicle safety recalls queryable by make, model, and model year.",
+    "host": "api.nhtsa.gov",
+    "test_url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=toyota&model=camry&modelYear=2022",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "ecommerce",
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:38.976Z",
+    "docs": "https://www.nhtsa.gov/nhtsa-datasets-and-apis"
+  },
+  {
+    "id": "uk-carbon-generation-mix",
+    "name": "UK Live Electricity Generation Mix",
+    "category": "Government & Open Data",
+    "description": "Live breakdown of UK power generation by wind, solar, nuclear, gas, and hydro.",
+    "host": "api.carbonintensity.org.uk",
+    "test_url": "https://api.carbonintensity.org.uk/generation",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:41.495Z",
+    "docs": "https://carbon-intensity.github.io/api-definitions/"
+  },
+  {
+    "id": "nasa-neo-earth-objects",
+    "name": "NASA JPL Close-Approach Asteroids",
+    "category": "Space",
+    "description": "NASA JPL Small-Body Database close-approach asteroid orbits and distances.",
+    "host": "ssd-api.jpl.nasa.gov",
+    "test_url": "https://ssd-api.jpl.nasa.gov/cad.api?limit=5",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:42.611Z",
+    "docs": "https://ssd-api.jpl.nasa.gov/doc/cad.html"
+  },
+  {
+    "id": "nasa-fireball-meteors",
+    "name": "NASA JPL Fireball & Bolide Data",
+    "category": "Space",
+    "description": "Global atmospheric fireball and meteor impact measurements recorded by NASA JPL.",
+    "host": "ssd-api.jpl.nasa.gov",
+    "test_url": "https://ssd-api.jpl.nasa.gov/fireball.api?limit=5",
+    "auth": "none",
+    "cors": false,
+    "cors_expected": false,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:42.591Z",
+    "docs": "https://ssd-api.jpl.nasa.gov/doc/fireball.html"
+  },
+  {
+    "id": "coingecko-global-market",
+    "name": "CoinGecko Global Crypto Market",
+    "category": "Crypto",
+    "description": "Global cryptocurrency market cap, 24h volume, BTC dominance, and active coins.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/global",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:41.842Z",
+    "docs": "https://docs.coingecko.com/reference/crypto-global"
+  },
+  {
+    "id": "coingecko-trending",
+    "name": "CoinGecko Trending Coins",
+    "category": "Crypto",
+    "description": "Top trending cryptocurrencies searched on CoinGecko over the last 24 hours.",
+    "host": "api.coingecko.com",
+    "test_url": "https://api.coingecko.com/api/v3/search/trending",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "flutter"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:41.898Z",
+    "docs": "https://docs.coingecko.com/reference/trending-search"
+  },
+  {
+    "id": "mempool-space-blocks",
+    "name": "Mempool.space Latest Bitcoin Blocks",
+    "category": "Crypto",
+    "description": "Real-time mined Bitcoin blocks with transaction counts, sizes, and timestamps.",
+    "host": "mempool.space",
+    "test_url": "https://mempool.space/api/v1/blocks",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:41.971Z",
+    "docs": "https://mempool.space/docs/api/rest"
+  },
+  {
+    "id": "harvard-met-chicago-exhibitions",
+    "name": "Art Institute of Chicago Exhibitions",
+    "category": "Art & Culture",
+    "description": "Current and historical museum exhibitions from the Art Institute of Chicago.",
+    "host": "api.artic.edu",
+    "test_url": "https://api.artic.edu/api/v1/exhibitions?limit=5&fields=id,title,short_description,aic_start_at",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio",
+      "booking"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:42.230Z",
+    "docs": "https://api.artic.edu/docs/"
+  },
+  {
+    "id": "europeana-va-galleries",
+    "name": "Victoria & Albert Museum Clusters",
+    "category": "Art & Culture",
+    "description": "Explore V&A Museum curated art collections, materials, and design eras.",
+    "host": "api.vam.ac.uk",
+    "test_url": "https://api.vam.ac.uk/v2/objects/search?q=architecture&page_size=5",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:42.199Z",
+    "docs": "https://developers.vam.ac.uk/guide/v2/welcome.html"
+  },
+  {
+    "id": "scryfall-sets",
+    "name": "Scryfall Magic Card Sets",
+    "category": "Games",
+    "description": "Complete chronological archive of Magic: The Gathering sets with icons and release dates.",
+    "host": "api.scryfall.com",
+    "test_url": "https://api.scryfall.com/sets/lea",
+    "auth": "none",
+    "cors": true,
+    "cors_expected": true,
+    "headers": {
+      "Accept": "application/json"
+    },
+    "collections": [
+      "portfolio"
+    ],
+    "free_limit": "Free public access",
+    "note": "Verified live 200 OK",
+    "method": "GET",
+    "confidence": "known",
+    "status": "ok",
+    "last_checked": "2026-12-10T10:33:42.557Z",
+    "docs": "https://scryfall.com/docs/api/sets"
   }
 ]

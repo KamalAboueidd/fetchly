@@ -17,7 +17,7 @@ import Footer from '../components/footer/Footer.astro';
 import { SHOW_PRODUCT_CARDS } from '../config';
 import { totalApis, noKeyCount, categoriesCount } from '../data/stats';
 
-const apiDisplayCount = totalApis >= 1000 ? '1000+' : String(totalApis);
+const apiDisplayCount = totalApis >= 1000 ? `${Math.floor(totalApis / 100) * 100}+` : String(totalApis);
 const homeTitle = `Fetchly – ${apiDisplayCount} Free APIs for Developers, No API Key`;
 const homeDescription = `Browse ${apiDisplayCount} free public APIs (${noKeyCount} need no API key) across ${categoriesCount} categories with live examples, React & Flutter code, and CORS & rate limit notes.`;
 

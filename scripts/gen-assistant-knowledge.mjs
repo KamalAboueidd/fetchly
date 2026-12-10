@@ -35,7 +35,7 @@ const categoriesCount = new Set(apis.map(a => a.category).filter(Boolean)).size;
 const knowledge = {
   platform: {
     name: 'Fetchly',
-    purpose: 'Free open directory and developer workbench for 1000+ public APIs, online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy',
+    purpose: `Free open directory and developer workbench for ${totalApis}+ public APIs (${noKeyCount} keyless across ${categoriesCount} categories), online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy`,
     author: 'Kamal Abou Eid (@kamalaboueidd)',
     url: 'https://fetchly.kamaal.online',
     apis_count: totalApis,
@@ -57,7 +57,7 @@ const knowledge = {
     key_projects: [
       {
         name: 'Fetchly',
-        summary: 'Free open API directory (1000+ APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy.'
+        summary: `Free open API directory (${totalApis} APIs across ${categoriesCount} categories, ${noKeyCount} requiring no API key), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy.`
       },
       {
         name: 'ITlala',
