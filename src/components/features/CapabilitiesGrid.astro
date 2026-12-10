@@ -78,6 +78,24 @@ const capabilities: CapabilityItem[] = [
       'Zero accounts, zero paywalls, and open GitHub contributions to suggest new APIs or report broken endpoints.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
   },
+  {
+    title: 'Interactive Query Builder',
+    description:
+      'Add, toggle, and edit URL query parameters live and watch the request URL and code snippets update instantly.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>`,
+  },
+  {
+    title: 'Auto-Generated Data Models',
+    description:
+      'Convert any live JSON response into ready-to-paste TypeScript interfaces, Zod schemas, or Dart models in one click.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>`,
+  },
+  {
+    title: 'Bilingual AI Assistant',
+    description:
+      'Ask Fetchly AI in English or Arabic to discover endpoints, compare options, and get answers grounded in the live catalog.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  },
 ];
 ---
 
@@ -100,8 +118,8 @@ const capabilities: CapabilityItem[] = [
       </p>
     </div>
 
-    {/* 4x3 Hairline Feature Grid with left-bar hover indicator */}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 border-t border-l border-[var(--border)]">
+    {/* 3x5 Hairline Feature Grid with left-bar hover indicator */}
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 relative z-10 border-t border-l border-[var(--border)]">
       {capabilities.map((item, idx) => (
         <div
           class="group/feature relative flex flex-col py-7 sm:py-9 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden transition-colors duration-200"
@@ -111,7 +129,7 @@ const capabilities: CapabilityItem[] = [
             aria-hidden="true"
             class:list={[
               'pointer-events-none absolute inset-0 h-full w-full opacity-0 group-hover/feature:opacity-100 transition-opacity duration-200',
-              idx < 4
+              idx < 3
                 ? 'bg-gradient-to-t from-[var(--surface-2)]/85 to-transparent'
                 : 'bg-gradient-to-b from-[var(--surface-2)]/85 to-transparent',
             ]}

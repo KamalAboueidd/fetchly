@@ -82,10 +82,10 @@ export const CodeCard: React.FC<CodeCardProps> = ({ data }) => {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`px-3 py-1.5 rounded-[8px] text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                className={`px-2.5 py-1 text-[13px] transition-colors duration-150 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[6px] ${
                   isSelected
-                    ? 'bg-[var(--code-border)] text-white'
-                    : 'text-[var(--code-muted)] hover:text-[var(--code-text)]'
+                    ? 'text-white font-semibold'
+                    : 'text-[var(--code-muted)]/70 font-medium hover:text-[var(--code-text)]'
                 }`}
               >
                 {tab.label}
