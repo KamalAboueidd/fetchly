@@ -248,6 +248,22 @@ const currentYear = new Date().getFullYear();
             ) : null}
             <li>
               <a
+                href="/tools"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                JSON &amp; cURL Tools
+              </a>
+            </li>
+            <li>
+              <a
+                href="/submit"
+                class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
+              >
+                Submit an API
+              </a>
+            </li>
+            <li>
+              <a
                 href={contactUrl}
                 class="text-xs sm:text-sm font-semibold text-[var(--footer-muted)] hover:text-[var(--footer-text)] transition-colors duration-150"
               >
@@ -326,6 +342,8 @@ const currentYear = new Date().getFullYear();
       {SITE.supportUrl ? (
         <a href={SITE.supportUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">Support</a>
       ) : null}
+      <a href="/tools" class="hover:text-[var(--footer-text)] transition-colors duration-150">Tools</a>
+      <a href="/submit" class="hover:text-[var(--footer-text)] transition-colors duration-150">Submit API</a>
       <a href={contactUrl} class="hover:text-[var(--footer-text)] transition-colors duration-150">Contact</a>
       <a href={cleanGithub} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--footer-text)] transition-colors duration-150">GitHub</a>
     </div>
