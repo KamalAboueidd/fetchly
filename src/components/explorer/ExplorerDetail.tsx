@@ -29,6 +29,7 @@ import { explorerStore, explorerActions } from './store';
 import type { ExplorerApiItem } from './types';
 import { ExplorerResponsePanel, type LiveResponse } from './ExplorerResponsePanel';
 import { ExplorerAiCodePanel } from './ExplorerAiCodePanel';
+import { generateCodeSnippet } from './snippetGenerator';
 import { getApiInsights } from './apiInsights';
 import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
@@ -90,22 +91,6 @@ function buildUrlFromParams(baseUrl: string, params: QueryParam[]): string {
   return `${baseUrl}?${searchParams.toString()}`;
 }
 
-// Multi-language code snippet generator
-function generateCodeSnippet(lang: 'js' | 'curl' | 'python' | 'dart', url: string, method: string): string {
-  const cleanMethod = (method || 'GET').toUpperCase();
-  switch (lang) {
-    case 'curl':
-      return `curl -X ${cleanMethod} "${url}"`;
-    case 'python':
-      return `import requests\n\nresponse = requests.${cleanMethod.toLowerCase()}("${url}")\ndata = response.json()\nprint(data)`;
-    case 'dart':
-      return `import 'package:http/http.dart' as http;\nimport 'dart:convert';\n\nfinal res = await http.${cleanMethod.toLowerCase()}(Uri.parse('${url}'));\nif (res.statusCode == 200) {\n  final data = jsonDecode(res.body);\n  print(data);\n}`;
-    case 'js':
-    default:
-      return `const res = await fetch("${url}");\nif (!res.ok) {\n  throw new Error(\`HTTP error \${res.status}\`);\n}\nconst data = await res.json();\nconsole.log(data);`;
-  }
-}
-
 type SnippetTab = 'js' | 'curl' | 'python' | 'dart' | 'sample' | 'models';
 type ModelSubTab = 'ts' | 'dart' | 'zod';
 
@@ -132,6 +117,8 @@ interface ExplorerCodeAndModelBoxProps {
   isLoadingModel: boolean;
   copiedCode: boolean;
   onCopy: () => void;
+  productionMode: boolean;
+  onToggleProduction: () => void;
   maxCodeHeight?: string;
   liveResponse?: LiveResponse | null;
 }
@@ -148,13 +135,16 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
   isLoadingModel,
   copiedCode,
   onCopy,
+  productionMode,
+  onToggleProduction,
   maxCodeHeight = 'max-h-80',
   liveResponse = null,
 }) => {
   const currentSnippet = generateCodeSnippet(
     snippetTab === 'sample' || snippetTab === 'models' ? 'js' : snippetTab,
     editableUrl || api.test_url || '',
-    method
+    method,
+    productionMode
   );
 
   const isModelOrSample = snippetTab === 'sample' || snippetTab === 'models';
@@ -233,24 +223,40 @@ const ExplorerCodeAndModelBox: React.FC<ExplorerCodeAndModelBoxProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onCopy}
-          disabled={!hasContentToCopy}
-          className="shrink-0 ml-1 pl-2 border-l border-[var(--exp-border)]/40 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150"
-        >
-          {copiedCode ? (
-            <>
-              <Check size={12} className="text-[var(--exp-accent)] shrink-0" />
-              <span className="text-[var(--exp-accent)]">Copied</span>
-            </>
-          ) : (
-            <>
-              <Copy size={12} className="shrink-0" />
-              <span>Copy</span>
-            </>
+        <div className="shrink-0 ml-1 flex items-center gap-2">
+          {!isModelOrSample && (
+            <button
+              type="button"
+              onClick={onToggleProduction}
+              title="Include timeout, retry backoff, and error handling"
+              className={`text-[10px] font-mono transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                productionMode
+                  ? 'text-[var(--exp-accent)] font-bold'
+                  : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-medium'
+              }`}
+            >
+              {productionMode ? 'Retry: ON' : 'Retry'}
+            </button>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={onCopy}
+            disabled={!hasContentToCopy}
+            className="pl-2 border-l border-[var(--exp-border)]/40 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[var(--exp-muted)] hover:text-[var(--exp-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors duration-150 cursor-pointer"
+          >
+            {copiedCode ? (
+              <>
+                <Check size={12} className="text-[var(--exp-accent)] shrink-0" />
+                <span className="text-[var(--exp-accent)]">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy size={12} className="shrink-0" />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Models Sub-tabs Row */}
@@ -518,6 +524,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
   // View state: 'doc' (Deep Documentation) or 'try' (Side-by-side Playground)
   const [activeView, setActiveView] = useState<'doc' | 'try' | 'ai'>('doc');
   const [snippetTab, setSnippetTab] = useState<SnippetTab>('js');
+  const [productionCodeMode, setProductionCodeMode] = useState(false);
   const [modelSubTab, setModelSubTab] = useState<ModelSubTab>('ts');
   const [modelsCache, setModelsCache] = useState<Record<string, ApiModelData | null>>({});
   const [isLoadingModel, setIsLoadingModel] = useState(false);
@@ -878,7 +885,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
         else if (modelSubTab === 'zod') textToCopy = cached.zod;
       }
     } else {
-      textToCopy = generateCodeSnippet(snippetTab, editableUrl || api.test_url || '', method);
+      textToCopy = generateCodeSnippet(snippetTab, editableUrl || api.test_url || '', method, productionCodeMode);
     }
 
     if (!textToCopy) return;
@@ -2148,6 +2155,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               isLoadingModel={isLoadingModel}
               copiedCode={copiedCode}
               onCopy={handleCopyCode}
+              productionMode={productionCodeMode}
+              onToggleProduction={() => setProductionCodeMode((v) => !v)}
               maxCodeHeight="max-h-60"
               liveResponse={liveResponse}
             />
@@ -2444,6 +2453,8 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 isLoadingModel={isLoadingModel}
                 copiedCode={copiedCode}
                 onCopy={handleCopyCode}
+                productionMode={productionCodeMode}
+                onToggleProduction={() => setProductionCodeMode((v) => !v)}
                 maxCodeHeight="max-h-80"
                 liveResponse={liveResponse}
               />
