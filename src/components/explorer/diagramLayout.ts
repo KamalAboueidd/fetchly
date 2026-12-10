@@ -255,7 +255,7 @@ export function computeFitTransform(
   const availW = Math.max(120, viewportWidth - padding * 2);
   const availH = Math.max(120, viewportHeight - padding * 2);
   const rawZoom = Math.min(availW / contentWidth, availH / contentHeight);
-  const zoom = Math.max(0.35, Math.min(1.15, Number(rawZoom.toFixed(2))));
+  const zoom = Math.max(0.2, Math.min(1.15, Number(rawZoom.toFixed(2))));
 
   const scaledW = contentWidth * zoom;
   const scaledH = contentHeight * zoom;
