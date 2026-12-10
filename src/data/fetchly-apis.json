@@ -1275,7 +1275,7 @@
     "category": "Entertainment",
     "auth": "none",
     "method": "GET",
-    "test_url": "https://api.tvmaze.com/singlesearch/shows?q=breaking-bad",
+    "test_url": "https://api.tvmaze.com/singlesearch/shows?q=breaking%20bad",
     "docs": "https://www.tvmaze.com/api",
     "cors_expected": true,
     "free_limit": "20 calls/10 seconds",
@@ -7509,7 +7509,7 @@
     "category": "Anime",
     "description": "This API allows you to retrieve information for Digimon Cards from the Digimon TCG. Requests are rate limited to 15 requests per 10 seconds to prevent abuse, and violating this limit can result in being temporarily blocked from accessing the API.",
     "host": "digimoncard.io",
-    "test_url": "https://digimoncard.io/api-public/getAllCards.php?sort=name&series=Digimon Card Game&sortdirection=asc",
+    "test_url": "https://digimoncard.io/api-public/getAllCards.php?sort=name&series=Digimon%20Card%20Game&sortdirection=asc",
     "auth": "none",
     "cors": true,
     "headers": {
