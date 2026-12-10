@@ -496,7 +496,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
       {/* Main Split Cards: Clean Chat on Left, Clean Output on Right */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         {/* Left Column: Pure Fetchly AI Chat Card */}
-        <div className="xl:col-span-5 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] xl:min-h-[460px]">
+        <div className="xl:col-span-5 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] 2xl:h-[calc(100vh-21.5rem)] 2xl:max-h-[660px] xl:min-h-[460px]">
           {/* Header */}
           <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -519,9 +519,9 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
           </div>
 
         {/* Chat Thread */}
-        <div className="flex-1 p-4 space-y-3 overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
+        <div className="flex-1 p-4 space-y-3.5 overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
           {chatHistory.length === 0 ? (
-            <div className="space-y-3 text-xs text-[var(--exp-muted)]">
+            <div className="space-y-3 text-sm text-[var(--exp-muted)]">
               <p className="leading-relaxed">
                 Chat with <strong className="text-[var(--exp-text)]">Fetchly AI</strong> about what you&apos;re building with <strong className="text-[var(--exp-text)]">{api.name}</strong> (filters, caching, error handling, or data mapping) — then click <strong className="text-[var(--exp-text)]">Generate Code</strong> to build your <strong className="text-[var(--exp-text)]">{targetLabel}</strong> file on the right.
               </p>
@@ -532,7 +532,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
                     type="button"
                     onClick={() => handleSendChat(q)}
                     disabled={isChatting || isGenerating}
-                    className="px-2.5 py-1 rounded-md border border-[var(--exp-border)] bg-[var(--exp-surface)] text-[11px] text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-accent)]/50 transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-md border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs text-[var(--exp-muted)] hover:text-[var(--exp-text)] hover:border-[var(--exp-accent)]/50 transition-colors cursor-pointer"
                   >
                     {q}
                   </button>
@@ -547,7 +547,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
               >
                 <div
                   dir="auto"
-                  className={`max-w-[90%] rounded-lg px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[90%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                     turn.role === 'user'
                       ? 'bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] border border-[var(--exp-border)]'
                       : 'bg-transparent text-[var(--exp-text)] px-0'
@@ -560,15 +560,15 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
           )}
 
           {(isChatting || isGenerating) && (
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--exp-muted)]">
-              <RotateCw size={12} className="animate-spin text-[var(--exp-accent)]" />
+            <div className="inline-flex items-center gap-2 text-[13px] font-mono text-[var(--exp-muted)]">
+              <RotateCw size={13} className="animate-spin text-[var(--exp-accent)]" />
               <span>{isGenerating ? `Generating ${targetLabel} code…` : 'Fetchly AI is thinking…'}</span>
             </div>
           )}
 
           {error && (
-            <div className="inline-flex items-center gap-1.5 text-xs text-red-400">
-              <AlertCircle size={13} className="shrink-0" />
+            <div className="inline-flex items-center gap-1.5 text-sm text-red-400">
+              <AlertCircle size={14} className="shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -583,16 +583,16 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
             onChange={(e) => setPromptInput(e.target.value)}
             placeholder="Tell Fetchly AI what you want to build…"
             maxLength={400}
-            className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-bg)] text-xs text-[var(--exp-text)] placeholder:text-[var(--exp-muted)]/70 outline-none focus:border-[var(--exp-accent)]"
+            className="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-bg)] text-sm text-[var(--exp-text)] placeholder:text-[var(--exp-muted)]/70 outline-none focus:border-[var(--exp-accent)]"
           />
           <button
             type="submit"
             disabled={!promptInput.trim() || isChatting || isGenerating}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--exp-accent)] text-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer border-0 shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--exp-accent)] text-white hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity cursor-pointer border-0 shrink-0"
             aria-label="Send message"
             title="Send message"
           >
-            {isChatting ? <RotateCw size={13} className="animate-spin" /> : <Send size={13} />}
+            {isChatting ? <RotateCw size={14} className="animate-spin" /> : <Send size={14} />}
           </button>
         </form>
       </div>
@@ -600,7 +600,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
       {/* Right Column: Clean Generated Code Output */}
       <div
         ref={codeOutputRef}
-        className="xl:col-span-7 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] xl:min-h-[460px] scroll-mt-4"
+        className="xl:col-span-7 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] overflow-hidden flex flex-col h-[500px] xl:h-[calc(100vh-17.5rem)] 2xl:h-[calc(100vh-21.5rem)] 2xl:max-h-[660px] xl:min-h-[460px] scroll-mt-4"
       >
         <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="min-w-0 flex-1">
@@ -646,7 +646,7 @@ export const ExplorerAiCodePanel: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="flex-1 p-3 sm:p-4 font-mono text-[11px] sm:text-xs overflow-x-auto overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
+        <div className="flex-1 p-3.5 sm:p-4 font-mono text-xs sm:text-[13.5px] overflow-x-auto overflow-y-auto dark-scroll bg-[var(--exp-bg)]">
           {isGenerating && !currentResult ? (
             <div className="h-full min-h-[320px] flex flex-col items-center justify-center gap-2 text-[var(--exp-muted)]">
               <RotateCw size={18} className="animate-spin text-[var(--exp-accent)]" />
