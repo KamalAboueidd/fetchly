@@ -1,8 +1,8 @@
 ---
-// 5) BUILD WITH AI
-// Left: AI prompt/chat box x20 y76 w68 h68 rx10 stroke var(--accent), "AI" label + 2 prompt lines.
-// Right: Code output card x184 y54 w76 h112 rx10 stroke var(--illus-stroke) with header divider & code lines.
-// 2 dashed curves (ids ai-c1, ai-c2) with traveling var(--accent) dots via animateMotion.
+// 5) BUILD WITH AI — Autonomous AI Agent Orchestration
+// Center: Hexagonal AI Agent neural core (140, 110) with rotating orbital ring & subtle radar pulse.
+// 4 Satellite nodes: API (top-left), Prompt (bottom-left), </> Code (top-right), IDE (bottom-right).
+// Animated accent signals flow from API & Prompt into the Agent core, then dispatch to </> and IDE.
 ---
 
 <svg
@@ -11,121 +11,216 @@
   aria-hidden="true"
 >
   <defs>
-    <path id="ai-c1" d="M88 98 C136 98 136 78 184 78" />
-    <path id="ai-c2" d="M88 122 C136 122 136 142 184 142" />
+    <!-- Curved hairline signal paths -->
+    <path id="agent-in-api" d="M76 50 C106 50 112 84 121 97" />
+    <path id="agent-in-prompt" d="M76 170 C106 170 112 136 121 123" />
+    <path id="agent-out-code" d="M159 97 C168 84 174 50 204 50" />
+    <path id="agent-out-ide" d="M159 123 C168 136 174 170 204 170" />
   </defs>
 
-  <!-- Left: AI Chat / Prompt box (highlighted with var(--accent)) -->
-  <rect
-    x="20"
-    y="76"
-    width="68"
-    height="68"
-    rx="10"
+  <!-- Outer rotating orbital field (continuous agent reasoning loop) -->
+  <circle
+    cx="140"
+    cy="110"
+    r="48"
     fill="none"
-    stroke="var(--accent)"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <text
-    x="54"
-    y="101"
-    text-anchor="middle"
-    font-family="monospace"
-    font-size="11"
-    font-weight="600"
-    fill="var(--accent)"
+    stroke="var(--illus-stroke)"
+    stroke-width="1.2"
+    stroke-dasharray="4 7"
+    opacity="0.22"
   >
-    AI
-  </text>
-  <path
-    d="M34 115H74 M34 127H62"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    opacity="0.6"
-  />
-
-  <!-- 2 dashed flow curves -->
-  <use
-    href="#ai-c1"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    stroke-dasharray="3 5"
-    opacity="0.45"
-  />
-  <use
-    href="#ai-c2"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    stroke-dasharray="3 5"
-    opacity="0.45"
-  />
-
-  <!-- Right: Generated Code File Card -->
-  <rect
-    x="184"
-    y="54"
-    width="76"
-    height="112"
-    rx="10"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- File header divider -->
-  <path
-    d="M184 76H260"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    opacity="0.35"
-  />
-  <text
-    x="222"
-    y="69"
-    text-anchor="middle"
-    font-family="monospace"
-    font-size="9"
-    font-weight="500"
-    fill="var(--illus-stroke)"
-    opacity="0.75"
-  >
-    &lt;/&gt;
-  </text>
-
-  <!-- Code lines inside output card (one accent line + clean structure lines) -->
-  <path
-    d="M198 94H236"
-    fill="none"
-    stroke="var(--accent)"
-    stroke-width="1.5"
-    stroke-linecap="round"
-  />
-  <path
-    d="M198 108H246 M206 122H242 M206 136H234 M198 150H224"
-    fill="none"
-    stroke="var(--illus-stroke)"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    opacity="0.6"
-  />
-
-  <!-- Traveling dots using mpath -->
-  <circle r="3" fill="var(--accent)">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s">
-      <mpath href="#ai-c1" />
-    </animateMotion>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      from="0 140 110"
+      to="360 140 110"
+      dur="28s"
+      repeatCount="indefinite"
+    />
   </circle>
-  <circle r="3" fill="var(--accent)">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s">
-      <mpath href="#ai-c2" />
+
+  <!-- Subtle expanding pulse wave from the Agent core -->
+  <circle
+    cx="140"
+    cy="110"
+    r="24"
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.2"
+    opacity="0"
+  >
+    <animate attributeName="r" values="24;46" dur="2.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.45;0" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Dashed connection lines between satellites and Agent core -->
+  <g fill="none" stroke="var(--illus-stroke)" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.45">
+    <use href="#agent-in-api" />
+    <use href="#agent-in-prompt" />
+    <use href="#agent-out-code" />
+    <use href="#agent-out-ide" />
+  </g>
+
+  <!-- Satellite 1 (Top-Left): API Schema -->
+  <g>
+    <rect
+      x="20"
+      y="36"
+      width="56"
+      height="28"
+      rx="8"
+      fill="var(--surface)"
+      stroke="var(--illus-stroke)"
+      stroke-width="1.5"
+    />
+    <text
+      x="48"
+      y="53.5"
+      text-anchor="middle"
+      font-family="monospace"
+      font-size="10"
+      font-weight="600"
+      fill="var(--illus-stroke)"
+      opacity="0.85"
+    >
+      API
+    </text>
+  </g>
+
+  <!-- Satellite 2 (Bottom-Left): User Prompt -->
+  <g>
+    <rect
+      x="20"
+      y="156"
+      width="56"
+      height="28"
+      rx="8"
+      fill="var(--surface)"
+      stroke="var(--illus-stroke)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M32 167H60 M32 174H50"
+      fill="none"
+      stroke="var(--illus-stroke)"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      opacity="0.65"
+    />
+    <!-- Blinking prompt cursor dot -->
+    <circle cx="56" cy="174" r="1.6" fill="var(--accent)">
+      <animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Satellite 3 (Top-Right): Generated Code -->
+  <g>
+    <rect
+      x="204"
+      y="36"
+      width="56"
+      height="28"
+      rx="8"
+      fill="var(--surface)"
+      stroke="var(--illus-stroke)"
+      stroke-width="1.5"
+    />
+    <text
+      x="232"
+      y="53.5"
+      text-anchor="middle"
+      font-family="monospace"
+      font-size="10"
+      font-weight="600"
+      fill="var(--accent)"
+    >
+      &lt;/&gt;
+    </text>
+  </g>
+
+  <!-- Satellite 4 (Bottom-Right): Ready for IDE -->
+  <g>
+    <rect
+      x="204"
+      y="156"
+      width="56"
+      height="28"
+      rx="8"
+      fill="var(--surface)"
+      stroke="var(--illus-stroke)"
+      stroke-width="1.5"
+    />
+    <text
+      x="232"
+      y="173.5"
+      text-anchor="middle"
+      font-family="monospace"
+      font-size="10"
+      font-weight="600"
+      fill="var(--illus-stroke)"
+      opacity="0.85"
+    >
+      IDE
+    </text>
+  </g>
+
+  <!-- Centerpiece: Hexagonal AI Agent Neural Core -->
+  <g>
+    <polygon
+      points="140,83 163.4,96.5 163.4,123.5 140,137 116.6,123.5 116.6,96.5"
+      fill="var(--surface)"
+      stroke="var(--accent)"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+
+    <!-- Internal neural graph spokes -->
+    <path
+      d="M140 110 L140 97 M140 110 L151.3 116.5 M140 110 L128.7 116.5"
+      fill="none"
+      stroke="var(--accent)"
+      stroke-width="1.3"
+      stroke-linecap="round"
+      opacity="0.7"
+    />
+
+    <!-- Outer neural triad nodes -->
+    <circle cx="140" cy="97" r="2.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3" />
+    <circle cx="151.3" cy="116.5" r="2.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3" />
+    <circle cx="128.7" cy="116.5" r="2.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3" />
+
+    <!-- Central breathing agent core dot -->
+    <circle cx="140" cy="110" r="3.4" fill="var(--accent)">
+      <animate attributeName="r" values="3.1;4.2;3.1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Traveling Agent Signals (Inputs -> Core -> Outputs) -->
+  <circle r="2.8" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s">
+      <mpath href="#agent-in-api" />
     </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" repeatCount="indefinite" begin="0s" />
+  </circle>
+
+  <circle r="2.8" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s">
+      <mpath href="#agent-in-prompt" />
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" repeatCount="indefinite" begin="0.5s" />
+  </circle>
+
+  <circle r="2.8" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.15s">
+      <mpath href="#agent-out-code" />
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" repeatCount="indefinite" begin="1.15s" />
+  </circle>
+
+  <circle r="2.8" fill="var(--accent)">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.65s">
+      <mpath href="#agent-out-ide" />
+    </animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" repeatCount="indefinite" begin="1.65s" />
   </circle>
 </svg>
