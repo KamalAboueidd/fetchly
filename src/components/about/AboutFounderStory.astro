@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../../config';
+import { totalApis, noKeyCount, categoriesCount, roundedApisCount } from '../../data/stats';
 ---
 
 <section class="bg-[var(--bg)]">
@@ -89,7 +90,7 @@ import { SITE } from '../../config';
           <div class="flex items-start gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2.5 flex-shrink-0"></span>
             <p class="text-sm sm:text-base text-[var(--text-muted)] font-medium">
-              <strong class="text-[var(--text)] font-semibold">1,000+ live-checked public APIs across 37 categories:</strong> Honest key requirements (998 need no key), real latency benchmarks, and transparent Status &amp; Health tracking.
+              <strong class="text-[var(--text)] font-semibold">{roundedApisCount.toLocaleString('en-US')}+ live-checked public APIs across {categoriesCount} categories:</strong> Honest key requirements ({noKeyCount.toLocaleString('en-US')} need no key), real latency benchmarks, and transparent Status &amp; Health tracking.
             </p>
           </div>
           <div class="flex items-start gap-3">

@@ -1,12 +1,12 @@
 {
   "platform": {
     "name": "Fetchly",
-    "purpose": "Free open directory and developer workbench for 1000+ public APIs, online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy",
+    "purpose": "Free open directory and developer workbench for 1140+ public APIs (1120 keyless across 42 categories), online multi-language IDE, project ideas, comparisons, and Cloudflare Edge CORS proxy",
     "author": "Kamal Abou Eid (@kamalaboueidd)",
     "url": "https://fetchly.kamaal.online",
-    "apis_count": 1018,
-    "no_key_count": 998,
-    "categories_count": 37,
+    "apis_count": 1140,
+    "no_key_count": 1120,
+    "categories_count": 42,
     "collections_count": 5
   },
   "creator": {
@@ -23,7 +23,7 @@
     "key_projects": [
       {
         "name": "Fetchly",
-        "summary": "Free open API directory (1000+ APIs), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy."
+        "summary": "Free open API directory (1140 APIs across 42 categories, 1120 requiring no API key), multi-language online IDE, project ideas, comparisons (2 or 3 APIs), and Cloudflare Edge CORS proxy."
       },
       {
         "name": "ITlala",

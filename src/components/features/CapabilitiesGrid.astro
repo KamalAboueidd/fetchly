@@ -1,4 +1,6 @@
 ---
+import { roundedApisCount } from '../../data/stats';
+
 interface CapabilityItem {
   title: string;
   description: string;
@@ -9,7 +11,7 @@ const capabilities: CapabilityItem[] = [
   {
     title: 'Instant API Search',
     description:
-      'Filter 1000+ curated public APIs by name, category, auth mode, or CORS status in milliseconds.',
+      `Filter ${roundedApisCount}+ curated public APIs by name, category, auth mode, or CORS status in milliseconds.`,
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
   },
   {

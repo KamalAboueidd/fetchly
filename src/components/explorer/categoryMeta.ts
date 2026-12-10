@@ -43,7 +43,12 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   Knowledge: 'Wikipedia REST summaries, On This Day events, and encyclopedic feeds.',
   'Games & Fun': 'Chess.com, Lichess TV, Open Trivia DB, jokes, and activity suggestions.',
   'Art & Culture': 'The Met Museum, Art Institute of Chicago, and Cleveland Museum open collections.',
-  Health: 'openFDA drug labels, ClinicalTrials.gov studies, and Europe PMC biomedical search.',
+  Health: 'openFDA drug labels & recalls, ClinicalTrials.gov, NIH RxNorm, Open Food Facts, and wger workouts.',
+  Sports: 'OpenF1 telemetry, MLB & NHL official stats, Chess.com leaderboards, and Lichess puzzles & live TV.',
+  'Government & Open Data': 'World Bank indicators, US Treasury fiscal data, NHTSA recalls & VIN decoder, UK Police, and UK grid carbon.',
+  'Academic & Research': 'OpenAlex papers & authors, Crossref DOIs, arXiv preprints, NIH PubMed, Zenodo, DataCite, and GBIF.',
+  'Aviation & Transit': 'TfL Tube & BikePoints, CityBikes global bike-share, Swiss/Belgian rail, NOAA METAR airports, and ISS telemetry.',
+  'Cloud & Status': 'Live operational status APIs for GitHub, Vercel, OpenAI, Anthropic, Supabase, Discord, npm, Groq, and more.',
 };
 
 export function getGroupDescription(kind: 'collection' | 'category', idOrName: string): string {

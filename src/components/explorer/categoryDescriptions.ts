@@ -47,7 +47,12 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
   knowledge: 'Wikipedia REST summaries, On This Day events, and open encyclopedic feeds.',
   'games & fun': 'Trivia questions (OpenTDB), Chess.com, Lichess TV, jokes, and activity ideas.',
   'art & culture': 'Metropolitan Museum of Art, Art Institute of Chicago, and Cleveland Museum open collections.',
-  health: 'openFDA drug labels, ClinicalTrials.gov studies, and Europe PMC biomedical articles.',
+  health: 'openFDA drug labels & recalls, ClinicalTrials.gov studies, NIH RxNorm medications, Open Food Facts, and wger exercises.',
+  sports: 'Formula 1 (OpenF1), MLB & NHL official stats, Chess.com leaderboards, and Lichess daily puzzles & live TV.',
+  'government & open data': 'World Bank indicators, US Treasury fiscal data, NHTSA vehicle recalls & VIN decoder, UK Police, and national energy grids.',
+  'academic & research': 'OpenAlex 250M+ papers, Crossref DOIs, arXiv preprints, NIH PubMed, DataCite, Zenodo, GBIF, and iNaturalist.',
+  'aviation & transit': 'Transport for London, CityBikes global bike-share, Swiss & Belgian railways, NOAA METAR aviation weather, and ISS orbit.',
+  'cloud & status': 'Live Statuspage v2 health APIs for GitHub, Vercel, OpenAI, Anthropic, Cloudflare, Supabase, Discord, npm, Groq, and more.',
 };
 
 export function getGroupDescription(nameOrId: string): string {
