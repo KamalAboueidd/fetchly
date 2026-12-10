@@ -89,6 +89,7 @@ interface AnalyticsPayload {
 }
 
 const SESSION_KEY = 'fetchly_admin_pass_v1';
+const CACHE_KEY = 'fetchly_admin_cache_v1';
 const THEME_KEY = 'fetchly_admin_theme_v1';
 
 interface AdminAnalyticsDashboardProps {
@@ -100,29 +101,42 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
   totalCatalogApis,
   totalCategories,
 }) => {
-  const [theme, setTheme] = useState<AdminTheme>('dark');
+  const [theme, setTheme] = useState<AdminTheme>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
   const [password, setPassword] = useState('');
-  const [storedPass, setStoredPass] = useState<string | null>(null);
+  const [storedPass, setStoredPass] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return sessionStorage.getItem(SESSION_KEY);
+    } catch {
+      return null;
+    }
+  });
   const [authError, setAuthError] = useState('');
 
   const [tab, setTab] = useState<AdminTab>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<AnalyticsPayload | null>(null);
+  const [data, setData] = useState<AnalyticsPayload | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      return raw ? (JSON.parse(raw) as AnalyticsPayload) : null;
+    } catch {
+      return null;
+    }
+  });
   const [lastSynced, setLastSynced] = useState<string | null>(null);
   const [apiSearch, setApiSearch] = useState('');
-
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        setTheme(savedTheme);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -182,7 +196,9 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
       if (res.status === 401) {
         setAuthError('Invalid admin password.');
         setStoredPass(null);
+        setData(null);
         sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(CACHE_KEY);
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -190,6 +206,11 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
       setData(json);
       setStoredPass(pass);
       sessionStorage.setItem(SESSION_KEY, pass);
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify(json));
+      } catch {
+        // ignore storage quota
+      }
       setLastSynced(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     } catch {
       setAuthError('Could not connect to Cloudflare Worker.');
@@ -215,6 +236,7 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
 
   const handleLogout = () => {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(CACHE_KEY);
     setStoredPass(null);
     setData(null);
     setPassword('');
@@ -243,8 +265,8 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
     );
   }, [data, apiSearch]);
 
-  // ─── Auth Gate ───
-  if (!storedPass || !data) {
+  // ─── Auth Gate (ONLY shown when not authenticated — NEVER flashes while loading an active session) ───
+  if (!storedPass) {
     return (
       <div
         className="min-h-screen flex items-center justify-center p-4 transition-colors"
@@ -327,6 +349,40 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
               ← Back to Fetchly
             </a>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ─── Authenticated Session Loading Skeleton (if session exists but first fetch hasn't resolved yet) ───
+  if (!data) {
+    return (
+      <div
+        className="min-h-screen flex transition-colors"
+        style={{ backgroundColor: p.bg, color: p.text }}
+      >
+        <aside
+          className="hidden lg:block w-64 shrink-0 border-r p-4 space-y-4 animate-pulse"
+          style={{ backgroundColor: p.sidebar, borderColor: p.border }}
+        >
+          <div className="h-6 w-28 rounded" style={{ backgroundColor: p.track }} />
+          <div className="space-y-2 pt-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="h-8 w-full rounded-lg" style={{ backgroundColor: p.track }} />
+            ))}
+          </div>
+        </aside>
+        <div className="flex-1 p-6 sm:p-8 space-y-6 animate-pulse max-w-[1360px] mx-auto">
+          <div className="h-6 w-40 rounded" style={{ backgroundColor: p.track }} />
+          <div className="grid grid-cols-2 xl:grid-cols-4 border-y py-6 gap-6" style={{ borderColor: p.border }}>
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="space-y-2">
+                <div className="h-3 w-24 rounded" style={{ backgroundColor: p.track }} />
+                <div className="h-8 w-20 rounded" style={{ backgroundColor: p.track }} />
+              </div>
+            ))}
+          </div>
+          <div className="h-64 w-full rounded-xl border" style={{ backgroundColor: p.panel, borderColor: p.border }} />
         </div>
       </div>
     );
