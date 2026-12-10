@@ -1023,7 +1023,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     const requestUrl = (overrideUrl || editableUrl || api.test_url || '').trim();
     if (!requestUrl) return;
 
-    let targetUrl = requestUrl;
+    let targetUrl = requestUrl.replace(/ /g, '%20');
     if (customKey.trim()) {
       targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
     } else if (targetUrl.includes('{KEY}') || isKey) {
@@ -1168,7 +1168,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     setLiveResponse(null);
     const startTime = performance.now();
 
-    let targetUrl = requestUrl;
+    let targetUrl = requestUrl.replace(/ /g, '%20');
     if (customKey.trim()) {
       targetUrl = targetUrl.replace('{KEY}', encodeURIComponent(customKey.trim()));
     } else if (targetUrl.includes('{KEY}') || isKey) {
