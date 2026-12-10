@@ -58,12 +58,16 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
     setPan({ x: fit.x, y: fit.y });
   }, [layout.width, layout.height]);
 
-  // Lock body scroll, handle Escape, and auto-fit when opening
+  // Lock page scroll completely (html + body), handle Escape, and auto-fit when opening
   useEffect(() => {
     if (!open) return;
 
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverscroll = document.body.style.overscrollBehavior;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overscrollBehavior = 'none';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -76,10 +80,29 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
 
     return () => {
       cancelAnimationFrame(frame);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overscrollBehavior = prevBodyOverscroll;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose, fitToViewport]);
+
+  // Non-passive native wheel listener on the diagram canvas so wheel zooms diagram without ever scrolling page
+  useEffect(() => {
+    if (!open) return;
+    const el = canvasRef.current;
+    if (!el) return;
+
+    const onWheelNative = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      setZoom((z) => Math.max(0.25, Math.min(2.2, Number((z + delta).toFixed(2)))));
+    };
+
+    el.addEventListener('wheel', onWheelNative, { passive: false });
+    return () => el.removeEventListener('wheel', onWheelNative);
+  }, [open]);
 
   if (!open || typeof document === 'undefined') return null;
 
@@ -109,12 +132,6 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
         accent: '#FC4628',
         ok: '#059669',
       };
-
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.1 : -0.1;
-    setZoom((z) => Math.max(0.25, Math.min(2.2, Number((z + delta).toFixed(2)))));
-  };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('[data-diagram-node="true"]')) return;
@@ -216,10 +233,12 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
 
   return createPortal(
     <div
-      className="explorer-workspace fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-5 bg-black/60 backdrop-blur-[2px]"
+      className="explorer-workspace fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-5 bg-black/45 backdrop-blur-md overscroll-contain"
       data-theme={explorerTheme}
       style={
         {
+          WebkitBackdropFilter: 'blur(10px)',
+          backdropFilter: 'blur(10px)',
           '--exp-bg': palette.bg,
           '--exp-surface': palette.surface,
           '--exp-border': palette.border,
@@ -351,7 +370,6 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
           {/* Interactive Pan & Zoom SVG Canvas */}
           <div
             ref={canvasRef}
-            onWheel={handleWheel}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
