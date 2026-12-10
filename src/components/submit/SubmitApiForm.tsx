@@ -102,6 +102,27 @@ export const SubmitApiForm: React.FC<SubmitApiFormProps> = ({ categories }) => {
     setSubmitting(true);
     try {
       const entry = buildCatalogEntry(draft);
+
+      // 1) Add to public Community Voting Board in D1
+      await fetch(`${ASSISTANT_URL}/submissions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: entry.name,
+          category: entry.category,
+          description: entry.description,
+          test_url: entry.test_url,
+          docs_url: entry.docs,
+          auth: entry.auth,
+          cors_ready: entry.cors,
+          submitter: submitterEmail.trim(),
+        }),
+      }).catch(() => {});
+
+      // 2) Notify Kamal's inbox via /contact worker
       const res = await fetch(`${ASSISTANT_URL}/contact`, {
         method: 'POST',
         headers: {
@@ -119,6 +140,7 @@ export const SubmitApiForm: React.FC<SubmitApiFormProps> = ({ categories }) => {
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      window.dispatchEvent(new CustomEvent('fetchly:submission-added'));
       setSubmitted(true);
     } catch {
       setSubmitError('Could not submit right now. You can copy the catalog JSON or open a GitHub issue below.');
