@@ -562,6 +562,373 @@ export default {
       return jsonResponse({ ok: true, id, emailSent }, 200, corsHeaders);
     }
 
+    // Helper: Salted visitor hash for anonymous voting (zero PII stored)
+    const getVisitorHash = async () => {
+      const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'anon';
+      const ua = request.headers.get('User-Agent') || '';
+      const salt = (env && env.SALT) || 'fetchly-salt';
+      const data = new TextEncoder().encode(`${ip}:${ua}:${salt}`);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+
+    // Route: Community API Submissions & Voting (GET/POST /submissions, POST /submissions/vote)
+    if (url.pathname === '/submissions' || url.pathname === '/submissions/vote') {
+      if (!env || !env.DB) {
+        return jsonResponse({ error: 'Database not configured' }, 500, corsHeaders);
+      }
+
+      try {
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS community_submissions (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            description TEXT NOT NULL,
+            test_url TEXT NOT NULL,
+            docs_url TEXT,
+            auth TEXT DEFAULT 'none',
+            cors_ready INTEGER DEFAULT 0,
+            votes INTEGER DEFAULT 1,
+            submitter TEXT,
+            status TEXT DEFAULT 'open',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+          )`
+        ).run();
+
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS submission_votes (
+            submission_id TEXT NOT NULL,
+            visitor_hash TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (submission_id, visitor_hash)
+          )`
+        ).run();
+      } catch (err) {
+        console.error('Submissions schema init error:', err);
+      }
+
+      if (url.pathname === '/submissions' && request.method === 'GET') {
+        try {
+          const visitor = await getVisitorHash();
+          const { results } = await env.DB.prepare(
+            `SELECT s.id, s.name, s.category, s.description, s.test_url, s.docs_url, s.auth, s.cors_ready, s.votes, s.status, s.created_at,
+                    CASE WHEN v.visitor_hash IS NOT NULL THEN 1 ELSE 0 END AS voted
+             FROM community_submissions s
+             LEFT JOIN submission_votes v ON v.submission_id = s.id AND v.visitor_hash = ?
+             ORDER BY s.votes DESC, s.created_at DESC
+             LIMIT 60`
+          ).bind(visitor).all();
+
+          return jsonResponse({ submissions: results || [] }, 200, corsHeaders);
+        } catch (err) {
+          console.error('GET /submissions error:', err);
+          return jsonResponse({ error: 'Failed to load submissions' }, 500, corsHeaders);
+        }
+      }
+
+      if (url.pathname === '/submissions' && request.method === 'POST') {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
+        }
+
+        const name = String(body?.name || '').trim().slice(0, 120);
+        const category = String(body?.category || 'Dev Tools').trim().slice(0, 80);
+        const description = String(body?.description || '').trim().slice(0, 400);
+        const testUrl = String(body?.test_url || '').trim().slice(0, 500);
+        const docsUrl = String(body?.docs_url || '').trim().slice(0, 500);
+        const auth = body?.auth === 'key' ? 'key' : 'none';
+        const corsReady = body?.cors_ready ? 1 : 0;
+        const submitter = String(body?.submitter || '').trim().slice(0, 120);
+
+        if (!name || !testUrl || !description) {
+          return jsonResponse({ error: 'Name, test URL, and description are required.' }, 400, corsHeaders);
+        }
+
+        const id = `sub-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const visitor = await getVisitorHash();
+
+        try {
+          await env.DB.prepare(
+            `INSERT INTO community_submissions (id, name, category, description, test_url, docs_url, auth, cors_ready, votes, submitter)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+          ).bind(id, name, category, description, testUrl, docsUrl || null, auth, corsReady, submitter || null).run();
+
+          await env.DB.prepare(
+            'INSERT OR IGNORE INTO submission_votes (submission_id, visitor_hash) VALUES (?, ?)'
+          ).bind(id, visitor).run();
+        } catch (err) {
+          console.error('POST /submissions insert error:', err);
+          return jsonResponse({ error: 'Failed to save submission' }, 500, corsHeaders);
+        }
+
+        return jsonResponse({ ok: true, id, votes: 1 }, 201, corsHeaders);
+      }
+
+      if (url.pathname === '/submissions/vote' && request.method === 'POST') {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
+        }
+
+        const submissionId = String(body?.id || '').trim();
+        if (!submissionId) {
+          return jsonResponse({ error: 'Submission id is required' }, 400, corsHeaders);
+        }
+
+        const visitor = await getVisitorHash();
+        try {
+          const existing = await env.DB.prepare(
+            'SELECT 1 FROM submission_votes WHERE submission_id = ? AND visitor_hash = ?'
+          ).bind(submissionId, visitor).first();
+
+          let voted = false;
+          if (existing) {
+            await env.DB.prepare(
+              'DELETE FROM submission_votes WHERE submission_id = ? AND visitor_hash = ?'
+            ).bind(submissionId, visitor).run();
+            await env.DB.prepare(
+              'UPDATE community_submissions SET votes = MAX(0, votes - 1) WHERE id = ?'
+            ).bind(submissionId).run();
+            voted = false;
+          } else {
+            await env.DB.prepare(
+              'INSERT INTO submission_votes (submission_id, visitor_hash) VALUES (?, ?)'
+            ).bind(submissionId, visitor).run();
+            await env.DB.prepare(
+              'UPDATE community_submissions SET votes = votes + 1 WHERE id = ?'
+            ).bind(submissionId).run();
+            voted = true;
+          }
+
+          const updated = await env.DB.prepare(
+            'SELECT votes FROM community_submissions WHERE id = ?'
+          ).bind(submissionId).first();
+
+          return jsonResponse({ ok: true, id: submissionId, voted, votes: updated?.votes ?? 0 }, 200, corsHeaders);
+        } catch (err) {
+          console.error('POST /submissions/vote error:', err);
+          return jsonResponse({ error: 'Failed to update vote' }, 500, corsHeaders);
+        }
+      }
+
+      return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
+    }
+
+    // Route: POST /telemetry — privacy-first live Explorer run metrics
+    if (url.pathname === '/telemetry') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
+      }
+      if (!env || !env.DB) {
+        return jsonResponse({ ok: true }, 200, corsHeaders);
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: 'Malformed JSON' }, 400, corsHeaders);
+      }
+
+      const apiId = String(body?.api_id || '').trim().slice(0, 120);
+      const apiName = String(body?.api_name || apiId).trim().slice(0, 140);
+      const category = String(body?.category || 'Other').trim().slice(0, 80);
+      const statusCode = Number.isFinite(Number(body?.status_code)) ? Math.round(Number(body.status_code)) : 0;
+      const latencyMs = Number.isFinite(Number(body?.latency_ms)) ? Math.max(0, Math.min(60000, Math.round(Number(body.latency_ms)))) : 0;
+      const isError = body?.is_error ? 1 : 0;
+      const viaProxy = body?.via_proxy ? 1 : 0;
+
+      if (!apiId) {
+        return jsonResponse({ error: 'api_id required' }, 400, corsHeaders);
+      }
+
+      try {
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS api_telemetry (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            api_id TEXT NOT NULL,
+            api_name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            status_code INTEGER DEFAULT 0,
+            latency_ms INTEGER DEFAULT 0,
+            is_error INTEGER DEFAULT 0,
+            via_proxy INTEGER DEFAULT 0,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+          )`
+        ).run();
+
+        await env.DB.prepare(
+          `INSERT INTO api_telemetry (api_id, api_name, category, status_code, latency_ms, is_error, via_proxy)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`
+        ).bind(apiId, apiName, category, statusCode, latencyMs, isError, viaProxy).run();
+      } catch (err) {
+        console.error('Telemetry insert error:', err);
+      }
+
+      return jsonResponse({ ok: true }, 200, corsHeaders);
+    }
+
+    // Route: GET /admin/analytics — Private Admin Telemetry & Platform Operations Dashboard
+    if (url.pathname === '/admin/analytics') {
+      const expectedPassword = env.REVIEW_ADMIN_PASSWORD || 'reviewfetchly';
+      const providedPassword = request.headers.get('X-Admin-Password') || '';
+      if (!providedPassword || providedPassword !== expectedPassword) {
+        return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
+      }
+      if (!env || !env.DB) {
+        return jsonResponse({ error: 'Database not configured' }, 500, corsHeaders);
+      }
+
+      try {
+        // Ensure tables exist before querying
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS api_telemetry (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            api_id TEXT NOT NULL,
+            api_name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            status_code INTEGER DEFAULT 0,
+            latency_ms INTEGER DEFAULT 0,
+            is_error INTEGER DEFAULT 0,
+            via_proxy INTEGER DEFAULT 0,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+          )`
+        ).run();
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS contact_messages (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            channel TEXT NOT NULL,
+            contact TEXT NOT NULL,
+            message TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+          )`
+        ).run();
+        await env.DB.prepare(
+          `CREATE TABLE IF NOT EXISTS community_submissions (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            description TEXT NOT NULL,
+            test_url TEXT NOT NULL,
+            docs_url TEXT,
+            auth TEXT DEFAULT 'none',
+            cors_ready INTEGER DEFAULT 0,
+            votes INTEGER DEFAULT 1,
+            submitter TEXT,
+            status TEXT DEFAULT 'open',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+          )`
+        ).run();
+
+        const summaryRow = await env.DB.prepare(
+          `SELECT
+             COUNT(*) AS totalRequests,
+             SUM(CASE WHEN created_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS requests24h,
+             ROUND(AVG(latency_ms)) AS avgLatencyMs,
+             SUM(is_error) AS totalErrors,
+             SUM(via_proxy) AS totalProxy
+           FROM api_telemetry`
+        ).first();
+
+        const dailyRes = await env.DB.prepare(
+          `SELECT
+             substr(created_at, 1, 10) AS date,
+             COUNT(*) AS requests,
+             SUM(is_error) AS errors,
+             ROUND(AVG(latency_ms)) AS avgLatency
+           FROM api_telemetry
+           WHERE created_at >= datetime('now', '-14 days')
+           GROUP BY substr(created_at, 1, 10)
+           ORDER BY date ASC`
+        ).all();
+
+        const topApisRes = await env.DB.prepare(
+          `SELECT
+             api_id,
+             api_name,
+             category,
+             COUNT(*) AS requests,
+             ROUND(AVG(latency_ms)) AS avg_latency,
+             ROUND(100.0 * SUM(is_error) / COUNT(*), 1) AS error_rate,
+             ROUND(100.0 * SUM(via_proxy) / COUNT(*), 1) AS proxy_rate
+           FROM api_telemetry
+           GROUP BY api_id
+           ORDER BY requests DESC
+           LIMIT 20`
+        ).all();
+
+        const topCatsRes = await env.DB.prepare(
+          `SELECT
+             category,
+             COUNT(*) AS requests,
+             ROUND(AVG(latency_ms)) AS avg_latency
+           FROM api_telemetry
+           GROUP BY category
+           ORDER BY requests DESC
+           LIMIT 10`
+        ).all();
+
+        const recentRes = await env.DB.prepare(
+          `SELECT id, api_id, api_name, category, status_code, latency_ms, is_error, via_proxy, created_at
+           FROM api_telemetry
+           ORDER BY id DESC
+           LIMIT 35`
+        ).all();
+
+        const messagesRes = await env.DB.prepare(
+          `SELECT id, name, topic, channel, contact, message, created_at
+           FROM contact_messages
+           ORDER BY created_at DESC
+           LIMIT 40`
+        ).all();
+
+        const submissionsRes = await env.DB.prepare(
+          `SELECT id, name, category, description, test_url, docs_url, auth, cors_ready, votes, submitter, status, created_at
+           FROM community_submissions
+           ORDER BY votes DESC, created_at DESC
+           LIMIT 40`
+        ).all();
+
+        const totalReq = Number(summaryRow?.totalRequests || 0);
+        const totalErr = Number(summaryRow?.totalErrors || 0);
+        const totalProxy = Number(summaryRow?.totalProxy || 0);
+
+        return jsonResponse(
+          {
+            summary: {
+              totalRequests: totalReq,
+              requests24h: Number(summaryRow?.requests24h || 0),
+              avgLatencyMs: Number(summaryRow?.avgLatencyMs || 0),
+              successRate: totalReq > 0 ? Number((((totalReq - totalErr) / totalReq) * 100).toFixed(1)) : 100,
+              errorRate: totalReq > 0 ? Number(((totalErr / totalReq) * 100).toFixed(1)) : 0,
+              proxyRate: totalReq > 0 ? Number(((totalProxy / totalReq) * 100).toFixed(1)) : 0,
+              totalMessages: (messagesRes.results || []).length,
+              totalSubmissions: (submissionsRes.results || []).length,
+            },
+            dailySeries: dailyRes.results || [],
+            topApis: topApisRes.results || [],
+            topCategories: topCatsRes.results || [],
+            recentEvents: recentRes.results || [],
+            messages: messagesRes.results || [],
+            submissions: submissionsRes.results || [],
+          },
+          200,
+          corsHeaders
+        );
+      } catch (err) {
+        console.error('GET /admin/analytics error:', err);
+        return jsonResponse({ error: 'Failed to aggregate analytics' }, 500, corsHeaders);
+      }
+    }
+
     return jsonResponse({ error: 'Not found' }, 404, corsHeaders);
   }
 };

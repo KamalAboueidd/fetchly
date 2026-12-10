@@ -4,6 +4,7 @@ import Navbar from '../components/navbar/Navbar';
 import FooterMinimal from '../components/footer/FooterMinimal.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import { SubmitApiForm } from '../components/submit/SubmitApiForm';
+import { CommunityVoteBoard } from '../components/submit/CommunityVoteBoard';
 import { allCategories } from '../lib/categories';
 import { totalApis } from '../data/stats';
 
@@ -67,6 +68,9 @@ const categoryNames = allCategories.map((c) => c.name);
           <SubmitApiForm client:load categories={categoryNames} />
         </div>
       </div>
+
+      {/* Live Community Voting Queue */}
+      <CommunityVoteBoard client:load />
     </div>
   </main>
 
