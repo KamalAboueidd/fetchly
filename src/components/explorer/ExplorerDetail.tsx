@@ -991,6 +991,25 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     };
   };
 
+  const scrollToLiveResponse = () => {
+    if (typeof window === 'undefined') return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const anchors = document.querySelectorAll<HTMLElement>('[data-live-response-anchor="true"]');
+        for (const el of anchors) {
+          if (el.offsetParent !== null) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const rect = el.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.65 || rect.top < 80) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            break;
+          }
+        }
+      });
+    });
+  };
+
   // Send Live HTTP Request
   const handleExecuteTryIt = async (overrideUrl?: string) => {
     const requestUrl = (overrideUrl || editableUrl || api.test_url || '').trim();
@@ -1016,6 +1035,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
         errorType: 'validation',
         urlRequested: targetUrl,
       });
+      scrollToLiveResponse();
       return;
     }
 
@@ -1027,6 +1047,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
     setIsLoading(true);
     explorerActions.setIsRunning(true);
     setLiveResponse(null);
+    scrollToLiveResponse();
     const startTime = performance.now();
 
     const reqHeaders: Record<string, string> = {
@@ -2155,7 +2176,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
 
             {/* Live Response Output Panel */}
-            <div className="space-y-4 pt-1">
+            <div data-live-response-anchor="true" className="space-y-4 pt-1 scroll-mt-24">
               {isLoading || liveResponse ? (
                 <ExplorerResponsePanel
                   api={api}
@@ -2450,7 +2471,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             </div>
 
             {/* Right Column: Live Response Run */}
-            <div className="space-y-4">
+            <div data-live-response-anchor="true" className="space-y-4 scroll-mt-24">
               {isLoading || liveResponse ? (
                 <ExplorerResponsePanel
                   api={api}
