@@ -2,8 +2,8 @@
 import { SITE } from '../../config';
 ---
 
-<section class="py-16 sm:py-24 border-b border-[var(--border)] bg-[var(--bg)]">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-[var(--bg)]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       {/* Left Column: Context & Bio */}
       <div class="lg:col-span-5 space-y-6">
@@ -66,21 +66,21 @@ import { SITE } from '../../config';
         </div>
       </div>
 
-      {/* Right Column: The Story Narrative (All Bold) */}
-      <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-[var(--text)] leading-relaxed font-bold">
-        <p class="text-xl sm:text-2xl text-[var(--text)] font-bold leading-snug">
+      {/* Right Column: The Story Narrative (Editorial Hierarchy) */}
+      <div class="lg:col-span-7 space-y-5 text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed font-medium">
+        <p class="text-xl sm:text-2xl text-[var(--text)] font-bold leading-snug tracking-[-0.015em]">
           &ldquo;Every time I sat down to build a new portfolio app or experiment with Flutter and React, the hardest part was never the code—it was finding an API that actually works.&rdquo;
         </p>
 
-        <p class="text-[var(--text)] font-bold">
+        <p>
           When you're learning software engineering or assembling a portfolio that actually impresses hiring managers, hardcoded mock JSON arrays feel cheap. You want real weather radars, authentic crypto spot prices, live book catalogues, and actual astronomical data.
         </p>
 
-        <p class="text-[var(--text)] font-bold">
+        <p>
           Yet the internet was flooded with stale GitHub lists containing dead links, undocumented rate limits, and APIs that instantly throw CORS errors when fetched from a browser. You would spend three hours debugging someone else's broken endpoint before writing a single line of your actual app logic.
         </p>
 
-        <p class="text-[var(--text)] font-bold">
+        <p class="text-[var(--text)] font-semibold">
           I built <strong class="text-[var(--text)] font-bold">Fetchly</strong> to be the complete developer workbench I needed:
         </p>
 
@@ -88,26 +88,26 @@ import { SITE } from '../../config';
         <div class="space-y-3 pt-2">
           <div class="flex items-start gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2.5 flex-shrink-0"></span>
-            <p class="text-sm sm:text-base text-[var(--text)] font-bold">
-              1000+ live-checked public APIs across 37 categories: Honest key requirements (999+ need no key), real latency benchmarks, and transparent Status & Health tracking.
+            <p class="text-sm sm:text-base text-[var(--text-muted)] font-medium">
+              <strong class="text-[var(--text)] font-semibold">1,000+ live-checked public APIs across 37 categories:</strong> Honest key requirements (998 need no key), real latency benchmarks, and transparent Status &amp; Health tracking.
             </p>
           </div>
           <div class="flex items-start gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2.5 flex-shrink-0"></span>
-            <p class="text-sm sm:text-base text-[var(--text)] font-bold">
-              Zero-CORS browser testing via Cloudflare Edge Proxy: Test read-only GET endpoints directly in Explorer without spinning up a backend proxy.
+            <p class="text-sm sm:text-base text-[var(--text-muted)] font-medium">
+              <strong class="text-[var(--text)] font-semibold">Zero-CORS browser testing via Cloudflare Edge Proxy:</strong> Test read-only GET endpoints directly in Explorer without spinning up a backend proxy.
             </p>
           </div>
           <div class="flex items-start gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2.5 flex-shrink-0"></span>
-            <p class="text-sm sm:text-base text-[var(--text)] font-bold">
-              Built-in Multi-Language IDE & Compiler: Run JavaScript, TypeScript, Python (WASM), HTML/CSS, C, C++, and Java right in the browser with smart stdin analysis.
+            <p class="text-sm sm:text-base text-[var(--text-muted)] font-medium">
+              <strong class="text-[var(--text)] font-semibold">Built-in Multi-Language IDE &amp; Compiler:</strong> Run JavaScript, TypeScript, Python (WASM), HTML/CSS, C, C++, and Java right in the browser with smart stdin analysis.
             </p>
           </div>
           <div class="flex items-start gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2.5 flex-shrink-0"></span>
-            <p class="text-sm sm:text-base text-[var(--text)] font-bold">
-              Instant code, models & comparisons: Generate JS, cURL, Python, and Flutter snippets plus TS, Dart, and Zod models, export 5 curated Collections to Postman, or compare 2–3 APIs side by side.
+            <p class="text-sm sm:text-base text-[var(--text-muted)] font-medium">
+              <strong class="text-[var(--text)] font-semibold">Instant code, models &amp; comparisons:</strong> Generate JS, cURL, Python, and Flutter snippets plus TS, Dart, and Zod models, export 5 curated Collections to Postman, or compare 2–3 APIs side by side.
             </p>
           </div>
         </div>

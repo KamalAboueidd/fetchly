@@ -4,15 +4,7 @@ import { Image } from 'astro:assets';
 import logoImg from '../../assets/logo.webp';
 ---
 
-<section class="relative py-24 sm:py-36 border-t border-[var(--border)] overflow-hidden">
-  {/* Subtle Technical Canvas Grid */}
-  <div
-    class="absolute inset-0 pointer-events-none opacity-[0.025]"
-    style="background-image: linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px); background-size: 40px 40px;"
-  ></div>
-
-  {/* Soft Ambient Horizon Glow (Zero harsh borders) */}
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[var(--accent)]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+<section class="relative py-20 sm:py-28 bg-[var(--bg)] overflow-hidden">
 
   <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
     

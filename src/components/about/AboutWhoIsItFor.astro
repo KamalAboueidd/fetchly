@@ -2,52 +2,50 @@
 // Who is Fetchly For section — Open Minimalist Architecture (No Boxed Cards, No Emojis, No Icon Backgrounds)
 ---
 
-<section class="py-16 sm:py-24 border-b border-[var(--border)]">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-14">
-      <span class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
-        Audience & Value
+<section class="bg-[var(--bg)]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
+    <div class="max-w-2xl mb-12 sm:mb-14">
+      <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+        Audience &amp; Value
       </span>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+      <h2 class="mt-2.5 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)]">
         Built for anyone building real software
       </h2>
-      <p class="mt-3 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
+      <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed">
         Whether you are building your very first Flutter app or shipping your fifth SaaS prototype.
       </p>
     </div>
 
-    {/* Completely Open 4-Column Layout — No Boxed Cards, No Backgrounds on Icons */}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-      
+    {/* Signature Hairline 4-Column Feature Grid */}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--border)]">
+
       {/* Target 1: Mobile Engineers */}
-      <div class="flex flex-col items-start group">
-        {/* Pure Line Vector Icon — No background square */}
-        <div class="text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-200">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="group/aud relative flex flex-col py-7 sm:py-8 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden">
+        <div class="relative z-10 mb-3.5 px-6 text-[var(--text-muted)] group-hover/aud:text-[var(--accent)] transition-colors duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="2" width="14" height="20" rx="3"></rect>
             <path d="M12 18h.01"></path>
             <path d="M9 6h6"></path>
           </svg>
         </div>
-
-        <span class="mt-4 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
+        <span class="relative z-10 px-6 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
           01 · Flutter / Mobile
         </span>
-
-        <h3 class="mt-2 text-lg font-bold text-[var(--text)] tracking-tight">
-          Mobile Engineers
-        </h3>
-
-        <p class="mt-2 text-sm text-[var(--text)] font-medium leading-relaxed">
+        <div class="relative z-10 mt-2 mb-2 px-6">
+          <div aria-hidden="true" class="absolute left-0 inset-y-0 my-auto h-5 group-hover/aud:h-7 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/aud:bg-[var(--accent)] transition-all duration-200"></div>
+          <h3 class="text-lg font-bold text-[var(--text)] tracking-tight group-hover/aud:translate-x-1.5 transition-transform duration-200">
+            Mobile Engineers
+          </h3>
+        </div>
+        <p class="relative z-10 px-6 text-sm text-[var(--text-muted)] font-medium leading-relaxed">
           Need a working endpoint to test your Flutter, Android, or iOS app? Grab instant Dart snippets and realistic JSON payloads in seconds.
         </p>
       </div>
 
       {/* Target 2: Frontend Developers */}
-      <div class="flex flex-col items-start group">
-        {/* Pure Line Vector Icon — No background square */}
-        <div class="text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-200">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="group/aud relative flex flex-col py-7 sm:py-8 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden">
+        <div class="relative z-10 mb-3.5 px-6 text-[var(--text-muted)] group-hover/aud:text-[var(--accent)] transition-colors duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2"></rect>
             <line x1="8" y1="21" x2="16" y2="21"></line>
             <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -55,61 +53,59 @@
             <line x1="13" y1="15" x2="17" y2="15"></line>
           </svg>
         </div>
-
-        <span class="mt-4 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
+        <span class="relative z-10 px-6 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
           02 · Modern Web
         </span>
-
-        <h3 class="mt-2 text-lg font-bold text-[var(--text)] tracking-tight">
-          Frontend Developers
-        </h3>
-
-        <p class="mt-2 text-sm text-[var(--text)] font-medium leading-relaxed">
-          Practice React, Next.js, or Vue with real dynamic data. Build interactive pagination, debounced searches, and skeleton screens without backend blockers.
+        <div class="relative z-10 mt-2 mb-2 px-6">
+          <div aria-hidden="true" class="absolute left-0 inset-y-0 my-auto h-5 group-hover/aud:h-7 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/aud:bg-[var(--accent)] transition-all duration-200"></div>
+          <h3 class="text-lg font-bold text-[var(--text)] tracking-tight group-hover/aud:translate-x-1.5 transition-transform duration-200">
+            Frontend Developers
+          </h3>
+        </div>
+        <p class="relative z-10 px-6 text-sm text-[var(--text-muted)] font-medium leading-relaxed">
+          Practice React, Next.js, or Vue with real dynamic data. Build pagination, debounced search, and skeleton screens without backend blockers.
         </p>
       </div>
 
       {/* Target 3: Students & Learners */}
-      <div class="flex flex-col items-start group">
-        {/* Pure Line Vector Icon — No background square */}
-        <div class="text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-200">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="group/aud relative flex flex-col py-7 sm:py-8 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden">
+        <div class="relative z-10 mb-3.5 px-6 text-[var(--text-muted)] group-hover/aud:text-[var(--accent)] transition-colors duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
             <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
           </svg>
         </div>
-
-        <span class="mt-4 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
-          03 · CS & Education
+        <span class="relative z-10 px-6 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
+          03 · CS &amp; Education
         </span>
-
-        <h3 class="mt-2 text-lg font-bold text-[var(--text)] tracking-tight">
-          Students & Learners
-        </h3>
-
-        <p class="mt-2 text-sm text-[var(--text)] font-medium leading-relaxed">
+        <div class="relative z-10 mt-2 mb-2 px-6">
+          <div aria-hidden="true" class="absolute left-0 inset-y-0 my-auto h-5 group-hover/aud:h-7 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/aud:bg-[var(--accent)] transition-all duration-200"></div>
+          <h3 class="text-lg font-bold text-[var(--text)] tracking-tight group-hover/aud:translate-x-1.5 transition-transform duration-200">
+            Students &amp; Learners
+          </h3>
+        </div>
+        <p class="relative z-10 px-6 text-sm text-[var(--text-muted)] font-medium leading-relaxed">
           Stop getting bogged down by complicated API key setups. Focus on mastering architecture, state management, and user interfaces.
         </p>
       </div>
 
       {/* Target 4: Hackers & Prototypers */}
-      <div class="flex flex-col items-start group">
-        {/* Pure Line Vector Icon — No background square */}
-        <div class="text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-200">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="group/aud relative flex flex-col py-7 sm:py-8 border-r border-b border-[var(--border)] bg-[var(--bg)] overflow-hidden">
+        <div class="relative z-10 mb-3.5 px-6 text-[var(--text-muted)] group-hover/aud:text-[var(--accent)] transition-colors duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
           </svg>
         </div>
-
-        <span class="mt-4 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
+        <span class="relative z-10 px-6 text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold">
           04 · Rapid Prototyping
         </span>
-
-        <h3 class="mt-2 text-lg font-bold text-[var(--text)] tracking-tight">
-          Hackers & Prototypers
-        </h3>
-
-        <p class="mt-2 text-sm text-[var(--text)] font-medium leading-relaxed">
+        <div class="relative z-10 mt-2 mb-2 px-6">
+          <div aria-hidden="true" class="absolute left-0 inset-y-0 my-auto h-5 group-hover/aud:h-7 w-1 rounded-tr-full rounded-br-full bg-[var(--border)] group-hover/aud:bg-[var(--accent)] transition-all duration-200"></div>
+          <h3 class="text-lg font-bold text-[var(--text)] tracking-tight group-hover/aud:translate-x-1.5 transition-transform duration-200">
+            Hackers &amp; Prototypers
+          </h3>
+        </div>
+        <p class="relative z-10 px-6 text-sm text-[var(--text-muted)] font-medium leading-relaxed">
           Building a hackathon project or validating an MVP? Wire up authentic weather, geocoding, or exchange rates without waiting for a backend.
         </p>
       </div>

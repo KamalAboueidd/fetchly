@@ -1,244 +1,288 @@
 ---
-// Minimalist 4 Pillars Architecture (Cardless, Transparent Schematics, Zero Icon/Drawing Backgrounds)
+// High-craft 2x2 Bento Architecture Pillars (Real HTML/Tailwind UI Stages — zero blurry SVG text)
+import { EXPLORER_PAGE, COLLECTIONS_PAGE } from '../../config';
 ---
 
-<section class="py-16 sm:py-24 border-b border-[var(--border)] relative overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-16">
-      <span class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
+<section class="bg-[var(--bg)] relative overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
+    <div class="max-w-2xl mb-12 sm:mb-16">
+      <span class="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
         Core Capabilities
       </span>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+      <h2 class="mt-2.5 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--text)] leading-tight">
         The four pillars of the Fetchly engine
       </h2>
-      <p class="mt-3 text-base sm:text-lg text-[var(--text)] font-medium leading-relaxed">
-        Engineered specifically to accelerate learning, prototyping, and portfolio development without the usual API friction.
+      <p class="mt-3 text-base sm:text-lg text-[var(--text-muted)] font-medium leading-relaxed">
+        Engineered to accelerate learning, prototyping, and real-world shipping without the usual API friction.
       </p>
     </div>
 
-    {/* Open 2x2 Architectural Grid — Completely Cardless & Transparent */}
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-20">
-      
+    {/* 2x2 High-Craft Bento Cards */}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
       {/* ─── Pillar 1: In-Browser Live Playground ─── */}
-      <div class="flex flex-col group">
-        {/* Visual Schematic (Transparent, No background box) */}
-        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
-          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Terminal Window Outline */}
-            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
-            
-            {/* Window Controls */}
-            <circle cx="24" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
-            <circle cx="38" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
-            <circle cx="52" cy="20" r="4" fill="currentColor" fill-opacity="0.2" />
-            
-            {/* Request Line */}
-            <text x="80" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">GET</text>
-            <text x="112" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.7">api.open-meteo.com/v1/forecast</text>
-            
-            {/* Status 200 Badge (Clean Text Without Background) */}
-            <text x="440" y="25" font-family="JetBrains Mono, monospace" font-size="10" fill="#10B981" font-weight="700">200 OK</text>
-            
-            {/* Divider */}
-            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
-            
-            {/* Response Stream Visual */}
-            <text x="24" y="62" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">1</text>
-            <text x="44" y="62" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.8">{"{"}</text>
-            
-            <text x="24" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">2</text>
-            <text x="56" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)">"latitude"</text>
-            <text x="135" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.5">:</text>
-            <text x="150" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">31.2001</text>
-            <text x="210" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.3">, // Alexandria, EG</text>
-
-            <text x="24" y="102" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">3</text>
-            <text x="56" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)">"latency"</text>
-            <text x="127" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.5">:</text>
-            <text x="142" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">"28ms"</text>
-            <text x="200" y="102" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.3">, // Verified probe</text>
-
-            <text x="24" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">4</text>
-            <text x="44" y="118" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.8">{"}"}</text>
-          </svg>
-        </div>
-
-        {/* Content Details */}
-        <div class="mt-6 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-bold text-[var(--accent)] uppercase tracking-wider">
-              01 · Live Testing
-            </span>
-            <span class="text-[var(--border)]">•</span>
-            <span class="text-[11px] font-mono text-[var(--text)] font-semibold">Zero Postman Required</span>
+      <article class="group flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)]">
+        {/* Visual Stage: Dark HTTP Runner */}
+        <div class="p-4 sm:p-5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] select-none">
+          <div class="rounded-xl bg-[var(--code-bg)] border border-[var(--code-border)] overflow-hidden font-mono text-xs">
+            <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-[var(--code-border)]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1 mr-1" aria-hidden="true">
+                  <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                </span>
+                <span class="text-[var(--accent)] font-bold flex-shrink-0">GET</span>
+                <span class="text-[var(--code-text)] truncate text-[11px]">api.open-meteo.com/v1/forecast</span>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0 ml-2">
+                <span class="text-[11px] text-[var(--code-muted)]">28ms</span>
+                <span class="text-[11px] font-bold text-emerald-400">200 OK</span>
+              </div>
+            </div>
+            <div class="px-4 py-3.5 space-y-1 text-[11.5px] leading-relaxed">
+              <div class="flex gap-3">
+                <span class="text-[var(--code-muted)]/50 select-none w-3 text-right">1</span>
+                <span class="text-[var(--code-muted)]">&#123;</span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-[var(--code-muted)]/50 select-none w-3 text-right">2</span>
+                <span class="pl-3">
+                  <span class="text-[#FF8A65]">"latitude"</span><span class="text-[var(--code-muted)]">: </span><span class="text-emerald-400">31.2001</span><span class="text-[var(--code-muted)]">, </span><span class="text-[var(--code-muted)]/60">// Alexandria, EG</span>
+                </span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-[var(--code-muted)]/50 select-none w-3 text-right">3</span>
+                <span class="pl-3">
+                  <span class="text-[#FF8A65]">"temperature_2m"</span><span class="text-[var(--code-muted)]">: </span><span class="text-sky-300">24.6</span><span class="text-[var(--code-muted)]">, </span><span class="text-[var(--code-muted)]/60">// Live response</span>
+                </span>
+              </div>
+              <div class="flex gap-3">
+                <span class="text-[var(--code-muted)]/50 select-none w-3 text-right">4</span>
+                <span class="text-[var(--code-muted)]">&#125;</span>
+              </div>
+            </div>
           </div>
-
-          <h3 class="text-xl sm:text-2xl font-bold text-[var(--text)] tracking-tight">
-            In-Browser Live Playground
-          </h3>
-
-          <p class="text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-            Test any endpoint in 1 click without leaving your browser. Inspect response payloads, response headers, real latency metrics, and test custom query parameters on the fly.
-          </p>
         </div>
-      </div>
+
+        {/* Content */}
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-wider">01 · Live Testing</span>
+              <span class="text-[var(--border)]">·</span>
+              <span class="text-[11px] font-mono text-[var(--text-muted)] font-medium">Zero Postman Required</span>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text)] tracking-tight">
+              In-Browser Live Playground
+            </h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-[var(--text-muted)] font-medium leading-relaxed">
+              Test any endpoint in one click without leaving your browser. Inspect formatted JSON payloads, headers, real latency, and live query parameters on the fly.
+            </p>
+          </div>
+          <a
+            href={EXPLORER_PAGE}
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors w-fit"
+          >
+            <span>Try in Explorer</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
       {/* ─── Pillar 2: Honest CORS & Auth Flags ─── */}
-      <div class="flex flex-col group">
-        {/* Visual Schematic (Transparent, No background box) */}
-        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
-          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Outer Grid */}
-            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
-            
-            {/* Header / Origin Line */}
-            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">SECURITY & CORS CLEARANCE MATRIX</text>
-            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+      <article class="group flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)]">
+        {/* Visual Stage: Clean Clearance Matrix */}
+        <div class="p-4 sm:p-5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] select-none">
+          <div class="rounded-xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--bg)]">
+              <span class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                CORS &amp; Auth Verification
+              </span>
+              <span class="text-[10.5px] font-mono font-semibold text-emerald-600">
+                Live Edge Probe
+              </span>
+            </div>
 
-            {/* Check 1: CORS */}
-            <circle cx="34" cy="62" r="7" stroke="#10B981" stroke-width="1.5" />
-            <path d="M30.5 62L33 64.5L37.5 59.5" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="52" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">CORS: Open</text>
-            <text x="145" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">`Access-Control-Allow-Origin: *`</text>
-            <text x="410" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="#10B981" font-weight="600">CLIENT OK</text>
+            <div class="divide-y divide-[var(--border)]">
+              <div class="flex items-center justify-between gap-3 px-4 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-[var(--text)]">CORS: Open</p>
+                    <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">Access-Control-Allow-Origin: *</p>
+                  </div>
+                </div>
+                <span class="text-[10.5px] font-mono font-bold text-emerald-600 flex-shrink-0">CLIENT OK</span>
+              </div>
 
-            {/* Divider */}
-            <line x1="24" y1="82" x2="476" y2="82" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 4" />
+              <div class="flex items-center justify-between gap-3 px-4 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-5 h-5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-[var(--text)]">Auth: Zero Secret Key</p>
+                    <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">998 endpoints with no signup</p>
+                  </div>
+                </div>
+                <span class="text-[10.5px] font-mono font-bold text-[var(--accent)] flex-shrink-0">ZERO GATES</span>
+              </div>
 
-            {/* Check 2: Auth */}
-            <circle cx="34" cy="102" r="7" stroke="var(--accent)" stroke-width="1.5" />
-            <path d="M30.5 102L33 104.5L37.5 99.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="52" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">Auth: Zero Secret Key</text>
-            <text x="210" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.4">No enterprise registration</text>
-            <text x="400" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)" font-weight="600">ZERO GATES</text>
-          </svg>
-        </div>
-
-        {/* Content Details */}
-        <div class="mt-6 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-bold text-[var(--accent)] uppercase tracking-wider">
-              02 · Zero Surprises
-            </span>
-            <span class="text-[var(--border)]">•</span>
-            <span class="text-[11px] font-mono text-[var(--text)] font-semibold">Upfront Transparency</span>
+              <div class="flex items-center justify-between gap-3 px-4 py-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-5 h-5 rounded-full bg-[var(--text)]/5 text-[var(--text)] flex items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-[var(--text)]">Cloudflare Edge Proxy</p>
+                    <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">One-click fallback for blocked APIs</p>
+                  </div>
+                </div>
+                <span class="text-[10.5px] font-mono font-bold text-[var(--text-muted)] flex-shrink-0">READY</span>
+              </div>
+            </div>
           </div>
-
-          <h3 class="text-xl sm:text-2xl font-bold text-[var(--text)] tracking-tight">
-            Honest CORS & Auth Flags
-          </h3>
-
-          <p class="text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-            No more hidden hurdles. We flag upfront whether an API allows direct browser fetches, if it requires an API key, or if it mandates a backend proxy.
-          </p>
         </div>
-      </div>
+
+        {/* Content */}
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-wider">02 · Zero Surprises</span>
+              <span class="text-[var(--border)]">·</span>
+              <span class="text-[11px] font-mono text-[var(--text-muted)] font-medium">Upfront Transparency</span>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text)] tracking-tight">
+              Honest CORS &amp; Auth Flags
+            </h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-[var(--text-muted)] font-medium leading-relaxed">
+              No hidden hurdles. We flag upfront whether an API allows direct browser fetches, needs an API key, or routes smoothly through our Edge CORS Proxy.
+            </p>
+          </div>
+          <a
+            href="/proxy"
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors w-fit"
+          >
+            <span>Explore CORS Proxy</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
       {/* ─── Pillar 3: Project-Driven Collections ─── */}
-      <div class="flex flex-col group">
-        {/* Visual Schematic (Transparent, No background box) */}
-        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
-          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
-            
-            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">PORTFOLIO ARCHETYPE BLUEPRINTS</text>
-            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
-
-            {/* Blueprint Nodes */}
-            <g transform="translate(24, 52)">
-              {/* Node 1 */}
-              <rect x="0" y="0" width="105" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
-              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">Flutter App</text>
-              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Mobile · Offline</text>
-            </g>
-
-            <g transform="translate(141, 52)">
-              {/* Node 2 */}
-              <rect x="0" y="0" width="105" height="56" rx="6" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1" />
-              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">E-Commerce</text>
-              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Cart · Catalog</text>
-            </g>
-
-            <g transform="translate(258, 52)">
-              {/* Node 3 */}
-              <rect x="0" y="0" width="105" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
-              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">AI Assistant</text>
-              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Stream · Tokens</text>
-            </g>
-
-            <g transform="translate(375, 52)">
-              {/* Node 4 */}
-              <rect x="0" y="0" width="101" height="56" rx="6" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
-              <text x="12" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="600">Analytics</text>
-              <text x="12" y="42" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.5">Charts · Metrics</text>
-            </g>
-          </svg>
-        </div>
-
-        {/* Content Details */}
-        <div class="mt-6 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-bold text-[var(--accent)] uppercase tracking-wider">
-              03 · Portfolio Ready
-            </span>
-            <span class="text-[var(--border)]">•</span>
-            <span class="text-[11px] font-mono text-[var(--text)] font-semibold">Archetype Bundles</span>
+      <article class="group flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)]">
+        {/* Visual Stage: 2x2 Stack Blueprint Grid */}
+        <div class="p-4 sm:p-5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] select-none">
+          <div class="grid grid-cols-2 gap-2.5">
+            {[
+              { name: 'Flutter & Mobile', meta: '279 APIs · CORS Ready', accent: false },
+              { name: 'E-Commerce', meta: '93 APIs · Catalog & Cart', accent: true },
+              { name: 'AI & Chatbots', meta: '119 APIs · NLP & Knowledge', accent: false },
+              { name: 'Booking & Travel', meta: '178 APIs · Maps & Weather', accent: false },
+            ].map((stack) => (
+              <div
+                class:list={[
+                  'rounded-xl border p-3.5 bg-[var(--surface)] transition-colors',
+                  stack.accent ? 'border-[var(--accent)]/40' : 'border-[var(--border)]',
+                ]}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class:list={[
+                      'text-xs font-bold tracking-tight',
+                      stack.accent ? 'text-[var(--accent)]' : 'text-[var(--text)]',
+                    ]}
+                  >
+                    {stack.name}
+                  </span>
+                  <span class="text-[10px] font-mono text-[var(--text-muted)]">v2.1</span>
+                </div>
+                <p class="mt-1 text-[11px] font-mono text-[var(--text-muted)] truncate">{stack.meta}</p>
+              </div>
+            ))}
           </div>
-
-          <h3 class="text-xl sm:text-2xl font-bold text-[var(--text)] tracking-tight">
-            Project-Driven Collections
-          </h3>
-
-          <p class="text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-            APIs curated specifically around what developers actually build: Flutter mobile apps, SaaS stores, booking engines, AI assistants, and financial dashboards.
-          </p>
-        </div>
-      </div>
-
-      {/* ─── Pillar 4: Native 4-Stack Code Generators ─── */}
-      <div class="flex flex-col group">
-        {/* Visual Schematic (Transparent, No background box) */}
-        <div class="w-full pb-6 border-b border-[var(--border)] select-none">
-          <svg class="w-full h-auto max-h-[160px]" viewBox="0 0 500 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="496" height="126" rx="10" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5" />
-            
-            <text x="24" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.5">NATIVE 4-STACK CODE COMPILER</text>
-            <text x="390" y="26" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)" font-weight="600">1-CLICK COPY</text>
-            <line x1="2" y1="38" x2="498" y2="38" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
-
-            {/* Language Stream 1: Dart */}
-            <text x="24" y="66" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">Dart</text>
-            <text x="75" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">final res = await http.get(Uri.parse(url));</text>
-
-            {/* Language Stream 2: JavaScript */}
-            <text x="24" y="86" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">JS</text>
-            <text x="75" y="86" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">const data = await (await fetch(url)).json();</text>
-
-            {/* Language Stream 3: Python */}
-            <text x="24" y="106" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" font-weight="500">Py</text>
-            <text x="75" y="106" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.7">res = requests.get(url).json()</text>
-          </svg>
         </div>
 
-        {/* Content Details */}
-        <div class="mt-6 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono font-bold text-[var(--accent)] uppercase tracking-wider">
-              04 · Multi-Runtime
-            </span>
-            <span class="text-[var(--border)]">•</span>
-            <span class="text-[11px] font-mono text-[var(--text)] font-semibold">Production Code Snippets</span>
+        {/* Content */}
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-wider">03 · Portfolio Ready</span>
+              <span class="text-[var(--border)]">·</span>
+              <span class="text-[11px] font-mono text-[var(--text-muted)] font-medium">Archetype Bundles</span>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text)] tracking-tight">
+              Project-Driven Collections
+            </h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-[var(--text-muted)] font-medium leading-relaxed">
+              APIs curated around what developers actually build — Flutter apps, e-commerce stores, booking engines, AI assistants, and portfolios — with Postman v2.1 export.
+            </p>
           </div>
-
-          <h3 class="text-xl sm:text-2xl font-bold text-[var(--text)] tracking-tight">
-            Native 4-Stack Code Generators
-          </h3>
-
-          <p class="text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
-            Copy production-ready code with proper error handling in Flutter (Dart `http`), Modern Web (JavaScript `fetch`), Python (`requests`), and terminal `cURL`.
-          </p>
+          <a
+            href={COLLECTIONS_PAGE}
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors w-fit"
+          >
+            <span>Browse Collections</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </div>
+      </article>
+
+      {/* ─── Pillar 4: Native Multi-Stack Code & AI ─── */}
+      <article class="group flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.03)]">
+        {/* Visual Stage: Dark Multi-Stack Code Card */}
+        <div class="p-4 sm:p-5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] select-none">
+          <div class="rounded-xl bg-[var(--code-bg)] border border-[var(--code-border)] overflow-hidden font-mono text-xs">
+            <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-[var(--code-border)]">
+              <div class="flex items-center gap-3 text-[11px]">
+                <span class="text-white font-semibold">Dart</span>
+                <span class="text-[var(--code-muted)]">JS</span>
+                <span class="text-[var(--code-muted)]">React</span>
+                <span class="text-[var(--code-muted)]">Python</span>
+              </div>
+              <span class="text-[10.5px] font-bold text-[var(--accent)]">1-CLICK COPY</span>
+            </div>
+            <div class="px-4 py-3.5 space-y-1.5 text-[11.5px] leading-relaxed overflow-x-auto">
+              <div>
+                <span class="text-purple-400">final</span> <span class="text-[var(--code-text)]">res</span> <span class="text-[var(--code-muted)]">=</span> <span class="text-purple-400">await</span> <span class="text-sky-300">http.get</span><span class="text-[var(--code-muted)]">(</span><span class="text-amber-300">Uri.parse</span><span class="text-[var(--code-muted)]">(url));</span>
+              </div>
+              <div>
+                <span class="text-purple-400">const</span> <span class="text-[var(--code-text)]">data</span> <span class="text-[var(--code-muted)]">=</span> <span class="text-purple-400">await</span> <span class="text-[var(--code-muted)]">(</span><span class="text-purple-400">await</span> <span class="text-sky-300">fetch</span><span class="text-[var(--code-muted)]">(url)).</span><span class="text-amber-300">json</span><span class="text-[var(--code-muted)]">();</span>
+              </div>
+              <div>
+                <span class="text-[var(--code-text)]">res</span> <span class="text-[var(--code-muted)]">=</span> <span class="text-sky-300">requests.get</span><span class="text-[var(--code-muted)]">(url).</span><span class="text-amber-300">json</span><span class="text-[var(--code-muted)]">()</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-[11px] font-mono font-bold text-[var(--accent)] uppercase tracking-wider">04 · Multi-Runtime</span>
+              <span class="text-[var(--border)]">·</span>
+              <span class="text-[11px] font-mono text-[var(--text-muted)] font-medium">Production Code Snippets</span>
+            </div>
+            <h3 class="text-xl font-bold text-[var(--text)] tracking-tight">
+              Native Code &amp; AI Generators
+            </h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-[var(--text-muted)] font-medium leading-relaxed">
+              Copy clean, ready-to-paste snippets in Flutter, JavaScript, React, Python, and cURL — plus auto-generated TypeScript, Zod, and Dart models or custom code via Build with Fetchly AI.
+            </p>
+          </div>
+          <a
+            href="/code/compiler/ide"
+            class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors w-fit"
+          >
+            <span>Open Online IDE</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
     </div>
   </div>

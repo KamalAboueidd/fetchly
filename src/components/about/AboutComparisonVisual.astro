@@ -3,8 +3,8 @@
 import AboutHairlineFigure from './AboutHairlineFigure';
 ---
 
-<section class="py-16 sm:py-24 border-b border-[var(--border)] relative overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-[var(--bg)] relative overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[var(--border)]/70">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12 sm:mb-16">
       <div class="max-w-2xl">
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
@@ -26,22 +26,22 @@ import AboutHairlineFigure from './AboutHairlineFigure';
       
       {/* ─── Side A: The Broken Way ─── */}
       <div class="flex flex-col">
-        {/* Clean Request Box: CORS Failure */}
+        {/* Clean Request Box: CORS Failure (Dark Terminal Surface) */}
         <div class="mb-6">
-          <div class="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden font-mono text-xs select-none shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)]">
-            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface-2)]/40">
+          <div class="w-full rounded-2xl bg-[var(--code-bg)] border border-[var(--code-border)] overflow-hidden font-mono text-xs select-none shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--code-border)]">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="font-bold text-red-500 flex-shrink-0">GET</span>
-                <span class="text-[var(--text-muted)] truncate">random-api.herokuapp.com/data</span>
+                <span class="font-bold text-red-400 flex-shrink-0">GET</span>
+                <span class="text-[var(--code-muted)] truncate">random-api.herokuapp.com/data</span>
               </div>
-              <span class="text-red-500 font-bold tracking-wider flex-shrink-0 ml-2 text-[11px]">CORS BLOCKED</span>
+              <span class="text-red-400 font-bold tracking-wider flex-shrink-0 ml-2 text-[11px]">CORS BLOCKED</span>
             </div>
             <div class="p-4 space-y-1.5">
-              <div class="text-red-500 font-semibold">// Browser Console:</div>
-              <div class="text-[var(--text-muted)] text-[11px] leading-relaxed">
+              <div class="text-red-400 font-semibold">// Browser Console:</div>
+              <div class="text-[var(--code-text)] text-[11.5px] leading-relaxed">
                 Access to fetch at 'https://...' from origin 'http://localhost:3000' has been blocked by CORS policy.
               </div>
-              <div class="text-red-500/90 text-[11px]">
+              <div class="text-red-400/90 text-[11.5px]">
                 No 'Access-Control-Allow-Origin' header present on the requested resource.
               </div>
             </div>
@@ -104,22 +104,21 @@ import AboutHairlineFigure from './AboutHairlineFigure';
 
       {/* ─── Side B: Zero-Friction Flow ─── */}
       <div class="flex flex-col">
-        {/* Clean Request Box: 200 OK */}
+        {/* Clean Request Box: 200 OK (Dark Terminal Surface) */}
         <div class="mb-6">
-          <div class="w-full rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden font-mono text-xs select-none shadow-[0_4px_24px_-6px_rgba(0,0,0,0.06)]">
-            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface-2)]/40">
+          <div class="w-full rounded-2xl bg-[var(--code-bg)] border border-[var(--code-border)] overflow-hidden font-mono text-xs select-none shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--code-border)]">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-bold text-[var(--accent)] flex-shrink-0">GET</span>
-                <span class="text-[var(--text-muted)] truncate">api.open-meteo.com/v1/forecast</span>
+                <span class="text-[var(--code-text)] truncate">api.open-meteo.com/v1/forecast</span>
               </div>
-              {/* 200 OK WITHOUT BACKGROUND - PURE CLEAN TEXT */}
               <span class="text-emerald-400 font-bold tracking-wider flex-shrink-0 ml-2">200 OK</span>
             </div>
-            <div class="p-4 space-y-1 text-zinc-300 font-mono text-xs leading-relaxed">
-              <div><span class="text-zinc-600 select-none mr-3">1</span><span class="text-zinc-400">&#123;</span></div>
-              <div><span class="text-zinc-600 select-none mr-3">2</span>&nbsp;&nbsp;<span class="text-[var(--accent)]">"latitude"</span>: <span class="text-emerald-400">31.2001</span>, <span class="text-zinc-500">// Alexandria, EG</span></div>
-              <div><span class="text-zinc-600 select-none mr-3">3</span>&nbsp;&nbsp;<span class="text-[var(--accent)]">"latency"</span>: <span class="text-emerald-400">"28ms"</span>, <span class="text-zinc-500">// Verified probe</span></div>
-              <div><span class="text-zinc-600 select-none mr-3">4</span><span class="text-zinc-400">&#125;</span></div>
+            <div class="p-4 space-y-1 text-[var(--code-text)] font-mono text-xs leading-relaxed">
+              <div><span class="text-[var(--code-muted)]/50 select-none mr-3">1</span><span class="text-[var(--code-muted)]">&#123;</span></div>
+              <div><span class="text-[var(--code-muted)]/50 select-none mr-3">2</span>&nbsp;&nbsp;<span class="text-[#FF8A65]">"latitude"</span>: <span class="text-emerald-400">31.2001</span>, <span class="text-[var(--code-muted)]/70">// Alexandria, EG</span></div>
+              <div><span class="text-[var(--code-muted)]/50 select-none mr-3">3</span>&nbsp;&nbsp;<span class="text-[#FF8A65]">"latency"</span>: <span class="text-emerald-400">"28ms"</span>, <span class="text-[var(--code-muted)]/70">// Verified probe</span></div>
+              <div><span class="text-[var(--code-muted)]/50 select-none mr-3">4</span><span class="text-[var(--code-muted)]">&#125;</span></div>
             </div>
           </div>
         </div>
@@ -130,7 +129,7 @@ import AboutHairlineFigure from './AboutHairlineFigure';
           <div class="relative">
             <div class="flex items-baseline gap-2">
               <span class="text-[11px] font-mono text-[var(--accent)] font-bold">01</span>
-              <h4 class="text-sm font-bold text-[var(--text)]">Search 130+ verified APIs with Ctrl+K</h4>
+              <h4 class="text-sm font-bold text-[var(--text)]">Search 1,000+ verified APIs with Ctrl+K</h4>
             </div>
             <p class="text-xs text-[var(--text)] font-medium mt-1 leading-relaxed">
               Every API is scored by real probe uptime, response time in milliseconds, and authenticated key requirements.

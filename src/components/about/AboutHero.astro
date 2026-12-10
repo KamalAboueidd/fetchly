@@ -4,14 +4,8 @@ import { Image } from 'astro:assets';
 import aboutArchitectureImg from '../../assets/about-architecture.webp';
 ---
 
-<header class="relative pt-6 pb-16 sm:pt-10 sm:pb-24 border-b border-[var(--border)] overflow-hidden">
-  {/* Subtle technical background grid */}
-  <div
-    class="absolute inset-0 pointer-events-none opacity-[0.025]"
-    style="background-image: linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px); background-size: 40px 40px;"
-  ></div>
-
-  <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+<header class="relative bg-[var(--bg)] overflow-hidden">
+  <div class="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-[var(--border)]/70">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       {/* Left Column: Pure Bold Typography & Call to Action (6 cols) */}
       <div class="lg:col-span-6">
