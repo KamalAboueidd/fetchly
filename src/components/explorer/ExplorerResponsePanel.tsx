@@ -471,7 +471,7 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
             )}
 
             {activeTab === 'diagram' && parsedJson !== null ? (
-              <JsonDiagramViewer data={parsedJson} />
+              <JsonDiagramViewer data={parsedJson} apiName={api.name} />
             ) : activeTab === 'tree' && parsedJson !== null ? (
               <JsonTreeViewer data={parsedJson} />
             ) : activeTab === 'body' || ((activeTab === 'tree' || activeTab === 'diagram') && parsedJson === null) ? (
