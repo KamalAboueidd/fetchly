@@ -511,7 +511,7 @@ export const AdminAnalyticsDashboard: React.FC<AdminAnalyticsDashboardProps> = (
           Workspace Links
         </p>
         {[
-          { href: '/review/fetchly', label: 'Review Moderation', icon: <Star size={14} /> },
+          { href: '/review/fetchly/performance', label: 'Review Moderation', icon: <Star size={14} /> },
           { href: '/explorer', label: 'API Explorer', icon: <Layers size={14} /> },
           { href: '/status', label: 'Status Board', icon: <Shield size={14} /> },
           { href: '/submit', label: 'Community Queue', icon: <MessageSquare size={14} /> },
