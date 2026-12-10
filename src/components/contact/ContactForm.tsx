@@ -225,8 +225,8 @@ export const ContactForm: React.FC = () => {
   if (status === 'success') {
     return (
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-10 text-center space-y-4">
-        <div className="w-11 h-11 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto">
-          <Check size={22} strokeWidth={2.5} />
+        <div className="text-emerald-600 flex items-center justify-center mx-auto">
+          <Check size={28} strokeWidth={2.5} />
         </div>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text)]">
           Message sent
