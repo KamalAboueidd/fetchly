@@ -12,7 +12,7 @@ import {
   Download,
   GitBranch,
 } from 'lucide-react';
-import { explorerState } from './store';
+import { explorerStore } from './store';
 import {
   HEADER_HEIGHT,
   ROW_HEIGHT,
@@ -38,7 +38,7 @@ export const JsonDiagramModal: React.FC<JsonDiagramModalProps> = ({
   layout,
   apiName,
 }) => {
-  const snap = useSnapshot(explorerState);
+  const snap = useSnapshot(explorerStore);
   const canvasRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
