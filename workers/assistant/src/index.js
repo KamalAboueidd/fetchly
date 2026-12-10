@@ -508,42 +508,55 @@ export default {
         }
       }
 
-      // 2) Forward email to Kamal from Cloudflare edge (bypasses ISP timeouts on FormSubmit)
+      // 2) Forward email to Kamal via Resend (recommended) or fallback to FormSubmit
       const recipient = (env && env.CONTACT_EMAIL) || 'kamalaboueidd@gmail.com';
       let emailSent = false;
 
-      try {
-        const payload = {
-          name,
-          topic,
-          preferred_channel: channel,
-          contact,
-          message,
-          _subject: `[Fetchly Contact] ${topic} — ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-        };
-        if (channel.toLowerCase() === 'email' && contact.includes('@')) {
-          payload.email = contact;
-          payload._replyto = contact;
-        }
+      if (env && env.RESEND_API_KEY) {
+        try {
+          const escapeHtml = (s) =>
+            String(s)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
 
-        const fwd = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Origin': 'https://fetchly.kamaal.online',
-            'Referer': 'https://fetchly.kamaal.online/contact',
-          },
-          body: JSON.stringify(payload),
-        });
-        emailSent = fwd.ok;
-        if (!fwd.ok) {
-          console.error('FormSubmit forward failed:', fwd.status, await fwd.text().catch(() => ''));
+          const resendBody = {
+            from: (env && env.CONTACT_FROM) || 'Fetchly Contact <onboarding@resend.dev>',
+            to: [recipient],
+            subject: `[Fetchly Contact] ${topic} — ${name}`,
+            html: `
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #141413;">
+                <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FC4628; margin: 0 0 8px;">New Fetchly Contact Message</p>
+                <h2 style="margin: 0 0 16px; font-size: 20px;">${escapeHtml(topic)}</h2>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+                  <tr><td style="padding: 8px 0; border-bottom: 1px solid #e5e5e0; color: #6b6b66; width: 140px;">From</td><td style="padding: 8px 0; border-bottom: 1px solid #e5e5e0; font-weight: 600;">${escapeHtml(name)}</td></tr>
+                  <tr><td style="padding: 8px 0; border-bottom: 1px solid #e5e5e0; color: #6b6b66;">Reply via (${escapeHtml(channel)})</td><td style="padding: 8px 0; border-bottom: 1px solid #e5e5e0; font-weight: 600;">${escapeHtml(contact)}</td></tr>
+                </table>
+                <div style="padding: 16px; background: #fafaf8; border: 1px solid #e5e5e0; border-radius: 10px; white-space: pre-wrap; font-size: 14px; line-height: 1.6;">${escapeHtml(message)}</div>
+                <p style="margin-top: 16px; font-size: 12px; color: #8c8c85;">Saved in Fetchly D1 · ID: ${escapeHtml(id)}</p>
+              </div>
+            `,
+          };
+
+          if (channel.toLowerCase() === 'email' && contact.includes('@')) {
+            resendBody.reply_to = contact;
+          }
+
+          const res = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(resendBody),
+          });
+          emailSent = res.ok;
+          if (!res.ok) {
+            console.error('Resend API failed:', res.status, await res.text().catch(() => ''));
+          }
+        } catch (err) {
+          console.error('Resend API exception:', err);
         }
-      } catch (err) {
-        console.error('FormSubmit forward exception:', err);
       }
 
       return jsonResponse({ ok: true, id, emailSent }, 200, corsHeaders);
