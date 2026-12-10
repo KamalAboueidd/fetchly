@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Copy, Check, Download, AlertCircle, Braces, Terminal, Sparkles, Trash2 } from 'lucide-react';
+import { Copy, Check, Download, AlertCircle, Braces, Terminal, Trash2 } from 'lucide-react';
 import { toTypeScript, toZod, toDart } from '../../lib/models';
 import { parseCurlCommand, generateCodeFromCurl, type CodeTarget } from './curlParser';
 
@@ -257,11 +257,10 @@ export const JsonCurlWorkbench: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleFormatJson}
-                  className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  className="text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
                   title="Prettify JSON"
                 >
-                  <Sparkles size={12} />
-                  <span>Format</span>
+                  Format
                 </button>
               )}
               <button
