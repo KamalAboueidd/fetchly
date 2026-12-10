@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Check,
   Copy,
@@ -14,6 +14,8 @@ import type { ExplorerApiItem } from './types';
 import { Button } from '../ui/Button';
 import { PROXY_READY } from '../../config';
 import { safeExternalHref } from '../../lib/external-link';
+import { JsonTreeViewer } from './JsonTreeViewer';
+import { tryParseJson } from './jsonPathUtils';
 
 export interface LiveResponse {
   status: number | null;
@@ -48,10 +50,16 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
   onSendViaProxy,
   onResetUrl,
 }) => {
-  const [activeTab, setActiveTab] = useState<'body' | 'headers'>('body');
+  const [activeTab, setActiveTab] = useState<'body' | 'tree' | 'headers'>('body');
   const [copied, setCopied] = useState(false);
   const [copiedCurl, setCopiedCurl] = useState(false);
   const [showRawHtml, setShowRawHtml] = useState(false);
+
+  const parsedJson = useMemo(() => {
+    if (!response || response.isHtml || !response.body) return null;
+    const res = tryParseJson(response.body);
+    return res.ok ? res.data : null;
+  }, [response]);
 
   if (!isLoading && !response) {
     return null;
@@ -61,9 +69,9 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
     if (!response) return;
     try {
       const content =
-        activeTab === 'body'
-          ? response.body
-          : JSON.stringify(response.headers || {}, null, 2);
+        activeTab === 'headers'
+          ? JSON.stringify(response.headers || {}, null, 2)
+          : response.body;
       await navigator.clipboard.writeText(content);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -161,12 +169,12 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
         {/* Right Controls: Tabs + Copy + Clear */}
         {response && !isLoading && (
           <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 whitespace-nowrap">
-            {/* View Switcher: Body / Headers (borderless, no boxed background) */}
+            {/* View Switcher: Body / Tree / Headers (borderless, no boxed background) */}
             <div className="flex items-center gap-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab('body')}
-                className={`text-[11px] font-mono transition-colors duration-150 ${
+                className={`text-[11px] font-mono transition-colors duration-150 cursor-pointer ${
                   activeTab === 'body'
                     ? 'text-[var(--exp-accent)] font-bold'
                     : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
@@ -174,11 +182,27 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               >
                 Body
               </button>
+              {parsedJson !== null && (
+                <>
+                  <span className="text-[var(--exp-border)] font-bold">/</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('tree')}
+                    className={`text-[11px] font-mono transition-colors duration-150 cursor-pointer ${
+                      activeTab === 'tree'
+                        ? 'text-[var(--exp-accent)] font-bold'
+                        : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
+                    }`}
+                  >
+                    Tree
+                  </button>
+                </>
+              )}
               <span className="text-[var(--exp-border)] font-bold">/</span>
               <button
                 type="button"
                 onClick={() => setActiveTab('headers')}
-                className={`text-[11px] font-mono transition-colors duration-150 ${
+                className={`text-[11px] font-mono transition-colors duration-150 cursor-pointer ${
                   activeTab === 'headers'
                     ? 'text-[var(--exp-accent)] font-bold'
                     : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)] font-semibold'
@@ -429,7 +453,9 @@ export const ExplorerResponsePanel: React.FC<ResponsePanelProps> = ({
               </div>
             )}
 
-            {activeTab === 'body' ? (
+            {activeTab === 'tree' && parsedJson !== null ? (
+              <JsonTreeViewer data={parsedJson} />
+            ) : activeTab === 'body' || (activeTab === 'tree' && parsedJson === null) ? (
               isValidationFail ? null : isHtmlResponse && !showRawHtml ? null : (
                 <pre className="text-[var(--exp-text)] whitespace-pre-wrap break-words leading-relaxed">
                   {response.body.length > 150000
