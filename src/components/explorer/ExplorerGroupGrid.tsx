@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Search,
   ExternalLink,
@@ -10,6 +10,8 @@ import {
   Globe,
   Loader2,
   Check,
+  ChevronDown,
+  ArrowUpDown,
 } from 'lucide-react';
 import { explorerActions, type ExplorerActiveGroup } from './store';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
@@ -143,15 +145,39 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [authMode, setAuthMode] = useState<'all' | 'none' | 'key'>('all');
+  const [corsOnly, setCorsOnly] = useState(false);
+  const [sortMode, setSortMode] = useState<'default' | 'az' | 'za' | 'nokey' | 'cors'>('default');
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(48);
   const [exportStatus, setExportStatus] = useState<'idle' | 'loading' | 'done'>('idle');
   const [isGroupLoading, setIsGroupLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (sortRef.current && !sortRef.current.contains(e.target as Node)) setSortOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSortOpen(false);
+    };
+    if (sortOpen) {
+      document.addEventListener('mousedown', onOutside);
+      document.addEventListener('keydown', onKey);
+    }
+    return () => {
+      document.removeEventListener('mousedown', onOutside);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [sortOpen]);
+
   // Reset local filter & pagination and show crisp minimal skeleton when switching categories/collections
   useEffect(() => {
     setQuery('');
     setAuthMode('all');
+    setCorsOnly(false);
+    setSortMode('default');
+    setSortOpen(false);
     setVisibleCount(48);
     setExportStatus('idle');
     setIsLoadingMore(false);
@@ -204,9 +230,10 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
 
   const filteredApis = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return groupApis.filter((api) => {
+    const list = groupApis.filter((api) => {
       if (authMode === 'none' && (api.auth || '').toLowerCase() !== 'none') return false;
       if (authMode === 'key' && (api.auth || '').toLowerCase() === 'none') return false;
+      if (corsOnly && api.cors_expected !== true) return false;
       if (!q) return true;
       return (
         api.name.toLowerCase().includes(q) ||
@@ -215,12 +242,49 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
         (api.category || '').toLowerCase().includes(q)
       );
     });
-  }, [groupApis, query, authMode]);
+
+    if (sortMode === 'az') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortMode === 'za') {
+      return [...list].sort((a, b) => b.name.localeCompare(a.name));
+    }
+    if (sortMode === 'nokey') {
+      return [...list].sort((a, b) => {
+        const aNone = (a.auth || '').toLowerCase() === 'none' ? 0 : 1;
+        const bNone = (b.auth || '').toLowerCase() === 'none' ? 0 : 1;
+        return aNone - bNone || a.name.localeCompare(b.name);
+      });
+    }
+    if (sortMode === 'cors') {
+      return [...list].sort((a, b) => {
+        const aCors = a.cors_expected === true ? 0 : 1;
+        const bCors = b.cors_expected === true ? 0 : 1;
+        return aCors - bCors || a.name.localeCompare(b.name);
+      });
+    }
+    return list;
+  }, [groupApis, query, authMode, corsOnly, sortMode]);
 
   const noKeyCount = useMemo(
     () => groupApis.filter((a) => (a.auth || '').toLowerCase() === 'none').length,
     [groupApis]
   );
+
+  const corsCount = useMemo(
+    () => groupApis.filter((a) => a.cors_expected === true).length,
+    [groupApis]
+  );
+
+  const hasActiveFilters = Boolean(query.trim() || authMode !== 'all' || corsOnly || sortMode !== 'default');
+
+  const sortLabels: Record<typeof sortMode, string> = {
+    default: 'Sort: Default',
+    az: 'Sort: A–Z',
+    za: 'Sort: Z–A',
+    nokey: 'Sort: No-Key First',
+    cors: 'Sort: CORS First',
+  };
 
   const description = getGroupDescription(group.id || group.name);
   const displayedApis = filteredApis.slice(0, visibleCount);
@@ -320,7 +384,7 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
                   { id: 'all', label: `All (${groupApis.length})` },
@@ -341,6 +405,81 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
                   {pill.label}
                 </button>
               ))}
+
+              {/* Multi-facet CORS Ready Toggle */}
+              <button
+                type="button"
+                onClick={() => setCorsOnly((v) => !v)}
+                className={`h-9 px-3 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap outline-none focus:outline-none ${
+                  corsOnly
+                    ? 'border-transparent bg-[var(--exp-accent)] text-white font-semibold'
+                    : 'border-[var(--exp-border)] bg-[var(--exp-surface)] text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                }`}
+              >
+                <Globe size={12} />
+                <span>CORS ({corsCount})</span>
+              </button>
+
+              {/* Sort Dropdown */}
+              <div ref={sortRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setSortOpen((v) => !v)}
+                  className="h-9 px-3 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap outline-none focus:outline-none"
+                >
+                  <ArrowUpDown size={12} className="text-[var(--exp-muted)]" />
+                  <span>{sortLabels[sortMode]}</span>
+                  <ChevronDown
+                    size={12}
+                    className={`text-[var(--exp-muted)] transition-transform ${sortOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                {sortOpen && (
+                  <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-[var(--exp-border)] bg-[var(--exp-surface)] shadow-xl p-1 z-30">
+                    {(
+                      [
+                        { id: 'default', label: 'Default order' },
+                        { id: 'az', label: 'Name (A–Z)' },
+                        { id: 'za', label: 'Name (Z–A)' },
+                        { id: 'nokey', label: 'No-Key first' },
+                        { id: 'cors', label: 'CORS Ready first' },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setSortMode(opt.id);
+                          setSortOpen(false);
+                        }}
+                        className={`w-full px-2.5 py-1.5 rounded-lg text-left text-xs flex items-center justify-between cursor-pointer ${
+                          sortMode === opt.id
+                            ? 'bg-[var(--exp-bg)] text-[var(--exp-text)] font-semibold'
+                            : 'text-[var(--exp-muted)] hover:text-[var(--exp-text)]'
+                        }`}
+                      >
+                        <span>{opt.label}</span>
+                        {sortMode === opt.id && <Check size={12} className="text-[var(--exp-accent)]" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setAuthMode('all');
+                    setCorsOnly(false);
+                    setSortMode('default');
+                  }}
+                  className="h-9 px-2 text-xs font-medium text-[var(--exp-muted)] hover:text-[var(--exp-accent)] transition-colors cursor-pointer bg-transparent border-0 outline-none"
+                >
+                  Reset
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -364,6 +503,8 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
               onClick={() => {
                 setQuery('');
                 setAuthMode('all');
+                setCorsOnly(false);
+                setSortMode('default');
               }}
               className="mt-4 px-3.5 py-1.5 rounded-lg border border-[var(--exp-border)] bg-[var(--exp-surface)] text-xs font-medium text-[var(--exp-text)] hover:bg-[var(--exp-surface-elevated)] transition-colors cursor-pointer outline-none focus:outline-none"
             >
