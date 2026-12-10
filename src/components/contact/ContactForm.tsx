@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Check, Send, Mail, ArrowRight, AlertCircle } from 'lucide-react';
+import { ASSISTANT_URL } from '../../config';
 
 type ChannelId = 'email' | 'whatsapp' | 'x' | 'github' | 'linkedin';
 
@@ -58,7 +59,7 @@ const TOPICS = [
 ];
 
 const RECIPIENT_EMAIL = 'kamalaboueidd@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+const CONTACT_ENDPOINT = `${ASSISTANT_URL}/contact`;
 
 interface MinimalDropdownProps {
   value: string;
@@ -180,29 +181,20 @@ export const ContactForm: React.FC = () => {
     setErrorText('');
 
     try {
-      const payload: Record<string, string> = {
-        name: cleanName,
-        topic,
-        preferred_channel: activeChannel.label,
-        contact: cleanContact,
-        message: cleanMessage,
-        _subject: `[Fetchly Contact] ${topic} — ${cleanName}`,
-        _template: 'table',
-        _captcha: 'false',
-      };
-
-      if (channelId === 'email') {
-        payload.email = cleanContact;
-        payload._replyto = cleanContact;
-      }
-
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: cleanName,
+          topic,
+          preferred_channel: activeChannel.label,
+          contact: cleanContact,
+          message: cleanMessage,
+          _honey: honeypot,
+        }),
       });
 
       if (!res.ok) {
@@ -352,11 +344,11 @@ export const ContactForm: React.FC = () => {
         />
       </div>
 
-      {/* Error state */}
+      {/* Error state — clean text only, zero background or border */}
       {status === 'error' && (
-        <div className="rounded-xl border border-red-500/25 bg-red-500/[0.04] px-4 py-3 text-xs text-red-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <AlertCircle size={15} className="flex-shrink-0" />
+        <div className="text-xs text-red-600 flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-center gap-1.5">
+            <AlertCircle size={14} className="flex-shrink-0" />
             <span>{errorText}</span>
           </div>
           <a

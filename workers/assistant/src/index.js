@@ -456,6 +456,99 @@ export default {
       return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
     }
 
+    // Route: POST /contact — persists in D1 and forwards directly to Kamal's inbox from Cloudflare edge
+    if (url.pathname === '/contact') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: 'Malformed JSON payload' }, 400, corsHeaders);
+      }
+
+      if (body && body._honey) {
+        return jsonResponse({ ok: true }, 200, corsHeaders);
+      }
+
+      const name = String(body?.name || '').trim().slice(0, 120);
+      const topic = String(body?.topic || 'General question').trim().slice(0, 120);
+      const channel = String(body?.preferred_channel || 'Email').trim().slice(0, 60);
+      const contact = String(body?.contact || '').trim().slice(0, 160);
+      const message = String(body?.message || '').trim().slice(0, 4000);
+
+      if (!name || !contact || !message) {
+        return jsonResponse({ error: 'Please fill in your name, contact details, and message.' }, 400, corsHeaders);
+      }
+
+      const id = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+      // 1) Persist safely in D1
+      if (env && env.DB) {
+        try {
+          await env.DB.prepare(
+            `CREATE TABLE IF NOT EXISTS contact_messages (
+              id TEXT PRIMARY KEY,
+              name TEXT NOT NULL,
+              topic TEXT NOT NULL,
+              channel TEXT NOT NULL,
+              contact TEXT NOT NULL,
+              message TEXT NOT NULL,
+              created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )`
+          ).run();
+
+          await env.DB.prepare(
+            'INSERT INTO contact_messages (id, name, topic, channel, contact, message) VALUES (?, ?, ?, ?, ?, ?)'
+          ).bind(id, name, topic, channel, contact, message).run();
+        } catch (dbErr) {
+          console.error('Contact D1 save error:', dbErr);
+        }
+      }
+
+      // 2) Forward email to Kamal from Cloudflare edge (bypasses ISP timeouts on FormSubmit)
+      const recipient = (env && env.CONTACT_EMAIL) || 'kamalaboueidd@gmail.com';
+      let emailSent = false;
+
+      try {
+        const payload = {
+          name,
+          topic,
+          preferred_channel: channel,
+          contact,
+          message,
+          _subject: `[Fetchly Contact] ${topic} — ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+        };
+        if (channel.toLowerCase() === 'email' && contact.includes('@')) {
+          payload.email = contact;
+          payload._replyto = contact;
+        }
+
+        const fwd = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Origin': 'https://fetchly.kamaal.online',
+            'Referer': 'https://fetchly.kamaal.online/contact',
+          },
+          body: JSON.stringify(payload),
+        });
+        emailSent = fwd.ok;
+        if (!fwd.ok) {
+          console.error('FormSubmit forward failed:', fwd.status, await fwd.text().catch(() => ''));
+        }
+      } catch (err) {
+        console.error('FormSubmit forward exception:', err);
+      }
+
+      return jsonResponse({ ok: true, id, emailSent }, 200, corsHeaders);
+    }
+
     return jsonResponse({ error: 'Not found' }, 404, corsHeaders);
   }
 };
