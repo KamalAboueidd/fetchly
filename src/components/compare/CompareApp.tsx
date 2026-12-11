@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
-  Zap,
-  Plus,
-  ArrowLeftRight,
+  Play,
+  RotateCw,
   RotateCcw,
   Monitor,
 } from 'lucide-react';
 import type { ApiEntry } from '../../types/api';
 import type { StatusHistory } from '../../lib/status';
-import { FetchlyCubeIllustration } from './FetchlyCubeIllustration';
-import { VerdictLine } from './VerdictLine';
+import { PROXY_URL } from '../../config';
+import { VerdictLine, type LiveBenchmarkResult } from './VerdictLine';
 import { CopyBar } from './CopyBar';
 import { CompareTable } from './CompareTable';
 
@@ -18,35 +17,103 @@ interface CompareAppProps {
   statusHistory: StatusHistory;
 }
 
-// Preset comparisons
+// Verified high-signal preset comparisons
 const PRESETS = [
   {
     name: 'Weather',
     ids: ['open-meteo', 'weatherapi'],
-    badge: 'Weather Forecast',
   },
   {
     name: 'Mock Data',
     ids: ['dummyjson', 'jsonplaceholder'],
-    badge: 'Prototyping & Tests',
   },
   {
-    name: 'Crypto & Markets',
+    name: 'Crypto',
     ids: ['coingecko', 'binance-market-data', 'bitfinex-ticker'],
-    badge: 'Live Market Tickers',
   },
   {
-    name: 'Media & Visuals',
-    ids: ['picsum', 'coffee-api'],
-    badge: 'Images & Content',
+    name: 'Dev Tools',
+    ids: ['github-rest', 'npm-registry', 'pypi-json'],
+  },
+  {
+    name: 'Science',
+    ids: ['spacex-api', 'nasa-apod'],
   },
 ];
+
+const DEFAULT_COMPARE_IDS = ['open-meteo', 'weatherapi'];
 
 interface ToastState {
   id: number;
   message: string;
   undoAction?: () => void;
   durationMs: number;
+}
+
+async function runSingleBenchmark(api: ApiEntry): Promise<LiveBenchmarkResult> {
+  const rawUrl = api.test_url || (api.host ? `https://${api.host}/` : '');
+  if (!rawUrl) {
+    return {
+      loading: false,
+      ok: false,
+      status: null,
+      latencyMs: null,
+      sizeBytes: null,
+      error: 'No test endpoint',
+    };
+  }
+
+  const targetUrl = rawUrl.replace(/ /g, '%20');
+
+  // Helper to time a fetch request
+  const timedFetch = async (url: string, viaProxy: boolean): Promise<LiveBenchmarkResult> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const t0 = performance.now();
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        signal: controller.signal,
+      });
+      const text = await res.text();
+      const latencyMs = Math.round(performance.now() - t0);
+      const sizeBytes = new TextEncoder().encode(text).length;
+      return {
+        loading: false,
+        ok: res.ok,
+        status: res.status,
+        latencyMs,
+        sizeBytes,
+        viaProxy,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  // Try direct fetch if CORS is expected; fallback to Fetchly proxy
+  if (api.cors_expected !== false) {
+    try {
+      return await timedFetch(targetUrl, false);
+    } catch {
+      // Fallback to proxy below
+    }
+  }
+
+  try {
+    const proxiedUrl = `${PROXY_URL}?url=${encodeURIComponent(targetUrl)}`;
+    return await timedFetch(proxiedUrl, true);
+  } catch {
+    return {
+      loading: false,
+      ok: false,
+      status: null,
+      latencyMs: null,
+      sizeBytes: null,
+      viaProxy: true,
+      error: 'Request timed out',
+    };
+  }
 }
 
 export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) => {
@@ -59,27 +126,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
     return map;
   }, [apis]);
 
-  // Find best sibling alternative for an API (prefer same category, no-key, and CORS)
-  const findBestSibling = useCallback(
-    (sourceApi: ApiEntry, excludeIds: string[]) => {
-      const candidates = apis.filter(
-        (a) => a.category === sourceApi.category && !excludeIds.includes(a.id)
-      );
-      if (candidates.length === 0) return null;
-
-      // Score: prefer auth === 'none' (+2) and cors_expected === true (+1)
-      candidates.sort((a, b) => {
-        let scoreA = (a.auth === 'none' ? 2 : 0) + (a.cors_expected ? 1 : 0);
-        let scoreB = (b.auth === 'none' ? 2 : 0) + (b.cors_expected ? 1 : 0);
-        return scoreB - scoreA;
-      });
-
-      return candidates[0]?.id || null;
-    },
-    [apis]
-  );
-
-  // Initialize selected IDs from URL parameters or defaults
+  // Initialize selected IDs from URL parameters or sensible default preset
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -125,8 +172,10 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
       }
     }
 
-    // Direct visit: start empty as requested
-    return [];
+    // Direct visit: load a clean default comparison immediately
+    const defaults = DEFAULT_COMPARE_IDS.filter((id) => apiMap.has(id));
+    if (defaults.length >= 2) return defaults;
+    return apis.slice(0, 2).map((a) => a.id);
   });
 
   // Active preset tracker ('Weather', 'Mock Data', etc. or 'Custom')
@@ -145,11 +194,15 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   // Dropdown open tracking to satisfy Rule B
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  // Live benchmark state
+  const [liveBenchmarks, setLiveBenchmarks] = useState<Record<string, LiveBenchmarkResult>>({});
+  const [isBenchmarking, setIsBenchmarking] = useState(false);
+
   // Toast notification state
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Show desktop recommendation dialog on mobile once per session (like Explorer)
+  // Show desktop recommendation dialog on mobile once per session
   const [showDesktopRecommendation, setShowDesktopRecommendation] = useState(false);
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -253,12 +306,11 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
     syncUrl(next);
   };
 
-  // Rule A4: Preset click replaces selection with Undo toast (8 seconds)
+  // Preset click replaces selection with Undo toast
   const handleApplyPreset = (presetName: string, presetIds: string[]) => {
     const valid = presetIds.filter((id) => apiMap.has(id)).slice(0, 3);
     if (valid.length === 0) return;
 
-    // Check if current selection was custom / different
     const isDifferent =
       selectedIds.length !== valid.length ||
       selectedIds.some((id, i) => id !== valid[i]);
@@ -270,13 +322,13 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
       syncUrl(valid);
 
       showToast(
-        'Replaced your selection',
+        `Switched to ${presetName}`,
         () => {
           setSelectedIds(previousIds);
           setActivePreset('Custom');
           syncUrl(previousIds);
         },
-        8000
+        6000
       );
     } else {
       setSelectedIds(valid);
@@ -285,72 +337,106 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
   };
 
   // Derived selected API objects
-  const selectedApis = selectedIds
-    .map((id) => apiMap.get(id))
-    .filter((a): a is ApiEntry => Boolean(a));
+  const selectedApis = useMemo(
+    () =>
+      selectedIds
+        .map((id) => apiMap.get(id))
+        .filter((a): a is ApiEntry => Boolean(a)),
+    [selectedIds, apiMap]
+  );
 
-  // Current category for "More [Category] APIs" strip
-  const currentCategory = selectedApis[0]?.category || 'Weather';
-  const categorySiblings = useMemo(() => {
-    if (!currentCategory) return [];
-    return apis
-      .filter((a) => a.category === currentCategory && !selectedIds.includes(a.id))
-      .slice(0, 5);
-  }, [apis, currentCategory, selectedIds]);
+  // Run live benchmark across all selected APIs simultaneously
+  const handleRunLiveBenchmark = async () => {
+    if (selectedApis.length === 0 || isBenchmarking) return;
+    setIsBenchmarking(true);
 
-  // Rule A7: clicking sibling chip fills first empty slot; if all full (3), replaces #3
-  const handleSiblingChipClick = (siblingId: string) => {
-    if (selectedIds.length < 3) {
-      handleAddSlot(siblingId);
-    } else {
-      // Replace slot C (#3)
-      const next = [selectedIds[0], selectedIds[1], siblingId];
-      setSelectedIds(next);
-      setActivePreset('Custom');
-      syncUrl(next);
-    }
+    setLiveBenchmarks((prev) => {
+      const next = { ...prev };
+      for (const api of selectedApis) {
+        next[api.id] = {
+          loading: true,
+          ok: null,
+          status: null,
+          latencyMs: null,
+          sizeBytes: null,
+        };
+      }
+      return next;
+    });
+
+    await Promise.all(
+      selectedApis.map(async (api) => {
+        const result = await runSingleBenchmark(api);
+        setLiveBenchmarks((prev) => ({ ...prev, [api.id]: result }));
+      })
+    );
+
+    setIsBenchmarking(false);
+  };
+
+  const handlePingSingle = async (api: ApiEntry) => {
+    setLiveBenchmarks((prev) => ({
+      ...prev,
+      [api.id]: {
+        loading: true,
+        ok: null,
+        status: null,
+        latencyMs: null,
+        sizeBytes: null,
+      },
+    }));
+    const result = await runSingleBenchmark(api);
+    setLiveBenchmarks((prev) => ({ ...prev, [api.id]: result }));
   };
 
   return (
     <div className="w-full space-y-8 font-sans">
-      {/* ─── HEADER & CONTEXT ─── */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border)] pb-8">
-        <div className="space-y-3 max-w-2xl">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)] uppercase tracking-wider font-mono">
-            <ArrowLeftRight size={14} aria-hidden="true" />
-            <span>API Comparison Engine</span>
+      {/* ─── CLEAN EDITORIAL HEADER ─── */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            Side-by-Side Comparison · {apis.length.toLocaleString()} APIs
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--text)]">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] leading-[1.1] text-[var(--text)]">
             Compare Public APIs
           </h1>
 
-          {/* Subtitle (Exact copy from E) */}
-          <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-            Side-by-side facts: key requirements, CORS, limits and live health. No marketing.
+          <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+            Inspect authentication, CORS headers, rate limits, and live latency side by side before writing a line of integration code.
           </p>
         </div>
 
-        {/* Fetchly Cube Illustration */}
-        <div className="hidden md:flex flex-col items-center md:items-end flex-shrink-0">
-          <FetchlyCubeIllustration size={92} />
+        {/* Live Benchmark Trigger */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleRunLiveBenchmark}
+            disabled={isBenchmarking || selectedApis.length === 0}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer border-0"
+          >
+            {isBenchmarking ? (
+              <>
+                <RotateCw size={13} className="animate-spin" />
+                <span>Benchmarking…</span>
+              </>
+            ) : (
+              <>
+                <Play size={12} fill="currentColor" />
+                <span>Run Live Benchmark</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* ─── START FROM A PRESET (Section E) ─── */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider font-mono">
-            <Zap size={13} className="text-[var(--accent)]" aria-hidden="true" />
-            <span>Start from a preset</span>
-          </div>
-
-          <span className="text-xs text-[var(--text-muted)] font-mono">
-            {selectedApis.length} of 3 slots used
+      {/* ─── QUICK PRESETS & CONTROLS BAR ─── */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        {/* Hairline Preset Tabs */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mr-1.5">
+            Presets
           </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
           {PRESETS.map((preset) => {
             const isMatch = activePreset === preset.name;
             return (
@@ -358,44 +444,21 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                 key={preset.name}
                 type="button"
                 onClick={() => handleApplyPreset(preset.name, preset.ids)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-150 flex items-center gap-2 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer border ${
                   isMatch
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-xs'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2)]/60'
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                    : 'border-[var(--border)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
-                <span>{preset.name}</span>
-                <span
-                  className={`text-[10px] font-normal ${
-                    isMatch ? 'text-white/85' : 'text-[var(--text-muted)]'
-                  }`}
-                >
-                  ({preset.badge})
-                </span>
+                {preset.name}
               </button>
             );
           })}
-
-          {activePreset === 'Custom' && (
-            <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)]">
-              Custom selection
-            </span>
-          )}
         </div>
-      </div>
 
-      {/* ─── TOOLBAR: VERDICT LINE + CONTROLS ─── */}
-      <div className="space-y-4">
-        {/* Factual Verdict Line (Section C4) */}
-        <VerdictLine
-          selectedApis={selectedApis}
-          statusHistory={statusHistory}
-        />
-
-        {/* Table Action Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-          {/* Differences Switch */}
-          <label className="inline-flex items-center gap-2.5 text-xs font-semibold text-[var(--text)] cursor-pointer select-none">
+        {/* Right Controls: Diff Switch + Share */}
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer select-none transition-colors">
             <input
               type="checkbox"
               checked={showDiffOnly}
@@ -403,20 +466,19 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
               className="sr-only"
             />
             <div
-              className={`w-8 h-4 rounded-full transition-colors relative ${
+              className={`w-7 h-4 rounded-full transition-colors relative ${
                 showDiffOnly ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'
               }`}
             >
               <div
                 className={`w-3 h-3 rounded-full bg-white absolute top-0.5 transition-transform ${
-                  showDiffOnly ? 'left-4.5' : 'left-0.5'
+                  showDiffOnly ? 'translate-x-3.5' : 'translate-x-0.5'
                 }`}
               />
             </div>
-            <span>Show differences only</span>
+            <span>Differences only</span>
           </label>
 
-          {/* Desktop Copy & Share Bar */}
           <CopyBar
             selectedApis={selectedApis}
             isDropdownOpen={isDropdownOpen}
@@ -425,12 +487,21 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         </div>
       </div>
 
-      {/* ─── COMPARISON TABLE (Section C & D) ─── */}
+      {/* ─── CARDLESS HAIRLINE SUMMARY STRIP ─── */}
+      <VerdictLine
+        selectedApis={selectedApis}
+        statusHistory={statusHistory}
+        liveBenchmarks={liveBenchmarks}
+      />
+
+      {/* ─── COMPARISON MATRIX ─── */}
       <CompareTable
         selectedApis={selectedApis}
         selectedIds={selectedIds}
         allApis={apis}
         statusHistory={statusHistory}
+        liveBenchmarks={liveBenchmarks}
+        onPingSingle={handlePingSingle}
         onSelectApi={handleSelectApi}
         onRemoveSlot={handleRemoveSlot}
         onAddSlot={handleAddSlot}
@@ -439,14 +510,12 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         onShowToast={showToast}
       />
 
-
-
-      {/* ─── TOAST NOTIFICATION WITH UNDO (Rule A4, Quality Bar F) ─── */}
+      {/* ─── TOAST NOTIFICATION WITH UNDO ─── */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-sans shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="fixed bottom-6 right-6 z-50 p-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] text-xs font-sans shadow-xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
           <span className="font-medium">{toast.message}</span>
           {toast.undoAction && (
@@ -456,7 +525,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                 toast.undoAction?.();
                 setToast(null);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer ml-1 shadow-xs"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer ml-1"
             >
               <RotateCcw size={12} />
               <span>Undo</span>
@@ -465,7 +534,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
         </div>
       )}
 
-      {/* ─── MOBILE DESKTOP RECOMMENDATION DIALOG (Identical to Explorer) ─── */}
+      {/* ─── MOBILE DESKTOP RECOMMENDATION DIALOG ─── */}
       {showDesktopRecommendation && (
         <div
           className="fixed inset-0 z-[100] h-[100dvh] w-screen flex items-center justify-center p-4 bg-black/60 backdrop-blur-md transition-opacity duration-200"
@@ -482,7 +551,6 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
             aria-hidden="true"
           />
           <div className="relative w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl flex flex-col items-center text-center z-10 animate-in fade-in zoom-in-95 duration-200">
-            {/* Monitor icon without any background box */}
             <div className="text-[var(--accent)] mb-3 flex items-center justify-center">
               <Monitor size={30} />
             </div>
@@ -501,7 +569,7 @@ export const CompareApp: React.FC<CompareAppProps> = ({ apis, statusHistory }) =
                 sessionStorage.setItem('fetchly_compare_desktop_hint_dismissed', '1');
                 setShowDesktopRecommendation(false);
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all shadow-md cursor-pointer outline-none"
+              className="w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all cursor-pointer outline-none"
             >
               Got it, continue on mobile
             </button>

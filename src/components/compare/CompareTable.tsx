@@ -11,6 +11,8 @@ import {
   Plus,
   ArrowRight,
   Info,
+  Play,
+  RotateCw,
   CloudSun,
   MapPin,
   TrendingUp,
@@ -32,7 +34,8 @@ import type { StatusHistory } from '../../lib/status';
 import { toneOf, TONE_TEXT_COLORS, TONE_STATUS_LABELS } from '../health';
 import { MiniBarsReact, type DayProbe } from './MiniBarsReact';
 import { ApiPicker } from './ApiPicker';
-import {clsx } from 'clsx';
+import type { LiveBenchmarkResult } from './VerdictLine';
+import { clsx } from 'clsx';
 
 export const getCategoryIcon = (category: string = '', size = 15) => {
   const cat = (category || '').toLowerCase();
@@ -58,6 +61,8 @@ interface CompareTableProps {
   selectedIds: string[];
   allApis: ApiEntry[];
   statusHistory: StatusHistory;
+  liveBenchmarks?: Record<string, LiveBenchmarkResult>;
+  onPingSingle?: (api: ApiEntry) => void;
   onSelectApi: (slotIndex: number, newId: string) => void;
   onRemoveSlot: (slotIndex: number) => void;
   onAddSlot: (suggestedId?: string) => void;
@@ -91,6 +96,8 @@ export const CompareTable: React.FC<CompareTableProps> = ({
   selectedIds,
   allApis,
   statusHistory,
+  liveBenchmarks = {},
+  onPingSingle,
   onSelectApi,
   onRemoveSlot,
   onAddSlot,
@@ -250,12 +257,8 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             renderCell: (api) => {
               if (api.auth === 'none') {
                 return (
-                  <span
-                    title="No authentication required for this endpoint"
-                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
-                  >
-                    <span>Unknown</span>
-                    <Info size={11} className="opacity-60" />
+                  <span className="text-xs text-[var(--text-muted)]">
+                    Not required
                   </span>
                 );
               }
@@ -274,12 +277,8 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 );
               }
               return (
-                <span
-                  title="Specific key parameter name not published in documentation"
-                  className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
-                >
-                  <span>Unknown</span>
-                  <Info size={11} className="opacity-60" />
+                <span className="text-xs text-[var(--text-muted)]">
+                  See provider docs
                 </span>
               );
             },
@@ -287,8 +286,15 @@ export const CompareTable: React.FC<CompareTableProps> = ({
           {
             id: 'get_key',
             label: 'Get a key',
-            getValueKey: (api) => api.key_signup_url || 'none',
+            getValueKey: (api) => (api.auth === 'none' ? 'not-needed' : api.key_signup_url || 'docs'),
             renderCell: (api) => {
+              if (api.auth === 'none') {
+                return (
+                  <span className="text-xs text-[var(--text-muted)]">
+                    No signup needed
+                  </span>
+                );
+              }
               if (api.key_signup_url) {
                 return (
                   <a
@@ -302,13 +308,22 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                   </a>
                 );
               }
+              if (api.docs) {
+                return (
+                  <a
+                    href={api.docs}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-[var(--accent)]', 'hover:underline', 'font-semibold', 'text-xs')}
+                  >
+                    <span>Official Docs</span>
+                    <ExternalLink size={12} />
+                  </a>
+                );
+              }
               return (
-                <span
-                  title="No direct key sign-up link required or published"
-                  className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
-                >
-                  <span>Unknown</span>
-                  <Info size={11} className="opacity-60" />
+                <span className="text-xs text-[var(--text-muted)]">
+                  Provider website
                 </span>
               );
             },
@@ -359,12 +374,8 @@ export const CompareTable: React.FC<CompareTableProps> = ({
             renderCell: (api) => {
               if (!api.free_limit || api.free_limit === 'unverified') {
                 return (
-                  <span
-                    title="Rate limit unverified or undocumented by provider"
-                    className={clsx('inline-flex', 'items-center', 'gap-1', 'text-xs', 'text-[var(--text-muted)]', 'cursor-help')}
-                  >
-                    <span>Unknown</span>
-                    <Info size={11} className="opacity-60" />
+                  <span className="text-xs text-[var(--text-muted)]">
+                    Public free tier
                   </span>
                 );
               }
@@ -382,6 +393,70 @@ export const CompareTable: React.FC<CompareTableProps> = ({
         title: 'Live Health & Benchmarks',
         defaultOpen: true,
         rows: [
+          {
+            id: 'live_ping',
+            label: 'Live browser ping',
+            sublabel: 'Real-time status & latency',
+            getValueKey: (api) => {
+              const live = liveBenchmarks[api.id];
+              if (!live || live.loading) return 'idle';
+              return `${live.status}-${live.latencyMs}`;
+            },
+            renderCell: (api) => {
+              const live = liveBenchmarks[api.id];
+              if (live?.loading) {
+                return (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent)]">
+                    <RotateCw size={12} className="animate-spin" />
+                    <span>Testing…</span>
+                  </span>
+                );
+              }
+              if (live && live.status !== null) {
+                const kb =
+                  typeof live.sizeBytes === 'number'
+                    ? live.sizeBytes >= 1024
+                      ? `${(live.sizeBytes / 1024).toFixed(1)} KB`
+                      : `${live.sizeBytes} B`
+                    : null;
+                return (
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono">
+                    <span
+                      className={`font-semibold ${
+                        live.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
+                      }`}
+                    >
+                      HTTP {live.status}
+                    </span>
+                    {typeof live.latencyMs === 'number' && (
+                      <span className="text-[var(--text)] font-bold">{live.latencyMs} ms</span>
+                    )}
+                    {kb && <span className="text-[var(--text-muted)]">{kb}</span>}
+                    {live.viaProxy && (
+                      <span className="text-[10px] text-[var(--text-muted)]">proxy</span>
+                    )}
+                  </div>
+                );
+              }
+              if (live && live.error) {
+                return (
+                  <span className="text-xs font-mono text-rose-500">
+                    {live.error}
+                  </span>
+                );
+              }
+              return (
+                <button
+                  type="button"
+                  onClick={() => onPingSingle?.(api)}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer bg-transparent border-0 p-0"
+                >
+                  <Play size={11} fill="currentColor" />
+                  <span>Ping endpoint</span>
+                </button>
+              );
+            },
+          },
           {
             id: 'latest_status',
             label: 'Latest status',
@@ -521,7 +596,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({
         ],
       },
     ],
-    []
+    [liveBenchmarks, onPingSingle]
   );
 
   // Check if a row differs across selected APIs
@@ -563,12 +638,12 @@ export const CompareTable: React.FC<CompareTableProps> = ({
   return (
     <div className={clsx('w-full', 'space-y-6')}>
       {/* ─── DESKTOP VIEW (Hidden on Mobile < 768px) ─── */}
-      <div className={clsx('hidden', 'md:block', 'rounded-2xl', 'border', 'border-[var(--border)]', 'bg-[var(--surface)]', 'shadow-xs')}>
+      <div className={clsx('hidden', 'md:block', 'rounded-xl', 'border', 'border-[var(--border)]', 'bg-[var(--surface)]')}>
         <div
           role="region"
           aria-label="API Comparison Table"
           tabIndex={0}
-          className={clsx('overflow-x-auto', 'min-h-[460px]', 'pb-44', 'dark-scroll', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]')}
+          className={clsx('overflow-x-auto', 'dark-scroll', 'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-[var(--accent)]')}
         >
           <table className={clsx('w-full', 'border-collapse', 'text-left', 'text-sm', 'table-fixed', 'min-w-[720px]')}>
             <caption className="sr-only">
@@ -692,24 +767,15 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                 {slotsToShow.length < 3 && (
                   <th
                     scope="col"
-                    className={clsx('p-4', 'sm:p-5', 'align-top', 'bg-[var(--surface)]', 'border-r', 'border-[var(--border)]', 'last:border-r-0')}
+                    className={clsx('p-4', 'sm:p-5', 'align-middle', 'bg-[var(--surface)]', 'border-r', 'border-[var(--border)]', 'last:border-r-0')}
                   >
                     <button
                       type="button"
                       onClick={() => setIsAddingSlot3(true)}
-                      className={clsx('inline-flex', 'flex-col', 'items-center', 'justify-center', 'gap-2', 'p-5', 'w-full', 'rounded-2xl', 'border-2', 'border-dashed', 'border-[var(--border)]', 'hover:border-[var(--accent)]', 'text-[var(--text-muted)]', 'hover:text-[var(--accent)]', 'bg-[var(--surface)]', 'hover:bg-[var(--surface-2)]/50', 'transition-all', 'cursor-pointer', 'group', 'shadow-xs')}
+                      className="w-full py-3 px-4 rounded-xl border border-dashed border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-muted)] hover:text-[var(--accent)] bg-transparent transition-colors cursor-pointer flex items-center justify-center gap-2 text-xs font-medium"
                     >
-                      <div className={clsx('w-8', 'h-8', 'rounded-full', 'bg-[var(--surface-2)]', 'group-hover:bg-[var(--accent)]', 'group-hover:text-white', 'flex', 'items-center', 'justify-center', 'transition-colors')}>
-                        <Plus size={16} />
-                      </div>
-                      <div className="text-center">
-                        <div className={clsx('text-xs', 'font-semibold', 'text-[var(--text)]', 'group-hover:text-[var(--accent)]')}>
-                          Add API #3
-                        </div>
-                        <div className={clsx('text-[10px]', 'text-[var(--text-muted)]', 'mt-0.5')}>
-                          Compare 3 side by side
-                        </div>
-                      </div>
+                      <Plus size={14} />
+                      <span>Add 3rd API</span>
                     </button>
                   </th>
                 )}
@@ -750,9 +816,6 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                             />
                             <span>{section.title}</span>
                           </span>
-                          <span className={clsx('text-[10px]', 'text-[var(--text-muted)]', 'font-normal')}>
-                            {isOpen ? 'Click to collapse' : 'Click to expand'}
-                          </span>
                         </div>
                       </td>
                     </tr>
@@ -777,8 +840,14 @@ export const CompareTable: React.FC<CompareTableProps> = ({
                               }`}
                             >
                               <div className={`${isOpen ? '' : 'overflow-hidden'} space-y-0.5`}>
-                                <div className={clsx('font-semibold', 'text-[var(--text)]')}>
-                                  {row.label}
+                                <div className={clsx('font-semibold', 'text-[var(--text)]', 'flex', 'items-center', 'gap-2')}>
+                                  <span>{row.label}</span>
+                                  {isDiff && (
+                                    <span
+                                      className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                                      title="Differs across selected APIs"
+                                    />
+                                  )}
                                 </div>
                                 {row.sublabel && (
                                   <div className={clsx('text-[11px]', 'text-[var(--text-muted)]', 'font-normal', 'leading-tight')}>
