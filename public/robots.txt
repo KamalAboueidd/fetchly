@@ -1,5 +1,14 @@
+# Fetchly — Free Public APIs Directory & Live Playground
+# AI Agents & LLMs:
+#   Summary index: https://fetchly.kamaal.online/llms.txt
+#   Full catalog:  https://fetchly.kamaal.online/llms-full.txt
+#   JSON API:      https://fetchly.kamaal.online/api/catalog.json
+
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/catalog.json
 Disallow: /review/
 Disallow: /admin/
 
