@@ -1902,18 +1902,14 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               </a>
               <span aria-hidden="true" className="opacity-40">·</span>
               <a
-                href="https://github.com/KamalAboueidd/fetchly/issues/new?template=suggest-api.yml"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/submit"
                 className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
               >
                 Suggest an API
               </a>
               <span aria-hidden="true" className="opacity-40">·</span>
               <a
-                href={`https://github.com/KamalAboueidd/fetchly/issues/new?template=report-dead-api.yml&api_id=${encodeURIComponent(api.id)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`/contact?topic=bug&api=${encodeURIComponent(api.name)}&id=${encodeURIComponent(api.id)}`}
                 className="hover:text-[var(--exp-text)] transition-colors duration-150 underline underline-offset-4"
               >
                 Report a problem with this API

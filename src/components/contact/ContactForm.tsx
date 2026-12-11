@@ -161,6 +161,27 @@ export const ContactForm: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorText, setErrorText] = useState('');
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const topicParam = params.get('topic')?.toLowerCase();
+    const apiParam = params.get('api');
+    const idParam = params.get('id');
+
+    if (topicParam === 'bug' || topicParam === 'report') {
+      setTopic(TOPICS[1]);
+    } else if (topicParam === 'suggest') {
+      setTopic(TOPICS[0]);
+    } else if (topicParam === 'feature') {
+      setTopic(TOPICS[2]);
+    }
+
+    if (apiParam) {
+      const label = idParam ? `${apiParam} (${idParam})` : apiParam;
+      setMessage(`Reporting an issue with ${label}:\n\n`);
+    }
+  }, []);
+
   const activeChannel = CHANNELS.find((c) => c.id === channelId) ?? CHANNELS[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
