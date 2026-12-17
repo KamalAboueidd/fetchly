@@ -131,45 +131,45 @@ function buildCatalogMarkdown(apis) {
   );
   lines.push('');
 
-  // 1. Curated Collections Table
+  // 1. Curated Collections Table (compact 3-column mobile-friendly layout)
   lines.push(`### Curated Project Collections (${OFFICIAL_COLLECTIONS.length} Stacks)`);
   lines.push('');
-  lines.push('| Collection | What You Can Build | APIs | No Key | Quick Links |');
-  lines.push('| :--- | :--- | :---: | :---: | :--- |');
+  lines.push('| Collection | APIs | Links |');
+  lines.push('| :--- | :---: | :--- |');
 
   for (const col of OFFICIAL_COLLECTIONS) {
     const colApis = apis.filter((a) => Array.isArray(a.collections) && a.collections.includes(col.id));
     const colNoKey = colApis.filter((a) => String(a.auth || '').toLowerCase() === 'none').length;
     const explorerColUrl = `${SITE}/explorer?collection=${encodeURIComponent(col.id)}`;
     lines.push(
-      `| **[${col.name}](${explorerColUrl})** | ${escapeCell(col.description)} | **${colApis.length}** | ${colNoKey} | [Explorer](${explorerColUrl}) · [Collections](${SITE}/collections) · [IDE](${IDE_URL}) |`
+      `| <sub>**[${col.name}](${explorerColUrl})**<br>${escapeCell(col.description)}</sub> | <sub>**${colApis.length}** (${colNoKey} no-key)</sub> | <sub>[Explorer](${explorerColUrl}) · [Collections](${SITE}/collections) · [IDE](${IDE_URL})</sub> |`
     );
   }
 
   lines.push('');
 
-  // 2. Categories Index Table
+  // 2. Categories Index Table (compact 3-column mobile-friendly layout)
   lines.push(`### Categories Index (${categories.length} Categories)`);
   lines.push('');
-  lines.push('Click any category name to jump directly to its API table below, or open the category live on Fetchly.');
+  lines.push('<sub>Click any category to jump to its APIs below, or open it live on Fetchly.</sub>');
   lines.push('');
-  lines.push('| # | Category | APIs | No Key | Browse on Fetchly |');
-  lines.push('| :---: | :--- | :---: | :---: | :--- |');
+  lines.push('| Category | APIs | Links |');
+  lines.push('| :--- | :---: | :--- |');
 
-  categories.forEach((cat, idx) => {
+  categories.forEach((cat) => {
     const catPageUrl = `${SITE}/categories/${cat.slug}`;
     const explorerCatUrl = `${SITE}/explorer?category=${encodeURIComponent(cat.name)}`;
     lines.push(
-      `| ${idx + 1} | [**${escapeCell(cat.name)}**](#cat-${cat.slug}) | **${cat.count}** | ${cat.noKeyCount} | [Category Page](${catPageUrl}) · [Explorer](${explorerCatUrl}) |`
+      `| <sub>[**${escapeCell(cat.name)}**](#cat-${cat.slug})</sub> | <sub>**${cat.count}** (${cat.noKeyCount} no-key)</sub> | <sub>[Page](${catPageUrl}) · [Explorer](${explorerCatUrl})</sub> |`
     );
   });
 
   lines.push('');
 
-  // 3. Full Collapsible API Tables by Category
+  // 3. Full Collapsible API Tables by Category (compact small-font 2-column table)
   lines.push(`### All ${totalApis.toLocaleString('en-US')} APIs by Category`);
   lines.push('');
-  lines.push('Expand any category below to view every API with its description, auth requirement, CORS status, and direct links to **Explorer**, **IDE**, and **Official Reference**.');
+  lines.push('<sub>Expand any category below to view every API with auth, CORS, summary, and direct links.</sub>');
   lines.push('');
 
   for (const cat of categories) {
@@ -177,15 +177,15 @@ function buildCatalogMarkdown(apis) {
     lines.push(`<a id="cat-${cat.slug}"></a>`);
     lines.push('<details>');
     lines.push(
-      `<summary><strong>${escapeCell(cat.name)}</strong> — ${cat.count} APIs (${cat.noKeyCount} No Key) · <a href="${catPageUrl}">Browse on Fetchly ↗</a></summary>`
+      `<summary><strong>${escapeCell(cat.name)}</strong> — <sub>${cat.count} APIs (${cat.noKeyCount} No Key) · <a href="${catPageUrl}">Browse ↗</a></sub></summary>`
     );
     lines.push('');
-    lines.push('| API | Description | Auth | CORS | Links |');
-    lines.push('| :--- | :--- | :---: | :---: | :--- |');
+    lines.push('| API | Details & Links |');
+    lines.push('| :--- | :--- |');
 
     for (const api of cat.apis) {
       const name = escapeCell(api.name || api.id);
-      const desc = truncateDesc(api.description);
+      const desc = truncateDesc(api.description, 100);
       const auth = formatAuth(api.auth);
       const cors = formatCors(api);
       const explorerUrl = `${SITE}/explorer/${encodeURIComponent(api.id)}`;
@@ -196,10 +196,18 @@ function buildCatalogMarkdown(apis) {
         `[IDE](${IDE_URL})`,
       ];
       if (docsUrl) {
-        linkParts.push(`[Reference ↗](${docsUrl})`);
+        linkParts.push(`[Docs ↗](${docsUrl})`);
       }
 
-      lines.push(`| **${name}** | ${desc} | ${auth} | ${cors} | ${linkParts.join(' · ')} |`);
+      const detailText = [
+        `${auth} · CORS ${cors}`,
+        desc && desc !== '—' ? desc : null,
+        linkParts.join(' · '),
+      ]
+        .filter(Boolean)
+        .join(' — ');
+
+      lines.push(`| <sub>**${name}**</sub> | <sub>${detailText}</sub> |`);
     }
 
     lines.push('');
