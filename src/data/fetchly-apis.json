@@ -685,7 +685,7 @@
     "category": "Maps & Geo",
     "auth": "none",
     "method": "GET",
-    "test_url": "https://overpass-api.de/api/interpreter?data=[out:json];node(1);out;",
+    "test_url": "https://overpass.osm.ch/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A10%5D%3Bnode(47.376%2C8.53%2C47.38%2C8.55)%5Bamenity%3Dcafe%5D%3Bout%203%3B",
     "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API",
     "cors_expected": true,
     "free_limit": "unverified",
@@ -694,8 +694,9 @@
     "body": null,
     "headers": {},
     "collections": [],
-    "status": "unverified",
-    "last_checked": null
+    "status": "up",
+    "last_checked": null,
+    "host": "overpass.osm.ch"
   },
   {
     "id": "osrm",
@@ -3566,8 +3567,8 @@
     "name": "OpenStreetMap Overpass",
     "category": "Geography",
     "description": "Query OpenStreetMap features, building outlines, and points of interest globally.",
-    "host": "overpass-api.de",
-    "test_url": "https://overpass-api.de/api/interpreter?data=[out:json];node(51.5,-0.1,51.51,-0.09)[amenity=cafe];out;limit%205;",
+    "host": "overpass.osm.ch",
+    "test_url": "https://overpass.osm.ch/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A10%5D%3Bnode(47.376%2C8.53%2C47.38%2C8.55)%5Bamenity%3Dcafe%5D%3Bout%203%3B",
     "auth": "none",
     "cors": true,
     "cors_expected": true,
@@ -3582,7 +3583,7 @@
     ],
     "method": "GET",
     "confidence": "known",
-    "status": "unverified",
+    "status": "up",
     "last_checked": null,
     "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API"
   },
