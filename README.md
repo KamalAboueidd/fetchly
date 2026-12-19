@@ -65,7 +65,7 @@ For **students, beginners, self-taught developers, and hackathon builders**, lea
 We built **Fetchly** to bring the entire workflow into one calm, fast, zero-sign-up developer workbench — honest about what is free, safe to test directly in the browser, and designed so beginners and experienced engineers alike can go from idea to working code in seconds.
 
 <p align="center">
-  <img src="src/assets/Readme/fetchly-problems-solved.jpg" alt="Why We Built Fetchly and Problems It Solves" width="100%" />
+  <img src="src/assets/Readme/fetchly-problems-solved.webp" alt="Why We Built Fetchly and Problems It Solves" width="100%" />
 </p>
 
 | Common Developer Pain | How Fetchly Solves It |
@@ -226,7 +226,7 @@ All Fetchly pages — including the Landing Page, Collections, Project Ideas, Gu
 Building an all-in-one API directory, edge proxy, multi-language browser IDE, and bilingual AI assistant without a heavy backend came with real engineering hurdles:
 
 <p align="center">
-  <img src="src/assets/Readme/fetchly-engineering-challenges.jpg" alt="Engineering Challenges and How We Solved Them" width="100%" />
+  <img src="src/assets/Readme/fetchly-engineering-challenges.webp" alt="Engineering Challenges and How We Solved Them" width="100%" />
 </p>
 
 1. **Bypassing Browser CORS Safely (Without Creating an Open Proxy)**
