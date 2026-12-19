@@ -49,7 +49,7 @@ export const GET: APIRoute = () => {
       const count = apis.filter(
         (a) => Array.isArray(a.collections) && a.collections.includes(col.id)
       ).length;
-      return `- **${col.name}** (\`${col.id}\`, ${count} APIs): ${SITE_URL}/collections#${col.id}`;
+      return `- **${col.name}** (\`${col.id}\`, ${count} APIs): ${SITE_URL}/explorer?collection=${col.id}`;
     }),
     '',
     '## Legend',

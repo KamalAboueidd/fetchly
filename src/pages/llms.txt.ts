@@ -53,7 +53,7 @@ export const GET: APIRoute = () => {
     const count = apis.filter(
       (a) => Array.isArray(a.collections) && a.collections.includes(col.id)
     ).length;
-    return `- [${col.name}](${SITE_URL}/collections#${col.id}): ${count} curated public APIs ready for ${col.name.toLowerCase()}.`;
+    return `- [${col.name}](${SITE_URL}/explorer?collection=${col.id}): ${count} curated public APIs ready for ${col.name.toLowerCase()}.`;
   });
 
   // Starter APIs lookup

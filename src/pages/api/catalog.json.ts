@@ -44,7 +44,7 @@ export const GET: APIRoute = () => {
       id: col.id,
       name: col.name,
       count,
-      url: `${SITE_URL}/collections#${col.id}`,
+      url: `${SITE_URL}/explorer?collection=${col.id}`,
     };
   });
 

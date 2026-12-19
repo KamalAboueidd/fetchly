@@ -16,22 +16,22 @@ export const megaMenuData: MegaMenuData = {
     {
       title: 'Web & Mobile Apps',
       description: 'React, Next.js, Flutter, iOS',
-      href: '/collections#flutter',
+      href: '/explorer?collection=flutter',
     },
     {
       title: 'Booking & Travel',
       description: 'Maps, live weather, timezones',
-      href: '/collections#booking',
+      href: '/explorer?collection=booking',
     },
     {
       title: 'E-Commerce',
       description: 'Products, carts, currencies',
-      href: '/collections#ecommerce',
+      href: '/explorer?collection=ecommerce',
     },
     {
       title: 'AI & Chatbots',
       description: 'LLMs, NLP, knowledge bases',
-      href: '/collections#ai-chatbot',
+      href: '/explorer?collection=ai-chatbot',
     },
   ],
   categories: [

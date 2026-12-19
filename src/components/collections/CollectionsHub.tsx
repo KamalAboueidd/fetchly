@@ -509,7 +509,7 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--bg)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-8 px-2 bg-transparent border-0 text-xs font-medium text-[var(--text-muted)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:text-[var(--text)] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -523,7 +523,7 @@ export const CollectionsHub: React.FC<CollectionsHubProps> = ({ collections }) =
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex items-center gap-1 h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--bg)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-8 px-2 bg-transparent border-0 text-xs font-medium text-[var(--text-muted)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:text-[var(--text)] transition-colors cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
