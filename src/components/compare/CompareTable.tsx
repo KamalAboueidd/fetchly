@@ -35,6 +35,7 @@ import { toneOf, TONE_TEXT_COLORS, TONE_STATUS_LABELS } from '../health';
 import { MiniBarsReact, type DayProbe } from './MiniBarsReact';
 import { ApiPicker } from './ApiPicker';
 import type { LiveBenchmarkResult } from './VerdictLine';
+import { getRateLimitMetadata, NOT_PUBLISHED_LABEL } from '../../lib/rateLimits';
 import { clsx } from 'clsx';
 
 export const getCategoryIcon = (category: string = '', size = 15) => {
@@ -369,20 +370,115 @@ export const CompareTable: React.FC<CompareTableProps> = ({
         rows: [
           {
             id: 'free_limit',
-            label: 'Free tier limits',
-            getValueKey: (api) => api.free_limit || 'unknown',
+            label: 'Rate limit',
+            sublabel: 'documented request allowance',
+            getValueKey: (api) => getRateLimitMetadata(api).rateLimitLabel,
             renderCell: (api) => {
-              if (!api.free_limit || api.free_limit === 'unverified') {
-                return (
-                  <span className="text-xs text-[var(--text-muted)]">
-                    Public free tier
+              const meta = getRateLimitMetadata(api);
+              return (
+                <div className="space-y-1 min-w-0">
+                  <span
+                    className={clsx(
+                      'text-xs font-mono leading-relaxed block',
+                      meta.hasDocumentedLimit
+                        ? 'text-[var(--text)] font-semibold'
+                        : 'text-[var(--text-muted)]'
+                    )}
+                  >
+                    {meta.rateLimitLabel}
                   </span>
-                );
+                  {meta.note && (
+                    <span className="text-[11px] text-[var(--text-muted)] leading-snug block">
+                      {meta.note}
+                    </span>
+                  )}
+                </div>
+              );
+            },
+          },
+          {
+            id: 'quota',
+            label: 'Daily / monthly quota',
+            getValueKey: (api) => getRateLimitMetadata(api).quotaLabel,
+            renderCell: (api) => {
+              const meta = getRateLimitMetadata(api);
+              const known = meta.quotaLabel !== NOT_PUBLISHED_LABEL;
+              return (
+                <span className={clsx('text-xs font-mono', known ? 'text-[var(--text)] font-semibold' : 'text-[var(--text-muted)]')}>
+                  {meta.quotaLabel}
+                </span>
+              );
+            },
+          },
+          {
+            id: 'reset_window',
+            label: 'Reset window',
+            getValueKey: (api) => getRateLimitMetadata(api).resetLabel,
+            renderCell: (api) => {
+              const meta = getRateLimitMetadata(api);
+              const known = meta.resetLabel !== NOT_PUBLISHED_LABEL;
+              return (
+                <span className={clsx('text-xs font-mono leading-relaxed', known ? 'text-[var(--text)]' : 'text-[var(--text-muted)]')}>
+                  {meta.resetLabel}
+                </span>
+              );
+            },
+          },
+          {
+            id: 'rate_scope',
+            label: 'Scope',
+            sublabel: 'per-IP, per-key, or account',
+            getValueKey: (api) => getRateLimitMetadata(api).scopeLabel,
+            renderCell: (api) => {
+              const meta = getRateLimitMetadata(api);
+              const known = meta.scopeLabel !== NOT_PUBLISHED_LABEL;
+              return (
+                <span className={clsx('text-xs font-mono', known ? 'text-[var(--text)]' : 'text-[var(--text-muted)]')}>
+                  {meta.scopeLabel}
+                </span>
+              );
+            },
+          },
+          {
+            id: 'cache_expiry',
+            label: 'Cache expiry',
+            sublabel: 'provider response TTL',
+            getValueKey: (api) => getRateLimitMetadata(api).cacheLabel,
+            renderCell: (api) => {
+              const meta = getRateLimitMetadata(api);
+              return (
+                <span className={clsx('text-xs font-mono leading-relaxed', meta.hasDocumentedCache ? 'text-[var(--text)]' : 'text-[var(--text-muted)]')}>
+                  {meta.cacheLabel}
+                </span>
+              );
+            },
+          },
+          {
+            id: 'rate_source',
+            label: 'Limit source',
+            getValueKey: (api) => getRateLimitMetadata(api).sourceUrl || 'none',
+            renderCell: (api) => {
+              const meta = getRateLimitMetadata(api);
+              if (!meta.sourceUrl) {
+                return <span className="text-xs text-[var(--text-muted)]">{NOT_PUBLISHED_LABEL}</span>;
               }
               return (
-                <span className={clsx('text-xs', 'text-[var(--text)]', 'font-mono', 'leading-relaxed')}>
-                  {api.free_limit}
-                </span>
+                <div className="space-y-0.5 text-xs font-mono">
+                  <a
+                    href={meta.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline font-semibold"
+                  >
+                    <span>Official docs</span>
+                    <ExternalLink size={11} />
+                  </a>
+                  {meta.lastVerifiedAt && (
+                    <div className="text-[10px] text-[var(--text-muted)]">
+                      Verified {meta.lastVerifiedAt}
+                    </div>
+                  )}
+                </div>
               );
             },
           },

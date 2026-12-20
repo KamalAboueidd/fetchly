@@ -17,6 +17,7 @@ import { explorerActions, type ExplorerActiveGroup } from './store';
 import type { ExplorerApiItem, ExplorerGroupItem } from './types';
 import { getGroupDescription } from './categoryDescriptions';
 import { safeExternalHref } from '../../lib/external-link';
+import { getRateLimitMetadata } from '../../lib/rateLimits';
 import { EmptyPlugFigure } from '../common/EmptyPlugFigure';
 
 interface ExplorerGroupGridProps {
@@ -517,6 +518,7 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
               {displayedApis.map((api) => {
                 const isNoKey = (api.auth || '').toLowerCase() === 'none';
                 const docsHref = safeExternalHref(api.docs);
+                const limitMeta = getRateLimitMetadata(api);
                 const summary =
                   (api.description || '').trim() ||
                   (api.note || '').trim() ||
@@ -562,6 +564,17 @@ export const ExplorerGroupGrid: React.FC<ExplorerGroupGridProps> = ({
                       <p className="mt-3 text-xs text-[var(--exp-muted)] leading-relaxed line-clamp-2 min-h-[2.4rem]">
                         {summary}
                       </p>
+
+                      {/* Rate Limit Summary (single source of truth) */}
+                      <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--exp-muted)]">
+                        <span className="uppercase tracking-wider text-[10px] shrink-0">Limit</span>
+                        <span
+                          className={`truncate ${limitMeta.hasDocumentedLimit ? 'text-[var(--exp-text)] font-medium' : 'opacity-80'}`}
+                          title={limitMeta.rateLimitLabel}
+                        >
+                          {limitMeta.compactSummary}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Footer: Auth + Reference Link + Open indicator */}

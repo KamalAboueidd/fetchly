@@ -143,6 +143,12 @@ export function executeTool(name, args = {}) {
             auth: item.api.auth,
             cors_expected: item.api.cors_expected,
             free_limit: item.api.free_limit,
+            quota: item.api.quota,
+            quotaResetWindow: item.api.quotaResetWindow,
+            rateLimitScope: item.api.rateLimitScope,
+            cacheExpiry: item.api.cacheExpiry,
+            rateLimitSourceUrl: item.api.rateLimitSourceUrl,
+            lastVerifiedAt: item.api.lastVerifiedAt,
             note: item.api.note,
             docs: item.api.docs
           }));
@@ -224,6 +230,12 @@ export function executeTool(name, args = {}) {
             auth: a.auth,
             cors_expected: a.cors_expected,
             free_limit: a.free_limit,
+            quota: a.quota,
+            quotaResetWindow: a.quotaResetWindow,
+            rateLimitScope: a.rateLimitScope,
+            cacheExpiry: a.cacheExpiry,
+            rateLimitSourceUrl: a.rateLimitSourceUrl,
+            lastVerifiedAt: a.lastVerifiedAt,
             note: a.note
           }))
         };

@@ -6,6 +6,17 @@ export interface AssistantRecommendation {
   cors_expected: boolean;
   docs: string | null;
   free_limit: string;
+  rateLimitRequests?: number | null;
+  rateLimitWindow?: string | null;
+  dailyQuota?: number | null;
+  monthlyQuota?: number | null;
+  quotaResetWindow?: string | null;
+  cacheTtlSeconds?: number | null;
+  cacheExpiry?: string | null;
+  rateLimitSourceUrl?: string | null;
+  lastVerifiedAt?: string | null;
+  rateLimitScope?: string | null;
+  rateLimitNote?: string | null;
   note: string;
   reason: string;
 }

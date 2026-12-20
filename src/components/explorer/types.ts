@@ -8,6 +8,17 @@ export interface ExplorerApiItem {
   method?: string | null;
   cors_expected: boolean | null;
   free_limit: string | null;
+  rateLimitRequests?: number | null;
+  rateLimitWindow?: string | null;
+  dailyQuota?: number | null;
+  monthlyQuota?: number | null;
+  quotaResetWindow?: string | null;
+  cacheTtlSeconds?: number | null;
+  cacheExpiry?: string | null;
+  rateLimitSourceUrl?: string | null;
+  lastVerifiedAt?: string | null;
+  rateLimitScope?: string | null;
+  rateLimitNote?: string | null;
   note: string | null;
   test_url: string | null;
   docs: string | null;

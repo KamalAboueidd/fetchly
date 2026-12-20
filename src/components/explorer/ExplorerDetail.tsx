@@ -36,6 +36,7 @@ import { Button } from '../../components/ui/Button';
 import { PROXY_URL, PROXY_READY, SAMPLE_MAX_ITEMS } from '../../config';
 import { toTypeScript, toDart, toZod, toPascalCase } from '../../lib/models/index';
 import { safeExternalHref } from '../../lib/external-link';
+import { getRateLimitMetadata } from '../../lib/rateLimits';
 import { ExplorerStatusBar } from './ExplorerStatusBar';
 import logo from '../../assets/logo.webp';
 
@@ -1811,6 +1812,87 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                 )}
               </div>
             </div>
+
+            {/* Rate Limits, Quota & Cache Expiry (Single Catalog Source of Truth) */}
+            {(() => {
+              const limitMeta = getRateLimitMetadata(api);
+              const safeSourceUrl = safeExternalHref(limitMeta.sourceUrl);
+              return (
+                <div className="space-y-3">
+                  <span className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--exp-text)]">
+                    Rate Limits, Quota & Cache
+                  </span>
+
+                  <div className="font-sans text-xs sm:text-sm divide-y divide-[var(--exp-border)] border-t border-b border-[var(--exp-border)]">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Rate Limit</span>
+                      <span className={`sm:col-span-2 font-mono ${limitMeta.hasDocumentedLimit ? 'text-[var(--exp-text)] font-medium' : 'text-[var(--exp-muted)]'}`}>
+                        {limitMeta.rateLimitLabel}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Daily / Monthly Quota</span>
+                      <span className={`sm:col-span-2 font-mono ${limitMeta.quotaLabel !== 'Not published by provider' ? 'text-[var(--exp-text)] font-medium' : 'text-[var(--exp-muted)]'}`}>
+                        {limitMeta.quotaLabel}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Reset Window</span>
+                      <span className={`sm:col-span-2 font-mono ${limitMeta.resetLabel !== 'Not published by provider' ? 'text-[var(--exp-text)] font-medium' : 'text-[var(--exp-muted)]'}`}>
+                        {limitMeta.resetLabel}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Scope</span>
+                      <span className={`sm:col-span-2 font-mono ${limitMeta.scopeLabel !== 'Not published by provider' ? 'text-[var(--exp-text)] font-medium' : 'text-[var(--exp-muted)]'}`}>
+                        {limitMeta.scopeLabel}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                      <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Cache Expiry</span>
+                      <span className={`sm:col-span-2 font-mono ${limitMeta.hasDocumentedCache ? 'text-[var(--exp-text)] font-medium' : 'text-[var(--exp-muted)]'}`}>
+                        {limitMeta.cacheLabel}
+                      </span>
+                    </div>
+
+                    {limitMeta.note && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                        <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Limit Notes</span>
+                        <span className="sm:col-span-2 text-[var(--exp-text)] leading-relaxed font-medium">
+                          {limitMeta.note}
+                        </span>
+                      </div>
+                    )}
+
+                    {(safeSourceUrl || limitMeta.lastVerifiedAt) && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 py-2.5 gap-1">
+                        <span className="text-[var(--exp-text)] font-bold uppercase tracking-wider">Source & Verified</span>
+                        <span className="sm:col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--exp-muted)]">
+                          {safeSourceUrl && (
+                            <a
+                              href={safeSourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[var(--exp-accent)] hover:underline font-semibold"
+                            >
+                              <span>Provider rate-limit docs</span>
+                              <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                          )}
+                          {limitMeta.lastVerifiedAt && (
+                            <span>Verified {limitMeta.lastVerifiedAt}</span>
+                          )}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Integration Example (JavaScript) */}
             <div className="space-y-2.5">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { AssistantRecommendation } from './types.ts';
 import { safeExternalHref } from '../../lib/external-link';
+import { getRateLimitMetadata } from '../../lib/rateLimits';
 import { ExternalLink, Code, Check, Copy } from 'lucide-react';
 
 interface Props {
@@ -22,10 +23,8 @@ export const AssistantRecommendationCard: React.FC<Props> = ({ recommendation })
 
   const corsLabel = cors_expected ? 'CORS expected' : 'CORS not expected';
 
-  const limitLabel =
-    !free_limit || free_limit === 'unverified'
-      ? 'Not reviewed yet'
-      : free_limit;
+  const limitMeta = getRateLimitMetadata(recommendation);
+  const limitLabel = limitMeta.compactSummary;
 
   const safeDocsUrl = safeExternalHref(docs);
 
