@@ -41,6 +41,28 @@ const itemListSchema = {
 };
 
 const otherCategories = allCategories.filter((c) => c.slug !== category.slug).slice(0, 12);
+
+function getApiDomain(api: { host?: string | null; docs?: string | null; test_url?: string | null }): string {
+  let domain = api.host || '';
+  try {
+    if (api.docs) domain = new URL(api.docs).hostname;
+    else if (!domain && api.test_url) domain = new URL(api.test_url).hostname;
+  } catch {
+    // keep host fallback
+  }
+  return domain.replace(/^www\./i, '').trim();
+}
+
+function getInitials(name: string): string {
+  return (
+    name
+      .split(/[\s\-_/]+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || 'AP'
+  );
+}
 ---
 
 <Layout
@@ -82,16 +104,40 @@ const otherCategories = allCategories.filter((c) => c.slug !== category.slug).sl
           {category.apis.map((api) => {
             const noKey = (api.auth || '').toLowerCase() === 'none';
             const corsVal = api.cors_expected ?? api.cors;
+            const domain = getApiDomain(api as any);
+            const initials = getInitials(api.name);
             return (
               <a
                 href={`/explorer/${api.id}`}
-                class="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-[var(--accent)] transition-colors"
+                class="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
               >
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
-                    <h2 class="text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate">
-                      {api.name}
-                    </h2>
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="api-icon relative w-6 h-6 shrink-0 flex items-center justify-center">
+                        {domain && (
+                          <img
+                            src={`https://icon.horse/icon/${encodeURIComponent(domain)}`}
+                            data-fallback={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`}
+                            alt=""
+                            width="22"
+                            height="22"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-[22px] h-[22px] object-contain"
+                          />
+                        )}
+                        <span
+                          class="api-icon-initials text-[11px] font-mono font-bold text-[var(--accent)]"
+                          style={domain ? 'display:none' : undefined}
+                        >
+                          {initials}
+                        </span>
+                      </span>
+                      <h2 class="text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate">
+                        {api.name}
+                      </h2>
+                    </div>
                     <span class="font-mono text-[11px] font-bold text-[var(--accent)] shrink-0">
                       {api.method || 'GET'}
                     </span>
@@ -123,7 +169,7 @@ const otherCategories = allCategories.filter((c) => c.slug !== category.slug).sl
           {otherCategories.map((cat) => (
             <a
               href={`/categories/${cat.slug}`}
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors"
             >
               <span>{cat.name}</span>
               <span class="text-[11px] font-mono text-[var(--text-muted)]">({cat.count})</span>
@@ -135,4 +181,23 @@ const otherCategories = allCategories.filter((c) => c.slug !== category.slug).sl
   </main>
 
   <FooterMinimal />
+
+  <script is:inline>
+    document.querySelectorAll('.api-icon img').forEach((img) => {
+      const showInitials = () => {
+        img.style.display = 'none';
+        const fb = img.parentElement && img.parentElement.querySelector('.api-icon-initials');
+        if (fb) fb.style.display = '';
+      };
+      img.addEventListener('error', () => {
+        const next = img.getAttribute('data-fallback');
+        if (next) {
+          img.removeAttribute('data-fallback');
+          img.src = next;
+        } else {
+          showInitials();
+        }
+      });
+    });
+  </script>
 </Layout>
