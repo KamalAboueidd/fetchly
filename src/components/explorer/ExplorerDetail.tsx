@@ -1236,12 +1236,12 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
       aria-labelledby={`tab-${api.id}`}
       className="relative flex-1 h-full overflow-y-auto bg-[var(--exp-bg)] text-[var(--exp-text)] p-4 sm:p-8 dark-scroll"
     >
-      {/* Top-Center Alert (Drops down smoothly from top, brand-colored bare icon, mobile optimized) */}
+      {/* Top-Center Alert (Solid opaque surface, bare icon without background box) */}
       {keyToast?.visible && (
         <aside
           role="alert"
           aria-live="assertive"
-          className="alert-drop-down fixed top-3 sm:top-4 left-1/2 z-50 max-w-[92vw] sm:max-w-md w-auto shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_44px_rgba(0,0,0,0.6)] rounded-full border border-[var(--exp-border)] bg-[var(--exp-surface)]/95 text-[var(--exp-text)] py-2 sm:py-2.5 px-3.5 sm:px-4 flex items-center gap-2.5 sm:gap-3 backdrop-blur-xl select-none"
+          className="alert-drop-down fixed top-3 sm:top-4 left-1/2 z-50 max-w-[92vw] sm:max-w-md w-auto shadow-[0_12px_36px_rgba(0,0,0,0.35)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.85)] rounded-full border border-[var(--exp-border)] bg-[var(--exp-surface-elevated)] text-[var(--exp-text)] py-2 sm:py-2.5 px-3.5 sm:px-4 flex items-center gap-2.5 sm:gap-3 select-none"
         >
           {/* Brand-Colored Key Icon (No background, brand identity color) */}
           <Key size={15} className="text-[var(--exp-accent)] shrink-0" />

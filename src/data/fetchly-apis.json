@@ -5191,25 +5191,31 @@
     "id": "pollinations-ai",
     "name": "Pollinations AI",
     "category": "AI & ML",
-    "description": "Instant generative AI image and text generation directly via URL or REST fetch with zero API key required.",
+    "description": "List available generative AI models without a key. Text generation endpoints on gen.pollinations.ai now require an API key.",
     "host": "gen.pollinations.ai",
-    "test_url": "https://gen.pollinations.ai/text/Generate%20a%20one-line%20developer%20motto",
+    "test_url": "https://gen.pollinations.ai/v1/models",
     "auth": "none",
     "cors": true,
     "headers": {
-      "Accept": "text/plain"
+      "Accept": "application/json"
     },
     "collections": [
       "ai-chatbot"
     ],
     "cors_expected": true,
-    "free_limit": "Generous fair-use tier",
+    "free_limit": null,
     "note": "Zero-config generative AI for prompt-to-image and text",
     "method": "GET",
     "confidence": "known",
-    "status": "verified",
+    "status": "up",
     "last_checked": null,
-    "docs": "https://pollinations.ai"
+    "docs": "https://pollinations.ai",
+    "rateLimitRequests": null,
+    "rateLimitWindow": null,
+    "rateLimitScope": "per-IP (models endpoint keyless)",
+    "rateLimitSourceUrl": "https://enter.pollinations.ai/keys",
+    "lastVerifiedAt": "2026-12-21",
+    "rateLimitNote": "The /v1/models endpoint works without a key (CORS OK). Text generation on gen.pollinations.ai/text/* now requires an API key (401), and anonymous text.pollinations.ai replies are limited to 1 per 45s per network."
   },
   {
     "id": "openf1",

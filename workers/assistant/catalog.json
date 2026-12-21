@@ -5522,18 +5522,18 @@
       "ai-chatbot"
     ],
     "docs": "https://pollinations.ai",
-    "free_limit": "Generous fair-use tier",
+    "free_limit": "Not published by provider",
     "rateLimitRequests": null,
     "rateLimitWindow": null,
     "dailyQuota": null,
     "monthlyQuota": null,
     "quota": "Not published by provider",
     "quotaResetWindow": "Not published by provider",
-    "rateLimitScope": "Not published by provider",
+    "rateLimitScope": "per-IP (models endpoint keyless)",
     "cacheExpiry": "Not published by provider",
-    "rateLimitSourceUrl": null,
-    "lastVerifiedAt": null,
-    "rateLimitNote": null,
+    "rateLimitSourceUrl": "https://enter.pollinations.ai/keys",
+    "lastVerifiedAt": "2026-12-21",
+    "rateLimitNote": "The /v1/models endpoint works without a key (CORS OK). Text generation on gen.pollinations.ai/text/* now requires an API key (401), and anonymous text.pollinations.ai replies are limited to 1 per 45s per network.",
     "note": "Zero-config generative AI for prompt-to-image and text"
   },
   {
