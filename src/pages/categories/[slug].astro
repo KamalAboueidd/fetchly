@@ -19,11 +19,7 @@ interface Props {
 const { category } = Astro.props;
 const siteOrigin = 'https://fetchly.kamaal.online';
 
-const rawTitle = `Free ${category.name} APIs – Fetchly`;
-const pageTitle =
-  rawTitle.length <= 60
-    ? rawTitle
-    : `${category.name.slice(0, 60 - 'Free  APIs – Fetchly'.length).trim()} APIs – Fetchly`;
+const pageTitle = category.name;
 
 const rawDesc = `Browse ${category.count} free ${category.name} APIs (${category.noKeyCount} with no API key) on Fetchly. Inspect CORS support, rate limits, and test live endpoints.`;
 const pageDescription = fitLength(rawDesc, 130, 160);

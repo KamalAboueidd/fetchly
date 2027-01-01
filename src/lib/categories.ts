@@ -111,11 +111,7 @@ export function fitLength(text: string, min: number, max: number): string {
 }
 
 export function buildApiTitle(name: string): string {
-  const full = `Free ${name} API – Fetchly`;
-  if (full.length <= 60) return full;
-  const maxNameLen = 60 - 'Free  API – Fetchly'.length;
-  const shortened = name.slice(0, Math.max(10, maxNameLen - 1)).trim();
-  return `Free ${shortened} API – Fetchly`;
+  return name.trim();
 }
 
 export function buildApiDescription(api: CatalogApi): string {
