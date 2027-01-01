@@ -1456,8 +1456,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
               }`}
             >
               <BookOpen size={14} className="flex-shrink-0" />
-              <span className="xl:hidden">Documentation &amp; Reference</span>
-              <span className="hidden xl:inline">Documentation &amp; Live Run</span>
+              <span>Docs</span>
             </button>
 
             <button
@@ -1474,7 +1473,6 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
             >
               <Play size={12} fill="currentColor" className="flex-shrink-0" />
               <span>Playground</span>
-              <span className="hidden sm:inline">&amp; Live Run</span>
             </button>
 
             <button
@@ -1496,7 +1494,7 @@ export const ExplorerDetail: React.FC<DetailProps> = ({
                   activeView === 'ai' ? 'grayscale-0 opacity-100' : 'grayscale opacity-70'
                 }`}
               />
-              <span>Build with Fetchly AI</span>
+              <span>Fetchly AI</span>
             </button>
           </div>
 

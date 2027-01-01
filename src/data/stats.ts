@@ -10,7 +10,7 @@ export const categoriesCount = new Set(
   (apisRaw as Array<{ category?: string }>).map((api) => api.category).filter(Boolean)
 ).size;
 
-export const roundedApisCount = Math.floor(totalApis / 100) * 100;
+export const roundedApisCount = 1300;
 
 const rawStats: StatItem[] = [
   { value: '1300+', label: 'APIs curated' },
